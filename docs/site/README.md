@@ -4,6 +4,10 @@
 
 Open either overview directly in your browser. All ten pages work offline. The optional [Print Club](print-club.html#run) example runs on your computer and keeps its data there.
 
+## Compare a seat request on the page and over MCP
+
+Compare the [buttons and available actions](index.html#automation) before and after a review. In the [seat example](architecture.html#booking), review four seats and ask for five. Check that neither client confirms four after the refusal. See `examples/booking/README.md` in the repository for setup.
+
 ## Try the counter
 
 Follow the [installation guide](guide.html#requirements) to clone the public repository. Run `npm run pack:framework` at the root and copy `dist/framework/kkwari-0.1.0.tgz` next to a separate app’s `package.json`. The package is not published on npm.

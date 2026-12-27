@@ -2,6 +2,8 @@
 
 [한국어](README.ko.md) · [First counter](../../README.md) · [Examples](../../examples/README.md) · [Documentation](../README.md)
 
+In the [seat example](../../examples/booking/README.md), people use a form and an AI agent reads the current values and available actions directly. Both use the same Rust rules. To **run** an existing public local workflow, see [CLI and MCP](headless.md). To **change** a workflow, see [the coding agent guide](#ask-a-coding-agent-to-change-a-workflow).
+
 The 0.1.0 package includes the CLI, contract compiler, Rust engine and browser Worker. Write the rules and UI in your app. Local workflows such as the counter need only static files in a browser. To use your own API, add a public HTTP read or connect sign-in, writes and live updates using the [host protocol](../../packages/kkwari/HOST.md). [Print Club](../../examples/club/README.md) includes a Go service you can run locally.
 
 ## Install once
@@ -50,11 +52,11 @@ The CLI checks the selected workflow, shared rules and resolved local Cargo depe
 
 Try the [booklet exercise](booklet.md) to bring a workflow into a fresh npm app. Make the old 48-page policy fail, change it to 40 pages and verify the result without a screen.
 
-1. Read `context <id> --case <name>`. This reads a small source bundle, even if the project does not compile. Use `--view` to inspect the display contract and assertions.
-2. Write a small failing case in `cases/*.json` with explicit inputs, accepted or refused actions, expected phases, outputs and external requests. Keep expected results independent of implementation output. For the meter, a rejected addition must leave the last good count intact.
+1. Start with `context <id> --case <name>` for an existing case. This works even when compilation fails. Use `context <id>` to list cases before adding a new one. For a new workflow, first run `new meter` or `new stock --api` for a read. Check `files` for helpers missing from `sources`, such as `fixture.mjs`. Use `--view` only to narrow the output to the contract, selected case and view assertions.
+2. Derive inputs, expected phases, outputs, allowed actions and external requests from the requirements. Write them in `cases/*.json`. Before editing the implementation, run `check <id> --case <name>` and verify that the first difference matches the intended change. Keep the case for the next check.
 3. Declare types, scopes, phases, requests, visible columns and omissions in `contract.json`. Implement the generated `Handler` in `mod.rs`. The engine validates inputs and transitions. The host performs I/O. A linked feature can expose pure rules through `rules.rs` and a declared `imports` entry.
 4. In `views.json` assert the fields and actions for each supported role. Public features need an example with no grants. For signed-in features, cover the grants, first read and input configured in `engine/host.json`. Use a separate `fixture.json` for a table-driven read, as in `new stock --api`.
-5. Run the focused case, the feature, then the whole app. A single case can skip coverage checks. A focused run cannot prove that all modules compose.
+5. Rerun the case, then check the workflow and the whole app. A single case skips minimum coverage checks. A focused workflow check cannot detect name collisions with other workflows.
 
 ```sh
 ./node_modules/.bin/kkwari check meter --case add --brief
@@ -63,17 +65,30 @@ Try the [booklet exercise](booklet.md) to bring a workflow into a fresh npm app.
 ./node_modules/.bin/kkwari build --brief
 ```
 
-For separate acceptance cases use `check --against ./acceptance` or `build --against ./acceptance`. Supply a nonempty directory of JSON scenarios. These cases supplement the feature's own examples. The CLI never updates their answers.
+Each workflow needs at least two internal cases. Include a step with `reject` or a top-level `expect.code`. Cover each accepted command, output, external request and lost write reply as described in the [authoring guide](../../packages/kkwari/AGENTS.md). For separate acceptance cases use `check --against ./acceptance` or `build --against ./acceptance`. Supply a nonempty directory of JSON scenarios. These supplement the internal cases. Never copy actual results into independent expectations.
 
 `new meter` starts at contract version 1. You can run the example without managing versions. To track changes to an interface your app publishes, save a reviewed copy of `engine/features/meter/contract.json` in `engine/published/meter.json`. Changes to the checked interface then require a higher version. Descriptions and fixture settings are excluded. Review baseline changes separately.
 
 A full check or build reports `MISSING_PUBLISHED_MODULE` if an approved workflow disappears. To retire it, review the removal of the corresponding baseline alongside the workflow. A focused check still builds just the selected module.
 
+### Ask a coding agent to change a workflow
+
+After `init`, point the agent to the app's `engine/AGENTS.md`. The [package guide](../../packages/kkwari/README.md#change-a-rule-with-a-coding-agent) includes a sample request to lower the counter limit. Specify what users can do before and after refusal, what should stay private and how to verify a write. Ask for the first failing check, the files changed, the final checks and any gaps. If you change a screen, compare the rendered values and controls with independent expectations in a real browser.
+
 ### Workflow results and display checks
 
-Specify the scope, inputs and expectations in `cases/*.json`. Starting with the first accepted command, the checker also runs each remaining step through the bound controller and compares phase changes and external requests. If the workflow succeeds but a view cannot execute it, inspect the step reported by `PROJECTION_MISMATCH`. This structural pass uses no grants for public scope and the module’s full grant set for other scopes.
+| Scenario | Expected behavior |
+| --- | --- |
+| Input outside the schema | Validation stops before execution. Test the invalid input separately through the public CLI for local actions or the browser for hosted ones. |
+| Refusal | Use step `reject` with `NOT_ALLOWED` for an unavailable action or `INVALID_INPUT` for an input that breaks a rule. Check what remains unchanged. |
+| Service failure | Set `faults.malformed` or `faults.offline` to `true` on the step. Omit `reject`. Check the error in `expect.code`. A step's `expect` compares the entire result. The final `expect` compares the keys you specify. |
+| Lost write reply | Use `faults.drop` on the write. In `expect.requests`, assert a single write followed by an automatic lookup with the same reference. |
 
-Write separate role expectations in `views.json`. For example, this entry checks the columns available to a voter.
+Use the filename without `.json` for both `--case` and the `case` field in `views.json`. For `cases/reject.json`, use `reject` even when its `name` is “invalid reply”. When checking `expect.requests`, list every request in order with `action`, `input` and `afterMs`.
+
+Starting with the first accepted command, the checker also runs each remaining step through the bound controller and compares phase changes and external requests. If the workflow succeeds but a view cannot execute it, inspect the step reported by `PROJECTION_MISMATCH`. This structural pass uses no grants for public scope and the module’s full grant set for other scopes.
+
+Write separate role expectations in `views.json`. A focused case can pass with `viewChecks: 0` when it has no matching view entry. For example, this entry checks the columns available to a voter.
 
 ```json
 {"case":"read","step":1,"scope":"review","grants":["audience","voter"],
@@ -137,7 +152,7 @@ A package version can cover several application builds. Keep a complete `dist/kk
 
 ## Use a process or agent
 
-Use `./node_modules/.bin/kkwari run meter` for JSON lines or `./node_modules/.bin/kkwari mcp meter` for MCP over stdio. Both require a public workflow with local actions only. The [headless examples](headless.md) show how to take the next revision from a response.
+Use `./node_modules/.bin/kkwari run meter` for JSON lines or `./node_modules/.bin/kkwari mcp meter` for MCP over stdio. Both require a public workflow with local actions only. Each process has its own state and does not inherit the browser session. The [headless examples](headless.md) show how to obtain the current actions and revision. After a refusal, read again and check the user's intent before acting. An available action may still apply to a previous value.
 
 ## Automate verification
 

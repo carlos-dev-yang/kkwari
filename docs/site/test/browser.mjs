@@ -139,6 +139,13 @@ async function interactions(browser, url) {
     await page.waitForURL(url + other + 'index.html')
   }
   await page.locator('.primary').press('Enter')
+  await page.waitForURL(url + 'index.html#automation')
+  await page.locator('a[href="architecture.html#booking"]').press('Enter')
+  await page.waitForURL(url + 'architecture.html#booking')
+  assert.match(await page.locator('article').innerText(), /node agent\.mjs --confirm 4 5/)
+  await page.locator('.brand').press('Enter')
+  await page.waitForURL(url + 'index.html')
+  await page.locator('.actions a[href="guide.html"]').press('Enter')
   await page.waitForURL(url + 'guide.html')
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark')
   await page.locator('.contents a[href="#show"]').press('Enter')

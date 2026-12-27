@@ -59,24 +59,39 @@
   },
   "index": {
     "ko": {
-      "title": "꽈리(kkwari) · 여러 화면이 공유하는 업무 규칙",
-      "description": "웹 앱의 여러 화면에 현재 값과 허용된 동작을 함께 전달하세요. 카운터로 같은 Rust 규칙을 브라우저, CLI, MCP에서 실행해 보세요.",
-      "heading": ["여러 화면에서", "같은 규칙을", "사용하세요"],
-      "lead": "꽈리(kkwari)는 업무 규칙을 한 번 작성하면 각 화면에 현재 값과 허용된 동작을 함께 전달하는 Rust 프레임워크입니다. 외부 통신이 없는 공개 업무는 봇의 CLI 스크립트나 AI 에이전트의 MCP 도구로도 실행할 수 있습니다.",
+      "title": "꽈리(kkwari) · 같은 업무를 사람은 화면으로, AI는 도구로",
+      "description": "사람은 웹 화면에서, AI는 MCP 도구로 좌석을 검토하고 확정합니다. 한 번 작성한 Rust 규칙이 두 인터페이스에서 어떻게 동작하는지 비교해 보세요.",
+      "heading": ["같은 업무를", "사람은 화면으로,", "AI는 도구로"],
+      "lead": "사람은 웹 화면에서 버튼을 누릅니다. AI 에이전트는 버튼을 찾을 필요 없이 MCP로 현재 값과 허용된 동작, 입력 형식을 읽고 필요한 동작을 실행합니다. 봇은 CLI로 같은 업무를 자동화합니다. 꽈리에서는 이 세 경로의 업무 규칙을 Rust로 한 번 작성합니다.",
+      "scope": "세 인터페이스는 같은 규칙을 별도 세션에서 실행합니다. 0.1.0의 CLI와 MCP는 외부 통신이 없는 공개 업무만 지원하며 로그인한 탭의 값이나 권한을 가져오지 않습니다.",
+      "compare": "좌석 예약 비교하기",
+      "start": "설치하고 시작하기",
+      "alt": "얇은 껍질 안에 빨간 열매가 보이는 꽈리",
+      "view": "화면",
+      "input": "2석",
+      "engine": "Rust",
+      "rule": "정원 4석",
+      "event": "Review 버튼",
+      "action": "seats.review",
+      "background": "좌석 예제 실행 방법",
+      "automation": "두 자리를 확정해 주세요",
+      "why": "사람은 좌석 수를 입력하고 **Review**를 누릅니다. AI는 `view_get`으로 동작을 찾고 `view_send`로 `seats.review`에 수량 2를 보냅니다. 검토에 성공하면 양쪽 모두 두 자리를 확정할 수 있습니다.",
+      "refusal": "네 자리를 검토하다 다섯 자리로 바꾸면 정원을 넘어 거절됩니다. 화면에서는 **Confirm** 버튼이 비활성화되고 MCP 예제는 요청 수량과 남은 수량을 보여 주고 멈춥니다. 두 예제 모두 이전 네 자리를 확정하지 않습니다. 실제 좌석은 예약되지 않습니다.",
+      "booking": {
+        "label": "두 자리를 검토하고 확정하는 과정",
+        "columns": ["상태", "화면의 버튼", "AI가 찾는 동작"],
+        "rows": [
+          ["시작", "Review", "`seats.review`"],
+          ["2석 검토 중", "Review, Confirm", "`seats.review`, `seats.confirm`"],
+          ["2석 확정", "둘 다 비활성", "`actions`가 비어 있음"]
+        ]
+      },
+      "mcp": "MCP 클라이언트 연결하기",
+      "limit": "카운터로 설치 확인하기",
       "local": "저장소에서 `npm run pack:framework`를 실행하세요. `dist/framework/`에 생긴 설치 파일을 앱의 `package.json` 옆에 복사한 뒤 앱에서 설치하세요.",
       "copy": "설치 명령어 복사",
       "copied": "설치 명령어를 복사했습니다.",
-      "start": "설치하고 시작하기",
-      "tools": "CLI와 MCP 사용법",
-      "alt": "얇은 껍질 안에 빨간 열매가 보이는 꽈리",
-      "view": "화면",
-      "input": "+1",
-      "engine": "Rust",
-      "rule": "수량 제한",
-      "event": "1 더하기",
-      "script": "스크립트로 1 더하기",
-      "limit": "버튼을 켜는 기준",
-      "counter": "1을 더하면 화면에 초기화 버튼이 나타납니다. 봇은 응답의 `actions`에서 `meter.clear`를 찾습니다. 한도에 닿으면 `meter.add`가 사라지므로 화면이 한도를 따로 계산할 필요가 없습니다. [한 화면의 연결을 끊으면](architecture.html#detach) 그 화면의 동작만 만료되고 다른 화면에는 합계가 남습니다.",
+      "counter": "[CLI와 MCP](reference.html#tools)로도 카운터를 실행할 수 있습니다. [자동화 스크립트](reference.html#bot)는 허용된 동작을 응답에서 찾습니다. [한 화면의 연결을 끊으면](architecture.html#detach) 그 화면의 동작만 만료됩니다.",
       "check": "브라우저, CLI, MCP의 결과 비교하기",
       "cases": {
         "label": "수량에 따라 달라지는 동작",
@@ -86,33 +101,42 @@
           ["1을 더한 뒤", "1", "`meter.add`, `meter.clear`"],
           ["한도 도달", "10,000", "`meter.clear`"]
         ]
-      },
-      "automation": "AI 에이전트로 1 더하기",
-      "why": "MCP를 연결한 뒤 “카운터에 1을 더하고 지금 할 수 있는 일을 알려 줘”라고 요청해 보세요. 에이전트는 `view_get`으로 상태를 읽고 `view_send`로 명령을 보낼 수 있습니다.",
-      "scope": "브라우저, CLI, MCP는 같은 규칙을 각자 별도 세션에서 실행합니다. 꽈리 0.1.0의 CLI와 MCP는 외부 통신이 없는 공개 기능만 지원합니다. 로그인한 탭의 값이나 권한은 가져오지 않습니다.",
-      "mcp": "MCP 클라이언트 연결하기",
-      "action": "meter.add",
-      "background": "사용할 수 있는 동작이 바뀌는 이유"
+      }
     },
     "en": {
-      "title": "kkwari · Shared rules for web apps",
-      "description": "Give every view the current values and available actions. Build a counter in Rust and run its rules in a browser, a CLI script and an MCP client.",
-      "heading": ["One set of rules", "for every view"],
-      "lead": "kkwari is a Rust framework that gives each view the current values and available actions. A bot using a CLI script or an AI agent using MCP can run public workflows that need no external calls.",
+      "title": "kkwari · One workflow, a web UI for people and tools for AI",
+      "description": "Compare a person using a web page and an AI agent using MCP to review and confirm two seats. Both interfaces use the same rules written in Rust.",
+      "heading": ["One workflow", "A UI for people", "Tools for AI"],
+      "lead": "People click buttons on a page. An AI agent uses MCP to read current values, available actions and input schemas, then acts without opening the page. A bot can automate the workflow through the CLI. With kkwari, you write the rules for all three once in Rust.",
+      "scope": "Each client runs the same Rust rules in its own session. In 0.1.0, the CLI and MCP tools only run public workflows that need no network access. They don’t inherit data or permissions from a signed-in browser tab.",
+      "compare": "Compare seat requests",
+      "start": "Get started",
+      "alt": "A red berry inside the papery husk of a ground cherry",
+      "view": "UI",
+      "input": "2 seats",
+      "engine": "Rust",
+      "rule": "4 seats max",
+      "event": "Review button",
+      "action": "seats.review",
+      "background": "Run the seat example",
+      "automation": "Confirm two seats",
+      "why": "A person enters a quantity and clicks **Review**. An AI agent calls `view_get` to find the action, then `view_send` to submit a quantity of 2 to `seats.review`. Both can confirm two seats after a successful review.",
+      "refusal": "Review four seats, then ask for five. Five exceeds capacity. The page disables **Confirm** and the example MCP client reports both quantities and stops. Four seats remain under review, but neither client confirms them. This example makes no booking on a server.",
+      "booking": {
+        "label": "Reviewing and confirming two seats",
+        "columns": ["State", "Page buttons", "AI actions"],
+        "rows": [
+          ["Start", "Review", "`seats.review`"],
+          ["2 under review", "Review, Confirm", "`seats.review`, `seats.confirm`"],
+          ["2 confirmed", "Both disabled", "Empty `actions`"]
+        ]
+      },
+      "mcp": "Connect an MCP client",
+      "limit": "Check your installation with a counter",
       "local": "Run `npm run pack:framework` in the repository. Copy the package file from `dist/framework/` next to your app’s `package.json`, then install it in the app.",
       "copy": "Copy the install command",
       "copied": "Install command copied.",
-      "start": "Get started",
-      "tools": "Use the CLI or MCP",
-      "alt": "A red berry inside the papery husk of a ground cherry",
-      "view": "UI",
-      "input": "+1",
-      "engine": "Rust",
-      "rule": "Count limit",
-      "event": "Add one",
-      "script": "Run the Node.js script",
-      "limit": "When to enable a button",
-      "counter": "Add one and a Reset button appears. A bot finds `meter.clear` in the `actions` list. At the limit, `meter.add` disappears, so the page can disable the button without calculating the limit. [Disconnect one view](architecture.html#detach) and its actions expire while the other view keeps the count.",
+      "counter": "You can also run the counter through the [CLI and MCP](reference.html#tools). [A script](reference.html#bot) finds available actions in the reply. [Disconnect one view](architecture.html#detach) and only its actions expire.",
       "check": "Compare all three clients",
       "cases": {
         "label": "Counter values and available actions",
@@ -122,13 +146,7 @@
           ["Add one", "1", "`meter.add`, `meter.clear`"],
           ["At the limit", "10,000", "`meter.clear`"]
         ]
-      },
-      "automation": "Ask an AI agent to add one",
-      "why": "Connect an MCP client and ask, “Add one to the counter and tell me what I can do now.” The agent can read the current state with `view_get` and send a command with `view_send`.",
-      "scope": "Each client runs the same rules in its own session. In kkwari 0.1.0, the CLI and MCP tools only run public workflows that need no network access. They don’t inherit data or permissions from a signed-in browser tab.",
-      "mcp": "Connect an MCP client",
-      "action": "meter.add",
-      "background": "Why available actions change"
+      }
     }
   },
   "guide": {
@@ -167,7 +185,7 @@
           {"snippet": "check", "label": "터미널", "copy": "카운터 검사 명령어 복사", "copied": "카운터 검사 명령어를 복사했습니다."},
           "`check`는 두 사례를 네이티브 Rust에서 한 번씩 실행합니다. 결과에 `\"ok\":true`, `\"cases\":2`, `\"runs\":2`, `\"viewChecks\":1`이 나오는지 확인하세요. `cases/`에서 두 사례의 입력과 기대값을 볼 수 있습니다.",
           {
-            "items": ["**더하기와 초기화** 1을 더하고 0으로 초기화한 뒤 9를 더하면 합계는 9입니다.", "**한도 도달** 10,000에서는 초기화만 허용됩니다. 이 상태에서 더하기를 요청하면 `NOT_ALLOWED`로 거부되고 합계가 유지됩니다."]
+            "items": ["**더하기와 초기화** 1을 두 번 더해 합계가 2인지 확인합니다. 0으로 초기화한 뒤 9를 더하면 합계는 9입니다.", "**한도 도달** 10,000에서는 초기화만 허용됩니다. 이 상태에서 더하기를 요청하면 `NOT_ALLOWED`로 거부되고 합계가 유지됩니다."]
           },
           "한도 검사에 실패하면 `./node_modules/.bin/kkwari check meter --case reject`로 해당 사례만 다시 실행하세요. 결과가 처음 달라진 단계에서 실제 값과 기대값을 비교할 수 있습니다.",
           "[터미널에서](reference.html#terminal) 합계가 9,999일 때도 확인해 보세요. 더하기가 허용돼도 2를 더하면 한도를 넘기 때문에 `INVALID_INPUT`으로 거부됩니다. 1은 더할 수 있습니다."
@@ -253,7 +271,7 @@
           "`check` runs each case once in native Rust. Look for `\"ok\":true`, `\"cases\":2`, `\"runs\":2` and `\"viewChecks\":1` in the summary. Compare the results with the two cases in `cases/`.",
           {
             "items": [
-              "**Add and reset.** Add 1, reset the count to 0, then add 9. The final count should be 9.",
+              "**Add and reset.** Add 1 twice and check that the count is 2. Reset to 0, then add 9. The final count should be 9.",
               "**Reach the limit.** At 10,000 only reset is available. An attempt to add 1 should return `NOT_ALLOWED` and leave the count unchanged."
             ]
           },
@@ -847,13 +865,27 @@
   },
   "architecture": {
     "ko": {
-      "title": "자동화를 위한 웹 UI · 꽈리 설계",
-      "description": "브라우저와 봇이 같은 업무 규칙을 쓰는 방법을 알아보세요. 화면을 닫은 뒤 어떤 동작이 만료되는지 확인하고, 엔진의 값과 화면에 표시한 값을 비교합니다.",
-      "heading": "자동화를 위한 웹 UI",
-      "lead": "봇이 버튼에 쓰인 글자를 보고 동작을 고른다면, 문구를 고칠 때마다 자동화 코드도 살펴봐야 합니다. 꽈리에서는 화면을 열지 않고도 각 세션에서 지금 할 수 있는 일을 조회할 수 있습니다.",
+      "title": "사람과 AI의 인터페이스 설계 · 꽈리",
+      "description": "좌석 예약 예제로 웹 화면과 AI가 같은 Rust 규칙을 사용하는 방식을 알아보세요. 수량이 바뀌었을 때 이전 요청을 잘못 승인하지 않도록 합니다.",
+      "heading": "사람과 AI의 인터페이스",
+      "lead": "사람에게는 이해하기 쉬운 버튼 문구가 필요합니다. AI는 사용자가 요청한 일을 처리하는 데 필요한 값과 동작을 직접 읽을 수 있습니다. 버튼 문구를 바꿔도 AI가 사용할 명령은 그대로입니다.",
       "nextPage": "guide",
       "next": "카운터 만들기",
       "sections": {
+        "booking": [
+          "같은 두 자리를 확정하는 방법",
+          "[저장소를 복제](guide.html#requirements)하고 `examples/booking/README.ko.md`를 따라 별도 앱에 좌석 예제를 준비하세요. 브라우저와 MCP는 서로 다른 세션을 엽니다. 한쪽에서 시작한 요청은 다른 쪽에 나타나지 않습니다. 서버에 실제 좌석을 예약하지 않습니다.",
+          {
+            "items": [
+              "**화면에서** 좌석 수에 2를 입력하고 Review를 누릅니다. 두 패널 모두 ‘2 under review’가 되면 Confirm을 누르세요. ‘2 confirmed’가 표시되고 다시 확정할 수 없습니다.",
+              "**MCP로** 앱 폴더에서 `node agent.mjs --confirm 2`를 실행하세요. `view_get`은 허용된 동작과 입력 형식을 제공합니다. 예제 클라이언트는 `seats.review`가 있는지 확인하고 `view_send`로 수량 2를 보냅니다. 검토한 수량이 2이고 검토 때의 `revision`이 유효할 때만 `seats.confirm`으로 확정합니다."
+            ]
+          },
+          {"heading": "다섯 자리를 요청하면 어떻게 될까요?"},
+          "화면을 새로고침하고 네 자리를 검토한 뒤 다섯 자리로 바꿔 다시 검토하세요. MCP에서는 `node agent.mjs --confirm 4 5`로 같은 순서를 실행합니다. 입력 형식은 1~8석이지만 회의실 정원은 4석입니다. Rust 규칙은 5석을 `INVALID_INPUT`으로 거절하고 기존 4석을 검토 상태로 유지합니다.",
+          "이때 예제 클라이언트의 마지막 출력에 `\"step\":\"stopped\"`가 보이고, `INVALID_INPUT`과 함께 종료 코드 1로 끝나는 것이 정상입니다. 엔진에는 여전히 네 자리를 확정하는 동작이 남아 있습니다. 두 클라이언트는 새 검토를 시작할 때 이전 승인을 무효화하므로 거절 후 상태를 다시 읽어도 그 동작을 실행하지 않습니다. 네 자리를 확정하려면 다시 네 자리를 검토하세요.",
+          "정원을 세 자리로 바꿔 보세요. 앱 루트에서 `./node_modules/.bin/kkwari context seats --case capacity`로 시작합니다. `cases/capacity.json`에 3석 수락과 4석 거절을 적고 기존 규칙에서 검사가 실패하는지 확인합니다. `mod.rs`에서 정원을 바꾼 뒤 다시 검사하고 빌드하세요. 브라우저를 새로고침하고 MCP 프로세스를 다시 시작하면 두 인터페이스 모두 네 자리를 거절합니다."
+        ],
         "origin": [
           "현재 값과 허용된 동작",
           "수량을 입력한 뒤에만 초기화할 수 있는 카운터를 생각해 보세요. 사람은 초기화 버튼이 나타나면 값을 지울 수 있다는 걸 압니다. 봇도 언제 초기화할 수 있는지, 그때 어떤 명령을 보내야 하는지 알아야 합니다.",
@@ -932,13 +964,27 @@
       }
     },
     "en": {
-      "title": "Designing web apps for automation · kkwari",
-      "description": "Learn how browsers and bots share workflow rules, when saved actions expire and how to check the page against the engine.",
-      "heading": "Designing web apps for automation",
-      "lead": "If a script looks for a button called “Reset”, even a small change to the label can break it. With kkwari, a bot can ask which actions are available in its own session without opening a page.",
+      "title": "Designing interfaces for people and AI · kkwari",
+      "description": "Compare a seat request in a browser and over MCP. See how both clients use the same Rust rules and avoid confirming an outdated request.",
+      "heading": "Interfaces for people and AI",
+      "lead": "People need buttons with clear labels. An AI agent can read the values and actions it needs directly. You can change the button labels without changing the commands an agent uses.",
       "nextPage": "guide",
       "next": "Build a counter",
       "sections": {
+        "booking": [
+          "Confirm the same two seats",
+          "[Clone the repository](guide.html#requirements) and follow `examples/booking/README.md` to prepare the seat example in a separate app. The browser and MCP start independent sessions. A request in one won’t appear in the other. Neither session books seats on a server.",
+          {
+            "items": [
+              "**On the page**, enter 2 and click Review. When both panels show “2 under review”, click Confirm. Both show “2 confirmed” and you can’t confirm again.",
+              "**Over MCP**, run `node agent.mjs --confirm 2` in the app directory. `view_get` returns available actions and their input schemas. The example client checks that `seats.review` is available and sends a quantity of 2 through `view_send`. It confirms with `seats.confirm` only if the reviewed quantity is 2 and the `revision` from that review is still current."
+            ]
+          },
+          {"heading": "What if you ask for five?"},
+          "Reload the page. Review four seats, then change the quantity to five and review again. Run `node agent.mjs --confirm 4 5` to try the same sequence over MCP. The schema accepts integers from 1 to 8, but the room holds four. The Rust rule rejects five with `INVALID_INPUT` and keeps four seats under review.",
+          "Expect `\"step\":\"stopped\"` in the last output row, an `INVALID_INPUT` error and exit code 1. The engine still offers to confirm four. Both clients discard the previous approval when a new review starts. Reading the state again after a rejection doesn’t authorize four seats when the user asked for five. To confirm four, review four again.",
+          "Try reducing capacity to three. Start with `./node_modules/.bin/kkwari context seats --case capacity` at the app root. In `cases/capacity.json`, expect three to succeed and four to be refused. Check against the old rule. After it fails, change the limit in `mod.rs`, check again and rebuild. Reload the page and start a new MCP process. Both interfaces now reject four."
+        ],
         "origin": [
           "Actions a bot can discover",
           "The counter allows a reset only after you’ve added a number. A person can look for a Reset button. A bot needs to know when it can reset the count and which command to send.",

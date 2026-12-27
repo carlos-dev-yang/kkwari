@@ -56,31 +56,45 @@ function outside(dir) {
     .map((f) => f.name)
     .sort()
   if (!files.length) throw Object.assign(new Error('EMPTY_SUITE'), { code: 'EMPTY_SUITE' })
-  return files.map((name) => ['external/' + name, readFileSync(resolve(dir, name))])
+  return files.map((name) => ({
+    file: 'external/' + name, bytes: readFileSync(resolve(dir, name)), suite: dir,
+  }))
 }
-export async function check(id, one, wasmModule, against) {
+
+function reproduce(id, file, suite) {
   const exe = './node_modules/.bin/kkwari'
+  if (suite) return { reproArgs: [exe, 'check', ...(id ? [id] : []), '--against', suite, '--json'] }
+  if (!/^[a-z][a-z0-9]*\/[a-z0-9-]+$/.test(file)) return { repro: exe + ' check --json' }
+  const [module, name] = file.split('/')
+  return { repro: exe + ' check ' + module + ' --case ' + name + ' --json' }
+}
+
+export async function check(id, one, wasmModule, against) {
   const modules = Object.keys(manifest.modules)
   if (id && (modules.length !== 1 || modules[0] !== id))
     throw new Error('Build changed. Retry the same check.')
   const selected = one ? names().filter((s) => s === id + '/' + one) : names()
   if (!selected.length && one) throw Object.assign(new Error('UNKNOWN_CASE'), { code: 'UNKNOWN_CASE' })
   const documents = []
-  const raw = selected.map((file) => [file, source(file)])
+  const local = []
+  const raw = selected.map((file) => ({ file, bytes: source(file) }))
   if (against) raw.push(...outside(against))
-  prepare(raw.map(([, bytes]) => ['scenario', bytes]))
-  for (const [file, bytes] of raw) {
+  prepare(raw.map(({ bytes }) => ['scenario', bytes]))
+  for (const { file, bytes, suite } of raw) {
     try {
-      documents.push([file, validate('scenario', bytes)])
+      const scenario = validate('scenario', bytes)
+      documents.push({ file, scenario, suite })
+      // "external" is also a valid workflow name. The display path cannot identify the source.
+      if (!suite) local.push([file, scenario])
     } catch (e) {
       if (e.diagnostic) e.diagnostic = { ...e.diagnostic, file }
       throw e
     }
   }
-  if (!one) for (const module of modules) requireCases(module, documents)
-  const exposures = viewCases(modules, documents, one)
+  if (!one) for (const module of modules) requireCases(module, local)
+  const exposures = viewCases(modules, local, one)
   prepare(
-    documents.flatMap(([, s]) => [
+    documents.flatMap(({ scenario: s }) => [
       ['scenario', JSON.stringify(s)],
       ['initial', JSON.stringify(s.initial ?? {})],
       ['scope', JSON.stringify(s.scope)],
@@ -99,14 +113,7 @@ export async function check(id, one, wasmModule, against) {
   let viewChecks = 0,
     viewError
   try {
-    for (const [file, scenario] of documents) {
-      const [module, name] = file.split('/')
-      const trusted = /^[a-z][a-z0-9]*\/[a-z0-9-]+$/.test(file)
-      const repro = file.startsWith('external/')
-        ? undefined
-        : trusted
-          ? exe + ' check ' + module + ' --case ' + name + ' --json'
-          : exe + ' check --json'
+    for (const { file, scenario, suite } of documents) {
       let report
       try {
         const result = await verify(pool, scenario, targets)
@@ -124,18 +131,7 @@ export async function check(id, one, wasmModule, against) {
           error: e.diagnostic ?? { code: e.code ?? 'FAILED' },
         }
       }
-      reports.push({
-        ...report,
-        file,
-        ...(!report.ok
-          ? {
-              repro,
-              ...(file.startsWith('external/')
-                ? { reproArgs: [exe, 'check', ...(id ? [id] : []), '--against', against, '--json'] }
-                : {}),
-            }
-          : {}),
-      })
+      reports.push({ ...report, file, ...(!report.ok ? reproduce(id, file, suite) : {}) })
       if (!report.ok) break
     }
     if (reports.every((r) => r.ok)) {

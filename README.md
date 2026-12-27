@@ -2,11 +2,21 @@
 
 [한국어](README.ko.md) · [Framework guide](docs/framework/README.md) · [Examples](examples/README.md) · [Documentation](docs/README.md)
 
-**kkwari lets web views share one set of workflow rules written in Rust.** Each view receives the current data and the actions a user can take now. React, Vue and plain HTML can all use the same workflow.
+**With kkwari, people use a web interface and AI agents get tools they can read and call directly.** Write the workflow rules once in Rust for both interfaces.
 
-In the [seat booking example](examples/booking/README.md), two panels show a request for two seats. Close one panel while its approval is pending. That approval expires, yet the other panel can still confirm the seats. Once confirmed, the count stays at two and [both panels lose the Confirm action](examples/booking/seats/views.json).
+Try the same request in the [seat booking example](examples/booking/README.md). “Please confirm two seats.”
 
-The browser runs the rules in a WebAssembly Worker. The counter below and seat booking keep state in memory and need only static files. There is no hosted backend. [Print Club](examples/club/README.md) includes an optional local Go service for sign-in, orders and live updates.
+| Interface | How to review and confirm two seats |
+| --- | --- |
+| Web page | Enter the quantity, click **Review**, check that two seats are under review and click **Confirm**. |
+| AI agent | Use MCP's `view_get` to read current values, available actions and input schemas. Call `seats.review` through `view_send`. Send `seats.confirm` only if the review matches the request. |
+| Automation script | Start the CLI with `run seats` and send the same actions as JSON, one per line. |
+
+The agent doesn't need to know button labels or panel positions. If you change a request from four seats to five, the [room policy](examples/booking/seats/mod.rs) refuses the change. Four seats remain under review. The example page and MCP client both stop before applying the new approval to the old quantity.
+
+The browser runs the rules as WebAssembly in a Worker. In 0.1.0 the CLI and MCP each open a separate session for public workflows with no external calls. The seats stay in memory. [Print Club](examples/club/README.md) includes an optional local Go service for sign-in, orders and live updates.
+
+[Compare the two interfaces](examples/booking/README.md) · [Run a workflow with an agent](docs/framework/headless.md) · [Ask an agent to implement a change](docs/framework/README.md#ask-a-coding-agent-to-change-a-workflow)
 
 ## Try a counter from source
 
@@ -35,7 +45,7 @@ npm install --save-dev --offline --ignore-scripts --no-audit ./vendor/kkwari-0.1
 ./node_modules/.bin/kkwari check meter --brief
 ```
 
-Look for `"ok":true`, `"cases":2` and `"viewChecks":1`. The [add case](scripts/template/cases/add.json) adds 1, resets, then adds 9. The expected total is **9**. To use an existing app, follow the [installation guide](docs/framework/README.md#install-once). `init` stops if `engine/` already exists.
+Look for `"ok":true`, `"cases":2` and `"viewChecks":1`. The [add case](scripts/template/cases/add.json) adds 1 twice and checks for **2**, resets, then adds 9 and checks the final total of **9**. To use an existing app, follow the [installation guide](docs/framework/README.md#install-once). `init` stops if `engine/` already exists.
 
 Open `engine/features/meter/` in the temporary app. `contract.json` declares inputs and transitions. `mod.rs` implements the rule. `context` reads them alongside the selected case. `check` compares the result with `cases/` and the visible fields and actions with `views.json`.
 

@@ -2,7 +2,10 @@
 
 [한국어](README.ko.md) · [Authenticated host protocol](HOST.md)
 
-kkwari is a Rust framework for web apps. Each result includes the current state and the actions available next. Add one to a counter and a Reset button appears on the page. A script or an AI agent can find the same action in the response as `meter.clear`.
+With kkwari, people use your web UI and agents read the current values, available actions and input schemas directly. Both follow the same Rust rules. After adding one to a counter, a person sees a Reset button. An agent finds `meter.clear` without having to locate or interpret a button.
+
+- To **run a public local workflow**, use [MCP for an AI agent or JSON Lines for a script](#run-the-counter-from-a-script-or-an-ai-agent).
+- To **change the rules**, give a [coding agent](#change-a-rule-with-a-coding-agent) the requirements and the app's `engine/AGENTS.md`.
 
 Use the default Worker for local state and public HTTP reads. Declare `engine/host.json` to add signed-in workflows, server writes, WebSocket commands or SSE notifications. Supply a service that speaks the [host protocol](HOST.md). Login and data storage belong to your application.
 
@@ -75,13 +78,17 @@ Start `./node_modules/.bin/kkwari run meter`. Find `meter.add` in the first resp
 
 Look for 1 in `rows[0].meterCount` and `meter.clear` in `actions`. Send `{}` to read the current state again.
 
-For an AI agent, set the MCP client’s working directory to the app. Launch `./node_modules/.bin/kkwari` with arguments `["mcp","meter"]`. Over stdio, call `view_get` to read the state and `view_send` with a command in the format above.
+For an AI agent, set the MCP client’s working directory to the app. Launch `./node_modules/.bin/kkwari` with arguments `["mcp","meter"]`. Over stdio, call `view_get` and read `result.structuredContent`. Select a current action, follow its `inputSchema` and pass the message above to `view_send` using the revision from this session.
+
+An input can fit the schema and still exceed the allowed total. On `INVALID_INPUT` or `STALE_VIEW`, read again and reassess the request. Never automatically resubmit it or confirm a previous value just because an action remains available.
 
 Each process starts a fresh session. Neither tool inherits data or permissions from a browser tab. Both support public workflows with no external calls. Run only trusted projects.
 
 ## Change a rule with a coding agent
 
-`init` copies the [authoring guide](AGENTS.md) into `engine/AGENTS.md`. Write success and refusal cases first. Run `./node_modules/.bin/kkwari check meter --brief` to check the change.
+`init` copies the [authoring guide](AGENTS.md) to `engine/AGENTS.md`. This sample request for the starter counter specifies the value to preserve after a refusal and the actions that should remain available.
+
+> Read `engine/AGENTS.md` and start with `./node_modules/.bin/kkwari context meter --case reject`. Lower the total limit to 100. Keep the input range. At 99, adding 2 must leave 99 and both actions available. Adding 1 must then reach 100 and leave only Clear. Write the expectations first and show where the old rule fails. Update the rule and its description. Rerun that case, check the workflow and the whole app, then build. Report any checks you could not run.
 
 ## Read from an existing public API
 

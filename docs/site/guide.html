@@ -101,7 +101,7 @@ npm run pack:framework</code></pre>
       <pre><code data-example="check">./node_modules/.bin/kkwari check meter --brief</code></pre>
     </div>
 <p><code>check</code> runs each case once in native Rust. Look for <code>&quot;ok&quot;:true</code>, <code>&quot;cases&quot;:2</code>, <code>&quot;runs&quot;:2</code> and <code>&quot;viewChecks&quot;:1</code> in the summary. Compare the results with the two cases in <code>cases/</code>.</p>
-<ul><li><strong>Add and reset.</strong> Add 1, reset the count to 0, then add 9. The final count should be 9.</li>
+<ul><li><strong>Add and reset.</strong> Add 1 twice and check that the count is 2. Reset to 0, then add 9. The final count should be 9.</li>
 <li><strong>Reach the limit.</strong> At 10,000 only reset is available. An attempt to add 1 should return <code>NOT_ALLOWED</code> and leave the count unchanged.</li></ul>
 <p>If the limit check fails, run <code>./node_modules/.bin/kkwari check meter --case reject</code> to rerun that case alone. Start with the first difference between the expected and actual values.</p>
 <p>Try 9,999 <a href="reference.html#terminal">in the terminal</a>. Add is available. Adding 2 exceeds the limit and returns <code>INVALID_INPUT</code>. Adding 1 succeeds.</p>

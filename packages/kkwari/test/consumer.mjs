@@ -183,6 +183,17 @@ try {
   const forbidden = cli('check', 'meter', refuses('AMBIENT_INPUT'))
   assert.match(forbidden.error.file, /features\/meter\/mod.rs$/)
   write(mod, source)
+  // Clearing the counter hides this bug from a check of the final value alone.
+  restore = replace(mod, 'self.count += amount;', 'self.count = amount;')
+  const overwrite = cli('check', 'meter', refuses('CASE_MISMATCH'))
+  assert.deepEqual(overwrite.error, {
+    code: 'CASE_MISMATCH',
+    file: 'meter/add',
+    path: '$.steps[1].expect.meterCount',
+    expected: 2,
+    actual: 1,
+  })
+  restore()
   const external = join(work, 'independent suite')
   cli('check', 'meter', '--against', external, refuses('INVALID_SUITE'))
   mkdirSync(external)
@@ -246,7 +257,7 @@ try {
   restore = replace(input, '"amount":9', '"amount":"9"')
   const bad = cli('build', refuses(true))
   assert.equal(bad.runs, 0)
-  assert.match(bad.error.path, /steps\[2\].input.amount/)
+  assert.match(bad.error.path, /steps\[3\].input.amount/)
   assert.equal(digest(output), saved)
   restore()
   write(output + '/other.txt', 'not generated')

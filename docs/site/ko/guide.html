@@ -101,7 +101,7 @@ npm run pack:framework</code></pre>
       <pre><code data-example="check">./node_modules/.bin/kkwari check meter --brief</code></pre>
     </div>
 <p><code>check</code>는 두 사례를 네이티브 Rust에서 한 번씩 실행합니다. 결과에 <code>&quot;ok&quot;:true</code>, <code>&quot;cases&quot;:2</code>, <code>&quot;runs&quot;:2</code>, <code>&quot;viewChecks&quot;:1</code>이 나오는지 확인하세요. <code>cases/</code>에서 두 사례의 입력과 기대값을 볼 수 있습니다.</p>
-<ul><li><strong>더하기와 초기화</strong> 1을 더하고 0으로 초기화한 뒤 9를 더하면 합계는 9입니다.</li>
+<ul><li><strong>더하기와 초기화</strong> 1을 두 번 더해 합계가 2인지 확인합니다. 0으로 초기화한 뒤 9를 더하면 합계는 9입니다.</li>
 <li><strong>한도 도달</strong> 10,000에서는 초기화만 허용됩니다. 이 상태에서 더하기를 요청하면 <code>NOT_ALLOWED</code>로 거부되고 합계가 유지됩니다.</li></ul>
 <p>한도 검사에 실패하면 <code>./node_modules/.bin/kkwari check meter --case reject</code>로 해당 사례만 다시 실행하세요. 결과가 처음 달라진 단계에서 실제 값과 기대값을 비교할 수 있습니다.</p>
 <p><a href="reference.html#terminal">터미널에서</a> 합계가 9,999일 때도 확인해 보세요. 더하기가 허용돼도 2를 더하면 한도를 넘기 때문에 <code>INVALID_INPUT</code>으로 거부됩니다. 1은 더할 수 있습니다.</p>

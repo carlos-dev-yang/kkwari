@@ -32,17 +32,19 @@ test('offline pages preserve the kkwari lettering and final i tab icon', () => {
 for (const lang of ['ko', 'en']) {
   const page = id => document(rendered[(lang === 'ko' ? 'ko/' : '') + id + '.html'])
   const ko = lang === 'ko'
-  test(lang + ' · get to the installation instructions before reading the design', () => {
+  test(lang + ' · compare interfaces or go straight to setup', () => {
     const nodes = page('index')
-    const first = tags(flatten(tags(nodes, 'main')[0]), 'a')[0]
+    const [first, setup] = tags(flatten(tags(nodes, 'main')[0]), 'a')
     assert.equal(attr(first, 'class'), 'primary')
-    assert.equal(attr(first, 'href'), 'guide.html')
-    assert.match(contents(first), ko ? /설치|시작/ : /install|get started/i)
-    assert.match(contents(tags(nodes, 'h1')[0]), ko ? /여러 화면.*같은 규칙/ : /one set of rules.*every view/i)
+    assert.equal(attr(first, 'href'), '#automation')
+    assert.match(contents(first), ko ? /좌석/ : /seat/i)
+    assert.equal(attr(setup, 'href'), 'guide.html')
+    assert.match(contents(setup), ko ? /설치|시작/ : /install|get started/i)
+    assert.match(contents(tags(nodes, 'h1')[0]), ko ? /사람.*AI/ : /people.*AI/i)
     const pitch = contents(nodes.find(n => attr(n, 'class') === 'pitch'))
-    assert.match(pitch, /Rust/)
-    assert.match(pitch, ko ? /봇.*AI.*MCP/ : /bot.*AI agent.*MCP/i)
-    assert.match(pitch, ko ? /파일/ : /file/)
+    assert.match(pitch, ko ? /업무 규칙.*Rust.*한 번/ : /rules.*once in Rust/)
+    assert.match(pitch, ko ? /버튼.*AI.*MCP.*입력 형식.*봇.*CLI/ : /buttons.*AI agent.*MCP.*input schemas.*bot.*CLI/i)
+    assert.match(contents(nodes.find(n => attr(n, 'aria-labelledby') === 'outcomes')), ko ? /파일/ : /file/)
     assert.ok(tags(nodes, 'a').some(node => attr(node, 'href') === 'reference.html#mcp'))
   })
   test(lang + ' · copy buttons distinguish success, manual copy and selection failure', () => {

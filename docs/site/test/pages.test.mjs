@@ -39,6 +39,8 @@ function guide(nodes) {
   assert.equal(blocks.create, local + 'new meter\n' + local + 'context meter --case add')
   assert.equal(blocks.check, local + 'check meter --brief')
   assert.equal(blocks.build, 'rustup target add wasm32-unknown-unknown\n' + local + 'build')
+  const check = contents(nodes.find(n => attr(n, 'id') === 'check').parentNode)
+  assert.match(check, /1을 두 번.*2.*0.*9|1 twice.*2.*0.*9/)
   for (const [id, runs, views] of [['check', 2, 1], ['show', 4, 2]]) {
     const section = contents(nodes.find(n => attr(n, 'id') === id).parentNode)
     for (const field of ['"cases":2', '"runs":' + runs, '"viewChecks":' + views]) assert(section.includes(field), field)
@@ -211,11 +213,11 @@ function rows(nodes) {
 }
 
 function labels(nodes) {
+  const home = nodes.some(node => attr(node, 'id') === 'intro')
   for (const table of tags(nodes, 'table')) {
     const columns = tags(flatten(table), 'th').filter(n => attr(n, 'scope') === 'col').map(contents)
     const cells = flatten(table).filter(n => n.tagName === 'td' || attr(n, 'scope') === 'row')
-    const initialActions = attr(table.parentNode, 'aria-labelledby') === 'outcomes'
-    assert.equal(columns.length, initialActions ? 3 : 4)
+    assert.equal(columns.length, home ? 3 : 4)
     cells.forEach((cell, i) => assert.equal(attr(cell, 'data-column'), columns[i % columns.length]))
   }
 }
@@ -281,34 +283,45 @@ function connection(nodes) {
 function motivation(nodes) {
   const ko = attr(tags(nodes, 'html')[0], 'lang') === 'ko'
   const heading = contents(tags(nodes, 'h1')[0])
-  assert.match(heading, ko ? /여러 화면.*같은 규칙/ : /one set of rules.*every view/i)
+  assert.match(heading, ko ? /같은 업무.*사람.*화면.*AI.*도구/ : /one workflow.*UI for people.*tools for AI/i)
   const pitch = contents(nodes.find(n => attr(n, 'class') === 'pitch'))
-  for (const term of ['Rust', 'CLI', 'MCP', 'npm run pack:framework', ko ? '봇' : 'bot', ko ? 'AI' : 'AI agent'])
+  for (const term of ['Rust', 'CLI', 'MCP', ko ? '봇' : 'bot', ko ? 'AI' : 'AI agent'])
     assert.ok(pitch.includes(term), term)
-  assert.match(pitch, ko ? /현재 값.*동작/ : /current values.*actions/)
+  assert.match(pitch, ko ? /현재 값.*동작.*입력 형식/ : /current values.*actions.*input schemas/)
   assert.doesNotMatch(contents(tags(nodes, 'main')[0]), /주문|checkout|\border\b/i)
   const main = flatten(tags(nodes, 'main')[0])
-  for (const url of ['guide.html', 'reference.html#bot', 'reference.html#tools', 'architecture.html',
+  for (const url of ['guide.html', 'reference.html#bot', 'reference.html#tools', 'architecture.html#booking',
     'guide.html#compare', 'reference.html#mcp', 'architecture.html#detach'])
     assert(tags(main, 'a').some(a => attr(a, 'href') === url), url)
-  const scope = contents(nodes.find(n => attr(n, 'aria-labelledby') === 'automation'))
-  assert.match(scope, ko ? /CLI.*MCP.*외부 통신이 없는 공개/ : /CLI.*MCP.*public.*no network/i)
-  assert.match(scope, /view_get.*view_send/)
-  assert.match(scope, ko ? /별도 세션/ : /own session/)
-  assert.match(scope, ko ? /로그인한 탭/ : /signed-in browser/i)
+  assert.match(pitch, ko ? /CLI.*MCP.*외부 통신이 없는 공개/ : /CLI.*MCP.*public.*no network/i)
+  assert.match(pitch, ko ? /같은 규칙.*별도 세션/ : /same Rust rules.*own session/)
+  assert.match(pitch, ko ? /로그인한 탭/ : /signed-in browser/i)
   assert.doesNotMatch(pitch, /주문|checkout|order|31,000|%|Chromium/i)
+  const seats = nodes.find(n => attr(n, 'aria-labelledby') === 'automation')
+  assert.match(contents(seats), /view_get.*view_send/)
+  assert.match(contents(seats), ko ? /네 자리.*다섯 자리.*확정하지 않습니다/ : /four seats.*five.*neither client confirms/i)
+  assert.deepEqual(rows(flatten(seats)).map(row => row.slice(1)), [
+    ['Review', 'seats.review'], ['Review, Confirm', 'seats.review, seats.confirm'],
+    ko ? ['둘 다 비활성', 'actions가 비어 있음'] : ['Both disabled', 'Empty actions'],
+  ])
+  assert.deepEqual(tags(main, 'h2').map(h => attr(h, 'id')), ['automation', 'outcomes'])
 }
 
 function architecture(nodes) {
   const ko = attr(tags(nodes, 'html')[0], 'lang') === 'ko'
   const text = contents(tags(nodes, 'article')[0])
+  const booking = contents(nodes.find(n => attr(n, 'id') === 'booking').parentNode)
+  for (const word of ['examples/booking/README' + (ko ? '.ko' : '') + '.md', 'node agent.mjs --confirm 2',
+    'node agent.mjs --confirm 4 5', 'seats.review', 'revision', 'seats.confirm', 'INVALID_INPUT', '"step":"stopped"',
+    ko ? '종료 코드 1' : 'exit code 1', 'cases/capacity.json'])
+    assert(booking.includes(word), word)
   const origin = contents(nodes.find(n => attr(n, 'id') === 'origin').parentNode)
   for (const term of ['AI', 'CLI', 'MCP', 'view_get', 'view_send', 'meter.clear', 'STALE_VIEW', 'revision'])
     assert(origin.includes(term), term)
   assert.match(origin, ko ? /자동화|봇/ : /automation|bot/i)
   assert.doesNotMatch(origin, /order.*two screens|두 화면.*다르게/)
   assert.deepEqual(tags(nodes, 'h2').map(node => attr(node, 'id')),
-    ['origin', 'decisions', 'detach', 'reproduce', 'license'])
+    ['booking', 'origin', 'decisions', 'detach', 'reproduce', 'license'])
   for (const word of ['React', 'CLI', 'HTML', 'market.status', 'app.flows', 'views.json'])
     assert(text.includes(word), word)
   detach(nodes)
@@ -331,7 +344,9 @@ function architecture(nodes) {
 }
 
 function outcomes(nodes) {
-  const items = rows(nodes)
+  const counter = nodes.find(n => attr(n, 'aria-labelledby') === 'outcomes')
+  assert(contents(counter).includes('npm run pack:framework'))
+  const items = rows(flatten(counter))
   assert.deepEqual(items.map(row => row.slice(1)), [
     ['—', 'meter.add'], ['1', 'meter.add, meter.clear'], ['10,000', 'meter.clear'],
   ])
@@ -459,7 +474,9 @@ for (const [reason, file, before, after, check] of [
   ['script invoked as MCP', 'reference.html', 'run meter', 'mcp meter', tools],
   ['HTTP transport for MCP', 'ko/reference.html', 'stdio', 'http', tools],
   ['omitting shared rules', 'ko/index.html', '같은 규칙', '다른 규칙', motivation],
-  ['missing automation topic', 'ko/index.html', '봇의 CLI', '개발자의 CLI', motivation],
+  ['missing automation topic', 'ko/index.html', '봇은 CLI', '개발자는 CLI', motivation],
+  ['confirm before review', 'index.html', 'seats.review', 'seats.confirm', motivation],
+  ['approving a different quantity', 'ko/index.html', '확정하지 않습니다', '확정합니다', motivation],
   ['skipping the automation limits', 'index.html', 'no network', 'any network', motivation],
   ['pretending the CLI shares an open tab', 'ko/index.html', '별도 세션', '같은 세션', motivation],
   ['wrong MCP command name', 'index.html', 'view_send', 'meter_send', motivation],

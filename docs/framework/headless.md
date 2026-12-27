@@ -2,6 +2,18 @@
 
 [한국어](headless.ko.md) · [Install kkwari](README.md) · [Browser host](../../packages/kkwari/HOST.md)
 
+Try the [seat booking exercise](../../examples/booking/README.md) to compare a web page and MCP handling the same request. This guide covers running an existing workflow. To delegate a code change, use the [coding guide](README.md#ask-a-coding-agent-to-change-a-workflow).
+
+## Before an agent confirms a request
+
+1. Read the available actions and their input schemas with `view_get`. The schema may allow 1–8 while the room holds four.
+2. Discard any previous approval on a new request. If the user explicitly requested confirmation and this review succeeded, compare both the reviewed and current quantities with the request. Confirm only if the current `revision` matches the review in this session and `seats.confirm` is available.
+3. On `INVALID_INPUT` or `STALE_VIEW`, read again and stop. If five seats were refused, the previous four and their confirmation action can remain. Never substitute four or repeat the same request. A read cannot grant approval.
+
+The [example client](../../examples/booking/agent.mjs) implements these checks. A client connected directly to MCP must implement its own checks.
+
+## Learn the protocol with a counter
+
 `kkwari run meter` and `kkwari mcp meter` each start a fresh native Rust instance of the same feature used by the browser Worker. Keep the process open across calls. The first add can make `meter.clear` available. The next caller must read that change from the returned view. No UI, HTTP server or Wasm target is needed for either command.
 
 ## Choose a workflow

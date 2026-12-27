@@ -34,6 +34,10 @@ function addAuditFields({ read, write }) {
     .replace('match cmd {', 'match cmd {\n            Command::Audit {} => (),')
     .replace('meter_count: Some(self.count),',
       'meter_count: Some(self.count), audit_score: Some(513424), counter_note: Some("ignitionText".into()),'))
+  // Intermediate expectations include the full result before public field filtering.
+  const addCase = JSON.parse(read(prefix + 'cases/add.json'))
+  Object.assign(addCase.steps[1].expect, { auditScore: 513424, counterNote: 'ignitionText' })
+  write(prefix + 'cases/add.json', addCase)
   write(prefix + 'cases/audit.json', {
     name: 'Audit the tally', scope: 'review',
     steps: [{ action: 'meter.add', input: { amount: 2 } }, { action: 'meter.audit' }],

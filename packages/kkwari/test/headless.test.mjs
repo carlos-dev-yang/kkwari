@@ -209,7 +209,10 @@ test('installed native clients, independent public sessions and strict ingress',
     const path = meter + 'cases/' + name + '.json'
     const row = JSON.parse(read(path))
     row.scope = 'review'
-    if (name === 'add') row.expect.actions.push('meter.audit')
+    if (name === 'add') {
+      row.steps[1].expect.actions.push('meter.audit')
+      row.expect.actions.push('meter.audit')
+    }
     write(path, row)
   }
   assert.equal(cli('check', 'meter', '--brief').ok, true)

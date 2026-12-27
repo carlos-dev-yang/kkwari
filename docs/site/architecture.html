@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Learn how browsers and bots share workflow rules, when saved actions expire and how to check the page against the engine.">
-  <title>Designing web apps for automation · kkwari</title>
+  <meta name="description" content="Compare a seat request in a browser and over MCP. See how both clients use the same Rust rules and avoid confirming an outdated request.">
+  <title>Designing interfaces for people and AI · kkwari</title>
   <link rel="alternate" hreflang="ko" href="ko/architecture.html">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22250%209%2060%2060%22%20width%3D%2260%22%20height%3D%2260%22%20color%3D%22%23202d27%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cstyle%3E%20.dot%20%7B%20fill%3A%20%23d63532%20%7D%20%40media%20(prefers-color-scheme%3A%20dark)%20%7B%20svg%20%7B%20color%3A%20%23f7f5ec%20%7D%20.dot%20%7B%20fill%3A%20%23ff7270%20%7D%20%7D%20%3C%2Fstyle%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M280%2032V61%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20class%3D%22dot%22%20cx%3D%22280%22%20cy%3D%2218%22%20r%3D%225%22%2F%3E%20%3C%2Fsvg%3E">
   <link rel="stylesheet" href="assets/site.css">
@@ -44,7 +44,8 @@
         <summary>On this page<svg class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div>
           <p aria-hidden="true">On this page</p>
-          <ul><li><a href="#origin">Actions a bot can discover</a></li>
+          <ul><li><a href="#booking">Confirm the same two seats</a></li>
+<li><a href="#origin">Actions a bot can discover</a></li>
 <li><a href="#decisions">Where the rules live</a></li>
 <li><a href="#detach">When saved actions expire</a></li>
 <li><a href="#reproduce">The engine returned 1. The page showed 2.</a></li>
@@ -54,9 +55,19 @@
       </details>
     </nav>
     <article>
-      <h1>Designing web apps for automation</h1>
-      <p class="lead">If a script looks for a button called “Reset”, even a small change to the label can break it. With kkwari, a bot can ask which actions are available in its own session without opening a page.</p>
+      <h1>Interfaces for people and AI</h1>
+      <p class="lead">People need buttons with clear labels. An AI agent can read the values and actions it needs directly. You can change the button labels without changing the commands an agent uses.</p>
       <section>
+        <h2 id="booking" tabindex="-1">Confirm the same two seats</h2>
+        <p><a href="guide.html#requirements">Clone the repository</a> and follow <code>examples/booking/README.md</code> to prepare the seat example in a separate app. The browser and MCP start independent sessions. A request in one won’t appear in the other. Neither session books seats on a server.</p>
+<ul><li><strong>On the page</strong>, enter 2 and click Review. When both panels show “2 under review”, click Confirm. Both show “2 confirmed” and you can’t confirm again.</li>
+<li><strong>Over MCP</strong>, run <code>node agent.mjs --confirm 2</code> in the app directory. <code>view_get</code> returns available actions and their input schemas. The example client checks that <code>seats.review</code> is available and sends a quantity of 2 through <code>view_send</code>. It confirms with <code>seats.confirm</code> only if the reviewed quantity is 2 and the <code>revision</code> from that review is still current.</li></ul>
+<h3>What if you ask for five?</h3>
+<p>Reload the page. Review four seats, then change the quantity to five and review again. Run <code>node agent.mjs --confirm 4 5</code> to try the same sequence over MCP. The schema accepts integers from 1 to 8, but the room holds four. The Rust rule rejects five with <code>INVALID_INPUT</code> and keeps four seats under review.</p>
+<p>Expect <code>&quot;step&quot;:&quot;stopped&quot;</code> in the last output row, an <code>INVALID_INPUT</code> error and exit code 1. The engine still offers to confirm four. Both clients discard the previous approval when a new review starts. Reading the state again after a rejection doesn’t authorize four seats when the user asked for five. To confirm four, review four again.</p>
+<p>Try reducing capacity to three. Start with <code>./node_modules/.bin/kkwari context seats --case capacity</code> at the app root. In <code>cases/capacity.json</code>, expect three to succeed and four to be refused. Check against the old rule. After it fails, change the limit in <code>mod.rs</code>, check again and rebuild. Reload the page and start a new MCP process. Both interfaces now reject four.</p>
+      </section>
+<section>
         <h2 id="origin" tabindex="-1">Actions a bot can discover</h2>
         <p>The counter allows a reset only after you’ve added a number. A person can look for a Reset button. A bot needs to know when it can reset the count and which command to send.</p>
 <p>In kkwari, one read returns both the current values and the available actions. An empty counter offers only <code>meter.add</code>. Add one and <code>meter.clear</code> appears. A React component can bind it to a button. <a href="reference.html#bot">A script</a> can find it in the reply.</p>

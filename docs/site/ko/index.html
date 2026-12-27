@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="웹 앱의 여러 화면에 현재 값과 허용된 동작을 함께 전달하세요. 카운터로 같은 Rust 규칙을 브라우저, CLI, MCP에서 실행해 보세요.">
-  <title>꽈리(kkwari) · 여러 화면이 공유하는 업무 규칙</title>
+  <meta name="description" content="사람은 웹 화면에서, AI는 MCP 도구로 좌석을 검토하고 확정합니다. 한 번 작성한 Rust 규칙이 두 인터페이스에서 어떻게 동작하는지 비교해 보세요.">
+  <title>꽈리(kkwari) · 같은 업무를 사람은 화면으로, AI는 도구로</title>
   <link rel="alternate" hreflang="en" href="../index.html">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22250%209%2060%2060%22%20width%3D%2260%22%20height%3D%2260%22%20color%3D%22%23202d27%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cstyle%3E%20.dot%20%7B%20fill%3A%20%23d63532%20%7D%20%40media%20(prefers-color-scheme%3A%20dark)%20%7B%20svg%20%7B%20color%3A%20%23f7f5ec%20%7D%20.dot%20%7B%20fill%3A%20%23ff7270%20%7D%20%7D%20%3C%2Fstyle%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M280%2032V61%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20class%3D%22dot%22%20cx%3D%22280%22%20cy%3D%2218%22%20r%3D%225%22%2F%3E%20%3C%2Fsvg%3E">
   <link rel="stylesheet" href="../assets/site.css">
@@ -41,16 +41,12 @@
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="intro">
       <div class="pitch">
-        <h1 id="intro"><span>여러 화면에서</span> <span>같은 규칙을</span> <span><em>사용하세요</em></span></h1>
-        <p class="lead">꽈리(kkwari)는 업무 규칙을 한 번 작성하면 각 화면에 현재 값과 허용된 동작을 함께 전달하는 Rust 프레임워크입니다. 외부 통신이 없는 공개 업무는 봇의 CLI 스크립트나 AI 에이전트의 MCP 도구로도 실행할 수 있습니다.</p>
-        <p class="install-note">저장소에서 <code>npm run pack:framework</code>를 실행하세요. <code>dist/framework/</code>에 생긴 설치 파일을 앱의 <code>package.json</code> 옆에 복사한 뒤 앱에서 설치하세요.</p>
-        <div class="install-command">
-          <code data-example="install">npm install --save-dev <span>./kkwari-0.1.0.tgz</span></code>
-          <button type="button" class="copy-button" aria-label="설치 명령어 복사" data-copied="설치 명령어를 복사했습니다." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
-        </div>
+        <h1 id="intro"><span>같은 업무를</span> <span>사람은 화면으로,</span> <span><em>AI는 도구로</em></span></h1>
+        <p class="lead">사람은 웹 화면에서 버튼을 누릅니다. AI 에이전트는 버튼을 찾을 필요 없이 MCP로 현재 값과 허용된 동작, 입력 형식을 읽고 필요한 동작을 실행합니다. 봇은 CLI로 같은 업무를 자동화합니다. 꽈리에서는 이 세 경로의 업무 규칙을 Rust로 한 번 작성합니다.</p>
+        <p class="scope">세 인터페이스는 같은 규칙을 별도 세션에서 실행합니다. 0.1.0의 CLI와 MCP는 외부 통신이 없는 공개 업무만 지원하며 로그인한 탭의 값이나 권한을 가져오지 않습니다.</p>
         <div class="actions">
-          <a class="primary" href="guide.html">설치하고 시작하기<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
-          <span><a href="reference.html#tools">CLI와 MCP 사용법</a></span>
+          <a class="primary" href="#automation">좌석 예약 비교하기<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+          <span><a href="guide.html">설치하고 시작하기</a></span>
         </div>
       </div>
       <figure class="specimen">
@@ -63,37 +59,47 @@
             </g>
             <use href="#pointers"/>
           </svg>
-          <div class="label input"><b>화면</b><span>+1</span></div>
-          <div class="label rule"><b>Rust</b><span>수량 제한</span></div>
+          <div class="label input"><b>화면</b><span>2석</span></div>
+          <div class="label rule"><b>Rust</b><span>정원 4석</span></div>
         </div>
         <figcaption>
-          <span>1 더하기 <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg> <code>meter.add</code></span>
-          <a href="reference.html#bot">스크립트로 1 더하기</a>
+          <span>Review 버튼 <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg> <code>seats.review</code></span>
         </figcaption>
       </figure>
     </section>
+    <section class="comparison" aria-labelledby="automation">
+      <div>
+        <h2 id="automation" tabindex="-1">두 자리를 확정해 주세요</h2>
+        <p>사람은 좌석 수를 입력하고 <strong>Review</strong>를 누릅니다. AI는 <code>view_get</code>으로 동작을 찾고 <code>view_send</code>로 <code>seats.review</code>에 수량 2를 보냅니다. 검토에 성공하면 양쪽 모두 두 자리를 확정할 수 있습니다.</p>
+        <p>네 자리를 검토하다 다섯 자리로 바꾸면 정원을 넘어 거절됩니다. 화면에서는 <strong>Confirm</strong> 버튼이 비활성화되고 MCP 예제는 요청 수량과 남은 수량을 보여 주고 멈춥니다. 두 예제 모두 이전 네 자리를 확정하지 않습니다. 실제 좌석은 예약되지 않습니다.</p>
+        <a class="text-link" href="architecture.html#booking">좌석 예제 실행 방법<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+      </div>
+      <table aria-label="두 자리를 검토하고 확정하는 과정">
+    <thead><tr><th scope="col">상태</th><th scope="col">화면의 버튼</th><th scope="col">AI가 찾는 동작</th></tr></thead>
+    <tbody><tr><th scope="row" data-column="상태">시작</th><td data-column="화면의 버튼">Review</td><td data-column="AI가 찾는 동작"><code>seats.review</code></td></tr>
+<tr><th scope="row" data-column="상태">2석 검토 중</th><td data-column="화면의 버튼">Review, Confirm</td><td data-column="AI가 찾는 동작"><code>seats.review</code>, <code>seats.confirm</code></td></tr>
+<tr><th scope="row" data-column="상태">2석 확정</th><td data-column="화면의 버튼">둘 다 비활성</td><td data-column="AI가 찾는 동작"><code>actions</code>가 비어 있음</td></tr></tbody>
+  </table>
+    </section>
     <section class="comparison" aria-labelledby="outcomes">
       <div>
-        <h2 id="outcomes">버튼을 켜는 기준</h2>
-        <p>1을 더하면 화면에 초기화 버튼이 나타납니다. 봇은 응답의 <code>actions</code>에서 <code>meter.clear</code>를 찾습니다. 한도에 닿으면 <code>meter.add</code>가 사라지므로 화면이 한도를 따로 계산할 필요가 없습니다. <a href="architecture.html#detach">한 화면의 연결을 끊으면</a> 그 화면의 동작만 만료되고 다른 화면에는 합계가 남습니다.</p>
+        <h2 id="outcomes">카운터로 설치 확인하기</h2>
+        <p>저장소에서 <code>npm run pack:framework</code>를 실행하세요. <code>dist/framework/</code>에 생긴 설치 파일을 앱의 <code>package.json</code> 옆에 복사한 뒤 앱에서 설치하세요.</p>
+        <div class="install-command">
+          <code data-example="install">npm install --save-dev <span>./kkwari-0.1.0.tgz</span></code>
+          <button type="button" class="copy-button" aria-label="설치 명령어 복사" data-copied="설치 명령어를 복사했습니다." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <a class="text-link" href="guide.html#compare">브라우저, CLI, MCP의 결과 비교하기<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
       </div>
-      <table aria-label="수량에 따라 달라지는 동작">
+      <div>
+        <table aria-label="수량에 따라 달라지는 동작">
     <thead><tr><th scope="col">시점</th><th scope="col">표시 값</th><th scope="col">가능한 동작</th></tr></thead>
     <tbody><tr><th scope="row" data-column="시점">시작</th><td data-column="표시 값">—</td><td data-column="가능한 동작"><code>meter.add</code></td></tr>
 <tr><th scope="row" data-column="시점">1을 더한 뒤</th><td data-column="표시 값">1</td><td data-column="가능한 동작"><code>meter.add</code>, <code>meter.clear</code></td></tr>
 <tr><th scope="row" data-column="시점">한도 도달</th><td data-column="표시 값">10,000</td><td data-column="가능한 동작"><code>meter.clear</code></td></tr></tbody>
   </table>
-    </section>
-    <section class="comparison" aria-labelledby="automation">
-      <div>
-        <h2 id="automation">AI 에이전트로 1 더하기</h2>
-        <p>MCP를 연결한 뒤 “카운터에 1을 더하고 지금 할 수 있는 일을 알려 줘”라고 요청해 보세요. 에이전트는 <code>view_get</code>으로 상태를 읽고 <code>view_send</code>로 명령을 보낼 수 있습니다.</p>
+        <p><a href="reference.html#tools">CLI와 MCP</a>로도 카운터를 실행할 수 있습니다. <a href="reference.html#bot">자동화 스크립트</a>는 허용된 동작을 응답에서 찾습니다. <a href="architecture.html#detach">한 화면의 연결을 끊으면</a> 그 화면의 동작만 만료됩니다.</p>
         <a class="text-link" href="reference.html#mcp">MCP 클라이언트 연결하기<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
-      </div>
-      <div>
-        <p>브라우저, CLI, MCP는 같은 규칙을 각자 별도 세션에서 실행합니다. 꽈리 0.1.0의 CLI와 MCP는 외부 통신이 없는 공개 기능만 지원합니다. 로그인한 탭의 값이나 권한은 가져오지 않습니다.</p>
-        <a class="text-link" href="architecture.html">사용할 수 있는 동작이 바뀌는 이유<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
       </div>
     </section>
   </main>

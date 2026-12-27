@@ -4,6 +4,10 @@
 
 소개 페이지를 브라우저에서 바로 열어 보세요. 열 페이지 모두 인터넷 연결 없이 읽을 수 있습니다. 선택 예제인 [Print Club](ko/print-club.html#run)은 내 컴퓨터에서 실행하며 데이터도 그곳에 저장합니다.
 
+## 사람과 AI의 좌석 예약 비교하기
+
+[화면의 버튼과 AI의 동작](ko/index.html#automation)이 검토 전후에 어떻게 달라지는지 비교하세요. [좌석 실습](ko/architecture.html#booking)에서는 4석 검토 후 5석 요청이 거절돼도 이전 4석을 잘못 확정하지 않는지 확인합니다. 실행 준비는 저장소의 `examples/booking/README.ko.md`에서 안내합니다.
+
 ## 카운터 실습하기
 
 [설치 안내](ko/guide.html#requirements)에 따라 공개 저장소를 복제하세요. 저장소 최상위 폴더에서 `npm run pack:framework`를 실행하고 `dist/framework/kkwari-0.1.0.tgz`를 별도 앱의 `package.json` 옆에 복사하세요. npm에 배포하지 않았습니다.

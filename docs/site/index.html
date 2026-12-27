@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Give every view the current values and available actions. Build a counter in Rust and run its rules in a browser, a CLI script and an MCP client.">
-  <title>kkwari · Shared rules for web apps</title>
+  <meta name="description" content="Compare a person using a web page and an AI agent using MCP to review and confirm two seats. Both interfaces use the same rules written in Rust.">
+  <title>kkwari · One workflow, a web UI for people and tools for AI</title>
   <link rel="alternate" hreflang="ko" href="ko/index.html">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22250%209%2060%2060%22%20width%3D%2260%22%20height%3D%2260%22%20color%3D%22%23202d27%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cstyle%3E%20.dot%20%7B%20fill%3A%20%23d63532%20%7D%20%40media%20(prefers-color-scheme%3A%20dark)%20%7B%20svg%20%7B%20color%3A%20%23f7f5ec%20%7D%20.dot%20%7B%20fill%3A%20%23ff7270%20%7D%20%7D%20%3C%2Fstyle%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M280%2032V61%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20class%3D%22dot%22%20cx%3D%22280%22%20cy%3D%2218%22%20r%3D%225%22%2F%3E%20%3C%2Fsvg%3E">
   <link rel="stylesheet" href="assets/site.css">
@@ -41,16 +41,12 @@
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="intro">
       <div class="pitch">
-        <h1 id="intro"><span>One set of rules</span> <span><em>for every view</em></span></h1>
-        <p class="lead">kkwari is a Rust framework that gives each view the current values and available actions. A bot using a CLI script or an AI agent using MCP can run public workflows that need no external calls.</p>
-        <p class="install-note">Run <code>npm run pack:framework</code> in the repository. Copy the package file from <code>dist/framework/</code> next to your app’s <code>package.json</code>, then install it in the app.</p>
-        <div class="install-command">
-          <code data-example="install">npm install --save-dev <span>./kkwari-0.1.0.tgz</span></code>
-          <button type="button" class="copy-button" aria-label="Copy the install command" data-copied="Install command copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
-        </div>
+        <h1 id="intro"><span>One workflow</span> <span>A UI for people</span> <span><em>Tools for AI</em></span></h1>
+        <p class="lead">People click buttons on a page. An AI agent uses MCP to read current values, available actions and input schemas, then acts without opening the page. A bot can automate the workflow through the CLI. With kkwari, you write the rules for all three once in Rust.</p>
+        <p class="scope">Each client runs the same Rust rules in its own session. In 0.1.0, the CLI and MCP tools only run public workflows that need no network access. They don’t inherit data or permissions from a signed-in browser tab.</p>
         <div class="actions">
-          <a class="primary" href="guide.html">Get started<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
-          <span><a href="reference.html#tools">Use the CLI or MCP</a></span>
+          <a class="primary" href="#automation">Compare seat requests<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+          <span><a href="guide.html">Get started</a></span>
         </div>
       </div>
       <figure class="specimen">
@@ -63,37 +59,47 @@
             </g>
             <use href="#pointers"/>
           </svg>
-          <div class="label input"><b>UI</b><span>+1</span></div>
-          <div class="label rule"><b>Rust</b><span>Count limit</span></div>
+          <div class="label input"><b>UI</b><span>2 seats</span></div>
+          <div class="label rule"><b>Rust</b><span>4 seats max</span></div>
         </div>
         <figcaption>
-          <span>Add one <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg> <code>meter.add</code></span>
-          <a href="reference.html#bot">Run the Node.js script</a>
+          <span>Review button <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg> <code>seats.review</code></span>
         </figcaption>
       </figure>
     </section>
+    <section class="comparison" aria-labelledby="automation">
+      <div>
+        <h2 id="automation" tabindex="-1">Confirm two seats</h2>
+        <p>A person enters a quantity and clicks <strong>Review</strong>. An AI agent calls <code>view_get</code> to find the action, then <code>view_send</code> to submit a quantity of 2 to <code>seats.review</code>. Both can confirm two seats after a successful review.</p>
+        <p>Review four seats, then ask for five. Five exceeds capacity. The page disables <strong>Confirm</strong> and the example MCP client reports both quantities and stops. Four seats remain under review, but neither client confirms them. This example makes no booking on a server.</p>
+        <a class="text-link" href="architecture.html#booking">Run the seat example<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+      </div>
+      <table aria-label="Reviewing and confirming two seats">
+    <thead><tr><th scope="col">State</th><th scope="col">Page buttons</th><th scope="col">AI actions</th></tr></thead>
+    <tbody><tr><th scope="row" data-column="State">Start</th><td data-column="Page buttons">Review</td><td data-column="AI actions"><code>seats.review</code></td></tr>
+<tr><th scope="row" data-column="State">2 under review</th><td data-column="Page buttons">Review, Confirm</td><td data-column="AI actions"><code>seats.review</code>, <code>seats.confirm</code></td></tr>
+<tr><th scope="row" data-column="State">2 confirmed</th><td data-column="Page buttons">Both disabled</td><td data-column="AI actions">Empty <code>actions</code></td></tr></tbody>
+  </table>
+    </section>
     <section class="comparison" aria-labelledby="outcomes">
       <div>
-        <h2 id="outcomes">When to enable a button</h2>
-        <p>Add one and a Reset button appears. A bot finds <code>meter.clear</code> in the <code>actions</code> list. At the limit, <code>meter.add</code> disappears, so the page can disable the button without calculating the limit. <a href="architecture.html#detach">Disconnect one view</a> and its actions expire while the other view keeps the count.</p>
+        <h2 id="outcomes">Check your installation with a counter</h2>
+        <p>Run <code>npm run pack:framework</code> in the repository. Copy the package file from <code>dist/framework/</code> next to your app’s <code>package.json</code>, then install it in the app.</p>
+        <div class="install-command">
+          <code data-example="install">npm install --save-dev <span>./kkwari-0.1.0.tgz</span></code>
+          <button type="button" class="copy-button" aria-label="Copy the install command" data-copied="Install command copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <a class="text-link" href="guide.html#compare">Compare all three clients<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
       </div>
-      <table aria-label="Counter values and available actions">
+      <div>
+        <table aria-label="Counter values and available actions">
     <thead><tr><th scope="col">Step</th><th scope="col">Value</th><th scope="col">Available actions</th></tr></thead>
     <tbody><tr><th scope="row" data-column="Step">Start</th><td data-column="Value">—</td><td data-column="Available actions"><code>meter.add</code></td></tr>
 <tr><th scope="row" data-column="Step">Add one</th><td data-column="Value">1</td><td data-column="Available actions"><code>meter.add</code>, <code>meter.clear</code></td></tr>
 <tr><th scope="row" data-column="Step">At the limit</th><td data-column="Value">10,000</td><td data-column="Available actions"><code>meter.clear</code></td></tr></tbody>
   </table>
-    </section>
-    <section class="comparison" aria-labelledby="automation">
-      <div>
-        <h2 id="automation">Ask an AI agent to add one</h2>
-        <p>Connect an MCP client and ask, “Add one to the counter and tell me what I can do now.” The agent can read the current state with <code>view_get</code> and send a command with <code>view_send</code>.</p>
+        <p>You can also run the counter through the <a href="reference.html#tools">CLI and MCP</a>. <a href="reference.html#bot">A script</a> finds available actions in the reply. <a href="architecture.html#detach">Disconnect one view</a> and only its actions expire.</p>
         <a class="text-link" href="reference.html#mcp">Connect an MCP client<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
-      </div>
-      <div>
-        <p>Each client runs the same rules in its own session. In kkwari 0.1.0, the CLI and MCP tools only run public workflows that need no network access. They don’t inherit data or permissions from a signed-in browser tab.</p>
-        <a class="text-link" href="architecture.html">Why available actions change<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
       </div>
     </section>
   </main>

@@ -74,14 +74,10 @@ function renderer(lang, common) {
       <div class="pitch">
         <h1 id="intro">${lines.join(' ')}</h1>
         <p class="lead">${inline(p.lead)}</p>
-        <p class="install-note">${inline(p.local)}</p>
-        <div class="install-command">
-          <code data-example="install">${esc(command).replace(/\.\/[^ ]+$/, '<span>$&</span>')}</code>
-          ${copyButton(p)}
-        </div>
+        <p class="scope">${inline(p.scope)}</p>
         <div class="actions">
-          <a class="primary" href="guide.html">${esc(p.start)}${icons.arrow}</a>
-          <span><a href="reference.html#tools">${esc(p.tools)}</a></span>
+          <a class="primary" href="#automation">${esc(p.compare)}${icons.arrow}</a>
+          <span><a href="guide.html">${esc(p.start)}</a></span>
         </div>
       </div>
       <figure class="specimen">
@@ -93,27 +89,32 @@ function renderer(lang, common) {
         </div>
         <figcaption>
           <span>${esc(p.event)} ${icons.arrow} <code>${esc(p.action)}</code></span>
-          <a href="reference.html#bot">${esc(p.script)}</a>
         </figcaption>
       </figure>
+    </section>
+    <section class="comparison" aria-labelledby="automation">
+      <div>
+        <h2 id="automation" tabindex="-1">${esc(p.automation)}</h2>
+        <p>${inline(p.why)}</p>
+        <p>${inline(p.refusal)}</p>
+        <a class="text-link" href="architecture.html#booking">${esc(p.background)}${icons.arrow}</a>
+      </div>
+      ${table(p.booking)}
     </section>
     <section class="comparison" aria-labelledby="outcomes">
       <div>
         <h2 id="outcomes">${esc(p.limit)}</h2>
-        <p>${inline(p.counter)}</p>
+        <p>${inline(p.local)}</p>
+        <div class="install-command">
+          <code data-example="install">${esc(command).replace(/\.\/[^ ]+$/, '<span>$&</span>')}</code>
+          ${copyButton(p)}
+        </div>
         <a class="text-link" href="guide.html#compare">${esc(p.check)}${icons.arrow}</a>
       </div>
-      ${table(p.cases)}
-    </section>
-    <section class="comparison" aria-labelledby="automation">
       <div>
-        <h2 id="automation">${esc(p.automation)}</h2>
-        <p>${inline(p.why)}</p>
+        ${table(p.cases)}
+        <p>${inline(p.counter)}</p>
         <a class="text-link" href="reference.html#mcp">${esc(p.mcp)}${icons.arrow}</a>
-      </div>
-      <div>
-        <p>${inline(p.scope)}</p>
-        <a class="text-link" href="architecture.html">${esc(p.background)}${icons.arrow}</a>
       </div>
     </section>
   </main>`

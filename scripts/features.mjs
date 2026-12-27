@@ -118,7 +118,7 @@ export function context(id, example, view, root) {
     path: dir,
     files: entries,
     cases: examples,
-    edit: 'Only this directory. Start with independent expected results in cases/. Keep permissions, validated effects, typed output and view rules in contract.json. Implement Handler in mod.rs. No clock, I/O or UI inside State. Declared imports expose only engine/features/<id>/rules.rs through linked::<id>. Run ' + command + ' check --brief after changing shared rules.',
+    edit: 'Change workflow rules in this directory. Start with independent expected results in cases/. Keep permissions, validated effects, typed output and view rules in contract.json. Implement Handler in mod.rs. No clock, I/O or UI inside State. Map public GETs in engine/reads.json and configure sessions in engine/host.json. Declared imports expose only engine/features/<id>/rules.rs through linked::<id>. Run ' + command + ' check --brief after changing shared rules.',
     examples:
       'At least two. Cover every command, each output value and each service request with input and afterMs. Include refusal or failure, plus a lost reply and automatic lookup per write.',
     check: command + ' check ' + id + ' --json',

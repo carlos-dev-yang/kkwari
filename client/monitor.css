@@ -1,0 +1,204 @@
+#kkwari-tools {
+  --rt-ink: #161923;
+  --rt-blue: #123ce7;
+  --rt-line: #d4d9e5;
+  color: var(--rt-ink);
+  font:
+    500 15px/1.5 system-ui,
+    sans-serif;
+  letter-spacing: -0.026em;
+  width: min(94%, 1440px);
+  margin: 0 auto;
+  padding: 14px 0 26px;
+}
+#kkwari-tools .rt-row,
+#kkwari-monitor .rt-top,
+#kkwari-monitor .rt-sub {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+#kkwari-tools .rt-row {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+#kkwari-tools button,
+#kkwari-tools a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  font: inherit;
+  font-weight: 720;
+  text-decoration: none;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  color: var(--rt-blue);
+  background: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#kkwari-tools button {
+  border-color: var(--rt-line);
+}
+#kkwari-tools :is(a, button):hover {
+  background: #edf2ff;
+}
+#kkwari-tools :focus-visible {
+  outline: 3px solid var(--rt-blue);
+  outline-offset: 2px;
+}
+#kkwari-tools .rt-runtime {
+  margin-right: auto;
+  color: #48546c;
+  font-variant-numeric: tabular-nums;
+}
+#kkwari-monitor {
+  width: min(620px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  margin: auto;
+  background: white;
+  color: var(--rt-ink);
+  padding: clamp(17px, 3vw, 30px);
+  box-shadow: 0 14px 60px #02081b38;
+}
+#kkwari-monitor::backdrop {
+  background: #0e152458;
+}
+#kkwari-monitor :is(.rt-top, .rt-sub) {
+  justify-content: space-between;
+}
+#kkwari-monitor h2 {
+  font-size: clamp(19px, 4vw, 26px);
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+  margin: 0;
+}
+#kkwari-monitor :is(.rt-note, .rt-context) {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #485269;
+}
+#kkwari-monitor .rt-note {
+  margin-top: 18px;
+}
+#kkwari-monitor dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0 24px;
+  padding: 14px 0;
+  border-block: 1px solid var(--rt-line);
+  text-align: center;
+  background: #f5f8ff;
+}
+#kkwari-monitor dl div + div {
+  border-left: 1px solid var(--rt-line);
+}
+#kkwari-monitor dt {
+  font-size: 14px;
+  font-weight: 600;
+}
+#kkwari-monitor dd {
+  font-weight: 760;
+  color: var(--rt-blue);
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 2px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+#kkwari-monitor ol {
+  padding: 0;
+  margin: 10px 0 0;
+  max-height: min(36dvh, 280px);
+  overflow-y: auto;
+}
+#kkwari-monitor li {
+  display: grid;
+  grid-template-columns: 5em 6em 1fr;
+  padding: 9px 4px;
+  margin: 0;
+  gap: 6px;
+  border-top: 1px solid var(--rt-line);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+#kkwari-monitor li.rt-empty {
+  display: block;
+  text-align: center;
+  padding: 24px 0;
+}
+#kkwari-monitor li span:first-child {
+  color: #566179;
+}
+#kkwari-monitor li span:last-child {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#kkwari-monitor li span:nth-child(2) {
+  font-weight: 740;
+}
+@media (max-width: 700px) {
+  #kkwari-tools {
+    padding-inline: 5px;
+    font-size: 14px;
+  }
+  #kkwari-tools .rt-row {
+    gap: 5px 8px;
+  }
+  #kkwari-tools .rt-runtime {
+    min-width: calc(100% - 116px);
+  }
+  #kkwari-monitor li {
+    font-size: 12px;
+    grid-template-columns: 4.4em 5em 1fr;
+    gap: 4px;
+  }
+  #kkwari-monitor li span:last-child {
+    font-size: 12px;
+  }
+  #kkwari-monitor :is(.rt-note, .rt-context, dt) {
+    font-size: 13px;
+  }
+  #kkwari-monitor dd {
+    font-size: 21px;
+  }
+}
+
+main.rt-closed {
+  width: min(90%, 44rem);
+  margin: 20vh auto 0;
+  padding: 12px;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+main.rt-closed h1 {
+  font:
+    800 clamp(24px, 4vw, 36px)/1.25 system-ui,
+    sans-serif;
+  margin: 0 0 24px;
+}
+main.rt-closed p {
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+main.rt-closed button {
+  border-radius: 10px;
+  background: #1039f4;
+  color: white;
+  padding: 12px 24px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}

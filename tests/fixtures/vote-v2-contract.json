@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "edges": {
+    "blank": ["voteLoading"],
+    "voteLoading": ["voteSelected","voteFull","voteRevoked","voteUnavailable"],
+    "voteSelected": ["voteLoading","voteSending"],
+    "voteSending": ["voteRecorded","voteFull","voteRevoked","voteUnknown"],
+    "voteUnknown": ["voteChecking","voteRecorded","voteFull","voteRevoked","voteUnknown"],
+    "voteChecking": ["voteRecorded","voteFull","voteRevoked","voteUnknown"],
+    "voteRecorded": ["voteChecking","voteLoading"],
+    "voteUnavailable": ["voteLoading"],
+    "voteRevoked": [],
+    "voteFull": []
+  },
+  "types": {
+    "Ballot": {
+      "pollId":"id", "candidateId":"id", "limit":[1,3], "used":[0,3], "remaining":[0,3]
+    }
+  },
+  "required": {"voteSelected":["ballot"],"voteRecorded":["ballot"],"voteFull":["ballot"]},
+  "public": { "ballot":"Ballot" },
+  "fixture": {
+    "initial": { "votesUsed":[0,1], "member":"bool" },
+    "stats": { "votesWritten":[0,3] }
+  },
+  "commands": [
+    {
+      "id":"Select", "action":"vote.select", "access":"read",
+      "scopes":["propose","review"], "from":["blank","voteSelected","voteRecorded","voteUnavailable"],
+      "input":{"pollId":"id","candidateId":"id"},
+      "request":{"pollId":"id","candidateId":"id"},
+      "description":"투표 대상과 남은 횟수를 확인합니다. 표를 행사하지 않습니다."
+    },
+    {
+      "id":"Submit", "action":"vote.submit", "access":"write",
+      "scopes":["review"], "from":["voteSelected"], "input":{},
+      "request":{"pollId":"id","candidateId":"id","requestId":"id","resourceVersion":[1,4294967295]},
+      "recover":"Status",
+      "description":"현재 선택한 대상에 한 표를 제출합니다."
+    },
+    {
+      "id":"Status", "action":"vote.status", "access":"read",
+      "scopes":["review"], "from":["voteUnknown","voteRecorded"], "input":{},
+      "request":{"pollId":"id","requestId":"id"},
+      "description":"제출한 요청의 처리 여부를 확인합니다."
+    }
+  ]
+}

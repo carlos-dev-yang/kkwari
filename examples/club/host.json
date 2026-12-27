@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "session": "/api/session",
+  "effects": "/api/effects",
+  "socket": "/api/socket",
+  "events": "/api/events",
+  "modules": {
+    "market": {
+      "scope": "review",
+      "grants": [
+        "customer"
+      ],
+      "open": "market.read",
+      "refresh": "market.read",
+      "follow": "ws"
+    },
+    "social": {
+      "scope": "review",
+      "grants": [
+        "member"
+      ],
+      "open": "social.read",
+      "refresh": "social.read",
+      "follow": "sse"
+    },
+    "pulse": {
+      "scope": "review",
+      "grants": [
+        "observer"
+      ],
+      "open": "pulse.read",
+      "input": {
+        "minutes": 1
+      },
+      "refresh": "pulse.tick",
+      "follow": "sse"
+    },
+    "gallery": {
+      "scope": "review",
+      "grants": [
+        "audience",
+        "voter",
+        "curator"
+      ],
+      "open": "gallery.read",
+      "refresh": "gallery.read",
+      "follow": "ws",
+      "via": "ws"
+    }
+  }
+}

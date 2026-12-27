@@ -1,0 +1,99 @@
+{
+  "name": "No writes while a result is uncertain",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "market.read",
+      "input": {}
+    },
+    {
+      "action": "market.adjust",
+      "input": {
+        "sku": "blue",
+        "direction": "add"
+      }
+    },
+    {
+      "action": "market.review",
+      "input": {}
+    },
+    {
+      "action": "market.order",
+      "input": {},
+      "faults": {
+        "offline": true
+      }
+    },
+    {
+      "action": "market.status",
+      "input": {}
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "marketLoading",
+      "marketReady",
+      "marketSaving",
+      "marketReady",
+      "marketReview",
+      "marketSaving",
+      "marketUnknown",
+      "marketUnknown",
+      "marketUnknown",
+      "marketStale"
+    ],
+    "effects": [
+      "market.read",
+      "market.adjust",
+      "market.order",
+      "market.status",
+      "market.status"
+    ],
+    "requests": [
+      {
+        "action": "market.read",
+        "input": {},
+        "afterMs": 0
+      },
+      {
+        "action": "market.adjust",
+        "input": {
+          "sku": "blue",
+          "quantity": 1,
+          "reference": "m1",
+          "cartRevision": 1
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "market.order",
+        "input": {
+          "reference": "m2",
+          "cartRevision": 2,
+          "dueKrw": 31000
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "market.status",
+        "input": {
+          "reference": "m2"
+        },
+        "afterMs": 150
+      },
+      {
+        "action": "market.status",
+        "input": {
+          "reference": "m2"
+        },
+        "afterMs": 0
+      }
+    ],
+    "code": "NOT_FOUND",
+    "marketOrders": 0,
+    "actions": [
+      "market.read"
+    ]
+  }
+}

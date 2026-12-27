@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "chromium": "151.0.7922.34",
+  "flag": "--enable-features=WebMCPTesting",
+  "results": [
+    {
+      "lang": "ko",
+      "tool": "estimate_print",
+      "unknownActionBlocked": true,
+      "requestsBeforeSubmit": 0,
+      "requestsAfterSubmit": 1,
+      "rows": [
+        {
+          "copies": 101,
+          "inks": 2,
+          "sheets": 61,
+          "impressions": 122,
+          "packs": 2,
+          "printKrw": 15760,
+          "inkKrw": 3300,
+          "totalKrw": 19060
+        }
+      ],
+      "total": "19,060원"
+    },
+    {
+      "lang": "en",
+      "tool": "estimate_print",
+      "unknownActionBlocked": true,
+      "requestsBeforeSubmit": 0,
+      "requestsAfterSubmit": 1,
+      "rows": [
+        {
+          "copies": 101,
+          "inks": 2,
+          "sheets": 61,
+          "impressions": 122,
+          "packs": 2,
+          "printKrw": 15760,
+          "inkKrw": 3300,
+          "totalKrw": 19060
+        }
+      ],
+      "total": "19,060 KRW"
+    }
+  ],
+  "diagnostics": [],
+  "lateScriptPreservedInput": true,
+  "externalModel": false
+}

@@ -1,0 +1,20 @@
+{
+  "source": "eb03c09b578c5db4f307fed74d4615fcca5467be580e6b7e5eb46a90aa572daf",
+  "sha256": {
+    "evidence/controller-pair.json": "4ae4bc27a07a07c54366c3a56f00914359bd50ac47aa5d98f3f4e2f0c3c70e35",
+    "evidence/controller-http.json": "8832a19972eeb36904a809d0699084823128b7f80e94b7b3449522f642a90a56",
+    "evidence/controller-stock.json": "bd9a10c015974ab6e847789fb8e2191a396411f9872f1c31363b9988e44170bd",
+    "docs/policy/check.mjs": "876a92d0f882d9d98af6acece0a512f19675d05b5fdf1cd805b80fe1c0a1734c",
+    "docs/policy/stock.json": "59229145d1d5aaf6dfa13fd8a5a4b47ba4eff3bd78dd5f6ab6469b9d8de10b32",
+    "docs/screens/controller/before-1360.png": "002b64e0fc9fcace8b15be8319fd47ba0f459e30587fbfc97ccafd54a5fcc8ee",
+    "docs/screens/controller/before-390.png": "032f3887e659138cbeb2915e0c77c7e30c335bb69da36049425cfc945523a30c",
+    "docs/screens/controller/outdated-390.png": "4218f76adef4a33a402c96e6c7d114682d72ffa152ffaeb0afb8aad9d56fb852",
+    "docs/screens/controller/personal-1360.png": "1ff52aa257d41fa0439fd8b2048f092f7ea01d9a94b4b99f8bd90557977d4cda",
+    "docs/screens/controller/pricing-1360.png": "4951f16c19ab881cf53f7eff7efc9c35c9d4a4dd01130770450b9eedc8aaa631",
+    "docs/screens/controller/published-1360.png": "a7fecc9171c07d611845f90aca550f16f0bae6b1293e3d6541e0f07a2f294989",
+    "docs/screens/controller/published-390.png": "ff634e1a95222744a1a1fa3023fccda5014aa6701e6feff21c5d1a68b40ff3ba",
+    "docs/screens/controller/purchasing-390.png": "d1fff7be26372118c9bbdda05271ffbdcc7d248442725f473b67727739b16ccc",
+    "docs/screens/controller/receipt-320.png": "63b5142f55d949974a8ae8f2293edeadba6df62dd397b511d8cabfb815bcc0b8",
+    "docs/screens/controller/refreshed-1360.png": "549134cb9fc5ecdeaf12ed28404787fb2b9196a44151703e7eb321669b6333e7"
+  }
+}

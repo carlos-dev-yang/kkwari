@@ -1,0 +1,304 @@
+{
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "date": "2026-12-25T07:08:36.770Z",
+  "unit": "ms",
+  "steps": [
+    {
+      "args": [
+        "context",
+        "press",
+        "--case",
+        "read"
+      ],
+      "ms": 209.258
+    },
+    {
+      "args": [
+        "context",
+        "press",
+        "--view",
+        "--case",
+        "read"
+      ],
+      "ms": 66.651
+    },
+    {
+      "args": [
+        "view",
+        "press",
+        "--describe",
+        "--case",
+        "read"
+      ],
+      "ms": 5979.427
+    },
+    {
+      "args": [
+        "new",
+        "stock",
+        "--api"
+      ],
+      "ms": 67.511
+    },
+    {
+      "args": [
+        "check",
+        "stock"
+      ],
+      "ms": 2458.154,
+      "viewChecks": 1
+    },
+    {
+      "args": [
+        "check",
+        "stock"
+      ],
+      "ms": 1763.866,
+      "viewChecks": 3
+    },
+    {
+      "args": [
+        "view",
+        "stock",
+        "--check"
+      ],
+      "ms": 696.629,
+      "viewChecks": 9
+    },
+    {
+      "args": [
+        "pack",
+        "stock"
+      ],
+      "ms": 5644.166,
+      "viewChecks": 6
+    }
+  ],
+  "context": {
+    "module": "press",
+    "case": "read",
+    "rawBytes": 7252,
+    "fullBytes": 11437,
+    "viewBytes": 3305
+  },
+  "undeclared": {
+    "error": {
+      "actual": "string",
+      "code": "INVALID_GRANT",
+      "expected": "grant declared by this module",
+      "path": "$[2].grants[0]",
+      "file": "engine/features/stock/views.json"
+    },
+    "ms": 380.302,
+    "runs": 0,
+    "effects": 0
+  },
+  "firstMismatch": {
+    "error": {
+      "code": "VIEW_MISMATCH",
+      "file": "engine/features/stock/views.json",
+      "target": "native",
+      "channel": "web",
+      "case": "read",
+      "step": 1,
+      "viewChecks": 1,
+      "path": "$[0].fields[1]",
+      "expected": "<missing>",
+      "actual": "available",
+      "repro": "./relay view stock --describe --case read"
+    },
+    "ms": 449.502
+  },
+  "invalid": {
+    "error": {
+      "actual": "string",
+      "code": "INVALID_TYPE",
+      "expected": "boolean",
+      "path": "$[2].readOnly",
+      "file": "engine/features/stock/views.json"
+    },
+    "ms": 285.381,
+    "runs": 0,
+    "effects": 0
+  },
+  "incremental": {
+    "n": 8,
+    "p50": 1062.394,
+    "p95": 1637.702,
+    "min": 962.63,
+    "max": 1637.702,
+    "samples": [
+      1637.702,
+      1078.146,
+      962.63,
+      1081.6,
+      1026.45,
+      1142.359,
+      1062.394,
+      1028.852
+    ]
+  },
+  "changes": {
+    "scaffold": [
+      "engine/features/stock/contract.json",
+      "engine/features/stock/mod.rs",
+      "engine/features/stock/views.json",
+      "engine/features/stock/fixture.json",
+      "engine/features/stock/cases/read.json",
+      "engine/features/stock/cases/reject.json"
+    ],
+    "policy": [
+      "engine/features/stock/contract.json",
+      "engine/features/stock/views.json"
+    ]
+  },
+  "consumer": {
+    "file": "examples/lines.mjs",
+    "bytes": 371,
+    "ms": 59.91,
+    "text": [
+      "품목 ink\nRead the availability of one item.",
+      "품목 ink · 재고 42\nRead the availability of one item."
+    ]
+  },
+  "projection": {
+    "report": [
+      {
+        "name": "focused policy",
+        "ms": 1633.885,
+        "runs": 21
+      },
+      {
+        "name": "old version",
+        "ms": 2986.355,
+        "runs": 0,
+        "error": {
+          "actual": "invalid",
+          "code": "CONTRACT_MISMATCH",
+          "expected": "5",
+          "path": "$.reads.estimates.contract",
+          "file": "reads/estimates.json"
+        },
+        "effects": 0
+      },
+      {
+        "name": "restricted selection",
+        "ms": 306.12,
+        "runs": 0,
+        "error": {
+          "actual": "string",
+          "code": "PRIVATE_FIELD",
+          "expected": "approved publication field",
+          "path": "$.reads.estimates.fields[4]",
+          "file": "reads/estimates.json"
+        },
+        "effects": 0
+      },
+      {
+        "name": "reviewed selection",
+        "ms": 1213.481,
+        "runs": 177
+      },
+      {
+        "name": "expanded business view",
+        "ms": 2436.099,
+        "runs": 177
+      }
+    ],
+    "readout": {
+      "file": "publication/reads/estimates.json",
+      "module": "press",
+      "action": "press.estimate",
+      "contract": 5,
+      "fields": [
+        "copies",
+        "inks",
+        "sheets",
+        "impressions",
+        "printKrw",
+        "inkKrw",
+        "totalKrw"
+      ],
+      "pages": [
+        "/en/print/",
+        "/print/"
+      ]
+    },
+    "before": [
+      {
+        "lang": "ko",
+        "fields": [
+          "copies",
+          "inks",
+          "sheets",
+          "impressions",
+          "printKrw",
+          "inkKrw",
+          "totalKrw"
+        ],
+        "totals": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "lang": "en",
+        "fields": [
+          "copies",
+          "inks",
+          "sheets",
+          "impressions",
+          "printKrw",
+          "inkKrw",
+          "totalKrw"
+        ],
+        "totals": [
+          19060,
+          28060
+        ]
+      }
+    ],
+    "after": [
+      {
+        "lang": "ko",
+        "fields": [
+          "copies",
+          "inks",
+          "sheets",
+          "impressions",
+          "printKrw",
+          "inkKrw",
+          "totalKrw"
+        ],
+        "totals": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "lang": "en",
+        "fields": [
+          "copies",
+          "inks",
+          "sheets",
+          "impressions",
+          "printKrw",
+          "inkKrw",
+          "totalKrw"
+        ],
+        "totals": [
+          19060,
+          28060
+        ]
+      }
+    ]
+  },
+  "ok": true
+}

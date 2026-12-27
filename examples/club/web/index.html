@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Print Club</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#content">본문으로</a>
+  <header>
+    <div class="wrap bar">
+      <h1>
+        <svg viewBox="0 0 50 44" width="50" height="44" aria-hidden="true" fill="currentColor">
+          <path d="M2 12 25 2v6L12 14 9 37l-7 3Z M14 16 37 6l-1 6-12 6-5 22-9 3Z M26 20 49 10l-6 26-23 8Z"/>
+        </svg>
+        Print Club
+      </h1>
+      <nav aria-label="주요 메뉴" hidden></nav>
+      <div id="account" hidden></div>
+    </div>
+  </header>
+  <main id="content" class="wrap" tabindex="-1">
+    <p class="wait" role="status">클럽을 열고 있습니다.</p>
+    <noscript>이 화면을 이용하려면 자바스크립트를 켜세요.</noscript>
+  </main>
+  <template id="entry">
+    <div class="entry">
+      <img src="/prints.webp" width="1536" height="1024" alt="벽에 걸린 식물, 바다, 노을, 숲, 먹과 레몬 프린트 여섯 점">
+      <form method="post">
+        <h2>클럽 입장</h2>
+        <label for="person">계정</label>
+        <div class="choose">
+          <select id="person" name="name" autocomplete="username" data-testid="login-name">
+            <option>mina</option>
+            <option>jun</option>
+            <option>curator</option>
+          </select>
+        </div>
+        <label for="code">입장 코드</label>
+        <div class="secret">
+          <input id="code" data-testid="login-code" type="password" name="password" autocomplete="one-time-code"
+            autocapitalize="none" spellcheck="false" required aria-describedby="help login-error">
+          <button type="button" aria-label="입장 코드 표시" aria-pressed="false"></button>
+        </div>
+        <p id="help">서버를 시작한 터미널에서 계정별 코드를 확인하세요.</p>
+        <p id="login-error" role="alert" data-testid="login-error"></p>
+        <button class="primary enter" data-testid="login-submit" type="submit">입장하기</button>
+      </form>
+    </div>
+  </template>
+</body>
+</html>

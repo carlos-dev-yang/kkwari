@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-24T08:02:22.001Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "unit": "ms",
+  "events": [
+    {
+      "stage": "new",
+      "args": [
+        "new",
+        "stock",
+        "--api"
+      ],
+      "ms": 342.968
+    },
+    {
+      "stage": "context",
+      "args": [
+        "context",
+        "stock",
+        "--case",
+        "read"
+      ],
+      "ms": 56.328,
+      "cases": [
+        "read.json",
+        "reject.json"
+      ]
+    },
+    {
+      "stage": "initial",
+      "args": [
+        "check",
+        "stock"
+      ],
+      "ms": 5944.823,
+      "cases": 2,
+      "runs": 6,
+      "rebuilt": true
+    },
+    {
+      "stage": "wrongType",
+      "args": [
+        "check",
+        "stock"
+      ],
+      "ms": 302.285,
+      "cases": 0,
+      "runs": 0
+    },
+    {
+      "stage": "oldRule",
+      "args": [
+        "check",
+        "stock"
+      ],
+      "ms": 389.059,
+      "cases": 1,
+      "runs": 3,
+      "rebuilt": false
+    },
+    {
+      "stage": "badRuleLocal",
+      "args": [
+        "check",
+        "stock"
+      ],
+      "ms": 1461.393,
+      "cases": 2,
+      "runs": 6,
+      "rebuilt": true
+    },
+    {
+      "stage": "badRuleIndependent",
+      "args": [
+        "check",
+        "stock",
+        "--against",
+        "independent"
+      ],
+      "ms": 369.316,
+      "cases": 6,
+      "runs": 18,
+      "rebuilt": false
+    },
+    {
+      "stage": "fixed",
+      "args": [
+        "check",
+        "stock",
+        "--against",
+        "independent"
+      ],
+      "ms": 1525.267,
+      "cases": 11,
+      "runs": 33,
+      "rebuilt": true
+    },
+    {
+      "stage": "unchanged",
+      "args": [
+        "check",
+        "stock",
+        "--against",
+        "independent"
+      ],
+      "ms": 376.888,
+      "cases": 11,
+      "runs": 33,
+      "rebuilt": false
+    },
+    {
+      "stage": "package",
+      "args": [
+        "pack",
+        "stock"
+      ],
+      "ms": 5359.487,
+      "cases": 11,
+      "runs": 66
+    }
+  ],
+  "requirements": "83d73aa90cbffbdef13e2f95bc004984418794d5c33485fa124568531f1d53e6",
+  "sourceBytes": 1969,
+  "invalid": {
+    "code": "INVALID_TYPE",
+    "path": "$[0].data.available",
+    "effects": 0
+  },
+  "oldRule": {
+    "file": "stock/read",
+    "diff": {
+      "path": "$.expect.stockItem.available",
+      "expected": 39,
+      "actual": 42
+    }
+  },
+  "independent": {
+    "file": "external/four.json",
+    "diff": {
+      "path": "$.expect.stockItem.available",
+      "expected": 1,
+      "actual": 0
+    }
+  },
+  "version": 2,
+  "changed": [
+    "engine/features/stock/contract.json",
+    "engine/features/stock/mod.rs",
+    "engine/features/stock/fixture.json",
+    "engine/features/stock/cases/read.json"
+  ],
+  "independentCases": 9,
+  "packageRuns": 66,
+  "ok": true
+}

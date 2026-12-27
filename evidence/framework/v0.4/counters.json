@@ -1,0 +1,140 @@
+[
+  {
+    "ok": true,
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "guides": 6,
+    "views": [
+      "React",
+      "Vue",
+      "DOM"
+    ],
+    "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0
+    ],
+    "stale": "STALE_VIEW",
+    "detached": 0,
+    "workerWasmDownloads": 1,
+    "caught": {
+      "step": "React add",
+      "layer": "DOM",
+      "expected": {
+        "text": "1",
+        "add": true
+      },
+      "actual": {
+        "text": "2",
+        "add": true
+      },
+      "controller": {
+        "rows": [
+          {
+            "meterCount": 1
+          }
+        ],
+        "actions": [
+          "meter.add",
+          "meter.clear"
+        ],
+        "busy": false
+      }
+    }
+  },
+  {
+    "ok": true,
+    "engine": "webkit",
+    "version": "26.5",
+    "guides": 6,
+    "views": [
+      "React",
+      "Vue",
+      "DOM"
+    ],
+    "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0
+    ],
+    "stale": "STALE_VIEW",
+    "detached": 0,
+    "workerWasmDownloads": 1,
+    "caught": {
+      "step": "React add",
+      "layer": "DOM",
+      "expected": {
+        "text": "1",
+        "add": true
+      },
+      "actual": {
+        "text": "2",
+        "add": true
+      },
+      "controller": {
+        "rows": [
+          {
+            "meterCount": 1
+          }
+        ],
+        "actions": [
+          "meter.add",
+          "meter.clear"
+        ],
+        "busy": false
+      }
+    }
+  },
+  {
+    "ok": true,
+    "engine": "firefox",
+    "version": "153.0",
+    "guides": 6,
+    "views": [
+      "React",
+      "Vue",
+      "DOM"
+    ],
+    "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0
+    ],
+    "stale": "STALE_VIEW",
+    "detached": 0,
+    "workerWasmDownloads": 1,
+    "caught": {
+      "step": "React add",
+      "layer": "DOM",
+      "expected": {
+        "text": "1",
+        "add": true
+      },
+      "actual": {
+        "text": "2",
+        "add": true
+      },
+      "controller": {
+        "rows": [
+          {
+            "meterCount": 1
+          }
+        ],
+        "actions": [
+          "meter.add",
+          "meter.clear"
+        ],
+        "busy": false
+      }
+    }
+  }
+]

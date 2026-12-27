@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- Edit copy.json, then run node docs/site/render.mjs -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Run a Rust workflow from a script, an MCP client or a browser. Read the current state, choose an action and check the result.">
+  <title>CLI, MCP and browser APIs · kkwari</title>
+  <link rel="alternate" hreflang="ko" href="ko/reference.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2080%22%20width%3D%2272%22%20height%3D%2280%22%20color%3D%22%23bc3c1c%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M36%2017C36%2010%2041%205%2048%205M36%2017C17%2014%204%2025%207%2040C10%2055%2027%2062%2036%2074C45%2062%2062%2055%2065%2040C68%2025%2055%2014%2036%2017Z%22%2F%3E%20%3Cpath%20d%3D%22M36%2017C11%2029%2020%2054%2036%2074C52%2054%2061%2029%2036%2017Z%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20fill%3D%22currentColor%22%20cx%3D%2236%22%20cy%3D%2241.5%22%20r%3D%229.5%22%2F%3E%20%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="kkwari home"><svg viewBox="0 0 292 80" width="146" height="40" fill="currentColor" aria-hidden="true">
+        <g class="berry">
+          <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M36 17C36 10 41 5 48 5M36 17C17 14 4 25 7 40C10 55 27 62 36 74C45 62 62 55 65 40C68 25 55 14 36 17Z"/>
+            <path d="M36 17C11 29 20 54 36 74C52 54 61 29 36 17Z"/>
+          </g>
+          <circle fill="currentColor" cx="36" cy="41.5" r="9.5"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M89 18V61M110 32L89 49M98 42L112 61"/>
+          <path d="M125 18V61M146 32L125 49M134 42L148 61"/>
+          <path d="M158 32L167 61L178 34L189 61L198 32"/>
+          <path d="M236 32V61M236 46.5a14.5 14.5 0 1 1-29 0a14.5 14.5 0 1 1 29 0Z"/>
+          <path d="M251 32V61M251 46C251 38 257 31 267 31M280 32V61"/>
+        </g>
+        <circle class="berry" cx="280" cy="18" r="5"/>
+      </svg></a>
+    <nav aria-label="Main menu">
+      <a href="index.html">Home</a>
+<a href="guide.html">Get started</a>
+<a href="reference.html" aria-current="page">API</a>
+<a href="print-club.html">Print Club</a>
+<a href="architecture.html">Design notes</a>
+    </nav>
+    <div class="tools">
+      <a class="language" href="ko/reference.html" hreflang="ko" lang="ko"><svg class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>한국어</a>
+      <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false" hidden><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9.45 9.45 0 0 1 9.8 3.2a9.25 9.25 0 1 0 11 11Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="manual">
+    <nav class="contents" aria-label="On this page">
+      <details open>
+        <summary>On this page<svg class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div>
+          <p aria-hidden="true">On this page</p>
+          <ul><li><a href="#tools">Available actions for bots and agents</a></li>
+<li><a href="#bot">Add one with Node.js</a></li>
+<li><a href="#terminal">Send commands in the terminal</a></li>
+<li><a href="#mcp">Connect an MCP client</a></li>
+<li><a href="#cli">CLI commands</a></li>
+<li><a href="#rules">Rust rules and tests</a></li>
+<li><a href="#controller">Read state in the browser</a></li>
+<li><a href="#reads">Read stock from a public API</a></li>
+<li><a href="#host">Sign-in and live updates</a></li>
+<li><a href="#failures">Handle errors</a></li></ul>
+          <a class="next-link" href="print-club.html">Run Print Club<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+        </div>
+      </details>
+    </nav>
+    <article>
+      <h1>CLI, MCP and browser APIs</h1>
+      <p class="lead">These examples use the <code>meter</code> workflow from <a href="guide.html#create">Build a counter</a>. Run the commands in the app directory that contains <code>./node_modules/.bin/kkwari</code>. Use only projects you trust. The commands compile and run Rust code.</p>
+      <section>
+        <h2 id="tools" tabindex="-1">Available actions for bots and agents</h2>
+        <p>When you open the counter, <code>rows</code> contains the current values and <code>actions</code> lists what you can do next. To run an action, send its name and input with the <code>revision</code> from that same response.</p>
+<p>In kkwari 0.4, the CLI and MCP tools run public workflows locally. Each process starts a fresh session. It can’t read an open browser tab or use a signed-in user’s permissions.</p>
+<dl><dt><code data-example="run">./node_modules/.bin/kkwari run meter</code></dt><dd><p>Read and write one JSON object per line (JSON Lines). <a href="#terminal">Send a command in the terminal</a> or <a href="#bot">run a Node.js script</a>.</p></dd>
+<dt><code>./node_modules/.bin/kkwari mcp meter</code></dt><dd><p>An AI agent can call <code>view_get</code> and <code>view_send</code> through a Model Context Protocol (MCP) client. <a href="#mcp">Connect the client</a> over standard input and output (stdio).</p></dd></dl>
+<p>Startup checks <code>engine/host.json</code> first. A workflow listed there returns <code>HEADLESS_HOSTED</code>. For other workflows, any external read or write returns <code>HEADLESS_EXTERNAL</code>, even if the view hides that action.</p>
+      </section>
+<section>
+        <h2 id="bot" tabindex="-1">Add one with Node.js</h2>
+        <p>Save this script as <code>bot.mjs</code> in the app directory. It starts the counter, finds <code>meter.add</code> in the first reply and asks the counter to add one.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>bot.mjs</span><button type="button" class="copy-button" aria-label="Copy the Node.js automation script" data-copied="Node.js script copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="bot">import { spawn } from 'node:child_process'
+import { createInterface } from 'node:readline'
+
+const app = spawn('./node_modules/.bin/kkwari', ['run', 'meter'], {
+  stdio: ['pipe', 'pipe', 'inherit']
+})
+app.on('exit', code =&gt; { process.exitCode = code ?? 1 })
+const lines = createInterface({ input: app.stdout })[Symbol.asyncIterator]()
+async function read() {
+  const { value, done } = await lines.next()
+  if (done) throw Error('Missing reply')
+  const view = JSON.parse(value)
+  if (view.error) throw Error(view.error.code)
+  return view
+}
+
+const { revision, actions } = await read()
+const add = actions.find(a =&gt; a.action === 'meter.add')
+if (!add) throw Error('meter.add unavailable')
+const command = { revision, action: add.action, input: { amount: 1 } }
+app.stdin.end(JSON.stringify(command) + '\n')
+
+const next = await read()
+console.log(next.rows[0].meterCount)
+console.log(next.actions.map(a =&gt; a.action).join(' '))</code></pre>
+    </div>
+<p>Run <code>node bot.mjs</code>. The first line should show <code>1</code>. The second should list <code>meter.add meter.clear</code>. The new action lets the script reset the count.</p>
+<p>The example exits after one command. To send more commands, keep the process open and use the latest <code>revision</code> from each reply.</p>
+      </section>
+<section>
+        <h2 id="terminal" tabindex="-1">Send commands in the terminal</h2>
+        <p>Run <code>./node_modules/.bin/kkwari run meter</code> and look for <code>meter.add</code> in the first reply. Replace <code>REVISION</code> with the <code>revision</code> you received, then enter the following line in the same terminal.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>JSON Lines</span><button type="button" class="copy-button" aria-label="Copy the JSON command to add three" data-copied="JSON command to add three copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="input">{"revision":"REVISION","action":"meter.add","input":{"amount":3}}</code></pre>
+    </div>
+<p>Look for 3 in <code>rows[0].meterCount</code> and a new action, <code>meter.clear</code>. Send the same line again with the old revision. You should get <code>STALE_VIEW</code>. Send <code>{}</code> to read the current values and actions.</p>
+<p>Set <code>amount</code> to <code>9997</code> to reach 10,000, then try adding 1. Use the latest <code>revision</code> each time. The last addition should return <code>INVALID_INPUT</code>. Send <code>{}</code> to confirm the count is still 10,000.</p>
+<p>Press <code>Ctrl+D</code> to close standard input. If the counter rejected a command, as it did here, <code>run</code> exits with status 1.</p>
+      </section>
+<section>
+        <h2 id="mcp" tabindex="-1">Connect an MCP client</h2>
+        <p>In a client that lets you set a working directory, add this server to the configuration. Replace both instances of <code>/path/to/app</code> with the absolute path to your app.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>MCP server · JSON</span><button type="button" class="copy-button" aria-label="Copy the MCP server configuration" data-copied="MCP server settings copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="mcp">{
+  "command": "/path/to/app/node_modules/.bin/kkwari",
+  "args": ["mcp", "meter"],
+  "cwd": "/path/to/app"
+}</code></pre>
+    </div>
+<ol><li>Call <code>view_get</code> with <code>{}</code>. Read <code>revision</code> and <code>actions</code> from <code>result.structuredContent</code>.</li>
+<li>If you see <code>meter.add</code>, call <code>view_send</code> with that <code>revision</code>, <code>action</code> set to <code>meter.add</code> and <code>input</code> set to <code>{&quot;amount&quot;:1}</code>.</li>
+<li>Check that <code>rows[0].meterCount</code> is 1 and <code>actions</code> includes <code>meter.clear</code>. If an action disappears, check the current state before choosing another one.</li></ol>
+<p>Ask your agent, “What can I do with the counter? If you can add one, do that and tell me the new count and which actions are available now.”</p>
+      </section>
+<section>
+        <h2 id="cli" tabindex="-1">CLI commands</h2>
+        <p>Start each command with <code>./node_modules/.bin/kkwari</code>.</p>
+<dl><dt><code>init</code></dt><dd><p>Create a Cargo project and an empty <code>engine/features/</code> directory.</p></dd>
+<dt><code>new meter</code></dt><dd><p>Create a local counter. For a workflow that reads a public API, try <code>new stock --api</code>.</p></dd>
+<dt><code>context meter --case add</code></dt><dd><p>Inspect the counter code and the expected result of <code>add</code> before you build.</p></dd>
+<dt><code>check meter --brief</code></dt><dd><p>Check the counter’s test cases, visible columns and available actions. Omit <code>meter</code> to check every workflow.</p></dd>
+<dt><code>build</code></dt><dd><p>Run the native and Wasm checks, then write the browser files to <code>dist/kkwari/</code>. Check the exit status before using the files. A failed build can leave an older version in place.</p></dd></dl>
+      </section>
+<section>
+        <h2 id="rules" tabindex="-1">Rust rules and tests</h2>
+        <p>Each directory under <code>engine/features/</code> defines one workflow. Put test inputs and expected results in <code>cases/</code>. In <code>views.json</code>, specify the columns and actions each permission level should expose in each state.</p>
+<p>Declare types, permissions, state transitions, external requests and visible fields in <code>contract.json</code>. Write the rules in <code>mod.rs</code>. The host sends requests and returns the responses to Rust.</p>
+<p>The CLI checks the contract and runs the required cases. Review the expected results against your requirements, then <a href="architecture.html#reproduce">check what the page displays</a>.</p>
+      </section>
+<section>
+        <h2 id="controller" tabindex="-1">Read state in the browser</h2>
+        <p>Call <code>startKkwari()</code> once per document. All views share a Web Worker and one <code>app.controller</code>. To read a single workflow, select it from <code>app.flows</code>.</p>
+<p>To show the count twice, add <code>&lt;output id=&quot;summary&quot; aria-label=&quot;Summary&quot;&gt;&lt;/output&gt;</code> below the first output on the <a href="guide.html#show">counter page</a>. Append this code to the same module script.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>JavaScript</span><button type="button" class="copy-button" aria-label="Copy the counter summary code" data-copied="Counter summary code copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="startup">const summary = document.querySelector('#summary')
+const stopSummary = app.flows.meter.watch(meter =&gt; {
+  summary.value = meter?.row?.meterCount ?? '—'
+})</code></pre>
+    </div>
+<dl><dt><code>app.flows.meter.watch(render)</code></dt><dd><p>The summary gets the current count immediately. Click <strong>+1</strong> twice to see 2 in both places. Click <strong>Disconnect view</strong>. The first count clears, but the summary stays at 2. Calling <code>stopSummary()</code> stops updates to the summary. Actions saved from the shared reader may still work.</p></dd>
+<dt><code>app.flows.meter.attach()</code></dt><dd><p>For a view with buttons, use the actions from <code>screen.watch()</code>. When you remove the view, call <code>screen.detach()</code>. The subscription receives <code>undefined</code> and <a href="architecture.html#detach">saved actions expire</a>. A new view gets the current state as soon as it attaches.</p></dd>
+<dt><code>meter?.actions.add</code></dt><dd><p>When this action is available, call <code>add({ amount: 1 })</code> to add one. If it disappears, disable the button and remove its click handler.</p></dd></dl>
+<h3>Share a controller across workflows</h3>
+<p>Use <code>const { controller } = app</code> to work with multiple workflows. A subscription gives you the latest state and can skip intermediate values. To check the result of one command, read its receipt.</p>
+<dl><dt><code>controller.getSnapshot()</code></dt><dd><p>Read the current immutable state synchronously. A workflow may be missing during cleanup.</p></dd>
+<dt><code>controller.watch(render)</code></dt><dd><p>Render the current state immediately, then update the display as new values arrive. Clear any rows that disappear. Call the returned function to stop the subscription.</p></dd>
+<dt><code>controller.send(offer, input)</code></dt><dd><p>Use <code>const receipt = await controller.send(offer, input)</code> inside a <code>try</code> block, passing the action you displayed. If an addition would exceed the limit, the promise rejects with <code>INVALID_INPUT</code> in <code>error.code</code>. A stock lookup can resolve with <code>INVALID_RESPONSE</code> in <code>receipt.code</code>.</p></dd>
+<dt><code>app.actor</code></dt><dd><p>For a signed-in session, this is the username the Worker verified. It becomes <code>undefined</code> when the app closes. The server checks access.</p></dd>
+<dt><code>app.close()</code></dt><dd><p>Shut down the app for this document. To switch views on the same page, use <code>screen.detach()</code>. The SDK handles <code>pagehide</code> and <code>pageshow</code>.</p></dd></dl>
+<p>The counter uses plain JavaScript. If you’re using a framework, the optional <code>kkwari/react</code> adapter requires React 18 or later and <code>kkwari/vue</code> requires Vue 3.3 or later.</p>
+      </section>
+<section>
+        <h2 id="reads" tabindex="-1">Read stock from a public API</h2>
+        <p>In the <a href="guide.html#show">counter app</a>, run this command once to add a stock lookup.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>Terminal</span><button type="button" class="copy-button" aria-label="Copy the command to create a stock lookup" data-copied="Stock setup command copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="stock">./node_modules/.bin/kkwari new stock --api</code></pre>
+    </div>
+<h3>Read a JSON file with GET</h3>
+<p>Save this mapping as <code>engine/reads.json</code>. The Worker sends <code>itemId</code> as the <code>sku</code> query parameter and reads the quantity from <code>paper.qty</code>. Rust validates the response.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>engine/reads.json</span><button type="button" class="copy-button" aria-label="Copy the public GET mapping" data-copied="GET mapping copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="routes">{
+  "version": 1,
+  "routes": [{
+    "module": "stock",
+    "action": "stock.read",
+    "path": "/warehouse/available.json",
+    "query": {"itemId": "sku"},
+    "reply": {"itemId": "paper.id", "available": "paper.qty"}
+  }]
+}</code></pre>
+    </div>
+<p>Check the workflow and rebuild. If you see <code>&quot;requiresEndpoint&quot;:false</code>, keep <code>startKkwari()</code> as it is. The check uses <code>fixture.json</code>, so you’ll test the actual HTTP response next.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>Terminal</span><button type="button" class="copy-button" aria-label="Copy the stock check and build commands" data-copied="Stock test and build commands copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="rebuild">./node_modules/.bin/kkwari check stock --brief
+./node_modules/.bin/kkwari build --brief</code></pre>
+    </div>
+<p>Create <code>dist/warehouse/</code> and save this JSON in <code>available.json</code>. The static server returns the same file for every item.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>dist/warehouse/available.json</span><button type="button" class="copy-button" aria-label="Copy the stock data for ink" data-copied="Ink stock data copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="ink">{"paper":{"id":"ink","qty":42}}</code></pre>
+    </div>
+<p>In <code>dist/index.html</code>, add <code>&lt;output id=&quot;stock&quot; aria-label=&quot;Stock&quot;&gt;—&lt;/output&gt;</code> below the counter. Append this code to the same module script.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>JavaScript</span><button type="button" class="copy-button" aria-label="Copy the stock lookup code" data-copied="Stock lookup code copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="lookup">const stock = app.flows.stock
+const count = document.querySelector('#stock')
+stock.watch(view =&gt; {
+  count.value = view?.row?.available ?? '—'
+})
+const read = stock.getSnapshot()?.actions.read
+if (read) {
+  const receipt = await read({ itemId: 'ink' })
+  if (receipt.code) console.log(receipt.code)
+}</code></pre>
+    </div>
+<p><a href="guide.html#show">Serve the app</a> and reload the page. Look for <code>GET /warehouse/available.json?sku=ink</code> in the browser’s network panel and 42 on the page. Delete <code>qty</code> from the file and reload. You should see <code>INVALID_RESPONSE</code> in the console and a dash (—) on the page. Restore the file after the test.</p>
+<p>Use GET for public data at a fixed path on the same origin. The Worker omits cookies, session headers and the referrer. Keep sensitive data out of URLs because servers may log them.</p>
+<h3>Send a POST to your server</h3>
+<p>If any public read has no GET route, <code>./node_modules/.bin/kkwari build --brief</code> reports <code>requiresEndpoint</code> as true. Set <code>endpoint</code> to a same-origin path starting with <code>/</code>, even if your app also supports sign-in. Reads with GET routes still use GET.</p>
+<p>To switch this example to POST, delete <code>engine/reads.json</code> and rebuild. The file has only one route, and an empty <code>routes</code> array is invalid. The static server in the guide can’t handle POST. Use a server that accepts POST at <code>/api/effect</code>, then replace the line that starts the app with the following code.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>JavaScript</span><button type="button" class="copy-button" aria-label="Copy the POST endpoint settings" data-copied="POST endpoint copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="endpoint">const app = await startKkwari({ endpoint: '/api/effect' })</code></pre>
+    </div>
+<p>When you call <code>stock.read</code> for <code>ink</code>, the Worker sends this request body.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>POST /api/effect</span><button type="button" class="copy-button" aria-label="Copy the stock request body" data-copied="Stock request copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="request">{"action":"stock.read","input":{"itemId":"ink"}}</code></pre>
+    </div>
+<p>Return this response if 42 units are available.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>HTTP 200 · JSON</span><button type="button" class="copy-button" aria-label="Copy the stock response body" data-copied="Stock response copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="response">{"kind":"fact","api":1,"data":{"itemId":"ink","available":42}}</code></pre>
+    </div>
+      </section>
+<section>
+        <h2 id="host" tabindex="-1">Sign-in and live updates</h2>
+        <p>For sign-in, writes or live updates, create <code>engine/host.json</code> and rebuild. The <a href="print-club.html#host">Print Club configuration</a> shows how to combine all three.</p>
+<p>Set <code>version</code> to 1. Use same-origin paths for <code>session</code> and <code>effects</code>. For each workflow in <code>modules</code>, specify its <code>scope</code> and the maximum set of <code>grants</code>. The server assigns permissions and checks each request.</p>
+<p><code>open</code> names the initial read. To receive notifications through <code>follow</code>, specify <code>open</code> and a <code>refresh</code> read that takes no further input. The permissions for the initial read must also allow access to the integer <code>sequence</code> column.</p>
+<ul><li>For WebSocket, set <code>follow: &quot;ws&quot;</code> and provide a <code>socket</code> path. Add <code>via: &quot;ws&quot;</code> if you also want to send requests over that socket.</li>
+<li>For server-sent events (SSE), set <code>follow: &quot;sse&quot;</code> and provide an <code>events</code> path. Requests use HTTP.</li></ul>
+<h3 id="connection" tabindex="-1">Display the connection state</h3>
+<p>If any workflow uses <code>follow</code>, you can read the connection state of each subscribed workflow from <code>app.connection</code>.</p>
+<ul><li><code>online</code> means the channel has sent <code>ready</code>. The data on screen may still be out of date.</li>
+<li><code>reconnecting</code> means the Worker is restoring a lost connection.</li>
+<li><code>delayed</code> means a read failed while the channel was open. The Worker is retrying the read.</li></ul>
+<p>To show the connection state for <code>market</code>, add <code>&lt;span id=&quot;market-link&quot; role=&quot;status&quot;&gt;&lt;/span&gt;</code> beside the cart. Put this code in the module that opened <code>app</code>.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>JavaScript</span><button type="button" class="copy-button" aria-label="Copy the cart connection status example" data-copied="Connection status code copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="connection">const label = document.querySelector('#market-link')
+const names = {
+  online: "Connected",
+  reconnecting: "Reconnecting. The total shown is from the last update.",
+  delayed: "Checking the total. The amount shown is from the last update."
+}
+const stop = app.connection.watch(status =&gt; {
+  label.textContent = status ? names[status.market] : ''
+})</code></pre>
+    </div>
+<p>Use the label to explain why updates are late. Choose which buttons to enable from the current actions and check each order’s receipt separately. Call <code>stop()</code> when you remove the label. When the app closes or the Worker detects a loss of access, both the current and initial connection snapshots become <code>undefined</code>.</p>
+      </section>
+<section>
+        <h2 id="failures" tabindex="-1">Handle errors</h2>
+        <dl><dt><code>CASE_MISMATCH</code></dt><dd><p>Find the first mismatch. Compare the rule and the expected result separately with the requirement.</p></dd>
+<dt><code>INVALID_INPUT</code></dt><dd><p>Check the input type and range. If startup fails, check that your <code>endpoint</code> matches the build’s <code>requiresEndpoint</code> setting.</p></dd>
+<dt><code>INVALID_RESPONSE</code></dt><dd><p>Compare the response type, version and values with the contract. If a row disappears, clear its old values from the page.</p></dd>
+<dt><code>STALE_VIEW</code></dt><dd><p>Read the current state again. Choose an action from the latest response before sending more input.</p></dd>
+<dt><code>DUPLICATE_OWNER</code></dt><dd><p>Reuse the controller you opened at startup. If you closed the app, start again in a new document.</p></dd>
+<dt><code>FORBIDDEN</code></dt><dd><p>A 401 or 403 from the signed-in service closes the app and clears its views. Confirm your access with the server, then open a new document.</p></dd></dl>
+      </section>
+      <div class="continue"><a class="text-link" href="print-club.html">Run Print Club<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></div>
+    </article>
+  </main>
+  <footer>
+    <span>kkwari 0.4.0 · Public source</span>
+    <span>Not published on npm. <a href="architecture.html#license">What the MIT license covers</a></span>
+  </footer>
+  <div class="feedback" role="status" aria-atomic="true" data-selected="Couldn’t copy automatically. Use your device’s Copy command on the selected code." data-unavailable="Couldn’t copy the code. Select the lines you need and copy them manually."></div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name":"Insufficient stock is a valid empty result. A local edit can make a vendor eligible",
+  "scope":"propose",
+  "steps":[
+    {"action":"supply.compare","input":{"itemId":"blue","quantity":9},
+     "expect":{"phase":"compared","actions":["supply.compare","supply.resize"],
+        "supply":{"itemId":"blue","quantity":9,"choices":[]}}},
+    {"action":"supply.resize","input":{"quantity":8}}
+  ],
+  "expect":{
+    "phases":["blank","fetchingOffers","compared","compared"],"effects":["supply.compare"],
+    "supply":{"itemId":"blue","quantity":8,"choices":[{"vendorId":"a","totalKrw":11700}]}
+  }
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "case": "plan", "step": 1, "scope": "public", "grants": [],
+    "fields": ["sheets", "blanks"],
+    "actions": ["booklet.plan"]
+  }
+]

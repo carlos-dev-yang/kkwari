@@ -1,0 +1,4 @@
+[
+  {"case":"read","step":1,"scope":"public","grants":[],"fields":["title","available"],"actions":["inventory.lookup"]},
+  {"case":"inconsistent","step":2,"scope":"public","grants":[],"fields":[],"actions":["inventory.lookup"]}
+]

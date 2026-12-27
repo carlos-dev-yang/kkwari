@@ -1,0 +1,27 @@
+[
+  {
+    "case": "read",
+    "step": 2,
+    "scope": "review",
+    "grants": [
+      "member"
+    ],
+    "fields": [
+      "sequence",
+      "popular",
+      "outcome",
+      "subject",
+      "posts",
+      "comments",
+      "works"
+    ],
+    "actions": [
+      "social.read",
+      "social.sort",
+      "social.publish",
+      "social.like",
+      "social.comment",
+      "social.delete"
+    ]
+  }
+]

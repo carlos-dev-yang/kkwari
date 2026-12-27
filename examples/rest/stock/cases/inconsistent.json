@@ -1,0 +1,18 @@
+{
+  "name": "A contradictory held count cannot become a stock quote",
+  "scope": "public",
+  "steps": [
+    {"action":"inventory.lookup","input":{"title":"Vellum"}},
+    {"action":"inventory.lookup","input":{"title":"Kraft"}}
+  ],
+  "expect": {
+    "phases":["blank","reading","ready","reading","unavailable"],
+    "effects":["inventory.lookup","inventory.lookup"],
+    "requests":[
+      {"action":"inventory.lookup","input":{"term":"Vellum","includeHeld":true,"limit":1},"afterMs":0},
+      {"action":"inventory.lookup","input":{"term":"Kraft","includeHeld":true,"limit":1},"afterMs":0}
+    ],
+    "code":"INVALID_RESPONSE",
+    "actions":["inventory.lookup"]
+  }
+}

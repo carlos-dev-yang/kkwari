@@ -1,0 +1,555 @@
+{
+  "date": "2026-12-25T07:17:05.958Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "key": "b6a3366e40f544f0",
+  "packages": {
+    "booking": {
+      "version": 4,
+      "wireId": "19152429d809dca7",
+      "sizes": {
+        "engine.wasm": {
+          "bytes": 200139,
+          "gzip9": 73564
+        },
+        "binding.mjs": {
+          "bytes": 1809,
+          "gzip9": 705
+        },
+        "contract.json": {
+          "bytes": 30356,
+          "gzip9": 2228
+        },
+        "tools.json": {
+          "bytes": 9989,
+          "gzip9": 1079
+        },
+        "index.mjs": {
+          "bytes": 2598,
+          "gzip9": 1132
+        },
+        "worker.mjs": {
+          "bytes": 759,
+          "gzip9": 456
+        },
+        "client.mjs": {
+          "bytes": 4196,
+          "gzip9": 1471
+        },
+        "store.mjs": {
+          "bytes": 800,
+          "gzip9": 409
+        },
+        "host.mjs": {
+          "bytes": 7599,
+          "gzip9": 2824
+        },
+        "wasm.mjs": {
+          "bytes": 1337,
+          "gzip9": 644
+        },
+        "bind.mjs": {
+          "bytes": 4181,
+          "gzip9": 1591
+        },
+        "controller.mjs": {
+          "bytes": 2844,
+          "gzip9": 1177
+        },
+        "react.mjs": {
+          "bytes": 253,
+          "gzip9": 177
+        },
+        "vue.mjs": {
+          "bytes": 483,
+          "gzip9": 281
+        }
+      },
+      "cases": 6,
+      "runs": 36,
+      "elapsedMs": 2127,
+      "gzipBytes": 84431
+    },
+    "vote": {
+      "version": 5,
+      "wireId": "0cbde8a3f2087dc1",
+      "sizes": {
+        "engine.wasm": {
+          "bytes": 187582,
+          "gzip9": 70024
+        },
+        "binding.mjs": {
+          "bytes": 1001,
+          "gzip9": 490
+        },
+        "contract.json": {
+          "bytes": 11782,
+          "gzip9": 1385
+        },
+        "tools.json": {
+          "bytes": 2792,
+          "gzip9": 665
+        },
+        "index.mjs": {
+          "bytes": 2598,
+          "gzip9": 1132
+        },
+        "worker.mjs": {
+          "bytes": 759,
+          "gzip9": 456
+        },
+        "client.mjs": {
+          "bytes": 4196,
+          "gzip9": 1471
+        },
+        "store.mjs": {
+          "bytes": 800,
+          "gzip9": 409
+        },
+        "host.mjs": {
+          "bytes": 7599,
+          "gzip9": 2824
+        },
+        "wasm.mjs": {
+          "bytes": 1337,
+          "gzip9": 644
+        },
+        "bind.mjs": {
+          "bytes": 4181,
+          "gzip9": 1591
+        },
+        "controller.mjs": {
+          "bytes": 2844,
+          "gzip9": 1177
+        },
+        "react.mjs": {
+          "bytes": 253,
+          "gzip9": 177
+        },
+        "vue.mjs": {
+          "bytes": 483,
+          "gzip9": 281
+        }
+      },
+      "cases": 14,
+      "runs": 84,
+      "elapsedMs": 1959,
+      "gzipBytes": 80676
+    },
+    "edition": {
+      "version": 3,
+      "wireId": "507c04bc064baf31",
+      "sizes": {
+        "engine.wasm": {
+          "bytes": 176552,
+          "gzip9": 66996
+        },
+        "binding.mjs": {
+          "bytes": 835,
+          "gzip9": 487
+        },
+        "contract.json": {
+          "bytes": 5516,
+          "gzip9": 1066
+        },
+        "tools.json": {
+          "bytes": 4969,
+          "gzip9": 733
+        },
+        "index.mjs": {
+          "bytes": 2598,
+          "gzip9": 1132
+        },
+        "worker.mjs": {
+          "bytes": 759,
+          "gzip9": 456
+        },
+        "client.mjs": {
+          "bytes": 4196,
+          "gzip9": 1471
+        },
+        "store.mjs": {
+          "bytes": 800,
+          "gzip9": 409
+        },
+        "host.mjs": {
+          "bytes": 7599,
+          "gzip9": 2824
+        },
+        "wasm.mjs": {
+          "bytes": 1337,
+          "gzip9": 644
+        },
+        "bind.mjs": {
+          "bytes": 4181,
+          "gzip9": 1591
+        },
+        "controller.mjs": {
+          "bytes": 2844,
+          "gzip9": 1177
+        },
+        "react.mjs": {
+          "bytes": 253,
+          "gzip9": 177
+        },
+        "vue.mjs": {
+          "bytes": 483,
+          "gzip9": 281
+        }
+      },
+      "cases": 4,
+      "runs": 24,
+      "elapsedMs": 1641,
+      "gzipBytes": 77645
+    },
+    "supply": {
+      "version": 3,
+      "wireId": "2e3ed4431cfd6eca",
+      "sizes": {
+        "engine.wasm": {
+          "bytes": 198583,
+          "gzip9": 74640
+        },
+        "binding.mjs": {
+          "bytes": 900,
+          "gzip9": 522
+        },
+        "contract.json": {
+          "bytes": 7941,
+          "gzip9": 1280
+        },
+        "tools.json": {
+          "bytes": 5828,
+          "gzip9": 848
+        },
+        "index.mjs": {
+          "bytes": 2598,
+          "gzip9": 1132
+        },
+        "worker.mjs": {
+          "bytes": 759,
+          "gzip9": 456
+        },
+        "client.mjs": {
+          "bytes": 4196,
+          "gzip9": 1471
+        },
+        "store.mjs": {
+          "bytes": 800,
+          "gzip9": 409
+        },
+        "host.mjs": {
+          "bytes": 7599,
+          "gzip9": 2824
+        },
+        "wasm.mjs": {
+          "bytes": 1337,
+          "gzip9": 644
+        },
+        "bind.mjs": {
+          "bytes": 4181,
+          "gzip9": 1591
+        },
+        "controller.mjs": {
+          "bytes": 2844,
+          "gzip9": 1177
+        },
+        "react.mjs": {
+          "bytes": 253,
+          "gzip9": 177
+        },
+        "vue.mjs": {
+          "bytes": 483,
+          "gzip9": 281
+        }
+      },
+      "cases": 5,
+      "runs": 30,
+      "elapsedMs": 1834,
+      "gzipBytes": 85324
+    },
+    "press": {
+      "version": 4,
+      "wireId": "e4d2dcc733774d84",
+      "sizes": {
+        "engine.wasm": {
+          "bytes": 204922,
+          "gzip9": 76562
+        },
+        "binding.mjs": {
+          "bytes": 1034,
+          "gzip9": 525
+        },
+        "contract.json": {
+          "bytes": 15081,
+          "gzip9": 1794
+        },
+        "tools.json": {
+          "bytes": 4085,
+          "gzip9": 775
+        },
+        "index.mjs": {
+          "bytes": 2598,
+          "gzip9": 1132
+        },
+        "worker.mjs": {
+          "bytes": 759,
+          "gzip9": 456
+        },
+        "client.mjs": {
+          "bytes": 4196,
+          "gzip9": 1471
+        },
+        "store.mjs": {
+          "bytes": 800,
+          "gzip9": 409
+        },
+        "host.mjs": {
+          "bytes": 7599,
+          "gzip9": 2824
+        },
+        "wasm.mjs": {
+          "bytes": 1337,
+          "gzip9": 644
+        },
+        "bind.mjs": {
+          "bytes": 4181,
+          "gzip9": 1591
+        },
+        "controller.mjs": {
+          "bytes": 2844,
+          "gzip9": 1177
+        },
+        "react.mjs": {
+          "bytes": 253,
+          "gzip9": 177
+        },
+        "vue.mjs": {
+          "bytes": 483,
+          "gzip9": 281
+        }
+      },
+      "cases": 7,
+      "runs": 42,
+      "elapsedMs": 1940,
+      "gzipBytes": 87249
+    },
+    "rates": {
+      "version": 2,
+      "wireId": "1e4753150e669ad1",
+      "sizes": {
+        "engine.wasm": {
+          "bytes": 186034,
+          "gzip9": 69607
+        },
+        "binding.mjs": {
+          "bytes": 1007,
+          "gzip9": 505
+        },
+        "contract.json": {
+          "bytes": 9088,
+          "gzip9": 1211
+        },
+        "tools.json": {
+          "bytes": 18,
+          "gzip9": 38
+        },
+        "index.mjs": {
+          "bytes": 2598,
+          "gzip9": 1132
+        },
+        "worker.mjs": {
+          "bytes": 759,
+          "gzip9": 456
+        },
+        "client.mjs": {
+          "bytes": 4196,
+          "gzip9": 1471
+        },
+        "store.mjs": {
+          "bytes": 800,
+          "gzip9": 409
+        },
+        "host.mjs": {
+          "bytes": 7599,
+          "gzip9": 2824
+        },
+        "wasm.mjs": {
+          "bytes": 1337,
+          "gzip9": 644
+        },
+        "bind.mjs": {
+          "bytes": 4181,
+          "gzip9": 1591
+        },
+        "controller.mjs": {
+          "bytes": 2844,
+          "gzip9": 1177
+        },
+        "react.mjs": {
+          "bytes": 253,
+          "gzip9": 177
+        },
+        "vue.mjs": {
+          "bytes": 483,
+          "gzip9": 281
+        }
+      },
+      "cases": 6,
+      "runs": 36,
+      "elapsedMs": 1665,
+      "gzipBytes": 80274
+    }
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "151.0.7922.34",
+      "facts": {
+        "missing": "SERVICE_REQUIRED",
+        "phases": [
+          "blank",
+          "voteLoading",
+          "voteSelected",
+          "voteSending",
+          "voteUnknown",
+          "voteRecorded"
+        ],
+        "effects": [
+          [
+            "vote.select",
+            0
+          ],
+          [
+            "vote.submit",
+            0
+          ],
+          [
+            "vote.status",
+            180
+          ]
+        ],
+        "used": 1
+      },
+      "supply": {
+        "resizes": 3,
+        "initialFetches": 1,
+        "explicitRefreshes": 1
+      },
+      "paths": [
+        "/index.html",
+        "/prices.mjs",
+        "/supply/index.mjs",
+        "/supply/client.mjs",
+        "/supply/bind.mjs",
+        "/supply/host.mjs",
+        "/supply/controller.mjs",
+        "/supply/binding.mjs",
+        "/supply/store.mjs",
+        "/supply/worker.mjs",
+        "/supply/wasm.mjs",
+        "/supply/engine.wasm",
+        "/blue.json",
+        "/quote.html",
+        "/edition/index.mjs",
+        "/edition/client.mjs",
+        "/edition/bind.mjs",
+        "/edition/host.mjs",
+        "/edition/binding.mjs",
+        "/edition/store.mjs",
+        "/edition/controller.mjs",
+        "/edition/worker.mjs",
+        "/edition/wasm.mjs",
+        "/edition/engine.wasm",
+        "/vote/index.mjs",
+        "/vote/client.mjs",
+        "/vote/bind.mjs",
+        "/vote/host.mjs",
+        "/vote/binding.mjs",
+        "/vote/store.mjs",
+        "/vote/controller.mjs",
+        "/vote/worker.mjs",
+        "/vote/wasm.mjs",
+        "/vote/engine.wasm"
+      ]
+    },
+    {
+      "name": "webkit",
+      "version": "26.0",
+      "facts": {
+        "missing": "SERVICE_REQUIRED",
+        "phases": [
+          "blank",
+          "voteLoading",
+          "voteSelected",
+          "voteSending",
+          "voteUnknown",
+          "voteRecorded"
+        ],
+        "effects": [
+          [
+            "vote.select",
+            0
+          ],
+          [
+            "vote.submit",
+            0
+          ],
+          [
+            "vote.status",
+            180
+          ]
+        ],
+        "used": 1
+      },
+      "supply": {
+        "resizes": 3,
+        "initialFetches": 1,
+        "explicitRefreshes": 1
+      },
+      "paths": [
+        "/index.html",
+        "/prices.mjs",
+        "/supply/index.mjs",
+        "/supply/client.mjs",
+        "/supply/bind.mjs",
+        "/supply/host.mjs",
+        "/supply/binding.mjs",
+        "/supply/store.mjs",
+        "/supply/controller.mjs",
+        "/supply/worker.mjs",
+        "/supply/wasm.mjs",
+        "/supply/engine.wasm",
+        "/blue.json",
+        "/quote.html",
+        "/edition/index.mjs",
+        "/edition/client.mjs",
+        "/edition/bind.mjs",
+        "/edition/host.mjs",
+        "/edition/binding.mjs",
+        "/edition/store.mjs",
+        "/edition/controller.mjs",
+        "/edition/worker.mjs",
+        "/edition/wasm.mjs",
+        "/edition/engine.wasm",
+        "/vote/index.mjs",
+        "/vote/client.mjs",
+        "/vote/bind.mjs",
+        "/vote/host.mjs",
+        "/vote/binding.mjs",
+        "/vote/store.mjs",
+        "/vote/controller.mjs",
+        "/vote/worker.mjs",
+        "/vote/wasm.mjs",
+        "/vote/engine.wasm"
+      ]
+    }
+  ],
+  "ok": true
+}

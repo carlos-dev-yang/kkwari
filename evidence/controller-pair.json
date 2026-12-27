@@ -1,0 +1,300 @@
+{
+  "source": "eb03c09b578c5db4f307fed74d4615fcca5467be580e6b7e5eb46a90aa572daf",
+  "harness": "272cbd2e331d99607cdd7530ce952fd0d64bac203d63ddb22141b49557202bd3",
+  "date": "2026-12-25T07:26:09.202Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "unit": "ms",
+  "method": "Fresh copies. Native. Each arm uses the same compiler invocation, seven roles, attempted saves, fields, independent totals, and publication plan. B+ adds explicit spelling and prepublication checks to its host filter. C uses built-in Rust checks. Times include process launch, current-source compilation and tests. Host edits do not recompile Rust. No browser or model. Documentation rendering cost excluded.",
+  "B+": {
+    "changed": [
+      "host policy",
+      "publication/reads/estimates.json"
+    ],
+    "original": {
+      "ms": 6892.357,
+      "calls": 14,
+      "passed": 7,
+      "rebuilt": true
+    },
+    "unmodified": {
+      "ms": 544.755,
+      "calls": 14,
+      "passed": 3,
+      "diff": {
+        "path": "$[0].fields[4]",
+        "expected": "printKrw",
+        "actual": "packs"
+      },
+      "rebuilt": false
+    },
+    "typo": {
+      "ms": 266.409,
+      "calls": 0,
+      "error": {
+        "code": "INVALID_GRANT",
+        "path": "$.host.packs"
+      },
+      "rebuilt": false
+    },
+    "restricted": {
+      "ms": 550.932,
+      "calls": 14,
+      "passed": 7,
+      "rebuilt": false
+    },
+    "compilerOnly": {
+      "ms": 593.253,
+      "calls": 0,
+      "stillSelected": true,
+      "rebuilt": false
+    },
+    "rejected": {
+      "ms": 476.854,
+      "calls": 0,
+      "error": {
+        "code": "PRIVATE_FIELD",
+        "path": "$.reads.estimates.fields[4]"
+      },
+      "rebuilt": false
+    },
+    "released": {
+      "ms": 785.138,
+      "calls": 16,
+      "passed": 7,
+      "published": [
+        19060,
+        28060
+      ],
+      "rebuilt": false
+    },
+    "rounds": [
+      {
+        "allow": true,
+        "ms": 739.106,
+        "calls": 16,
+        "rebuilt": false,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": false,
+        "ms": 754.495,
+        "calls": 16,
+        "rebuilt": false,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": true,
+        "ms": 749.074,
+        "calls": 16,
+        "rebuilt": false,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": false,
+        "ms": 741.219,
+        "calls": 16,
+        "rebuilt": false,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": true,
+        "ms": 793.563,
+        "calls": 16,
+        "rebuilt": false,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": false,
+        "ms": 783.459,
+        "calls": 16,
+        "rebuilt": false,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      }
+    ],
+    "cost": {
+      "n": 6,
+      "p50": 749.074,
+      "p95": 793.563,
+      "min": 739.106,
+      "max": 793.563
+    }
+  },
+  "C": {
+    "changed": [
+      "engine/features/press/contract.json",
+      "publication/reads/estimates.json"
+    ],
+    "original": {
+      "ms": 6728.479,
+      "calls": 14,
+      "passed": 7,
+      "rebuilt": true
+    },
+    "unmodified": {
+      "ms": 553.966,
+      "calls": 14,
+      "passed": 3,
+      "diff": {
+        "path": "$[0].fields[4]",
+        "expected": "printKrw",
+        "actual": "packs"
+      },
+      "rebuilt": false
+    },
+    "typo": {
+      "ms": 245.676,
+      "calls": 0,
+      "error": {
+        "code": "INVALID_GRANT",
+        "file": "engine/features/press/contract.json",
+        "path": "$.view.columns[4].grant",
+        "detail": "expected a declared grant"
+      }
+    },
+    "restricted": {
+      "ms": 1988.523,
+      "calls": 14,
+      "passed": 7,
+      "rebuilt": true
+    },
+    "oldPin": {
+      "ms": 611.49,
+      "calls": 0,
+      "error": {
+        "actual": "invalid",
+        "code": "CONTRACT_MISMATCH",
+        "expected": "6",
+        "path": "$.reads.estimates.contract",
+        "file": "reads/estimates.json"
+      }
+    },
+    "rejected": {
+      "ms": 462.04,
+      "calls": 0,
+      "error": {
+        "actual": "string",
+        "code": "PRIVATE_FIELD",
+        "expected": "approved publication field",
+        "path": "$.reads.estimates.fields[4]",
+        "file": "reads/estimates.json"
+      }
+    },
+    "released": {
+      "ms": 680.13,
+      "calls": 16,
+      "passed": 7,
+      "published": [
+        19060,
+        28060
+      ],
+      "rebuilt": false
+    },
+    "rounds": [
+      {
+        "allow": true,
+        "ms": 2443.822,
+        "calls": 16,
+        "rebuilt": true,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": false,
+        "ms": 2647.422,
+        "calls": 16,
+        "rebuilt": true,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": true,
+        "ms": 2436.161,
+        "calls": 16,
+        "rebuilt": true,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": false,
+        "ms": 2457.642,
+        "calls": 16,
+        "rebuilt": true,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": true,
+        "ms": 2286.721,
+        "calls": 16,
+        "rebuilt": true,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      },
+      {
+        "allow": false,
+        "ms": 2551.228,
+        "calls": 16,
+        "rebuilt": true,
+        "passed": 7,
+        "published": [
+          19060,
+          28060
+        ]
+      }
+    ],
+    "cost": {
+      "n": 6,
+      "p50": 2443.822,
+      "p95": 2647.422,
+      "min": 2286.721,
+      "max": 2647.422
+    }
+  },
+  "ok": true
+}

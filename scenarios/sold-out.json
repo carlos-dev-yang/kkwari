@@ -1,0 +1,28 @@
+{
+  "name": "sold-out",
+  "scope": "review",
+  "initial": {
+    "seats": 0
+  },
+  "steps": [
+    {
+      "action": "reservation.prepare",
+      "input": { "workshopId": "ws-7", "quantity": 1 }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "loading",
+      "soldOut"
+    ],
+    "effects": [
+      "workshop.read"
+    ],
+    "bookedByOwner": false,
+    "deductions": 0,
+    "actions": [
+      "workshop.read"
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+# Use kkwari in an existing app
+
+[한국어](README.ko.md) · [First counter](../../README.md) · [Print bench](../../examples/standalone/README.md) · [Design and comparison, in Korean](design.ko.md) · [React · Vue · DOM](../../examples/renderers/README.md)
+
+The 0.4.0 package includes the CLI, contract compiler, Rust engine and browser Worker. Your app supplies the rules, UI and backend. Start with a local rule. Add a public HTTP read or connect a session, writes and live updates using the [host protocol](../../packages/kkwari/HOST.md). [Print Club](../../examples/club/README.md) uses this package and its own Go service. [Folio](../kkwari/folio.md) is the earlier lab project.
+
+## Install once
+
+Use macOS or Linux, Node.js 24 or newer, npm, current stable Rust with Cargo, a native linker and rustup. The app must have a local `node_modules/kkwari` installation. Build the package locally. There is no public registry release. In a full checkout, `npm run pack:framework` creates `dist/framework/kkwari-0.4.0.tgz` without installing lab dependencies. Use the [full inventory command](../open-source/README.md#기본-npm-패키지-만들기와-설치) to inspect the contents.
+
+Run these from a separate npm project with a `package.json`. Keep the tarball at a stable path for `npm ci`. For a portable project you can place the reviewed tarball under `vendor/` and use a relative file dependency.
+
+```sh
+npm install --save-dev /path/to/kkwari-0.4.0.tgz
+./node_modules/.bin/kkwari init
+./node_modules/.bin/kkwari new meter
+./node_modules/.bin/kkwari context meter --case add
+./node_modules/.bin/kkwari check meter --brief
+rustup target add wasm32-unknown-unknown
+./node_modules/.bin/kkwari build --brief
+```
+
+A check of the starter should report 2 cases, 6 runs and 1 view check. The first build includes 12 comparisons and 2 view checks. The first Rust compilation can download dependencies. Repeated checks reuse Cargo output under `.kkwari/target`. If an earlier CLI created the folder without Cargo’s `CACHEDIR.TAG`, the CLI leaves it intact and builds under `.kkwari/target-v2`. Only `build` requires the Wasm target. It writes static assets and declaration files to `dist/kkwari/`. The [first counter](../../README.md#show-the-count) provides a complete HTML page that consumes them.
+
+## Keep ownership clear
+
+| Path in the consuming project | What to do with it |
+| --- | --- |
+| `engine/Cargo.toml`, `engine/compiler/Cargo.toml`, `engine/Cargo.lock` and `engine/build.rs` | Commit them. They form an app-owned Cargo workspace and point at the installed Rust sources. |
+| `engine/reads.json` | Map the URL and fields of an [existing public GET endpoint](rest.md). Use the session host for signed-in reads. |
+| `engine/host.json` | Optional session and transport settings. Check them in with the workflows they configure. Never include credentials. |
+| `engine/features/<id>/` | Commit business code, contract, expected results and local fixtures together. |
+| `engine/published/<id>.json` | Optionally pin a reviewed contract. The compiler compares the new public interface with the pinned file. |
+| Your HTML, components and server | Keep them in your usual directories. Use the generated browser entry, never a relative import into the framework checkout. |
+| `node_modules/`, `.kkwari/`, `engine/target/` and `dist/kkwari/` | Add these generated paths to your ignore rules. The CLI leaves the app's existing ignore file alone. |
+
+`init` refuses an existing `engine/` and never edits a parent workspace. Preserve the Rust library and binary target identities, compiler dependency, focus feature and build-script call. Tune profiles in the app's `engine/Cargo.toml` and keep project settings in Cargo configuration. If you change dependencies, update and review the app lockfile. The CLI uses locked builds. Arbitrary workspace hoisting, Plug'n'Play, global CLI installs and symlink layouts are outside this version's installation contract.
+
+A native Rust host can use the generated library via `kkwari-engine = { path = "../engine" }` in its own dependencies if it lives beside `engine/`. It still needs the npm-installed Rust sources during compilation. See the [native consumer test](../../packages/kkwari/test/cargo.test.mjs). A plain Cargo build invokes the compiler. Use `kkwari check` and `kkwari build` for the independent scenarios and browser checks.
+
+If a member of an existing Cargo workspace depends on the app engine, add `"engine"` to the parent workspace’s `exclude` array. Keep existing members and exclusions. With sibling `host/` and `engine/` directories at the app root, for instance, the parent `[workspace]` contains `members = ["host"]` and `exclude = ["engine"]`. The engine uses its own workspace and lockfile.
+
+### Keep checks reproducible
+
+New workspaces set `debug = 0` and `incremental = false` for development and `opt-level = "s"`, `strip = "symbols"` for release. This reduces the space used by a small app. To debug with symbols or use incremental compilation, edit your own profiles in `engine/Cargo.toml`. Measure a representative change before applying these settings to a large project.
+
+The CLI checks the selected workflow, shared rules and resolved local Cargo dependencies by content. It checks again before accepting the result. This covers edits with the same timestamp and file size. An arbitrary file read by a custom build script or procedural macro can still fall outside this set. Use trusted Rust dependencies and declare their inputs.
+
+## Change one rule
+
+Try the [booklet exercise](booklet.md) to bring a workflow into a fresh npm app. Make the old 48-page policy fail, change it to 40 pages and verify the result without a screen.
+
+1. Read `context <id> --case <name>`. This reads a small source bundle, even if the project does not compile. Use `--view` to inspect the display contract and assertions.
+2. Write a small failing case in `cases/*.json` with explicit inputs, accepted or refused actions, expected phases, outputs and external requests. Keep expected results independent of implementation output. For the meter, a rejected addition must leave the last good count intact.
+3. Declare types, scopes, phases, requests, visible columns and omissions in `contract.json`. Implement the generated `Handler` in `mod.rs`. The engine validates inputs and transitions. The host performs I/O. A linked feature can expose pure rules through `rules.rs` and a declared `imports` entry.
+4. In `views.json` assert the fields and actions for each supported role. Public features need an example with no grants. For signed-in features, cover the grants, first read and input configured in `engine/host.json`. Use a separate `fixture.json` for a table-driven read, as in `new stock --api`.
+5. Run the focused case, the feature, then the whole app. A single case can skip coverage checks. A focused run cannot prove that all modules compose.
+
+```sh
+./node_modules/.bin/kkwari check meter --case add --brief
+./node_modules/.bin/kkwari check meter --brief
+./node_modules/.bin/kkwari check --brief
+./node_modules/.bin/kkwari build --brief
+```
+
+For separate acceptance cases use `check --against ./acceptance` or `build --against ./acceptance`. Supply a nonempty directory of JSON scenarios. These cases supplement the feature's own examples. The CLI never updates their answers. Before a contract is released, review a copy of `engine/features/meter/contract.json` in `engine/published/meter.json`. Changes to its checked interface require a higher version. Descriptions and fixture settings are excluded. Baselines are an explicit review decision.
+
+## Use a controller
+
+Open one app per document. Give each replaceable screen an [attached workflow reader](flows.md). Every reader shares the same underlying controller. From `dist/main.mjs` after adding `stock --api` and rebuilding, a renderer can bind a stock read to an initially disabled button and an output element.
+
+```js
+import { startKkwari } from './kkwari/index.mjs'
+
+const app = await startKkwari({ endpoint: '/api/effect' })
+const screen = app.flows.stock.attach()
+screen.watch(stock => {
+  const button = document.querySelector('button')
+  const row = stock?.row
+  document.querySelector('output').value = String(row?.available ?? '—')
+  const read = stock?.actions.read
+  button.disabled = !read
+  button.onclick = read
+    ? () => read({ itemId: 'ink' }).catch(console.error)
+    : null
+})
+```
+
+Call `screen.detach()` on removal. This also retires actions previously issued to the screen. A task that should outlive that screen can use `app.flows.stock` or the shared `app.controller`. These are the lower-level options for the same application.
+
+| Need | Use |
+| --- | --- |
+| Current immutable state | `controller.getSnapshot()`. A task can be absent during cleanup. |
+| Current state followed by updates | `controller.watch(render)`. The callback is synchronous. Call the returned `stop()` when detaching. |
+| One value in a component | Create `controller.select(state => state.meter?.rows[0]?.meterCount)` once. Pass the reader to `useKkwari` from `kkwari/react` or `kkwari/vue`. Vue returns a readonly ref. Install React 18+ or Vue 3.3+ (3.x) in the app when using the corresponding adapter. |
+| A delayed display calculation | `reader.watchLatest(prepare, render)`. Use the supplied abort signal. The latest calculation can clear a superseded value. |
+| An async stream of current states | `reader.changes()`. A slow reader can skip intermediate snapshots. Maintain a separate event history when every event matters. |
+| The outcome of one submission | `await controller.send(offer, input)`. Use an offer from the displayed frame. Read the current state for display. A completed submission can already be older than the screen. |
+
+Calling only the unsubscribe function leaves shared actions valid. `app.close()` permanently shuts down the document owner. An ordinary navigation closes it. The browser may instead freeze a page in its back-forward cache. A restored document resumes its original owner. A reload creates a new document. The SDK has no durable client state.
+
+## Connect a real service
+
+If a public JSON GET already exists, follow [Map an inventory API](rest.md). The anonymous, same-origin route belongs in `engine/reads.json`. Unmapped public reads use the POST path described below.
+
+`new stock --api` adds a request and response contract. The browser posts JSON to the same-origin absolute path given in `endpoint`. The worker sends `{"action":"stock.read","input":{"itemId":"ink"}}`. The example server returns `{"kind":"fact","api":1,"data":{"itemId":"ink","available":42}}`. The local fixture is used only during verification. The worker enforces a five-second request deadline and rejects redirects. A 401 or 403 retires every task. The server must authorize access and validate any changes it accepts.
+
+Serve the generated directory as one version under HTTPS or localhost. Use JavaScript module MIME types for `.mjs` and `application/wasm` for Wasm. Keep both the Worker and its assets on the same origin. A restrictive Content Security Policy must permit the Worker, Wasm execution and the intended service. Serve only public outputs. The browser can inspect downloaded code. Never put secrets in Wasm. Check the [sample HTTP server](../../examples/standalone/server.mjs) for local routing and MIME types.
+
+A package version can cover several application builds. Keep a complete `dist/kkwari/` from one build in its own path, including `binding.mjs` and `engine.wasm`. When a Worker reports `INCOMPATIBLE` at startup, check for mixed files in the deployment and caches. Restore a matching set and reload the document. See the [Linux and macOS deployment checks](../../evidence/framework/v0.4/README.md).
+
+## Connect a signed-in workflow
+
+1. Have your service sign the user in and issue a same-origin session cookie. Keep the login form in the app. Never pass a role or credential to `startKkwari`.
+2. Add `engine/host.json` and rebuild. The [protocol guide](../../packages/kkwari/HOST.md) shows the file, session, effects, live messages and failure cases. For a working server see [Print Club](../../examples/club/server).
+3. Inspect `requiresEndpoint` from `build --brief`. Supply `endpoint` only for unconfigured public reads when the build requests it. An app with only configured session workflows can call `startKkwari()`. A mixed app uses the same controller for both.
+4. Subscribe to `app.connection` when a module declares `follow`. The value describes the channel. Use the current actions for availability and the receipt for one submission. Mark values as last seen both during a reconnect and when a failed read reports `delayed`. On revocation, clear any separate drafts before starting a new session in a fresh document.
+
+## Use a process or agent
+
+Use `./node_modules/.bin/kkwari run meter` for JSON lines or `./node_modules/.bin/kkwari mcp meter` for MCP over stdio. Both require a public workflow with local actions only. The [headless examples](headless.md) show how to take the next revision from a response. The [study](../research/README.md) separates parity from development cost.
+
+## Automate verification
+
+```js
+import { check, build } from 'kkwari'
+
+const focused = await check({ feature: 'meter', case: 'add', brief: true })
+const result = focused.ok ? await build({ brief: true }) : focused
+if (!result.ok) {
+  console.error(result.error)
+  process.exitCode = 1
+}
+```
+
+The Node API accepts a `project` path. It runs the same verifier in an isolated process. A verification failure returns `ok: false`. Invalid API options or a process failure can reject the promise. CLI failures return exit code 1 with JSON diagnostics. A failed build leaves earlier output in place. Publish only after success. Inspect [the declared API](../../packages/kkwari/api.d.mts) and [the acceptance cases](../../packages/kkwari/test/acceptance.md).
+
+| Diagnostic | Next check |
+| --- | --- |
+| `PROJECT_EXISTS`, `OUTPUT_CONFLICT` | Preserve the existing files. Move hand-written code outside the generated paths. |
+| `PROJECT_BUSY` | Wait for the active command. Check the PID in `.kkwari/run.lock` before removing a stale lock. |
+| `SOURCE_CHANGED` | Save the edit and rerun the command against the finished files. |
+| `INPUT_TRACKING_REQUIRED` | Compare `engine/build.rs` with the output of `init` in a scratch project using the same package. Restore the `KKWARI_APP_INPUTS` directives, keep your custom steps and remove any overrides of that variable in Cargo configuration. |
+| `AMBIENT_INPUT`, `RULE_BOUNDARY` | Move I/O into a host effect. Use declared shared rules. These checks do not sandbox untrusted Rust. |
+| `CASE_MISMATCH`, `VIEW_MISMATCH` | Inspect the first difference, independent examples and contract. Do not copy the actual value into the test. |
+| `NO_PUBLIC_ENTRY`, `MISSING_PUBLIC_VIEW` | For a public workflow check the entry and its independent view assertions. For a signed-in workflow declare its role and entry in [the host configuration](../../packages/kkwari/HOST.md) and test its expected view. |
+| `STALE_VIEW`, `DUPLICATE_OWNER` | Obtain an offer from the current view. Share the existing document owner. |
+
+## Maintain the framework
+
+The [0.4.0 checks](../../evidence/framework/v0.4/README.md) cover panel removal, WebSocket and SSE recovery, persisted results and build costs. We tested several snapshots under one version. Check the package digest. When replacing an earlier review copy, install the new file from a different path and review your app's updated lockfile.
+
+The optional `npm run test:framework:existing` adds the tarball to a real React and Vue application. It compares all existing lock entries and exercises three views in Chromium. It needs npm's cached metadata and packages from the [shared counter](../../examples/renderers/README.md) React, Vue and esbuild installation steps.
+
+The [0.3.1 host report](host-validation.md) covers the signed-in app, browser checks and rule edits. The [0.3.0 record](validation.md) covers the earlier public entry point. Deploy each verified browser directory as a unit.
+
+In the full repository, run `npm run test:framework` for the package and native consumer. After `npm ci`, install the full Chromium browser with `./node_modules/.bin/playwright install chromium`. The headless shell alone is insufficient for the page lifecycle tests. On a fresh Linux CI machine, `./node_modules/.bin/playwright install --with-deps chromium` also installs system dependencies.
+
+Run `npm run test:framework:web` for strict TypeScript, the README examples, installed adapters, real Worker, API and UI behavior. The public-host failure cases and Print bench suite run in Chromium.
+
+With Go installed, run `npm run test:club` for an independent install, session changes, persisted writes and real WebSocket and SSE connections. Set `KKWARI_BROWSERS=chromium,firefox,webkit` on either command after installing those browsers to extend the renderer, guide and Print Club checks. The [Folio checks](../client/validation.ko.md) cover the earlier lab separately.

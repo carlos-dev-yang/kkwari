@@ -1,0 +1,31 @@
+{
+  "name": "Switch to 15 minutes, ignore ticks while paused and resume on the chosen interval",
+  "scope": "review",
+  "steps": [
+    { "action": "pulse.read", "input": { "minutes": 5 } },
+    { "action": "pulse.read", "input": { "minutes": 15 } },
+    { "action": "pulse.pause", "input": {} },
+    { "action": "pulse.tick", "input": {}, "reject": "NOT_ALLOWED" },
+    { "action": "pulse.resume", "input": {} }
+  ],
+  "expect": {
+    "phases": ["blank", "pulseLoading", "pulseReady", "pulseLoading", "pulseReady", "pulsePaused", "pulsePaused", "pulseLoading", "pulseReady"],
+    "effects": ["pulse.read", "pulse.read", "pulse.resume"],
+    "requests": [
+      { "action": "pulse.read", "input": { "minutes": 5 }, "afterMs": 0 },
+      { "action": "pulse.read", "input": { "minutes": 15 }, "afterMs": 0 },
+      { "action": "pulse.resume", "input": { "minutes": 15 }, "afterMs": 0 }
+    ],
+    "actions": ["pulse.read", "pulse.tick", "pulse.pause"],
+    "report": {
+      "sequence": 7, "minutes": 15, "asOf": 224, "paused": false,
+      "requestCount": 9, "orderCount": 2, "revenueKrw": 87000, "actionCount": 3,
+      "points": [
+        { "at": 195, "requests": 7, "orders": 1, "amountKrw": 31000, "interactions": 2 },
+        { "at": 210, "requests": 2, "orders": 1, "amountKrw": 56000, "interactions": 1 }
+      ],
+      "sales": [{ "sku": "blue", "title": "블루 가든", "available": 7, "sold": 3, "salesKrw": 84000 }],
+      "recent": [{ "eventNumber": 7, "kind": "order", "at": 221, "detail": "블루 가든 × 2" }]
+    }
+  }
+}

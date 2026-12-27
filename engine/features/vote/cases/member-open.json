@@ -1,0 +1,13 @@
+{
+  "name":"member-open","scope":"review","initial":{"member":true},
+  "steps":[
+    {"action":"vote.select","input":{"pollId":"open","candidateId":"blue"}},
+    {"action":"vote.submit"},
+    {"action":"vote.select","input":{"pollId":"open","candidateId":"blue"},"reject":"NOT_ALLOWED"}
+  ],
+  "expect":{
+    "phases":["blank","voteLoading","voteSelected","voteSending","voteRecorded","voteRecorded"],
+    "effects":["vote.select","vote.submit"],"actions":["vote.status"],"votesWritten":1,
+    "ballot":{"pollId":"open","candidateId":"blue","used":1,"limit":1,"remaining":0}
+  }
+}

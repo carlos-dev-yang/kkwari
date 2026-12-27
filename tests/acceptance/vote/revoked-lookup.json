@@ -1,0 +1,13 @@
+{
+  "name":"revocation before receipt lookup","scope":"review","initial":{"member":true},
+  "steps":[
+    {"action":"vote.select","input":{"pollId":"club","candidateId":"green"}},
+    {"action":"vote.submit"},
+    {"action":"vote.status","faults":{"revoke":true},"expect":{"phase":"voteRevoked","actions":[],"code":"FORBIDDEN"}},
+    {"action":"vote.submit","reject":"NOT_ALLOWED"}
+  ],
+  "expect":{
+    "phases":["blank","voteLoading","voteSelected","voteSending","voteRecorded","voteChecking","voteRevoked","voteRevoked"],
+    "effects":["vote.select","vote.submit","vote.status"],"actions":[],"code":"FORBIDDEN","votesWritten":1
+  }
+}

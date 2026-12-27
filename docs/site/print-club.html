@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- Edit copy.json, then run node docs/site/render.mjs -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Run a local print shop. Place an order and check the sales chart in another browser. Try posting a comment and voting in a poll with two accounts.">
+  <title>Print Club · kkwari example app</title>
+  <link rel="alternate" hreflang="ko" href="ko/print-club.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2080%22%20width%3D%2272%22%20height%3D%2280%22%20color%3D%22%23bc3c1c%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M36%2017C36%2010%2041%205%2048%205M36%2017C17%2014%204%2025%207%2040C10%2055%2027%2062%2036%2074C45%2062%2062%2055%2065%2040C68%2025%2055%2014%2036%2017Z%22%2F%3E%20%3Cpath%20d%3D%22M36%2017C11%2029%2020%2054%2036%2074C52%2054%2061%2029%2036%2017Z%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20fill%3D%22currentColor%22%20cx%3D%2236%22%20cy%3D%2241.5%22%20r%3D%229.5%22%2F%3E%20%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="kkwari home"><svg viewBox="0 0 292 80" width="146" height="40" fill="currentColor" aria-hidden="true">
+        <g class="berry">
+          <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M36 17C36 10 41 5 48 5M36 17C17 14 4 25 7 40C10 55 27 62 36 74C45 62 62 55 65 40C68 25 55 14 36 17Z"/>
+            <path d="M36 17C11 29 20 54 36 74C52 54 61 29 36 17Z"/>
+          </g>
+          <circle fill="currentColor" cx="36" cy="41.5" r="9.5"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M89 18V61M110 32L89 49M98 42L112 61"/>
+          <path d="M125 18V61M146 32L125 49M134 42L148 61"/>
+          <path d="M158 32L167 61L178 34L189 61L198 32"/>
+          <path d="M236 32V61M236 46.5a14.5 14.5 0 1 1-29 0a14.5 14.5 0 1 1 29 0Z"/>
+          <path d="M251 32V61M251 46C251 38 257 31 267 31M280 32V61"/>
+        </g>
+        <circle class="berry" cx="280" cy="18" r="5"/>
+      </svg></a>
+    <nav aria-label="Main menu">
+      <a href="index.html">Home</a>
+<a href="guide.html">Get started</a>
+<a href="reference.html">API</a>
+<a href="print-club.html" aria-current="page">Print Club</a>
+<a href="architecture.html">Design notes</a>
+    </nav>
+    <div class="tools">
+      <a class="language" href="ko/print-club.html" hreflang="ko" lang="ko"><svg class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>한국어</a>
+      <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false" hidden><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9.45 9.45 0 0 1 9.8 3.2a9.25 9.25 0 1 0 11 11Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="manual">
+    <nav class="contents" aria-label="On this page">
+      <details open>
+        <summary>On this page<svg class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div>
+          <p aria-hidden="true">On this page</p>
+          <ul><li><a href="#run">Run the app</a></li>
+<li><a href="#sign-in">Sign in with two accounts</a></li>
+<li><a href="#order">Review an order across two tabs</a></li>
+<li><a href="#feed">Post and reply</a></li>
+<li><a href="#vote">Change a vote</a></li>
+<li><a href="#host">Configure and restart the app</a></li></ul>
+          <a class="next-link" href="architecture.html">Design notes and experiments<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+        </div>
+      </details>
+    </nav>
+    <article>
+      <h1>Print Club</h1>
+      <p class="lead">Run a print shop on your computer. Change the cart in one tab, review the total in another, then place the order. Watch the sale appear in a second browser. The app saves orders locally and never charges a card.</p>
+      <section>
+        <h2 id="run" tabindex="-1">Run the app</h2>
+        <p>You’ll need the <a href="guide.html#requirements">counter prerequisites</a>, Go 1.23 or later and the separate Print Club archive.</p>
+<!-- optional:club -->
+<p>Extract <code>print-club.zip</code>. Run the commands below in the directory that contains <code>package.json</code>, <code>package-lock.json</code> and <code>vendor/kkwari-0.4.0.tgz</code>. npm installs the bundled package. Rust and Go may download dependencies on the first build.</p>
+<p>If you’re starting from <code>kkwari-0.4.0-club-source.zip</code> or the <code>examples/club/</code> directory in the development repository, follow its <code>README.md</code> to prepare the package first.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>Terminal</span><button type="button" class="copy-button" aria-label="Copy the Print Club setup and run commands" data-copied="Print Club commands copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="club">npm ci --ignore-scripts --offline
+rustup target add wasm32-unknown-unknown
+npm run build
+npm run server
+npm start</code></pre>
+    </div>
+<p>Keep the terminal open and visit the <code>url</code> that <code>npm start</code> prints. The app is in Korean. The steps below include the labels you’ll see.</p>
+      </section>
+<section>
+        <h2 id="sign-in" tabindex="-1">Sign in with two accounts</h2>
+        <ol><li>Select <code>mina</code>. Copy <code>codes.mina</code> from the terminal into <strong>입장 코드</strong> (Access code), then click <strong>입장하기</strong> (Sign in).</li>
+<li>In the same browser profile, open the address in a second tab. Both tabs show the same cart.</li>
+<li>In a different browser or profile, sign in as <code>jun</code> with <code>codes.jun</code>. Open <strong>라이브</strong> (Live), select <strong>매출</strong> (Sales) and leave this window open.</li></ol>
+<p>Keep the codes private. The server generates new ones each time it starts.</p>
+      </section>
+<section>
+        <h2 id="order" tabindex="-1">Review an order across two tabs</h2>
+        <p>Start with an empty cart in the first tab. Add one <strong>블루 가든</strong> (Blue Garden) print and click <strong>주문 검토</strong> (Review order). The total should be ₩31,000. In the second tab, use the same account to add another Blue Garden print.</p>
+<table aria-label="Blue Garden order totals in KRW">
+    <thead><tr><th scope="col">Prints</th><th scope="col">Subtotal</th><th scope="col">Shipping</th><th scope="col">Total</th></tr></thead>
+    <tbody><tr><th scope="row" data-column="Prints">1</th><td data-column="Subtotal">28,000</td><td data-column="Shipping">3,000</td><td data-column="Total">31,000</td></tr>
+<tr><th scope="row" data-column="Prints">2</th><td data-column="Subtotal">56,000</td><td data-column="Shipping">0</td><td data-column="Total">56,000</td></tr></tbody>
+  </table>
+<p>Return to the first tab. The <strong>주문 확정</strong> (Place order) button for the old total should be gone. Shipping is free on orders of ₩50,000 or more. An empty cart also has no shipping charge.</p>
+<p>Review the new total of ₩56,000. Click <strong>돌아가기</strong> (Back) and review again. Both actions run locally. Click <strong>주문 확정</strong> once to save the order on the Go server. Check the sales chart in the other browser or profile.</p>
+<h3>If the first tab still shows ₩31,000</h3>
+<p>After reconnecting, the app shows the last total until it receives fresh data. If the <a href="reference.html#connection">connection state</a> is <code>delayed</code>, wait for the new total.</p>
+<h3>If the order reply never arrives</h3>
+<p>Leave the app open. The engine calls <code>market.status</code> once with the original request key. If that check also fails, click <strong>결과 확인</strong> (Check result) to look up the original order without placing another one.</p>
+      </section>
+<section>
+        <h2 id="feed" tabindex="-1">Post and reply</h2>
+        <p>In the first tab, open <strong>한눈에</strong> (Overview), write a post and click <strong>게시하기</strong> (Publish). Reply from the other account. The comment should appear in the first tab without a reload.</p>
+<p>The server stores posts and replies, and the browser sorts the feed. The feed (<code>social</code>) and sales chart (<code>pulse</code>) receive notifications through server-sent events (SSE). The engine calls <code>social.read</code> for posts and <code>pulse.tick</code> for the chart, which opens with the last minute of activity.</p>
+      </section>
+<section>
+        <h2 id="vote" tabindex="-1">Change a vote</h2>
+        <p>During an open round, go to <strong>투표</strong> (Vote) and vote once from each account. Change one vote to a different print. The voter count should stay at two.</p>
+<p>Sign out of the second account and sign in as <code>curator</code>. Only the curator can end voting with <strong>즉시 마감</strong> (Close now) and start <strong>다음 회차</strong> (Next round). The curator can’t vote.</p>
+<p>The cart and poll both receive updates over WebSocket. The cart (<code>market</code>) sends commands over HTTP, and the poll (<code>gallery</code>) sends them over WebSocket.</p>
+      </section>
+<section>
+        <h2 id="host" tabindex="-1">Configure and restart the app</h2>
+        <p>All four workflows in a tab share one Web Worker. This configuration uses the Print Club Rust modules and requires the Go server to share the app’s origin.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>engine/host.json</span><button type="button" class="copy-button" aria-label="Copy the Print Club host settings" data-copied="Host settings copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="manifest">{
+  "version": 1,
+  "session": "/api/session",
+  "effects": "/api/effects",
+  "socket": "/api/socket",
+  "events": "/api/events",
+  "modules": {
+    "market": {
+      "scope": "review", "grants": ["customer"],
+      "open": "market.read", "refresh": "market.read",
+      "follow": "ws"
+    },
+    "social": {
+      "scope": "review", "grants": ["member"],
+      "open": "social.read", "refresh": "social.read",
+      "follow": "sse"
+    },
+    "pulse": {
+      "scope": "review", "grants": ["observer"],
+      "open": "pulse.read", "input": { "minutes": 1 },
+      "refresh": "pulse.tick", "follow": "sse"
+    },
+    "gallery": {
+      "scope": "review",
+      "grants": ["audience", "voter", "curator"],
+      "open": "gallery.read", "refresh": "gallery.read",
+      "follow": "ws", "via": "ws"
+    }
+  }
+}</code></pre>
+    </div>
+<p>After sign-in, the app calls <code>startKkwari({ lang: 'ko' })</code>. The server checks access on every request. <code>app.actor</code> identifies the current user. If the Worker detects that the server has revoked the session, all four views clear. When the app closes, <code>app.actor</code> becomes <code>undefined</code>.</p>
+<p>The first build copies <code>workflows/</code> into <code>engine/features/</code> and <code>host.json</code> into <code>engine/</code>. Edit the copies in <code>engine/</code>, then run <code>npm run build</code>.</p>
+<p>The server loads web files at startup. After editing a page, stop the server with <code>Ctrl+C</code>, run <code>npm start</code> and use the new URL and codes. Keep <code>club.json</code> private. It stores carts, orders, posts and votes across restarts.</p>
+      </section>
+      <div class="continue"><a class="text-link" href="architecture.html">Design notes and experiments<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></div>
+    </article>
+  </main>
+  <footer>
+    <span>kkwari 0.4.0 · Public source</span>
+    <span>Not published on npm. <a href="architecture.html#license">What the MIT license covers</a></span>
+  </footer>
+  <div class="feedback" role="status" aria-atomic="true" data-selected="Couldn’t copy automatically. Use your device’s Copy command on the selected code." data-unavailable="Couldn’t copy the code. Select the lines you need and copy them manually."></div>
+</body>
+</html>

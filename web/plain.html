@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>@@title@@ · kkwari</title>
+  <link rel="icon" href="@@base@@web/layers.svg">
+  <link rel="stylesheet" href="@@base@@web/plain.css">
+  <link rel="alternate" type="application/json" href="/workshop.json">
+  <script type="application/ld+json">@@structured@@</script>
+  <script type="module" src="@@base@@web/plain.mjs"></script>
+</head>
+<body>
+  <article>
+    <h1>@@title@@</h1>
+    <p><time datetime="@@startsAt@@">@@date@@</time></p>
+    <p>@@venue@@ · 무료 · 1인 1매</p>
+    <p>잔여 @@seats@@석</p>
+    <hr>
+    <p>이 실험에서는 제안과 조회만 할 수 있습니다.</p>
+    <output aria-live="polite">연결 대기</output>
+    <nav data-workshop="@@workshopId@@"></nav>
+    <template>
+      <button name="reservation.prepare" data-input='{"quantity":1}'>예약 제안 만들기</button>
+      <button name="reservation.status">결과 조회</button>
+      <button name="workshop.read">다시 읽기</button>
+    </template>
+  </article>
+</body>
+</html>

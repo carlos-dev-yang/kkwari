@@ -1,0 +1,19 @@
+[
+  {
+    "action":"supply.compare","input":{"itemId":"blue"},
+    "data":{"itemId":"blue","offers":[
+      {"vendorId":"b","inventory":5,"unitKrw":1000,"deliveryKrw":1300},
+      {"vendorId":"a","inventory":8,"unitKrw":1400,"deliveryKrw":500},
+      {"vendorId":"c","inventory":1,"unitKrw":1200,"deliveryKrw":0},
+      {"vendorId":"d","inventory":0,"unitKrw":10,"deliveryKrw":0}
+    ]}
+  },
+  {
+    "action":"supply.compare","input":{"itemId":"duplicate"},
+    "data":{"itemId":"duplicate","offers":[
+      {"vendorId":"a","inventory":9,"unitKrw":1000,"deliveryKrw":0},
+      {"vendorId":"a","inventory":7,"unitKrw":1200,"deliveryKrw":500}
+    ]}
+  },
+  {"action":"supply.compare","input":{"itemId":"wrong"},"data":{"itemId":"other","offers":[]}}
+]

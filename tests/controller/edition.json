@@ -1,0 +1,4 @@
+[
+  {"case":"quote","step":1,"scope":"public","grants":[],"fields":["copies","inks","sheets","impressions","totalKrw"],"actions":["edition.quote"]},
+  {"case":"quote","step":2,"scope":"public","grants":[],"fields":["copies","inks","sheets","impressions","totalKrw"],"actions":["edition.quote","edition.undo"]}
+]

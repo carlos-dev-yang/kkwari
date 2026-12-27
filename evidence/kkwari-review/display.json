@@ -1,0 +1,133 @@
+{
+  "base": "185acfc04a298fed164e5ec403e2db215b3d2bbc",
+  "patch": "docs/client/display.diff.txt",
+  "patchSha256": "5701439572cf0d1e401dfa2e352c9890a28d6722cb03d0d0d3f20db1327a13b3",
+  "exerciseOnly": true,
+  "staleTypesRejected": true,
+  "slot": {
+    "ok": true,
+    "slot": "display",
+    "module": "gallery",
+    "version": 1,
+    "fields": [
+      "sequence",
+      "turn",
+      "round",
+      "open",
+      "timed",
+      "remaining",
+      "total",
+      "leaders",
+      "works"
+    ],
+    "mutate": [
+      "gallery.read"
+    ],
+    "query": [],
+    "usage": "실제 허용 여부는 화면의 mutate로 확인한다. 단독 예제는 문서당 하나. 조합 예시 ./kkwari ui --compose display.sequence display.turn",
+    "elapsedMs": 221
+  },
+  "beforeGoRoute": {
+    "ok": true,
+    "unlistedPath": 404,
+    "html": 404
+  },
+  "afterGoRoute": [
+    {
+      "engine": "chromium",
+      "starts": 9,
+      "display": {
+        "key": "display",
+        "modules": [
+          "gallery"
+        ],
+        "downloaded": [],
+        "apis": [
+          "/v1/gallery/stream",
+          "/v1/session"
+        ]
+      },
+      "probe": {
+        "ok": true,
+        "agent": "151.0.7922.34",
+        "route": 200,
+        "html": 404,
+        "counts": [
+          0,
+          1
+        ],
+        "curator": 404,
+        "wall": 404,
+        "workers": 1,
+        "stable": true,
+        "storedVotes": 1,
+        "permissions": {
+          "personal": false,
+          "writes": 0,
+          "count": 1
+        },
+        "errors": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "starts": 9,
+      "display": {
+        "key": "display",
+        "modules": [
+          "gallery"
+        ],
+        "downloaded": [
+          "gallery"
+        ],
+        "apis": [
+          "/v1/gallery/stream",
+          "/v1/session"
+        ]
+      },
+      "probe": {
+        "ok": true,
+        "agent": "26.5",
+        "route": 200,
+        "html": 404,
+        "counts": [
+          0,
+          1
+        ],
+        "curator": 404,
+        "wall": 404,
+        "workers": 1,
+        "stable": true,
+        "storedVotes": 1,
+        "permissions": {
+          "personal": false,
+          "writes": 0,
+          "count": 1
+        },
+        "errors": []
+      }
+    }
+  ],
+  "independentChecks": 38,
+  "beforeRetry": {
+    "command": "node --test tests/client/registration.test.mjs tests/ui-author.test.mjs",
+    "node": "26.8.1",
+    "child": "kkwari-catalog market",
+    "elapsedSeconds": 72,
+    "outcome": "Unresponsive child stopped manually. Cause unknown."
+  },
+  "repeats": {
+    "node26Sequential": {
+      "passed": 21,
+      "ms": 30584.760917
+    },
+    "node26Parallel": {
+      "passed": 21,
+      "ms": 16145.950458
+    },
+    "node24Parallel": {
+      "passed": 21,
+      "ms": 16205.601292
+    }
+  }
+}

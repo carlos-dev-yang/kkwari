@@ -1,0 +1,12 @@
+{
+  "name":"invalid reply","scope":"propose",
+  "steps":[
+    {"action":"__feature__.read","input":{"itemId":"ink"}},
+    {"action":"__feature__.read","input":{"itemId":"ink"},"faults":{"malformed":true},
+      "expect":{"phase":"unavailable","actions":["__feature__.read"],"code":"INVALID_RESPONSE"}}
+  ],
+  "expect":{
+    "phases":["blank","reading","ready","reading","unavailable"],
+    "effects":["__feature__.read","__feature__.read"],"code":"INVALID_RESPONSE"
+  }
+}

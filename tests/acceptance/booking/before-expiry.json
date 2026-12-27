@@ -1,0 +1,20 @@
+{
+  "name":"One millisecond before expiration confirm one seat and expose the new availability",
+  "scope":"review","initial":{"now":1000000,"seats":2},
+  "steps":[
+    {"action":"reservation.prepare","input":{"workshopId":"ws-7","quantity":1}},
+    {"action":"reservation.confirm","faults":{"elapseMs":599999}},
+    {"action":"reservation.confirm","reject":"NOT_ALLOWED"},
+    {"action":"reservation.status","input":{"workshopId":"ws-7"}}
+  ],
+  "expect":{
+    "phases":["blank","loading","preparing","awaitingConfirmation","submitting","confirmed","confirmed","loading","confirmed"],
+    "effects":["workshop.read","reservation.prepare","reservation.confirm","reservation.status"],
+    "actions":["reservation.status"],"bookedByOwner":true,"deductions":1,
+    "workshop":{
+      "workshopId":"ws-7","title":"리소그래프 포스터 워크숍","venue":"성수동 프린트 스튜디오",
+      "startsAt":"2027-03-20T14:00:00+09:00","endsAt":"2027-03-20T16:00:00+09:00",
+      "remainingSeats":1,"resourceVersion":42
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name":"No vendor has 201 packs. Do not quote the print cost alone.",
+  "scope":"review",
+  "steps":[{"action":"press.estimate","input":{"copies":10000,"inks":4}}],
+  "expect":{
+    "phases":["blank","pressLoading","pressUnavailable"],
+    "effects":["press.estimate"],"actions":["press.estimate"],"printRun":{"copies":10000,"inks":4},"code":"UNAVAILABLE","estimatesSaved":0
+  }
+}

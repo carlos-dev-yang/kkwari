@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "transport": "local HTTPS, child-only trust",
+  "pages": 5,
+  "representations": 20,
+  "requestsPerProbe": 70,
+  "files": 30,
+  "brokenDeploymentsRejected": 7,
+  "untrustedCertificateBlocked": true,
+  "unauthorizedBlocked": true,
+  "redirectFollowed": false,
+  "sourceOffline": true,
+  "switch": [
+    28060,
+    28360,
+    28060
+  ]
+}

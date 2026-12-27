@@ -1,0 +1,70 @@
+{
+  "name": "webkit",
+  "version": "26.5",
+  "test": "data: text/html",
+  "context": "ko-KR",
+  "mode": "plain",
+  "noWindowAnimation": false,
+  "attempted": 64,
+  "completed": 63,
+  "requests": 0,
+  "workers": 0,
+  "crashes": 0,
+  "timeout": 8000,
+  "records": [
+    {
+      "i": 10,
+      "newMs": 146.9,
+      "gotoMs": 4.5,
+      "totalMs": 1726
+    },
+    {
+      "i": 20,
+      "newMs": 153.1,
+      "gotoMs": 4.3,
+      "totalMs": 3311
+    },
+    {
+      "i": 30,
+      "newMs": 149.2,
+      "gotoMs": 4.5,
+      "totalMs": 4890
+    },
+    {
+      "i": 40,
+      "newMs": 151.2,
+      "gotoMs": 4.6,
+      "totalMs": 6449
+    },
+    {
+      "i": 50,
+      "newMs": 147,
+      "gotoMs": 4.4,
+      "totalMs": 8010
+    },
+    {
+      "i": 60,
+      "newMs": 169.2,
+      "gotoMs": 4.3,
+      "totalMs": 9644
+    },
+    {
+      "i": 62,
+      "newMs": 149.8,
+      "gotoMs": 4.2,
+      "totalMs": 9953
+    },
+    {
+      "i": 63,
+      "newMs": 152.4,
+      "gotoMs": 4.6,
+      "totalMs": 10111
+    }
+  ],
+  "ok": false,
+  "step": "goto",
+  "reason": "page.goto: Timeout 8000ms exceeded.",
+  "blank": true,
+  "pagesOpen": 1,
+  "totalMs": 18266
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "case": "read",
+    "step": 1,
+    "scope": "review",
+    "grants": ["audience"],
+    "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "actions": ["gallery.read"]
+  },
+  {
+    "case": "read",
+    "step": 1,
+    "scope": "review",
+    "grants": ["audience", "voter"],
+    "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "choice", "works"],
+    "actions": ["gallery.read", "gallery.cast"]
+  },
+  {
+    "case": "read",
+    "step": 1,
+    "scope": "review",
+    "grants": ["audience", "curator"],
+    "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "actions": ["gallery.read", "gallery.timer", "gallery.finish"]
+  },
+  {
+    "case": "closed",
+    "step": 4,
+    "scope": "review",
+    "grants": ["audience", "curator", "voter"],
+    "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "choice", "works"],
+    "actions": ["gallery.read", "gallery.next"]
+  },
+  {
+    "case": "change",
+    "step": 3,
+    "scope": "review",
+    "grants": ["audience", "voter"],
+    "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "choice", "works"],
+    "actions": ["gallery.read", "gallery.cast"]
+  },
+  {
+    "case": "status",
+    "step": 2,
+    "scope": "review",
+    "grants": ["audience", "voter"],
+    "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "choice", "works"],
+    "actions": ["gallery.status"]
+  },
+  {
+    "case": "audit",
+    "step": 2,
+    "scope": "review",
+    "grants": ["audience", "curator"],
+    "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "actions": ["gallery.audit"]
+  },
+  {
+    "case": "curator",
+    "step": 3,
+    "scope": "review",
+    "grants": ["audience", "curator"],
+    "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "actions": ["gallery.read", "gallery.finish"]
+  },
+  {
+    "case": "curator",
+    "step": 5,
+    "scope": "review",
+    "grants": ["audience", "curator"],
+    "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "actions": ["gallery.read", "gallery.next"]
+  }
+]

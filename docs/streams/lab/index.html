@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>응답이 늦게 도착하면 · Folio 실시간 실험</title>
+    <link rel="icon" href="/layers.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="title">
+        <b><img src="/layers.svg" alt="" />Folio</b><span>실시간 실험</span>
+      </div>
+      <span id="health" role="status">연결 중</span>
+      <label>
+        <select id="via" aria-label="전송 방식">
+          <option value="ws">WebSocket</option>
+          <option value="sse">SSE</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 9 8 7 8-7" /></svg>
+      </label>
+      <button id="restart">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 4v6h-6M21 10A9 9 0 1 0 20 16" /></svg>새
+        실험
+      </button>
+    </header>
+    <main>
+      <h1>응답이 늦게 도착하면</h1>
+      <p>내 투표의 회신을 6초 늦추고, 그사이 다른 관객이 투표합니다.</p>
+      <noscript>이 실험은 자바스크립트를 사용합니다.</noscript>
+      <div class="demo">
+        <div class="work">
+          <div class="art" role="img" aria-label="아이보리 종이에 그린 코발트색 잎사귀"></div>
+          <button id="vote" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 12 6 6L22 4" /></svg
+            ><span>블루 가든 투표하기</span>
+          </button>
+        </div>
+        <button id="detach" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="2.5" y="3.5" width="19" height="17" rx="1.4" />
+            <path d="M12 4v16" /></svg
+          ><span>화면 분리</span>
+        </button>
+        <section aria-labelledby="live-title" aria-live="polite" aria-atomic="true">
+          <h2 id="live-title">지금 화면</h2>
+          <strong id="latest">–</strong>
+          <p id="observation">집계 대기</p>
+        </section>
+        <section aria-labelledby="receipt-title" aria-live="polite" aria-atomic="true">
+          <h2 id="receipt-title">내 명령의 결과</h2>
+          <strong id="receipt">–</strong>
+          <p id="outcome">투표 전</p>
+        </section>
+      </div>
+      <h2 id="events">수신 기록</h2>
+      <table aria-labelledby="events">
+        <colgroup>
+          <col />
+          <col />
+          <col />
+        </colgroup>
+        <thead class="sr">
+          <tr>
+            <th scope="col">연결 후 경과</th>
+            <th scope="col">사건</th>
+            <th scope="col">수신 값</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </main>
+  </body>
+</html>

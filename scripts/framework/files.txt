@@ -1,0 +1,19 @@
+# One directory followed by individual files. No globs, directory walks or Git.
+# Only the staged npm root gets package.json (from manifest.json) and the two offline guides in each language.
+. Cargo.lock LICENSE
+packages/kkwari manifest.json AGENTS.md README.md README.ko.md HOST.md HOST.ko.md bin.mjs api.mjs api.d.mts project.mjs web.mjs types.mjs cargo.mjs host.mjs headless.mjs reads.mjs
+packages/kkwari/sdk index.mjs flows.mjs options.mjs page.mjs worker.mjs session.mjs streams.mjs reads.mjs
+engine Cargo.toml build.rs
+engine/compiler Cargo.toml catalog.rs generate.rs input.rs keywords.txt mod.rs schema.rs source.rs version.rs view.rs
+engine/src boundary.rs check_input.rs codec.rs contract.rs lib.rs main.rs query.rs stream.rs strict.rs view.rs wasm.rs workflow.rs
+engine/src/guard mod.rs records.rs scenario.rs shape.rs transport.rs
+node checker.mjs cores.mjs guard.mjs lab.mjs lines.mjs locations.mjs scenarios.mjs view-cases.mjs views.mjs
+runtime app.mjs bind.mjs client.mjs controller.mjs host.mjs operation.mjs publisher.mjs session.mjs stream.mjs tools.mjs trace.mjs wasm.mjs
+adapters cli.mjs controller.d.mts intents.mjs mcp.mjs react.d.mts react.mjs realtime.mjs recovery.mjs stream-codec.mjs vue.d.mts vue.mjs web.mjs
+backend common.mjs records.mjs router.mjs
+scripts features.mjs
+scripts/client projection.mjs
+scripts/template contract.json mod.rs views.json
+scripts/template/cases add.json reject.json
+scripts/template-api contract.json fixture.json mod.rs views.json
+scripts/template-api/cases read.json reject.json

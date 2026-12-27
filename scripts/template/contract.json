@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "edges": { "blank": ["counted"], "counted": ["counted"] },
+  "required": {"counted":["__feature__Count"]},
+  "output": { "__feature__Count": [0, 10000] },
+  "view":{
+    "grants":[],
+    "columns":[
+      {"path":"__feature__Count","grant":"public","unit":"count","ko":"합계","en":"Total"}
+    ],
+    "omit":[]
+  },
+  "commands": [
+    {
+      "id": "Add", "action": "__feature__.add", "access": "local",
+      "scopes": ["public","propose","review"], "from": ["blank","counted"],
+      "input": { "amount": [1,10000] }, "description": "Add an amount up to a total of 10000."
+    },
+    {
+      "id":"Clear", "action":"__feature__.clear", "access":"local",
+      "scopes":["public","propose","review"], "from":["counted"],
+      "input": {}, "description":"Reset the current count."
+    }
+  ]
+}

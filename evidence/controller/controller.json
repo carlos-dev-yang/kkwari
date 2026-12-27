@@ -1,0 +1,564 @@
+{
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "date": "2026-12-25T07:08:31.417Z",
+  "reference": "relay-publication-v1",
+  "method": "A uses the retained trusted open/common command boundary. B reshapes only. B+ adds a host policy and command gate. C uses one Rust binding. Personal quote, local fixture, no network. B+ and C compare the complete settled result except the instance revision. A/B omit descriptions, labels and schemas. Only C includes the live update path. Not an end-to-end speed comparison.",
+  "targets": {
+    "native": {
+      "scores": {
+        "A": {
+          "passed": 2,
+          "total": 7,
+          "cases": [
+            {
+              "index": 0,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 1,
+              "display": false,
+              "offers": false,
+              "gate": false,
+              "ok": false
+            },
+            {
+              "index": 2,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 3,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 4,
+              "display": true,
+              "offers": false,
+              "gate": false,
+              "ok": false
+            },
+            {
+              "index": 5,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 6,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            }
+          ]
+        },
+        "B": {
+          "passed": 2,
+          "total": 7,
+          "cases": [
+            {
+              "index": 0,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 1,
+              "display": false,
+              "offers": false,
+              "gate": false,
+              "ok": false
+            },
+            {
+              "index": 2,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 3,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 4,
+              "display": true,
+              "offers": false,
+              "gate": false,
+              "ok": false
+            },
+            {
+              "index": 5,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 6,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            }
+          ]
+        },
+        "B+": {
+          "passed": 7,
+          "total": 7,
+          "cases": [
+            {
+              "index": 0,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 1,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 2,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 3,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 4,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 5,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 6,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            }
+          ]
+        },
+        "C": {
+          "passed": 7,
+          "total": 7,
+          "cases": [
+            {
+              "index": 0,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 1,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 2,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 3,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 4,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 5,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 6,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            }
+          ]
+        }
+      },
+      "cost": {
+        "warmup": 40,
+        "unit": "microseconds",
+        "samples": 250,
+        "latency": {
+          "A": {
+            "n": 250,
+            "p50": 63.75,
+            "p95": 86.208,
+            "min": 54.292,
+            "max": 161.709
+          },
+          "B": {
+            "n": 250,
+            "p50": 63.625,
+            "p95": 84.625,
+            "min": 55,
+            "max": 159.209
+          },
+          "B+": {
+            "n": 250,
+            "p50": 65.458,
+            "p95": 93.125,
+            "min": 56.459,
+            "max": 131.542
+          },
+          "C": {
+            "n": 250,
+            "p50": 78.625,
+            "p95": 102.708,
+            "min": 67.708,
+            "max": 172.667
+          }
+        },
+        "responseBytes": {
+          "A": 237,
+          "B": 179,
+          "B+": 1316,
+          "C": 1316
+        }
+      }
+    },
+    "wasm": {
+      "scores": {
+        "A": {
+          "passed": 2,
+          "total": 7,
+          "cases": [
+            {
+              "index": 0,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 1,
+              "display": false,
+              "offers": false,
+              "gate": false,
+              "ok": false
+            },
+            {
+              "index": 2,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 3,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 4,
+              "display": true,
+              "offers": false,
+              "gate": false,
+              "ok": false
+            },
+            {
+              "index": 5,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 6,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            }
+          ]
+        },
+        "B": {
+          "passed": 2,
+          "total": 7,
+          "cases": [
+            {
+              "index": 0,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 1,
+              "display": false,
+              "offers": false,
+              "gate": false,
+              "ok": false
+            },
+            {
+              "index": 2,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 3,
+              "display": false,
+              "offers": true,
+              "gate": true,
+              "ok": false
+            },
+            {
+              "index": 4,
+              "display": true,
+              "offers": false,
+              "gate": false,
+              "ok": false
+            },
+            {
+              "index": 5,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 6,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            }
+          ]
+        },
+        "B+": {
+          "passed": 7,
+          "total": 7,
+          "cases": [
+            {
+              "index": 0,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 1,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 2,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 3,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 4,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 5,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 6,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            }
+          ]
+        },
+        "C": {
+          "passed": 7,
+          "total": 7,
+          "cases": [
+            {
+              "index": 0,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 1,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 2,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 3,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 4,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 5,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            },
+            {
+              "index": 6,
+              "display": true,
+              "offers": true,
+              "gate": true,
+              "ok": true
+            }
+          ]
+        }
+      },
+      "cost": {
+        "warmup": 40,
+        "unit": "microseconds",
+        "samples": 250,
+        "latency": {
+          "A": {
+            "n": 250,
+            "p50": 44.583,
+            "p95": 54.375,
+            "min": 39.208,
+            "max": 109.917
+          },
+          "B": {
+            "n": 250,
+            "p50": 44.334,
+            "p95": 53.416,
+            "min": 39.083,
+            "max": 107.708
+          },
+          "B+": {
+            "n": 250,
+            "p50": 45.125,
+            "p95": 57.5,
+            "min": 40.375,
+            "max": 130.792
+          },
+          "C": {
+            "n": 250,
+            "p50": 61.541,
+            "p95": 75,
+            "min": 53.667,
+            "max": 135.875
+          }
+        },
+        "responseBytes": {
+          "A": 237,
+          "B": 179,
+          "B+": 1316,
+          "C": 1316
+        }
+      }
+    }
+  },
+  "cross": {
+    "ok": true,
+    "modules": [
+      "booking",
+      "edition",
+      "press",
+      "rates",
+      "supply",
+      "vote"
+    ],
+    "cases": 42,
+    "runs": 252,
+    "frames": 1410,
+    "steps": 708,
+    "requests": 594,
+    "policies": 22,
+    "viewChecks": 132
+  },
+  "ok": true
+}

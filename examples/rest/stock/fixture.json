@@ -1,0 +1,5 @@
+[
+  {"action":"inventory.lookup","input":{"term":"한지 + A&B / ?#%","includeHeld":true,"limit":1},"data":{"title":"한지 + A&B / ?#%","onHand":50,"held":8}},
+  {"action":"inventory.lookup","input":{"term":"Vellum","includeHeld":true,"limit":1},"data":{"title":"Vellum","onHand":7,"held":7}},
+  {"action":"inventory.lookup","input":{"term":"Kraft","includeHeld":true,"limit":1},"data":{"title":"Kraft","onHand":5,"held":6}}
+]

@@ -1,0 +1,285 @@
+{
+  "method": "Project source snapshots during three consecutive changes. Time is the interval between snapshots in this run, including experimentation. Digests represent these stages, prior to subsequent compiler, tooling, formatting and acceptance changes.",
+  "scope": "Initial single vote, conditional quota, then independent Python interface. All work was done in the same session. The author had prior project context. File reads were not instrumented.",
+  "modelEvaluation": {
+    "independentSampleSize": 0,
+    "readFileCount": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "pricePerSuccess": null,
+    "firstPassRate": null,
+    "finalPassRate": null,
+    "baselineComparison": null
+  },
+  "stages": [
+    {
+      "name": "single-vote",
+      "from": "2026-12-23T14:27:24.805Z",
+      "to": "2026-12-23T14:29:14.878Z",
+      "seconds": 110.073,
+      "observedFiles": [
+        103,
+        114
+      ],
+      "added": 11,
+      "edited": 0,
+      "deleted": 0,
+      "files": [
+        {
+          "path": "engine/features/vote/cases/changed.json",
+          "after": "da8bb8c2461e9107243248107523a94df506dc09b06268084244ca40f5cf52bd",
+          "bytes": 572
+        },
+        {
+          "path": "engine/features/vote/cases/denied.json",
+          "after": "b9bc4407084aca9adc98dbc7252a18e117cb4c86b42f5e8a860efdba67a0990c",
+          "bytes": 475
+        },
+        {
+          "path": "engine/features/vote/cases/full.json",
+          "after": "1840dcf0e7d5096d9b897547ebb4458e735fddf32482c3446de52cc357396cb1",
+          "bytes": 463
+        },
+        {
+          "path": "engine/features/vote/cases/lost.json",
+          "after": "137598103c722af85f735e2039c67790d257c0873e1cb8c755a4c542ba2ee96c",
+          "bytes": 1018
+        },
+        {
+          "path": "engine/features/vote/cases/revoked.json",
+          "after": "882c448ded0c0665a39917f591db72effbba8fc29c68555b8231f722f30d2b93",
+          "bytes": 410
+        },
+        {
+          "path": "engine/features/vote/cases/single.json",
+          "after": "d0afaf49b81f32dabcb6b2c9a948491736ad9d67fd8faed36dd1746050871080",
+          "bytes": 786
+        },
+        {
+          "path": "engine/features/vote/cases/unknown.json",
+          "after": "4c224ef918a0160bb0296b42fb95c220223bb59e71b6345c94c7a1215fae8594",
+          "bytes": 577
+        },
+        {
+          "path": "engine/features/vote/contract.json",
+          "after": "45d2b02aad06907f97cd8c0df4747f242164b8dbcda7f6c931c5fcd5cda66611",
+          "bytes": 1837
+        },
+        {
+          "path": "engine/features/vote/fixture.mjs",
+          "after": "92067dc1e2db133b918657e4abd047975500f2fd4c3201662491f87bcb1d0023",
+          "bytes": 2641
+        },
+        {
+          "path": "engine/features/vote/mod.rs",
+          "after": "5503323e6ca28788df0ec0eb86107e79af9a0d4aa3b02e925fb3c55aea01ce31",
+          "bytes": 4708
+        },
+        {
+          "path": "tests/ballot.test.mjs",
+          "after": "71e679c76fa9cffca391542380ec6559457930b5de7bd738881e76d7828d8d6f",
+          "bytes": 4431
+        }
+      ],
+      "checks": {
+        "testsFirst": {
+          "ok": false,
+          "elapsedMs": 279,
+          "cases": 0,
+          "runs": 0,
+          "error": {
+            "actual": "string",
+            "code": "UNKNOWN_ACTION",
+            "expected": "registered command",
+            "path": "$.steps[0].action",
+            "file": "vote/changed"
+          }
+        },
+        "missingHandler": {
+          "ok": false,
+          "elapsedMs": 453,
+          "cases": 0,
+          "runs": 0,
+          "error": {
+            "code": "E0046",
+            "path": "engine/features/vote/mod.rs",
+            "line": 8,
+            "column": 1,
+            "detail": "not all trait items implemented, missing: `settle`",
+            "help": "implement the missing item: `fn settle(&mut self, _: workflow::Context, _: &contract::Effect, _: serde_json::Value) -> Result<workflow::Change, Rejection> { todo!() }`"
+          }
+        },
+        "fixed": {
+          "ok": true,
+          "elapsedMs": 1915,
+          "cases": 7,
+          "runs": 21
+        },
+        "release": {
+          "ok": true,
+          "cases": 27,
+          "runs": 162
+        }
+      }
+    },
+    {
+      "name": "conditional-quota",
+      "from": "2026-12-23T14:29:14.878Z",
+      "to": "2026-12-23T14:30:32.477Z",
+      "seconds": 77.599,
+      "observedFiles": [
+        114,
+        119
+      ],
+      "added": 5,
+      "edited": 3,
+      "deleted": 0,
+      "files": [
+        {
+          "path": "engine/features/vote/cases/member-open.json",
+          "after": "1f57c2bc529684bb40b49bc2c3fde4bb079fd0069ab2af22af1822709b166e1e",
+          "bytes": 581
+        },
+        {
+          "path": "engine/features/vote/cases/member.json",
+          "after": "8ed0cac20386283fe7a559936144172177df1f5d3af56c70c0770edee2fadbb6",
+          "bytes": 1902
+        },
+        {
+          "path": "engine/features/vote/cases/ordinary-club.json",
+          "after": "b9d49fd47d3332464d36543d66cbaef92b53976b0ff67bbb45b30d385e53a089",
+          "bytes": 469
+        },
+        {
+          "path": "engine/features/vote/cases/revoked-second.json",
+          "after": "c98e3780fb790b297ca3657ad6f13af0c5d5bb08aea723b7acb08f71575d4924",
+          "bytes": 704
+        },
+        {
+          "path": "tests/vote-policy.test.mjs",
+          "after": "4acf0307be9aeb867093c2d986be23628783d924be9c24a728666eed63d2d626",
+          "bytes": 4062
+        },
+        {
+          "path": "engine/features/vote/contract.json",
+          "before": "45d2b02aad06907f97cd8c0df4747f242164b8dbcda7f6c931c5fcd5cda66611",
+          "after": "cf85bde17a361e78d02f280c97570a5862191ad1f6b6564152f5e9489b2ffbd3",
+          "bytes": 1883
+        },
+        {
+          "path": "engine/features/vote/fixture.mjs",
+          "before": "92067dc1e2db133b918657e4abd047975500f2fd4c3201662491f87bcb1d0023",
+          "after": "5f8c625edfd37f9deb7bb511ddf4b9853afb297f7d466699593233917828af4b",
+          "bytes": 2801
+        },
+        {
+          "path": "engine/features/vote/mod.rs",
+          "before": "5503323e6ca28788df0ec0eb86107e79af9a0d4aa3b02e925fb3c55aea01ce31",
+          "after": "aa029cf2e446b33373b48ffe2b00ea1b9465c8c25fe426c64d4313aa94301f28",
+          "bytes": 5578
+        }
+      ],
+      "checks": {
+        "testsFirst": {
+          "ok": false,
+          "elapsedMs": 289,
+          "cases": 0,
+          "runs": 0,
+          "error": {
+            "actual": "boolean",
+            "code": "UNKNOWN_FIELD",
+            "expected": "declared field",
+            "path": "$.initial.member",
+            "file": "vote/member"
+          }
+        },
+        "unchangedHandler": {
+          "ok": false,
+          "elapsedMs": 2054,
+          "cases": 4,
+          "runs": 12,
+          "firstFailure": {
+            "name": "lost",
+            "ok": false,
+            "runs": 3,
+            "phases": [
+              "blank",
+              "voteLoading",
+              "voteSelected",
+              "voteSending",
+              "voteUnknown",
+              "voteRecorded",
+              "voteChecking",
+              "voteRecorded"
+            ],
+            "effects": [
+              "vote.select",
+              "vote.submit",
+              "vote.status",
+              "vote.status"
+            ],
+            "inputs": 3,
+            "final": {
+              "actions": [
+                "vote.select",
+                "vote.status"
+              ],
+              "ballot": {
+                "candidateId": "green",
+                "limit": 1,
+                "pollId": "open",
+                "remaining": 0,
+                "used": 1
+              },
+              "phase": "voteRecorded"
+            },
+            "diff": {
+              "path": "$.expect.actions[0]",
+              "expected": "vote.status",
+              "actual": "vote.select"
+            },
+            "mismatches": [],
+            "file": "vote/lost",
+            "repro": "./relay check vote --case lost --json"
+          }
+        },
+        "fixed": {
+          "ok": true,
+          "elapsedMs": 1655,
+          "cases": 11,
+          "runs": 33
+        },
+        "release": {
+          "ok": true,
+          "cases": 31,
+          "runs": 186
+        }
+      }
+    },
+    {
+      "name": "python-captions",
+      "from": "2026-12-23T14:30:32.477Z",
+      "to": "2026-12-23T14:31:01.116Z",
+      "seconds": 28.639,
+      "observedFiles": [
+        119,
+        121
+      ],
+      "added": 2,
+      "edited": 0,
+      "deleted": 0,
+      "files": [
+        {
+          "path": "examples/captions.py",
+          "after": "1c877c70e53219524581b586f0e655587557483e6030c1e04ebdb7f242fe5638",
+          "bytes": 1057
+        },
+        {
+          "path": "tests/captions.test.mjs",
+          "after": "c8eeed8e65d89d2bf89994b6d99c56f60e9e7777af4cb60240a339f8050c046d",
+          "bytes": 2142
+        }
+      ]
+    }
+  ]
+}

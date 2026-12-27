@@ -1,0 +1,9 @@
+{
+  "name": "shared-counter",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "kkwari build --brief && node build.mjs"
+  }
+}

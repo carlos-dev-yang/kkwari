@@ -1,0 +1,11 @@
+{
+  "name":"Two packs tie. Select the earlier supplier ID and add shipping just once.",
+  "scope":"review",
+  "steps":[{"action":"press.estimate","input":{"copies":101,"inks":2}}],
+  "expect":{
+    "phases":["blank","pressLoading","pressReady"],"effects":["press.estimate"],
+    "requests":[{"action":"press.estimate","input":{"copies":101,"inks":2},"afterMs":0}],
+    "estimate":{"copies":101,"inks":2,"sheets":61,"impressions":122,"packs":2,"vendorId":"a","printKrw":15760,"inkKrw":3300,"totalKrw":19060},
+    "actions":["press.estimate","press.save"],"estimatesSaved":0
+  }
+}

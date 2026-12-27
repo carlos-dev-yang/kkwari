@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>공개 문서 읽기 · kkwari</title>
+    <link rel="icon" href="/layers.svg" />
+    <link rel="stylesheet" href="/page.css" />
+    <link rel="stylesheet" href="/reader.css" />
+    <script type="module" src="/reader.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">본문 바로가기</a>
+    <header>
+      <a class="brand" href="/"><img src="/layers.svg" width="32" height="32" alt="" />kkwari</a>
+      <span class="section-name" lang="en">Print Studio</span>
+      <a id="original">원문 보기</a>
+    </header>
+    <main id="content">
+      <div id="intro" hidden>
+        <div class="intro">
+          <div>
+            <h1></h1>
+            <p class="lead"></p>
+          </div>
+          <img class="print" width="1280" height="704" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <div id="notes"></div>
+      </div>
+      <section class="facts" hidden>
+        <div class="controls">
+          <h2>세부 내역</h2>
+          <div role="group" aria-label="표시 방식">
+            <button type="button" data-view="react" aria-pressed="true">React</button>
+            <button type="button" data-view="vue" aria-pressed="false">Vue</button>
+          </div>
+          <button type="button" id="refresh">다시 읽기</button>
+        </div>
+        <div id="actions"></div>
+        <div id="react"></div>
+        <div id="vue" hidden></div>
+      </section>
+      <p role="status">문서를 읽고 있습니다.</p>
+    </main>
+    <footer>
+      <p id="notice"></p>
+      <a id="json" type="application/json">JSON</a>
+      <code id="revision"></code>
+    </footer>
+  </body>
+</html>

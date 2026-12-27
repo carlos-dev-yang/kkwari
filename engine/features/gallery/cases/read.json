@@ -1,0 +1,62 @@
+{
+  "name": "Empty round, no winner",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "gallery.read",
+      "input": {}
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "galleryLoading",
+      "galleryReady"
+    ],
+    "effects": [
+      "gallery.read"
+    ],
+    "requests": [
+      {
+        "action": "gallery.read",
+        "input": {},
+        "afterMs": 0
+      }
+    ],
+    "poll": {
+      "sequence": 1,
+      "turn": 1,
+      "round": 1,
+      "open": true,
+      "timed": false,
+      "remaining": 0,
+      "choice": "none",
+      "total": 0,
+      "leaders": 0,
+      "works": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "votes": 0,
+          "percent": 0,
+          "leader": false
+        },
+        {
+          "sku": "coast",
+          "title": "여름의 해안",
+          "votes": 0,
+          "percent": 0,
+          "leader": false
+        },
+        {
+          "sku": "sun",
+          "title": "오후의 온도",
+          "votes": 0,
+          "percent": 0,
+          "leader": false
+        }
+      ]
+    },
+    "galleryWrites": 0
+  }
+}

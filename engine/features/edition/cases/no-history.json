@@ -1,0 +1,12 @@
+{
+  "name": "no-history", "scope": "propose",
+  "steps": [
+    {"action":"edition.quote","input":{"copies":1,"inks":1}},
+    {"action":"edition.undo","reject":"NOT_ALLOWED"}
+  ],
+  "expect": {
+    "phases":["blank","quoted","quoted"],"effects":[],
+    "quote":{"copies":1,"inks":1,"sheets":6,"impressions":6,"totalKrw":3720},
+    "actions":["edition.quote"]
+  }
+}

@@ -1,0 +1,91 @@
+:root { color: #111310; background: #f3f4ef; font-family: system-ui, sans-serif; --green: #005f19 }
+* { box-sizing: border-box; min-width: 0 }
+body { width: min(93%, 86rem, max(54rem, 130svh)); margin: clamp(1rem, 4vh, 3rem) auto 1rem; container-type: inline-size }
+header, .top, .result, form, .demo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6em }
+header { margin: 0 1.6cqw 3.5cqw }
+h1 { margin: 0; font: bold max(2.25rem, 6.5cqw)/1.1 'Times New Roman', serif; letter-spacing: -.021em }
+.demo { font-size: max(1rem, 2.3cqw); color: #2f3136; gap: 2.8cqw }
+.demo::before {
+  content: ""; width: 12cqw; height: 2.3cqw;
+  background: linear-gradient(to right, #00a1df 19%, transparent 19% 27%, #ed1479 27% 46%,
+    transparent 46% 54%, #fedb02 54% 73%, transparent 73% 81%, #111 81%)
+}
+#sheet:not([hidden]) {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23111310'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M0 16h32M16 0v32'/%3E%3C/svg%3E");
+  display: grid; grid-template-columns: 54% 46%; background-color: white;
+  background-image: var(--mark), var(--mark), var(--mark), var(--mark);
+  background-position: .9cqw .9cqw, right .9cqw top .9cqw, left .9cqw bottom .9cqw, right .9cqw bottom .9cqw;
+  background-size: 3.2cqw; background-repeat: no-repeat;
+  border: 1px solid #b6bab9; border-radius: .55em; font-size: max(1.1rem, 2.1cqw); overflow-wrap: anywhere
+}
+section { padding: 6cqw 3cqw 3.7cqw }
+section + section { border-left: 2px dashed #a8acb0 }
+h2 { margin: 0; font-size: 1.75em; line-height: 1.2; letter-spacing: -.005em }
+label { font-weight: 600; display: block }
+button, input, select {
+  border: 1px solid #7a7c80; border-radius: .35em; font: inherit; background: #fff; color: inherit;
+  min-height: max(2.8rem, 2.5em); padding: .45em .6em; max-width: 100%
+}
+button { cursor: pointer; background: var(--green); border-color: var(--green); color: white; font-weight: 650 }
+button:hover:enabled { filter: brightness(1.2) }
+button:disabled, button[aria-disabled=true] { opacity: .52; cursor: default }
+:focus-visible { outline: max(3px, .14rem) solid #0051c6; outline-offset: 3px }
+.switch { display: flex; background: #f2f2f2; border: 1px solid #b6bab9; border-radius: .55em; padding: 2px }
+.switch button { flex: 1 0 auto; min-height: max(2.65rem, 2.1em); font-size: .9em; padding: .35em 1em }
+.switch [aria-pressed=false] { background: transparent; color: inherit; border: none }
+.switch [aria-pressed=false]:hover { background: #d9e5da; filter: none }
+.quantity { display: grid; grid-template-rows: 22cqw auto; align-items: center; margin: 2.5cqw 0 3.4cqw }
+.quantity [data-digits="0"] { color: #777e79; --digits: 5 }
+.quantity [data-digits="4"] { --digits: 4 }
+.quantity [data-digits="5"] { --digits: 5 }
+.quantity output {
+  font: bold min(27cqw, calc(88cqw / var(--digits, 1)))/.86 'Times New Roman', serif;
+  letter-spacing: -.025em; margin-left: -.035em; font-variant-numeric: lining-nums tabular-nums
+}
+#unit { font-size: 2em; letter-spacing: -.02em }
+input { width: 5.3em; flex-grow: 1 }
+#add { padding-inline: 1.6em }
+#clear { background: none; border: none; color: inherit; text-decoration: underline; text-underline-offset: .16em }
+#clear:hover:enabled { color: var(--green) }
+#meter-note { margin: .6em 0 0; color: #962e14; font-size: .85em; min-height: 1.25em }
+.ticket {
+  display: grid; text-align: center; padding: 2.1em 0; margin: 2em 0;
+  border-block: 2px dashed #969ba0; font-family: ui-monospace, monospace
+}
+.ticket output { font-size: 4em; font-weight: bold }
+#one, select, #check { width: 100% }
+select {
+  appearance: none; padding-right: 1.9em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23212622' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right .65em center / .85em no-repeat
+}
+section + section label { margin: 1.65em 0 .45em }
+#check { margin: 1.25em 0 1.7em; border: 2px solid var(--green); color: var(--green); background: white; font-size: 1.1em }
+#check:hover:enabled { background: #e5f0e8; filter: none }
+.result { padding-top: 1.15em; font-size: 1.1em; font-weight: 550 }
+.result:has(:not(:empty)) { border-top: 2px dashed #969ba0 }
+.result :empty { display: none }
+#stock-note { font-size: .9em }
+#opening, #hint, [role=alert] { font-size: max(1rem, 2cqw); text-align: center; color: #494b52 }
+
+@container (width < 53rem) {
+  header { margin: 0 auto 1.2rem }
+  #sheet:not([hidden]) { grid-template-columns: 100%; font-size: 1.05rem; background-size: 1.1rem; background-position: .45rem .45rem, right .45rem top .45rem, left .45rem bottom .45rem, right .45rem bottom .45rem }
+  section { padding: 2.1rem min(1.75rem, 5cqw) .7rem }
+  section + section { border: none; border-top: 2px dashed #a8acb0; padding-block: 1.5rem 2.2rem }
+  h2 { font-size: 1.4em }
+  .quantity { display: flex; flex-wrap: wrap; margin: 1rem 0; align-items: baseline; gap: .6rem }
+  .quantity output { font-size: min(6rem, 24cqw, calc(120cqw / var(--digits, 1))) }
+  #unit { font-size: 1.15em }
+  form label { width: 100% }
+  #add { padding-inline: .9em }
+  #clear { padding-inline: .3em }
+  .ticket { padding: 1em 0; margin: 1em 0 }
+  .ticket output { font-size: min(4rem, 24cqw) }
+  section + section label, #check { margin-top: 1em }
+  #check { margin-bottom: 1em }
+  .result { padding-top: .8em; min-height: 2.4em }
+}
+@container (width < 14rem) {
+  .switch { flex-direction: column; width: 100% }
+  .quantity { flex-direction: column }
+}

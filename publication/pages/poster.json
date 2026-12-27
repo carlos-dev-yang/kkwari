@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "path": "/workshops/poster/",
+  "lang": "ko",
+  "summary": "두 가지 잉크를 겹쳐 나만의 포스터를 찍는 워크숍입니다.",
+  "paragraphs": ["시작과 종료 시각은 한국 시간입니다. 참가 가능 여부는 신청할 때 확인해 주세요."],
+  "read": "poster",
+  "questions": ["포스터 워크숍은 언제 열리나요?", "리소그래프 워크숍이 열리는 장소는 어디인가요?"],
+  "links": ["home", "print"],
+  "translations": []
+}

@@ -1,0 +1,14 @@
+{
+  "name": "An oversized job leaves the previous plan intact",
+  "scope": "public",
+  "steps": [
+    { "action": "booklet.plan", "input": { "pages": 48 } },
+    { "action": "booklet.plan", "input": { "pages": 49 }, "reject": "INVALID_INPUT" }
+  ],
+  "expect": {
+    "phases": ["blank", "planned", "planned"],
+    "effects": [],
+    "layout": { "sheets": 12, "blanks": 0 },
+    "actions": ["booklet.plan"]
+  }
+}

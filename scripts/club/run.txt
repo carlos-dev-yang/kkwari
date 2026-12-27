@@ -1,0 +1,24 @@
+Print Club  ·  kkwari 0.4.0
+비공개 로컬 검토용  /  Local review only
+
+터미널에서 압축을 푼 print-club 폴더로 이동한 뒤 다음 명령을 실행하세요.
+In a terminal, open the extracted print-club directory and run
+
+  ./club -addr 127.0.0.1:0 -data club.json
+
+첫 줄의 url을 브라우저에서 여세요. mina를 선택하고 codes 중 mina 값을 입력합니다.
+블루 가든 두 장을 담고 주문을 검토하세요. 배송비를 포함해 56,000원입니다.
+다른 브라우저 프로필에서 jun으로 로그인한 뒤 첫 창에서 주문을 확정하세요.
+jun의 라이브 매출을 확인합니다. 게시글과 투표는 두 창에서 함께 볼 수 있습니다.
+curator는 투표를 마감할 수 있습니다. Ctrl+C로 서버를 종료합니다.
+
+Open the printed URL and use Mina's code from the same line to sign in as mina.
+Add two Blue Garden prints. Review the order for ₩56,000, including delivery.
+In a separate browser profile, sign in as jun. Place the order in the first window.
+Check live sales in the other window. Post or vote to see both windows update.
+The curator can close a ballot. Stop the server with Ctrl+C.
+
+같은 데이터 파일을 사용하면 주문과 글이 남습니다. 접속 코드는 재시작할 때 바뀝니다.
+실제 개인정보를 입력하거나 접속 코드와 데이터 파일을 공유하지 마세요.
+Orders and posts persist in club.json. Login codes change on restart.
+Use synthetic data only. Keep the codes and database private.

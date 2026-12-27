@@ -1,0 +1,13 @@
+{
+  "name":"Discard an old quote if the new prices cannot be fetched",
+  "scope":"review",
+  "steps":[
+    {"action":"press.estimate","input":{"copies":101,"inks":2}},
+    {"action":"press.estimate","input":{"copies":100,"inks":1},"faults":{"offline":true}},
+    {"action":"press.save","reject":"NOT_ALLOWED"}
+  ],
+  "expect":{
+    "phases":["blank","pressLoading","pressReady","pressLoading","pressUnavailable","pressUnavailable"],
+    "effects":["press.estimate","press.estimate"],"actions":["press.estimate"],"code":"TRANSPORT","estimatesSaved":0
+  }
+}

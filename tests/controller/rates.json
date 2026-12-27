@@ -1,0 +1,6 @@
+[
+  {"case":"read","step":1,"scope":"review","grants":["pricing"],"readOnly":true,"fields":["vendorId","unitKrw"],"actions":["rates.read"]},
+  {"case":"read","step":1,"scope":"review","grants":["pricing"],"fields":["vendorId","unitKrw"],"actions":["rates.read","rates.change"]},
+  {"case":"read","step":2,"scope":"review","grants":["pricing"],"fields":["vendorId","unitKrw"],"actions":["rates.read","rates.change"]},
+  {"case":"lost","step":2,"scope":"review","grants":["pricing"],"fields":["vendorId","unitKrw"],"actions":["rates.read"]}
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "case": "read",
+    "step": 2,
+    "scope": "review",
+    "grants": ["customer"],
+    "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "actions": ["market.read", "market.adjust", "market.clear", "market.review"]
+  },
+  {
+    "case": "history",
+    "step": 2,
+    "scope": "review",
+    "grants": ["customer"],
+    "fields": ["remaining", "entries"],
+    "actions": []
+  },
+  {
+    "case": "history-offline",
+    "step": 1,
+    "scope": "review",
+    "grants": ["customer"],
+    "fields": [],
+    "actions": []
+  },
+  {
+    "case": "read",
+    "step": 1,
+    "scope": "review",
+    "grants": ["customer"],
+    "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "actions": ["market.read", "market.adjust"]
+  },
+  {
+    "case": "review",
+    "step": 5,
+    "scope": "review",
+    "grants": ["customer"],
+    "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "actions": ["market.read", "market.back", "market.order"]
+  },
+  {
+    "case": "review",
+    "step": 7,
+    "scope": "review",
+    "grants": ["customer"],
+    "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "actions": ["market.read", "market.adjust", "market.clear", "market.review"]
+  },
+  {
+    "case": "offline",
+    "step": 4,
+    "scope": "review",
+    "grants": ["customer"],
+    "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "actions": ["market.status"]
+  },
+  {
+    "case": "revoked",
+    "step": 4,
+    "scope": "review",
+    "grants": ["customer"],
+    "fields": [],
+    "actions": []
+  }
+]

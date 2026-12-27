@@ -1,0 +1,78 @@
+{
+  "name": "A lost clear is not repeated",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "market.read",
+      "input": {}
+    },
+    {
+      "action": "market.adjust",
+      "input": {
+        "sku": "blue",
+        "direction": "add"
+      }
+    },
+    {
+      "action": "market.clear",
+      "input": {},
+      "faults": {
+        "drop": true
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "marketLoading",
+      "marketReady",
+      "marketSaving",
+      "marketReady",
+      "marketSaving",
+      "marketUnknown",
+      "marketReady"
+    ],
+    "effects": [
+      "market.read",
+      "market.adjust",
+      "market.clear",
+      "market.status"
+    ],
+    "requests": [
+      {
+        "action": "market.read",
+        "input": {},
+        "afterMs": 0
+      },
+      {
+        "action": "market.adjust",
+        "input": {
+          "sku": "blue",
+          "quantity": 1,
+          "reference": "m1",
+          "cartRevision": 1
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "market.clear",
+        "input": {
+          "reference": "m2",
+          "cartRevision": 2
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "market.status",
+        "input": {
+          "reference": "m2"
+        },
+        "afterMs": 150
+      }
+    ],
+    "actions": [
+      "market.read",
+      "market.adjust"
+    ]
+  }
+}

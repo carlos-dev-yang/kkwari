@@ -1,0 +1,25 @@
+{
+  "name": "Keep in-stock offers, order total prices including shipping, then break ties by vendor",
+  "scope": "public",
+  "steps": [
+    {
+      "action":"supply.compare", "input":{"itemId":"blue","quantity":2},
+      "expect":{
+        "phase":"compared","actions":["supply.compare","supply.resize"],
+        "supply":{"itemId":"blue","quantity":2,"choices":[
+          {"vendorId":"a","totalKrw":3300},{"vendorId":"b","totalKrw":3300}
+        ]}
+      }
+    },
+    {"action":"supply.resize","input":{"quantity":3}}
+  ],
+  "expect": {
+    "phases":["blank","fetchingOffers","compared","compared"],
+    "effects":["supply.compare"],
+    "requests":[{"action":"supply.compare","input":{"itemId":"blue"},"afterMs":0}],
+    "supply":{"itemId":"blue","quantity":3,"choices":[
+      {"vendorId":"b","totalKrw":4300},{"vendorId":"a","totalKrw":4700}
+    ]},
+    "actions":["supply.compare","supply.resize"]
+  }
+}

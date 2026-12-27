@@ -1,0 +1,9 @@
+{
+  "name":"read","scope":"public",
+  "steps":[{"action":"__feature__.read","input":{"itemId":"ink"}}],
+  "expect":{
+    "phases":["blank","reading","ready"],"effects":["__feature__.read"],
+    "requests":[{"action":"__feature__.read","input":{"itemId":"ink"},"afterMs":0}],
+    "__feature__Item":{"itemId":"ink","available":42},"actions":["__feature__.read"]
+  }
+}

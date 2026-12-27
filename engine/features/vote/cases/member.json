@@ -1,0 +1,34 @@
+{
+  "name":"member","scope":"review","initial":{"member":true},
+  "steps":[
+    {"action":"vote.select","input":{"pollId":"club","candidateId":"blue"}},
+    {"action":"vote.submit","faults":{"drop":true},"expect":{
+      "phase":"voteRecorded","actions":["vote.select","vote.status"],
+      "ballot":{"pollId":"club","candidateId":"blue","limit":3,"used":1,"remaining":2}
+    }},
+    {"action":"vote.submit","reject":"NOT_ALLOWED"},
+    {"action":"vote.select","input":{"pollId":"club","candidateId":"green"}},
+    {"action":"vote.submit","expect":{
+      "phase":"voteRecorded","actions":["vote.select","vote.status"],
+      "ballot":{"pollId":"club","candidateId":"green","limit":3,"used":2,"remaining":1}
+    }},
+    {"action":"vote.select","input":{"pollId":"club","candidateId":"sand"}},
+    {"action":"vote.submit"},
+    {"action":"vote.select","input":{"pollId":"club","candidateId":"blue"},"reject":"NOT_ALLOWED"}
+  ],
+  "expect":{
+    "phases":["blank","voteLoading","voteSelected","voteSending","voteUnknown","voteRecorded","voteRecorded","voteLoading","voteSelected","voteSending","voteRecorded","voteLoading","voteSelected","voteSending","voteRecorded","voteRecorded"],
+    "effects":["vote.select","vote.submit","vote.status","vote.select","vote.submit","vote.select","vote.submit"],
+    "actions":["vote.status"],"votesWritten":3,
+    "ballot":{"pollId":"club","candidateId":"sand","used":3,"limit":3,"remaining":0},
+    "requests":[
+      {"action":"vote.select","input":{"pollId":"club","candidateId":"blue"},"afterMs":0},
+      {"action":"vote.submit","input":{"pollId":"club","candidateId":"blue","requestId":"r-demo-club-1","resourceVersion":1},"afterMs":0},
+      {"action":"vote.status","input":{"pollId":"club","requestId":"r-demo-club-1"},"afterMs":180},
+      {"action":"vote.select","input":{"pollId":"club","candidateId":"green"},"afterMs":0},
+      {"action":"vote.submit","input":{"pollId":"club","candidateId":"green","requestId":"r-demo-club-2","resourceVersion":2},"afterMs":0},
+      {"action":"vote.select","input":{"pollId":"club","candidateId":"sand"},"afterMs":0},
+      {"action":"vote.submit","input":{"pollId":"club","candidateId":"sand","requestId":"r-demo-club-3","resourceVersion":3},"afterMs":0}
+    ]
+  }
+}

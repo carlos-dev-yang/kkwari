@@ -1,0 +1,9 @@
+body { margin: 0; background: white; color: #161616; font: 1rem/1.5 system-ui,sans-serif; word-break: keep-all }
+article { max-width: 36rem; margin: 10vh auto; padding: 1.4rem }
+h1 { font-size: clamp(1.6rem,4vw,2.4rem); letter-spacing: -.05em }
+hr { margin: 2rem auto; border: none; border-top: 1px solid #ccc }
+output { display: block; margin-bottom: 1rem; color: #994010; font: 1rem monospace }
+nav { display: flex; gap: .5rem }
+button { font: inherit; padding: .6rem 1rem; background: white; color: inherit; border: 1px solid #aaa; border-radius: .5rem; cursor: pointer }
+button:first-child { color: white; border-color: #141414; background: #141414 }
+button:hover { outline: 2px solid #ff5100; outline-offset: 3px }

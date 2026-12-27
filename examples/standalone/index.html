@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print bench</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header>
+    <h1>Print bench</h1>
+    <span class="demo">kkwari demo</span>
+  </header>
+  <main>
+    <p id="opening" role="status">Opening the print bench…</p>
+    <div id="sheet" hidden>
+      <section aria-labelledby="meter-heading">
+        <div class="top">
+          <h2 id="meter-heading">Sheet counter</h2>
+          <div class="switch" role="group" aria-label="Counter view">
+            <button id="counter" aria-controls="meter">Counter</button>
+            <button id="slip" aria-controls="meter">Slip</button>
+          </div>
+        </div>
+        <div id="meter"></div>
+      </section>
+      <section aria-labelledby="stock-heading">
+        <h2 id="stock-heading">Stock check</h2>
+        <label for="material">Material</label>
+        <select id="material">
+          <option value="ink">Black ink</option>
+          <option value="paper">Paper · slow</option>
+          <option value="tape">Tape · fails once</option>
+          <option value="box">Mislabelled box</option>
+          <option value="private">Private tray · ends session</option>
+        </select>
+        <button id="check" disabled>Check stock</button>
+        <div class="result" role="status" aria-atomic="true">
+          <span id="item"></span>
+          <strong id="available"></strong>
+          <span id="stock-note"></span>
+        </div>
+      </section>
+    </div>
+    <p id="hint" hidden>Switch views while a stock check is running.</p>
+  </main>
+
+  <template id="counter-view">
+    <div class="quantity">
+      <output id="total" aria-label="Counted sheets"></output>
+      <span id="unit"></span>
+    </div>
+    <form novalidate>
+      <label for="amount">Sheets to add</label>
+      <input type="number" inputmode="numeric" id="amount" name="amount" value="1" autocomplete="off">
+      <button id="add" disabled>Add</button>
+      <button type="button" id="clear" disabled>Clear</button>
+    </form>
+    <p id="meter-note" role="status"></p>
+  </template>
+
+  <template id="slip-view">
+    <div class="ticket">
+      <span>Sheets counted</span>
+      <output id="total" aria-label="Counted sheets"></output>
+    </div>
+    <button id="one" disabled>Add one sheet</button>
+    <p id="meter-note" role="status"></p>
+  </template>
+</body>
+</html>

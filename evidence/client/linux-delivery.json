@@ -1,0 +1,1808 @@
+{
+  "ok": true,
+  "ms": 9855,
+  "product": {
+    "files": 102,
+    "modules": {
+      "engine/gallery-c304d8e157d4de96.wasm": "c304d8e157d4de966ec353dbed898bdc3264e775ca5963f68bf77be8fa5a5d79",
+      "engine/market-f77ef96712fe8f08.wasm": "f77ef96712fe8f0864577901f468eceacbbd1392f12cdff72bf976b2f6618004",
+      "engine/pulse-75ddee894187d9c5.wasm": "75ddee894187d9c54ea04de8493e8258e1237da097058841990598aa4b72a0a4",
+      "engine/social-c1051bd6a5a129a6.wasm": "c1051bd6a5a129a6b8efd6edfdffb0c4172a601ba2962bad8bb17da00de9bcb1"
+    },
+    "site": "232b48f9b1deed0f0a2f62088f8394130fac358589f90e113f047614641e001e",
+    "go": "4282581d406fc2ef1af30f0fdf57fe7a90ab5379acfcce279818404fb72f112d"
+  },
+  "data": {
+    "latency": {
+      "ok": true,
+      "results": [
+        {
+          "name": "firefox",
+          "version": "153.0",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyeon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "source": "Node monotonic clock, button dispatch request to all three DOM commits per tab, includes Playwright",
+          "cycles": 12,
+          "receipts": 72,
+          "requests": 96,
+          "restarts": 0,
+          "latencyMs": {
+            "ws": {
+              "sender": {
+                "n": 36,
+                "p50": 10.607,
+                "p95": 24.866,
+                "min": 3.522,
+                "max": 25.689
+              },
+              "socket": {
+                "n": 36,
+                "p50": 10.334,
+                "p95": 21.8,
+                "min": 3.34,
+                "max": 23.552
+              },
+              "stream": {
+                "n": 36,
+                "p50": 10.184,
+                "p95": 25.424,
+                "min": 3.793,
+                "max": 26.668
+              }
+            },
+            "sse": {
+              "sender": {
+                "n": 36,
+                "p50": 7.734,
+                "p95": 32.876,
+                "min": 3.968,
+                "max": 32.916
+              },
+              "socket": {
+                "n": 36,
+                "p50": 7.763,
+                "p95": 32.394,
+                "min": 4.626,
+                "max": 32.531
+              },
+              "stream": {
+                "n": 36,
+                "p50": 7.665,
+                "p95": 31.048,
+                "min": 4.102,
+                "max": 33.051
+              }
+            }
+          },
+          "rows": [
+            {
+              "revision": 2,
+              "via": "ws",
+              "socket": 13.379,
+              "stream": 15.108,
+              "sender": 15.236
+            },
+            {
+              "revision": 3,
+              "via": "ws",
+              "socket": 9.184,
+              "stream": 9.335,
+              "sender": 10.721
+            },
+            {
+              "revision": 4,
+              "via": "ws",
+              "socket": 9.563,
+              "stream": 10.178,
+              "sender": 14.354
+            },
+            {
+              "revision": 5,
+              "via": "ws",
+              "stream": 13.706,
+              "sender": 13.886,
+              "socket": 16.353
+            },
+            {
+              "revision": 6,
+              "via": "ws",
+              "stream": 13.707,
+              "sender": 13.846,
+              "socket": 16.173
+            },
+            {
+              "revision": 7,
+              "via": "ws",
+              "sender": 4.957,
+              "stream": 6.751,
+              "socket": 10.757
+            },
+            {
+              "revision": 8,
+              "via": "sse",
+              "sender": 5.7,
+              "stream": 6.107,
+              "socket": 7.763
+            },
+            {
+              "revision": 9,
+              "via": "sse",
+              "sender": 7.383,
+              "socket": 7.788,
+              "stream": 8.93
+            },
+            {
+              "revision": 10,
+              "via": "sse",
+              "sender": 6.762,
+              "stream": 7.224,
+              "socket": 7.293
+            },
+            {
+              "revision": 11,
+              "via": "sse",
+              "stream": 8.597,
+              "socket": 10.687,
+              "sender": 11.152
+            },
+            {
+              "revision": 12,
+              "via": "sse",
+              "sender": 7.114,
+              "stream": 7.569,
+              "socket": 7.644
+            },
+            {
+              "revision": 13,
+              "via": "sse",
+              "socket": 9.583,
+              "stream": 9.799,
+              "sender": 10.307
+            },
+            {
+              "revision": 14,
+              "via": "ws",
+              "socket": 4.492,
+              "sender": 5.028,
+              "stream": 5.617
+            },
+            {
+              "revision": 15,
+              "via": "ws",
+              "stream": 3.949,
+              "socket": 4.635,
+              "sender": 4.919
+            },
+            {
+              "revision": 16,
+              "via": "ws",
+              "stream": 4.031,
+              "socket": 6.347,
+              "sender": 6.598
+            },
+            {
+              "revision": 17,
+              "via": "ws",
+              "sender": 3.522,
+              "stream": 3.793,
+              "socket": 4.433
+            },
+            {
+              "revision": 18,
+              "via": "ws",
+              "socket": 3.783,
+              "sender": 4.025,
+              "stream": 4.73
+            },
+            {
+              "revision": 19,
+              "via": "ws",
+              "socket": 3.34,
+              "stream": 4.919,
+              "sender": 5.333
+            },
+            {
+              "revision": 20,
+              "via": "sse",
+              "socket": 7.296,
+              "stream": 8.794,
+              "sender": 9.11
+            },
+            {
+              "revision": 21,
+              "via": "sse",
+              "sender": 5.397,
+              "stream": 5.643,
+              "socket": 6.235
+            },
+            {
+              "revision": 22,
+              "via": "sse",
+              "sender": 4.741,
+              "socket": 7.166,
+              "stream": 7.316
+            },
+            {
+              "revision": 23,
+              "via": "sse",
+              "sender": 7.204,
+              "stream": 8.64,
+              "socket": 8.741
+            },
+            {
+              "revision": 24,
+              "via": "sse",
+              "socket": 5.963,
+              "stream": 6.15,
+              "sender": 8.737
+            },
+            {
+              "revision": 25,
+              "via": "sse",
+              "sender": 5.782,
+              "socket": 6.09,
+              "stream": 6.15
+            },
+            {
+              "revision": 26,
+              "via": "ws",
+              "sender": 9.392,
+              "stream": 10.602,
+              "socket": 10.77
+            },
+            {
+              "revision": 27,
+              "via": "ws",
+              "socket": 9.719,
+              "stream": 10.478,
+              "sender": 13.472
+            },
+            {
+              "revision": 28,
+              "via": "ws",
+              "sender": 8.912,
+              "socket": 10.387,
+              "stream": 11.076
+            },
+            {
+              "revision": 29,
+              "via": "ws",
+              "socket": 23.552,
+              "stream": 25.424,
+              "sender": 25.689
+            },
+            {
+              "revision": 30,
+              "via": "ws",
+              "socket": 11.751,
+              "sender": 12.209,
+              "stream": 12.286
+            },
+            {
+              "revision": 31,
+              "via": "ws",
+              "sender": 5.531,
+              "stream": 5.678,
+              "socket": 5.767
+            },
+            {
+              "revision": 32,
+              "via": "sse",
+              "sender": 13.501,
+              "stream": 14.896,
+              "socket": 15.206
+            },
+            {
+              "revision": 33,
+              "via": "sse",
+              "stream": 18.16,
+              "socket": 18.56,
+              "sender": 19.817
+            },
+            {
+              "revision": 34,
+              "via": "sse",
+              "stream": 13.89,
+              "sender": 14.453,
+              "socket": 17.178
+            },
+            {
+              "revision": 35,
+              "via": "sse",
+              "sender": 13.522,
+              "stream": 16.605,
+              "socket": 18.341
+            },
+            {
+              "revision": 36,
+              "via": "sse",
+              "stream": 17.3,
+              "sender": 17.841,
+              "socket": 21.572
+            },
+            {
+              "revision": 37,
+              "via": "sse",
+              "stream": 11.593,
+              "sender": 13.6,
+              "socket": 13.73
+            },
+            {
+              "revision": 38,
+              "via": "ws",
+              "socket": 10.66,
+              "sender": 10.796,
+              "stream": 10.853
+            },
+            {
+              "revision": 39,
+              "via": "ws",
+              "stream": 10.184,
+              "sender": 10.852,
+              "socket": 12.342
+            },
+            {
+              "revision": 40,
+              "via": "ws",
+              "sender": 10.607,
+              "stream": 13.954,
+              "socket": 14.398
+            },
+            {
+              "revision": 41,
+              "via": "ws",
+              "socket": 11.098,
+              "stream": 11.571,
+              "sender": 11.657
+            },
+            {
+              "revision": 42,
+              "via": "ws",
+              "socket": 10.334,
+              "stream": 11.776,
+              "sender": 12.171
+            },
+            {
+              "revision": 43,
+              "via": "ws",
+              "sender": 6.592,
+              "stream": 7.993,
+              "socket": 10.067
+            },
+            {
+              "revision": 44,
+              "via": "sse",
+              "socket": 5.249,
+              "stream": 5.56,
+              "sender": 7.368
+            },
+            {
+              "revision": 45,
+              "via": "sse",
+              "sender": 5.472,
+              "socket": 5.78,
+              "stream": 5.95
+            },
+            {
+              "revision": 46,
+              "via": "sse",
+              "stream": 4.897,
+              "socket": 5.194,
+              "sender": 5.255
+            },
+            {
+              "revision": 47,
+              "via": "sse",
+              "stream": 6.412,
+              "socket": 6.692,
+              "sender": 7.184
+            },
+            {
+              "revision": 48,
+              "via": "sse",
+              "sender": 3.968,
+              "stream": 4.333,
+              "socket": 4.626
+            },
+            {
+              "revision": 49,
+              "via": "sse",
+              "stream": 4.102,
+              "sender": 4.387,
+              "socket": 5.672
+            },
+            {
+              "revision": 50,
+              "via": "ws",
+              "socket": 7.587,
+              "stream": 8.025,
+              "sender": 8.095
+            },
+            {
+              "revision": 51,
+              "via": "ws",
+              "sender": 5.603,
+              "socket": 5.952,
+              "stream": 6.04
+            },
+            {
+              "revision": 52,
+              "via": "ws",
+              "socket": 3.993,
+              "stream": 4.325,
+              "sender": 4.384
+            },
+            {
+              "revision": 53,
+              "via": "ws",
+              "stream": 5.404,
+              "socket": 5.547,
+              "sender": 6.73
+            },
+            {
+              "revision": 54,
+              "via": "ws",
+              "socket": 3.978,
+              "sender": 4.351,
+              "stream": 4.41
+            },
+            {
+              "revision": 55,
+              "via": "ws",
+              "socket": 3.9,
+              "stream": 3.994,
+              "sender": 4.254
+            },
+            {
+              "revision": 56,
+              "via": "sse",
+              "socket": 10.4,
+              "stream": 10.548,
+              "sender": 10.605
+            },
+            {
+              "revision": 57,
+              "via": "sse",
+              "stream": 6.291,
+              "socket": 7.109,
+              "sender": 7.734
+            },
+            {
+              "revision": 58,
+              "via": "sse",
+              "sender": 6.622,
+              "stream": 6.763,
+              "socket": 7.088
+            },
+            {
+              "revision": 59,
+              "via": "sse",
+              "sender": 5.699,
+              "socket": 6.066,
+              "stream": 6.129
+            },
+            {
+              "revision": 60,
+              "via": "sse",
+              "sender": 5.443,
+              "stream": 5.816,
+              "socket": 6.001
+            },
+            {
+              "revision": 61,
+              "via": "sse",
+              "stream": 7.665,
+              "socket": 7.807,
+              "sender": 8.079
+            },
+            {
+              "revision": 62,
+              "via": "ws",
+              "sender": 12.475,
+              "stream": 12.752,
+              "socket": 12.979
+            },
+            {
+              "revision": 63,
+              "via": "ws",
+              "stream": 14.316,
+              "socket": 17.247,
+              "sender": 22.596
+            },
+            {
+              "revision": 64,
+              "via": "ws",
+              "socket": 21.8,
+              "sender": 24.866,
+              "stream": 26.668
+            },
+            {
+              "revision": 65,
+              "via": "ws",
+              "socket": 17.776,
+              "stream": 18.865,
+              "sender": 19.737
+            },
+            {
+              "revision": 66,
+              "via": "ws",
+              "stream": 16.443,
+              "socket": 17.708,
+              "sender": 21.81
+            },
+            {
+              "revision": 67,
+              "via": "ws",
+              "sender": 17.505,
+              "stream": 18.344,
+              "socket": 19.33
+            },
+            {
+              "revision": 68,
+              "via": "sse",
+              "stream": 15.479,
+              "sender": 24.629,
+              "socket": 25.127
+            },
+            {
+              "revision": 69,
+              "via": "sse",
+              "stream": 31.048,
+              "socket": 32.394,
+              "sender": 32.916
+            },
+            {
+              "revision": 70,
+              "via": "sse",
+              "socket": 32.531,
+              "sender": 32.876,
+              "stream": 33.051
+            },
+            {
+              "revision": 71,
+              "via": "sse",
+              "socket": 29.23,
+              "stream": 29.505,
+              "sender": 31.721
+            },
+            {
+              "revision": 72,
+              "via": "sse",
+              "socket": 17.24,
+              "stream": 17.637,
+              "sender": 17.699
+            },
+            {
+              "revision": 73,
+              "via": "sse",
+              "stream": 8.119,
+              "socket": 9.734,
+              "sender": 10.322
+            }
+          ]
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyeon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "source": "Node monotonic clock, button dispatch request to all three DOM commits per tab, includes Playwright",
+          "cycles": 12,
+          "receipts": 72,
+          "requests": 96,
+          "restarts": 0,
+          "latencyMs": {
+            "ws": {
+              "sender": {
+                "n": 36,
+                "p50": 14.879,
+                "p95": 25.537,
+                "min": 3.694,
+                "max": 26.157
+              },
+              "socket": {
+                "n": 36,
+                "p50": 14.66,
+                "p95": 25.254,
+                "min": 5.162,
+                "max": 27.378
+              },
+              "stream": {
+                "n": 36,
+                "p50": 14.495,
+                "p95": 26.007,
+                "min": 3.79,
+                "max": 29.413
+              }
+            },
+            "sse": {
+              "sender": {
+                "n": 36,
+                "p50": 16.961,
+                "p95": 35.594,
+                "min": 4.685,
+                "max": 46.837
+              },
+              "socket": {
+                "n": 36,
+                "p50": 14.345,
+                "p95": 28.242,
+                "min": 4.755,
+                "max": 41.979
+              },
+              "stream": {
+                "n": 36,
+                "p50": 16.375,
+                "p95": 32.078,
+                "min": 4.797,
+                "max": 42.121
+              }
+            }
+          },
+          "rows": [
+            {
+              "revision": 2,
+              "via": "ws",
+              "sender": 11.036,
+              "socket": 13.487,
+              "stream": 14.495
+            },
+            {
+              "revision": 3,
+              "via": "ws",
+              "stream": 22.089,
+              "sender": 23.804,
+              "socket": 25.254
+            },
+            {
+              "revision": 4,
+              "via": "ws",
+              "socket": 15.434,
+              "stream": 15.572,
+              "sender": 15.631
+            },
+            {
+              "revision": 5,
+              "via": "ws",
+              "socket": 17.79,
+              "stream": 17.936,
+              "sender": 25.537
+            },
+            {
+              "revision": 6,
+              "via": "ws",
+              "stream": 8.29,
+              "socket": 10.139,
+              "sender": 15.748
+            },
+            {
+              "revision": 7,
+              "via": "ws",
+              "socket": 13.355,
+              "stream": 14.775,
+              "sender": 14.879
+            },
+            {
+              "revision": 8,
+              "via": "sse",
+              "sender": 10.38,
+              "socket": 12.249,
+              "stream": 16.021
+            },
+            {
+              "revision": 9,
+              "via": "sse",
+              "socket": 18.331,
+              "sender": 18.522,
+              "stream": 19.217
+            },
+            {
+              "revision": 10,
+              "via": "sse",
+              "socket": 13.421,
+              "stream": 19.379,
+              "sender": 21.235
+            },
+            {
+              "revision": 11,
+              "via": "sse",
+              "sender": 14.733,
+              "stream": 21.724,
+              "socket": 24.493
+            },
+            {
+              "revision": 12,
+              "via": "sse",
+              "socket": 41.979,
+              "stream": 42.121,
+              "sender": 46.837
+            },
+            {
+              "revision": 13,
+              "via": "sse",
+              "socket": 9.188,
+              "stream": 13.2,
+              "sender": 14.095
+            },
+            {
+              "revision": 14,
+              "via": "ws",
+              "sender": 6.784,
+              "stream": 7.216,
+              "socket": 7.617
+            },
+            {
+              "revision": 15,
+              "via": "ws",
+              "socket": 9.011,
+              "stream": 9.145,
+              "sender": 10.883
+            },
+            {
+              "revision": 16,
+              "via": "ws",
+              "socket": 15.698,
+              "sender": 16.091,
+              "stream": 16.152
+            },
+            {
+              "revision": 17,
+              "via": "ws",
+              "socket": 6.841,
+              "sender": 11.381,
+              "stream": 18.363
+            },
+            {
+              "revision": 18,
+              "via": "ws",
+              "sender": 12.249,
+              "socket": 21.095,
+              "stream": 29.413
+            },
+            {
+              "revision": 19,
+              "via": "ws",
+              "socket": 11.134,
+              "stream": 15.911,
+              "sender": 16.748
+            },
+            {
+              "revision": 20,
+              "via": "sse",
+              "stream": 5.151,
+              "sender": 5.275,
+              "socket": 6.895
+            },
+            {
+              "revision": 21,
+              "via": "sse",
+              "stream": 6.582,
+              "socket": 6.713,
+              "sender": 16.302
+            },
+            {
+              "revision": 22,
+              "via": "sse",
+              "sender": 6.28,
+              "stream": 12.484,
+              "socket": 12.607
+            },
+            {
+              "revision": 23,
+              "via": "sse",
+              "stream": 16.767,
+              "sender": 22.215,
+              "socket": 22.312
+            },
+            {
+              "revision": 24,
+              "via": "sse",
+              "stream": 13.581,
+              "socket": 16.067,
+              "sender": 19.086
+            },
+            {
+              "revision": 25,
+              "via": "sse",
+              "stream": 9.537,
+              "sender": 14.057,
+              "socket": 14.345
+            },
+            {
+              "revision": 26,
+              "via": "ws",
+              "sender": 3.976,
+              "stream": 6.024,
+              "socket": 6.109
+            },
+            {
+              "revision": 27,
+              "via": "ws",
+              "stream": 6.137,
+              "sender": 11.778,
+              "socket": 20.025
+            },
+            {
+              "revision": 28,
+              "via": "ws",
+              "stream": 19.765,
+              "sender": 19.904,
+              "socket": 19.956
+            },
+            {
+              "revision": 29,
+              "via": "ws",
+              "sender": 16.421,
+              "socket": 18.714,
+              "stream": 26.007
+            },
+            {
+              "revision": 30,
+              "via": "ws",
+              "socket": 15.183,
+              "stream": 20.817,
+              "sender": 24.973
+            },
+            {
+              "revision": 31,
+              "via": "ws",
+              "stream": 12.814,
+              "sender": 19.216,
+              "socket": 19.48
+            },
+            {
+              "revision": 32,
+              "via": "sse",
+              "stream": 5.216,
+              "sender": 5.634,
+              "socket": 7.099
+            },
+            {
+              "revision": 33,
+              "via": "sse",
+              "socket": 9.143,
+              "sender": 13.884,
+              "stream": 14.229
+            },
+            {
+              "revision": 34,
+              "via": "sse",
+              "stream": 16.191,
+              "sender": 22.028,
+              "socket": 22.11
+            },
+            {
+              "revision": 35,
+              "via": "sse",
+              "stream": 21.12,
+              "socket": 21.259,
+              "sender": 26.423
+            },
+            {
+              "revision": 36,
+              "via": "sse",
+              "socket": 14.554,
+              "stream": 16.375,
+              "sender": 17.682
+            },
+            {
+              "revision": 37,
+              "via": "sse",
+              "socket": 9.921,
+              "sender": 13.932,
+              "stream": 16.757
+            },
+            {
+              "revision": 38,
+              "via": "ws",
+              "sender": 4.33,
+              "stream": 4.469,
+              "socket": 6.437
+            },
+            {
+              "revision": 39,
+              "via": "ws",
+              "socket": 19.123,
+              "stream": 19.472,
+              "sender": 25.353
+            },
+            {
+              "revision": 40,
+              "via": "ws",
+              "sender": 11.28,
+              "stream": 11.731,
+              "socket": 13.135
+            },
+            {
+              "revision": 41,
+              "via": "ws",
+              "stream": 14.922,
+              "socket": 19.704,
+              "sender": 19.862
+            },
+            {
+              "revision": 42,
+              "via": "ws",
+              "stream": 20.843,
+              "sender": 26.157,
+              "socket": 27.378
+            },
+            {
+              "revision": 43,
+              "via": "ws",
+              "sender": 15.163,
+              "socket": 23.743,
+              "stream": 23.957
+            },
+            {
+              "revision": 44,
+              "via": "sse",
+              "sender": 7.147,
+              "socket": 7.499,
+              "stream": 7.992
+            },
+            {
+              "revision": 45,
+              "via": "sse",
+              "socket": 8.249,
+              "stream": 21.146,
+              "sender": 21.291
+            },
+            {
+              "revision": 46,
+              "via": "sse",
+              "socket": 23.52,
+              "sender": 30.645,
+              "stream": 31.438
+            },
+            {
+              "revision": 47,
+              "via": "sse",
+              "sender": 17.232,
+              "stream": 22.129,
+              "socket": 22.241
+            },
+            {
+              "revision": 48,
+              "via": "sse",
+              "socket": 17.452,
+              "stream": 21.612,
+              "sender": 22.635
+            },
+            {
+              "revision": 49,
+              "via": "sse",
+              "socket": 19.26,
+              "stream": 19.613,
+              "sender": 22.296
+            },
+            {
+              "revision": 50,
+              "via": "ws",
+              "sender": 4.906,
+              "socket": 5.362,
+              "stream": 5.633
+            },
+            {
+              "revision": 51,
+              "via": "ws",
+              "stream": 11.262,
+              "socket": 12.237,
+              "sender": 15.94
+            },
+            {
+              "revision": 52,
+              "via": "ws",
+              "sender": 11.034,
+              "stream": 12.078,
+              "socket": 16.987
+            },
+            {
+              "revision": 53,
+              "via": "ws",
+              "socket": 12.835,
+              "sender": 12.976,
+              "stream": 13.819
+            },
+            {
+              "revision": 54,
+              "via": "ws",
+              "socket": 17.346,
+              "stream": 17.504,
+              "sender": 23.753
+            },
+            {
+              "revision": 55,
+              "via": "ws",
+              "sender": 13.892,
+              "socket": 21.354,
+              "stream": 21.509
+            },
+            {
+              "revision": 56,
+              "via": "sse",
+              "socket": 4.766,
+              "sender": 4.892,
+              "stream": 5.211
+            },
+            {
+              "revision": 57,
+              "via": "sse",
+              "sender": 4.685,
+              "stream": 4.797,
+              "socket": 9.492
+            },
+            {
+              "revision": 58,
+              "via": "sse",
+              "stream": 14.143,
+              "socket": 17.427,
+              "sender": 18.944
+            },
+            {
+              "revision": 59,
+              "via": "sse",
+              "stream": 11.547,
+              "socket": 11.662,
+              "sender": 13.257
+            },
+            {
+              "revision": 60,
+              "via": "sse",
+              "socket": 14.832,
+              "sender": 14.939,
+              "stream": 16.401
+            },
+            {
+              "revision": 61,
+              "via": "sse",
+              "socket": 12.185,
+              "stream": 16.834,
+              "sender": 16.961
+            },
+            {
+              "revision": 62,
+              "via": "ws",
+              "socket": 5.162,
+              "stream": 5.271,
+              "sender": 5.339
+            },
+            {
+              "revision": 63,
+              "via": "ws",
+              "sender": 3.694,
+              "stream": 3.79,
+              "socket": 9.6
+            },
+            {
+              "revision": 64,
+              "via": "ws",
+              "socket": 14.66,
+              "stream": 15.149,
+              "sender": 22.259
+            },
+            {
+              "revision": 65,
+              "via": "ws",
+              "sender": 4.767,
+              "stream": 12.267,
+              "socket": 12.394
+            },
+            {
+              "revision": 66,
+              "via": "ws",
+              "socket": 9.212,
+              "stream": 14.372,
+              "sender": 18.329
+            },
+            {
+              "revision": 67,
+              "via": "ws",
+              "sender": 8.299,
+              "stream": 9.287,
+              "socket": 14.688
+            },
+            {
+              "revision": 68,
+              "via": "sse",
+              "socket": 4.755,
+              "stream": 5.724,
+              "sender": 6.745
+            },
+            {
+              "revision": 69,
+              "via": "sse",
+              "stream": 8.804,
+              "socket": 8.914,
+              "sender": 16.593
+            },
+            {
+              "revision": 70,
+              "via": "sse",
+              "stream": 20.63,
+              "sender": 20.747,
+              "socket": 20.8
+            },
+            {
+              "revision": 71,
+              "via": "sse",
+              "stream": 16.775,
+              "socket": 16.886,
+              "sender": 22.97
+            },
+            {
+              "revision": 72,
+              "via": "sse",
+              "socket": 28.242,
+              "stream": 32.078,
+              "sender": 35.594
+            },
+            {
+              "revision": 73,
+              "via": "sse",
+              "socket": 19.755,
+              "sender": 19.887,
+              "stream": 19.94
+            }
+          ]
+        },
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyeon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "source": "Node monotonic clock, button dispatch request to all three DOM commits per tab, includes Playwright",
+          "cycles": 12,
+          "receipts": 72,
+          "requests": 96,
+          "restarts": 0,
+          "latencyMs": {
+            "ws": {
+              "sender": {
+                "n": 36,
+                "p50": 3.471,
+                "p95": 9.165,
+                "min": 1.652,
+                "max": 9.194
+              },
+              "socket": {
+                "n": 36,
+                "p50": 3.042,
+                "p95": 7.603,
+                "min": 1.973,
+                "max": 8.406
+              },
+              "stream": {
+                "n": 36,
+                "p50": 3.11,
+                "p95": 8.478,
+                "min": 2.095,
+                "max": 8.773
+              }
+            },
+            "sse": {
+              "sender": {
+                "n": 36,
+                "p50": 5.037,
+                "p95": 9.418,
+                "min": 2.709,
+                "max": 10.1
+              },
+              "socket": {
+                "n": 36,
+                "p50": 4.707,
+                "p95": 9.832,
+                "min": 2.729,
+                "max": 10.881
+              },
+              "stream": {
+                "n": 36,
+                "p50": 5.348,
+                "p95": 9.1,
+                "min": 2.628,
+                "max": 10.276
+              }
+            }
+          },
+          "rows": [
+            {
+              "revision": 2,
+              "via": "ws",
+              "sender": 8.299,
+              "socket": 8.406,
+              "stream": 8.478
+            },
+            {
+              "revision": 3,
+              "via": "ws",
+              "stream": 2.924,
+              "sender": 3.776,
+              "socket": 4.05
+            },
+            {
+              "revision": 4,
+              "via": "ws",
+              "sender": 2.433,
+              "stream": 2.698,
+              "socket": 2.945
+            },
+            {
+              "revision": 5,
+              "via": "ws",
+              "socket": 4.251,
+              "stream": 4.554,
+              "sender": 5.828
+            },
+            {
+              "revision": 6,
+              "via": "ws",
+              "sender": 2.994,
+              "socket": 3.089,
+              "stream": 3.337
+            },
+            {
+              "revision": 7,
+              "via": "ws",
+              "socket": 2.016,
+              "sender": 2.306,
+              "stream": 2.516
+            },
+            {
+              "revision": 8,
+              "via": "sse",
+              "sender": 5.556,
+              "stream": 5.703,
+              "socket": 6.081
+            },
+            {
+              "revision": 9,
+              "via": "sse",
+              "stream": 4.632,
+              "sender": 5.037,
+              "socket": 5.874
+            },
+            {
+              "revision": 10,
+              "via": "sse",
+              "stream": 3.375,
+              "sender": 3.739,
+              "socket": 3.807
+            },
+            {
+              "revision": 11,
+              "via": "sse",
+              "socket": 5.174,
+              "stream": 5.39,
+              "sender": 5.546
+            },
+            {
+              "revision": 12,
+              "via": "sse",
+              "socket": 4.805,
+              "sender": 5.06,
+              "stream": 5.46
+            },
+            {
+              "revision": 13,
+              "via": "sse",
+              "socket": 5.692,
+              "stream": 6.356,
+              "sender": 7.798
+            },
+            {
+              "revision": 14,
+              "via": "ws",
+              "socket": 2.373,
+              "stream": 2.63,
+              "sender": 8.526
+            },
+            {
+              "revision": 15,
+              "via": "ws",
+              "socket": 2.895,
+              "stream": 3.821,
+              "sender": 7.531
+            },
+            {
+              "revision": 16,
+              "via": "ws",
+              "socket": 2.804,
+              "stream": 3.036,
+              "sender": 3.094
+            },
+            {
+              "revision": 17,
+              "via": "ws",
+              "sender": 2.341,
+              "stream": 2.82,
+              "socket": 2.885
+            },
+            {
+              "revision": 18,
+              "via": "ws",
+              "socket": 2.996,
+              "stream": 3.394,
+              "sender": 6.617
+            },
+            {
+              "revision": 19,
+              "via": "ws",
+              "sender": 1.67,
+              "socket": 2.194,
+              "stream": 2.258
+            },
+            {
+              "revision": 20,
+              "via": "sse",
+              "socket": 3.565,
+              "stream": 3.956,
+              "sender": 10.1
+            },
+            {
+              "revision": 21,
+              "via": "sse",
+              "sender": 4.499,
+              "socket": 4.847,
+              "stream": 6.345
+            },
+            {
+              "revision": 22,
+              "via": "sse",
+              "stream": 3.704,
+              "sender": 4.006,
+              "socket": 4.067
+            },
+            {
+              "revision": 23,
+              "via": "sse",
+              "sender": 3.205,
+              "socket": 3.64,
+              "stream": 3.706
+            },
+            {
+              "revision": 24,
+              "via": "sse",
+              "socket": 4.707,
+              "stream": 5.399,
+              "sender": 5.65
+            },
+            {
+              "revision": 25,
+              "via": "sse",
+              "socket": 3.151,
+              "stream": 3.295,
+              "sender": 3.57
+            },
+            {
+              "revision": 26,
+              "via": "ws",
+              "stream": 2.978,
+              "socket": 3.345,
+              "sender": 4.31
+            },
+            {
+              "revision": 27,
+              "via": "ws",
+              "sender": 2.402,
+              "socket": 2.627,
+              "stream": 3.128
+            },
+            {
+              "revision": 28,
+              "via": "ws",
+              "socket": 6.907,
+              "stream": 7.075,
+              "sender": 7.535
+            },
+            {
+              "revision": 29,
+              "via": "ws",
+              "socket": 3.36,
+              "sender": 3.471,
+              "stream": 3.522
+            },
+            {
+              "revision": 30,
+              "via": "ws",
+              "sender": 4.492,
+              "stream": 4.835,
+              "socket": 5.424
+            },
+            {
+              "revision": 31,
+              "via": "ws",
+              "stream": 3.067,
+              "socket": 3.218,
+              "sender": 3.529
+            },
+            {
+              "revision": 32,
+              "via": "sse",
+              "stream": 4.245,
+              "socket": 4.392,
+              "sender": 6.504
+            },
+            {
+              "revision": 33,
+              "via": "sse",
+              "socket": 4.035,
+              "sender": 4.37,
+              "stream": 5.402
+            },
+            {
+              "revision": 34,
+              "via": "sse",
+              "sender": 3.235,
+              "stream": 3.595,
+              "socket": 4.487
+            },
+            {
+              "revision": 35,
+              "via": "sse",
+              "sender": 3.534,
+              "stream": 3.67,
+              "socket": 3.981
+            },
+            {
+              "revision": 36,
+              "via": "sse",
+              "socket": 5.321,
+              "sender": 5.689,
+              "stream": 7.096
+            },
+            {
+              "revision": 37,
+              "via": "sse",
+              "sender": 3.079,
+              "stream": 3.47,
+              "socket": 3.654
+            },
+            {
+              "revision": 38,
+              "via": "ws",
+              "socket": 3.14,
+              "stream": 8.773,
+              "sender": 9.165
+            },
+            {
+              "revision": 39,
+              "via": "ws",
+              "sender": 4.058,
+              "stream": 4.182,
+              "socket": 4.625
+            },
+            {
+              "revision": 40,
+              "via": "ws",
+              "socket": 4.88,
+              "stream": 5.034,
+              "sender": 5.765
+            },
+            {
+              "revision": 41,
+              "via": "ws",
+              "stream": 5.734,
+              "socket": 7.273,
+              "sender": 7.482
+            },
+            {
+              "revision": 42,
+              "via": "ws",
+              "sender": 3.083,
+              "stream": 4.053,
+              "socket": 4.132
+            },
+            {
+              "revision": 43,
+              "via": "ws",
+              "sender": 2.096,
+              "socket": 2.354,
+              "stream": 2.499
+            },
+            {
+              "revision": 44,
+              "via": "sse",
+              "socket": 4.431,
+              "sender": 5.227,
+              "stream": 5.348
+            },
+            {
+              "revision": 45,
+              "via": "sse",
+              "sender": 5.985,
+              "stream": 10.276,
+              "socket": 10.881
+            },
+            {
+              "revision": 46,
+              "via": "sse",
+              "sender": 7.659,
+              "stream": 7.826,
+              "socket": 9.832
+            },
+            {
+              "revision": 47,
+              "via": "sse",
+              "socket": 4.432,
+              "stream": 4.552,
+              "sender": 4.603
+            },
+            {
+              "revision": 48,
+              "via": "sse",
+              "sender": 4.189,
+              "stream": 4.479,
+              "socket": 6.189
+            },
+            {
+              "revision": 49,
+              "via": "sse",
+              "socket": 8.967,
+              "stream": 9.1,
+              "sender": 9.418
+            },
+            {
+              "revision": 50,
+              "via": "ws",
+              "socket": 3.78,
+              "stream": 3.904,
+              "sender": 7.796
+            },
+            {
+              "revision": 51,
+              "via": "ws",
+              "sender": 4.535,
+              "socket": 4.684,
+              "stream": 4.742
+            },
+            {
+              "revision": 52,
+              "via": "ws",
+              "sender": 2.744,
+              "stream": 3.11,
+              "socket": 3.18
+            },
+            {
+              "revision": 53,
+              "via": "ws",
+              "sender": 1.802,
+              "stream": 2.095,
+              "socket": 2.152
+            },
+            {
+              "revision": 54,
+              "via": "ws",
+              "sender": 2.039,
+              "socket": 2.318,
+              "stream": 2.78
+            },
+            {
+              "revision": 55,
+              "via": "ws",
+              "sender": 7.465,
+              "socket": 7.603,
+              "stream": 7.925
+            },
+            {
+              "revision": 56,
+              "via": "sse",
+              "stream": 3.956,
+              "socket": 4.105,
+              "sender": 6.276
+            },
+            {
+              "revision": 57,
+              "via": "sse",
+              "sender": 3.433,
+              "stream": 5.949,
+              "socket": 6.667
+            },
+            {
+              "revision": 58,
+              "via": "sse",
+              "sender": 3.687,
+              "socket": 3.77,
+              "stream": 4.072
+            },
+            {
+              "revision": 59,
+              "via": "sse",
+              "sender": 5.26,
+              "socket": 5.421,
+              "stream": 5.476
+            },
+            {
+              "revision": 60,
+              "via": "sse",
+              "stream": 5.761,
+              "socket": 6.167,
+              "sender": 6.384
+            },
+            {
+              "revision": 61,
+              "via": "sse",
+              "sender": 3.403,
+              "socket": 3.686,
+              "stream": 3.856
+            },
+            {
+              "revision": 62,
+              "via": "ws",
+              "socket": 2.248,
+              "stream": 3.536,
+              "sender": 9.194
+            },
+            {
+              "revision": 63,
+              "via": "ws",
+              "sender": 2.48,
+              "stream": 2.859,
+              "socket": 3.042
+            },
+            {
+              "revision": 64,
+              "via": "ws",
+              "socket": 2.39,
+              "stream": 2.668,
+              "sender": 2.836
+            },
+            {
+              "revision": 65,
+              "via": "ws",
+              "sender": 2.538,
+              "stream": 2.623,
+              "socket": 2.895
+            },
+            {
+              "revision": 66,
+              "via": "ws",
+              "sender": 1.743,
+              "socket": 1.973,
+              "stream": 2.253
+            },
+            {
+              "revision": 67,
+              "via": "ws",
+              "sender": 1.652,
+              "socket": 2.367,
+              "stream": 2.585
+            },
+            {
+              "revision": 68,
+              "via": "sse",
+              "socket": 5.441,
+              "stream": 6.007,
+              "sender": 7.136
+            },
+            {
+              "revision": 69,
+              "via": "sse",
+              "stream": 5.437,
+              "socket": 5.578,
+              "sender": 5.635
+            },
+            {
+              "revision": 70,
+              "via": "sse",
+              "sender": 4.756,
+              "socket": 5.652,
+              "stream": 5.861
+            },
+            {
+              "revision": 71,
+              "via": "sse",
+              "stream": 5.66,
+              "sender": 6.016,
+              "socket": 6.219
+            },
+            {
+              "revision": 72,
+              "via": "sse",
+              "socket": 2.729,
+              "sender": 2.97,
+              "stream": 3.221
+            },
+            {
+              "revision": 73,
+              "via": "sse",
+              "stream": 2.628,
+              "sender": 2.709,
+              "socket": 3.071
+            }
+          ]
+        }
+      ],
+      "ms": 9840
+    }
+  }
+}

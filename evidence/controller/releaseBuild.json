@@ -1,0 +1,142 @@
+{
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "date": "2026-12-25T07:10:47.277Z",
+  "count": 2,
+  "unit": "ms",
+  "rows": [
+    {
+      "mode": "serial",
+      "cold": {
+        "ms": 31016.578,
+        "stages": {
+          "native": 9442,
+          "guard": 5985,
+          "client": 3099,
+          "press": 11283
+        }
+      },
+      "warm": {
+        "ms": 1667.218,
+        "stages": {
+          "native": 67,
+          "guard": 75,
+          "client": 78,
+          "press": 616
+        }
+      }
+    },
+    {
+      "mode": "parallel",
+      "cold": {
+        "ms": 16040.611,
+        "stages": {
+          "guard": 8078,
+          "native": 11961,
+          "press": 13491,
+          "client": 3270
+        }
+      },
+      "warm": {
+        "ms": 1379.985,
+        "stages": {
+          "native": 67,
+          "guard": 79,
+          "client": 65,
+          "press": 543
+        }
+      }
+    },
+    {
+      "mode": "parallel",
+      "cold": {
+        "ms": 16067.736,
+        "stages": {
+          "guard": 8002,
+          "native": 11901,
+          "press": 13300,
+          "client": 3348
+        }
+      },
+      "warm": {
+        "ms": 1452.992,
+        "stages": {
+          "native": 66,
+          "guard": 88,
+          "client": 63,
+          "press": 599
+        }
+      }
+    },
+    {
+      "mode": "serial",
+      "cold": {
+        "ms": 31494.267,
+        "stages": {
+          "native": 9504,
+          "guard": 6218,
+          "client": 3205,
+          "press": 11671
+        }
+      },
+      "warm": {
+        "ms": 1771.285,
+        "stages": {
+          "native": 69,
+          "guard": 75,
+          "client": 77,
+          "press": 600
+        }
+      }
+    }
+  ],
+  "method": "Alternate schedule order. Independent source copies with installed JS packages and host Cargo registry, no target or dist. Measure npm run build through exit, one immediate warm repeat. Compare actual deployment bytes.",
+  "hashes": {
+    "engine.wasm": "b738e7891d36585e47e0ebf3042e49e2f391e7303ea29a12fd62fa34ee98860d",
+    "guard.wasm": "612c2d6b66f8d0f00fac3644f78dcc51c28877ca1f00f3f9d413efddf31b7659",
+    "studio/press.wasm": "b4f4fc42df9bc5919a8a950df0d1ecbdb4ad939c0355879dcd9a552be4a2517a",
+    "contract.json": "20c2d17828974646ee4e9500c60d5191f810a5ecb5b1a2f43a5b7a639b6c3b8a",
+    "release": "a21105ea2b4c6ccdc6e891c8974db21959bcd5a76a1883a72ae93c8f36ad4e7f",
+    "public/current": "ab3a239f76e9ea3f90f897efe615952187bf493e308589bef66fe1983c52b904",
+    "public-form.mjs": "116fc90794ca2d6b5734b8c7242f2d95ae0c3c2c04d67fbf8e982ed30fb1000d"
+  },
+  "serial": {
+    "cold": {
+      "n": 2,
+      "p50": 31016.578,
+      "p95": 31494.267,
+      "min": 31016.578,
+      "max": 31494.267
+    },
+    "warm": {
+      "n": 2,
+      "p50": 1667.218,
+      "p95": 1771.285,
+      "min": 1667.218,
+      "max": 1771.285
+    }
+  },
+  "parallel": {
+    "cold": {
+      "n": 2,
+      "p50": 16040.611,
+      "p95": 16067.736,
+      "min": 16040.611,
+      "max": 16067.736
+    },
+    "warm": {
+      "n": 2,
+      "p50": 1379.985,
+      "p95": 1452.992,
+      "min": 1379.985,
+      "max": 1452.992
+    }
+  },
+  "ok": true
+}

@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "edges": {"blank":["pulseLoading"],"pulseLoading":["pulseReady","pulseStale"],"pulseReady":["pulseLoading","pulsePaused"],"pulsePaused":["pulseLoading"],"pulseStale":["pulseLoading"]},
+  "types": {
+    "Sample": {"at":[1,9999999999],"requests":[0,1000000],"orders":[0,1000000],"amountKrw":[0,1000000000000],"interactions":[0,1000000]},
+    "Activity": {"eventNumber":[1,4294967295],"kind":"id","at":[1,9999999999],"detail":"text:240"},
+    "Sold": {"sku":"id","title":"text:48","available":[0,10000],"sold":[0,10000],"unitKrw":[1,1000000]},
+    "Performance": {"sku":"id","title":"text:48","available":[0,10000],"sold":[0,10000],"salesKrw":[0,1000000000000]},
+    "Packet": {"revision":[1,4294967295],"minutes":[1,15],"asOf":[1,9999999999],"samples":{"items":"Sample","max":60},"sales":{"items":"Sold","max":24},"recent":{"items":"Activity","max":5}},
+    "Report": {"sequence":[1,4294967295],"minutes":[1,15],"asOf":[1,9999999999],"paused":"bool","requestCount":[0,60000000],"orderCount":[0,60000000],"revenueKrw":[0,60000000000000],"actionCount":[0,60000000],"points":{"items":"Sample","max":60},"sales":{"items":"Performance","max":24},"recent":{"items":"Activity","max":5}}
+  },
+  "output": {"report":"Report"},
+  "required": {"pulseReady":["report"],"pulsePaused":["report"]},
+  "view": {
+    "grants":["observer"],
+    "groups":[
+      {"path":"report.points","ko":"시계열","en":"Points"},
+      {"path":"report.sales","ko":"누적 판매","en":"Sales"},
+      {"path":"report.recent","ko":"최근 활동","en":"Recent"}
+    ],
+    "columns":[
+      {"path":"report.sequence","grant":"observer","unit":"count","ko":"반영 순번","en":"Sequence"},
+      {"path":"report.minutes","grant":"observer","unit":"count","ko":"집계 분","en":"Minutes"},
+      {"path":"report.asOf","grant":"observer","unit":"unixSeconds","ko":"집계 시각","en":"As of"},
+      {"path":"report.paused","grant":"observer","unit":"boolean","ko":"일시정지","en":"Paused"},
+      {"path":"report.requestCount","grant":"observer","unit":"count","ko":"요청 수","en":"Request count"},
+      {"path":"report.orderCount","grant":"observer","unit":"count","ko":"주문 수","en":"Order count"},
+      {"path":"report.revenueKrw","grant":"observer","unit":"KRW","ko":"주문 금액","en":"Revenue (KRW)"},
+      {"path":"report.actionCount","grant":"observer","unit":"count","ko":"피드 활동","en":"Action count"},
+      {"path":"report.points[].at","grant":"observer","unit":"unixSeconds","ko":"시각","en":"At"},
+      {"path":"report.points[].requests","grant":"observer","unit":"count","ko":"요청 수","en":"Requests"},
+      {"path":"report.points[].orders","grant":"observer","unit":"count","ko":"주문","en":"Orders"},
+      {"path":"report.points[].amountKrw","grant":"observer","unit":"KRW","ko":"주문 금액","en":"Amount (KRW)"},
+      {"path":"report.points[].interactions","grant":"observer","unit":"count","ko":"피드 활동","en":"Interactions"},
+      {"path":"report.sales[].sku","grant":"observer","unit":"id","ko":"작품 코드","en":"Sku"},
+      {"path":"report.sales[].title","grant":"observer","unit":"text","ko":"작품명","en":"Title"},
+      {"path":"report.sales[].available","grant":"observer","unit":"count","ko":"남은 수량","en":"Available"},
+      {"path":"report.sales[].sold","grant":"observer","unit":"count","ko":"판매 수량","en":"Sold"},
+      {"path":"report.sales[].salesKrw","grant":"observer","unit":"KRW","ko":"판매 금액","en":"Sales (KRW)"},
+      {"path":"report.recent[].eventNumber","grant":"observer","unit":"count","ko":"활동 번호","en":"Event number"},
+      {"path":"report.recent[].kind","grant":"observer","unit":"id","ko":"활동","en":"Kind"},
+      {"path":"report.recent[].at","grant":"observer","unit":"unixSeconds","ko":"시각","en":"At"},
+      {"path":"report.recent[].detail","grant":"observer","unit":"text","ko":"상세","en":"Detail"}
+    ],
+    "omit":[]
+  },
+  "commands": [
+    {"id":"Read","action":"pulse.read","grant":"observer","access":"read","scopes":["review"],"from":["blank","pulseReady","pulsePaused","pulseStale"],"input":{"minutes":[1,15]},"request":{"minutes":[1,15]},"reply":"Packet","description":"최근 1분, 5분, 15분 중 한 구간을 집계합니다."},
+    {"id":"Tick","action":"pulse.tick","grant":"observer","access":"read","scopes":["review"],"from":["pulseReady","pulseStale"],"input":{},"request":{"minutes":[1,15]},"reply":"Packet","description":"같은 구간을 새로 읽습니다."},
+    {"id":"Pause","action":"pulse.pause","grant":"observer","access":"local","scopes":["review"],"from":["pulseReady"],"input":{},"description":"현재 집계를 고정하고 자동 조회를 멈춥니다."},
+    {"id":"Resume","action":"pulse.resume","grant":"observer","access":"read","scopes":["review"],"from":["pulsePaused"],"input":{},"request":{"minutes":[1,15]},"reply":"Packet","description":"정지 중 쌓인 수치를 다시 가져옵니다."}
+  ]
+}

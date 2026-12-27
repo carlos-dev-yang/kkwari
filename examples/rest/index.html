@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paper inventory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><strong>Print room</strong><span>Seoul</span></header>
+    <h1>Paper inventory</h1>
+    <label for="paper">Paper name</label>
+    <div class="controls">
+      <select id="paper">
+        <option>한지 + A&amp;B / ?#%</option>
+        <option>Vellum</option>
+        <option>Kraft</option>
+      </select>
+      <button disabled>Check stock</button>
+    </div>
+    <section aria-live="polite" aria-atomic="true">
+      <span id="status">Opening inventory…</span>
+      <output id="available"></output>
+    </section>
+    <small>Available quantities exclude sheets reserved for other jobs.</small>
+  </main>
+</body>
+</html>

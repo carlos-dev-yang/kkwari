@@ -1,0 +1,122 @@
+{
+  "name": "Every lost acknowledgement uses the original operation key",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "market.read",
+      "input": {}
+    },
+    {
+      "action": "market.adjust",
+      "input": {
+        "sku": "blue",
+        "direction": "add"
+      },
+      "faults": {
+        "drop": true
+      }
+    },
+    {
+      "action": "market.review",
+      "input": {}
+    },
+    {
+      "action": "market.order",
+      "input": {},
+      "faults": {
+        "drop": true
+      }
+    },
+    {
+      "action": "market.cancel",
+      "input": {
+        "orderNumber": "F3"
+      },
+      "faults": {
+        "drop": true
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "marketLoading",
+      "marketReady",
+      "marketSaving",
+      "marketUnknown",
+      "marketReady",
+      "marketReview",
+      "marketSaving",
+      "marketUnknown",
+      "marketReady",
+      "marketSaving",
+      "marketUnknown",
+      "marketReady"
+    ],
+    "effects": [
+      "market.read",
+      "market.adjust",
+      "market.status",
+      "market.order",
+      "market.status",
+      "market.cancel",
+      "market.status"
+    ],
+    "requests": [
+      {
+        "action": "market.read",
+        "input": {},
+        "afterMs": 0
+      },
+      {
+        "action": "market.adjust",
+        "input": {
+          "sku": "blue",
+          "quantity": 1,
+          "reference": "m1",
+          "cartRevision": 1
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "market.status",
+        "input": {
+          "reference": "m1"
+        },
+        "afterMs": 150
+      },
+      {
+        "action": "market.order",
+        "input": {
+          "reference": "m2",
+          "cartRevision": 2,
+          "dueKrw": 31000
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "market.status",
+        "input": {
+          "reference": "m2"
+        },
+        "afterMs": 150
+      },
+      {
+        "action": "market.cancel",
+        "input": {
+          "reference": "m3",
+          "orderNumber": "F3"
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "market.status",
+        "input": {
+          "reference": "m3"
+        },
+        "afterMs": 150
+      }
+    ],
+    "marketOrders": 1
+  }
+}

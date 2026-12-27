@@ -1,0 +1,24 @@
+{
+  "name": "A missing receipt permits a lookup and never a second vote",
+  "scope": "review",
+  "steps": [
+    { "action": "vote.select", "input": { "pollId": "open", "candidateId": "sand" } },
+    { "action": "vote.submit", "faults": { "drop": true } },
+    { "action": "vote.submit", "reject": "NOT_ALLOWED" }
+  ],
+  "expect": {
+    "phases": [
+      "blank", "voteLoading", "voteSelected", "voteSending",
+      "voteUnknown", "voteRecorded", "voteRecorded"
+    ],
+    "effects": ["vote.select", "vote.submit", "vote.status"],
+    "requests": [
+      { "action": "vote.select", "input": { "pollId": "open", "candidateId": "sand" }, "afterMs": 0 },
+      { "action": "vote.submit", "input": { "pollId": "open", "candidateId": "sand", "requestId": "r-demo-open-1", "resourceVersion": 1 }, "afterMs": 0 },
+      { "action": "vote.status", "input": { "pollId": "open", "requestId": "r-demo-open-1" }, "afterMs": 180 }
+    ],
+    "votesWritten": 1,
+    "ballot": { "pollId": "open", "candidateId": "sand", "limit": 1, "used": 1, "remaining": 0 },
+    "actions": ["vote.status"]
+  }
+}

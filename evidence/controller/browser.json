@@ -1,0 +1,344 @@
+{
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "browser": "151.0.7922.34",
+  "date": "2026-12-25T07:17:08.774Z",
+  "release": "4c02a8a77bf82a0a",
+  "unit": "ms",
+  "samples": 20,
+  "method": "Chromium headless, fresh context on each navigation, 1280x720, loopback, default CPU/network. Navigation to first enabled business action (rAF poll). Encoded static bodies from the HTTP Content-Length header include Worker scripts. Excludes request headers, APIs and event stream.",
+  "pages": {
+    "wasmLab": {
+      "encodedBytes": {
+        "js": 24060,
+        "wasm": 90952,
+        "total": 308163
+      },
+      "static": {
+        "/": {
+          "bytes": 3848,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/style.css": {
+          "bytes": 4371,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/media/print.webp": {
+          "bytes": 184410,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/web/layers.svg": {
+          "bytes": 522,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/web/main.mjs": {
+          "bytes": 2094,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/client.mjs": {
+          "bytes": 1471,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/transport.mjs": {
+          "bytes": 1245,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/subject.mjs": {
+          "bytes": 466,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/dom.mjs": {
+          "bytes": 699,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/screen.mjs": {
+          "bytes": 2319,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/forms.mjs": {
+          "bytes": 2418,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/host.mjs": {
+          "bytes": 2824,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/binding.mjs": {
+          "bytes": 245,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/adapters/web.mjs": {
+          "bytes": 342,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/web/display.mjs": {
+          "bytes": 379,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/inspector.mjs": {
+          "bytes": 3928,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/tools.mjs": {
+          "bytes": 1257,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/trace.mjs": {
+          "bytes": 552,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/manifest.mjs": {
+          "bytes": 2707,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/worker.mjs": {
+          "bytes": 470,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/wasm.mjs": {
+          "bytes": 644,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/engine.wasm": {
+          "bytes": 90952,
+          "encoding": "gzip"
+        }
+      },
+      "ready": {
+        "n": 20,
+        "p50": 55.8,
+        "p95": 63.3,
+        "min": 51.4,
+        "max": 64.4
+      },
+      "samples": [
+        60.5,
+        56.3,
+        64.4,
+        55.8,
+        52.3,
+        60.9,
+        53.2,
+        56.3,
+        55.8,
+        51.4,
+        55.6,
+        52.5,
+        54.4,
+        55.8,
+        54.8,
+        54.7,
+        57.8,
+        63.3,
+        56.8,
+        56.9
+      ]
+    },
+    "nativeLab": {
+      "encodedBytes": {
+        "js": 22946,
+        "wasm": 0,
+        "total": 216097
+      },
+      "static": {
+        "/": {
+          "bytes": 3848,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/style.css": {
+          "bytes": 4371,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/media/print.webp": {
+          "bytes": 184410,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/web/layers.svg": {
+          "bytes": 522,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/web/main.mjs": {
+          "bytes": 2094,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/client.mjs": {
+          "bytes": 1471,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/transport.mjs": {
+          "bytes": 1245,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/subject.mjs": {
+          "bytes": 466,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/dom.mjs": {
+          "bytes": 699,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/screen.mjs": {
+          "bytes": 2319,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/manifest.mjs": {
+          "bytes": 2707,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/binding.mjs": {
+          "bytes": 245,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/host.mjs": {
+          "bytes": 2824,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/display.mjs": {
+          "bytes": 379,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/adapters/web.mjs": {
+          "bytes": 342,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/web/forms.mjs": {
+          "bytes": 2418,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/tools.mjs": {
+          "bytes": 1257,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/inspector.mjs": {
+          "bytes": 3928,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/trace.mjs": {
+          "bytes": 552,
+          "encoding": "gzip"
+        }
+      },
+      "ready": {
+        "n": 20,
+        "p50": 48,
+        "p95": 56.5,
+        "min": 44.9,
+        "max": 71.2
+      },
+      "samples": [
+        71.2,
+        46.4,
+        50.1,
+        48.2,
+        47.5,
+        44.9,
+        48,
+        51.3,
+        46.6,
+        51.9,
+        45.1,
+        45.6,
+        47.7,
+        52.4,
+        56.5,
+        51.2,
+        46,
+        52.7,
+        46.6,
+        50.9
+      ]
+    },
+    "plain": {
+      "encodedBytes": {
+        "js": 8387,
+        "wasm": 90952,
+        "total": 100588
+      },
+      "static": {
+        "/plain.html": {
+          "bytes": 851,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/plain.css": {
+          "bytes": 398,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/plain.mjs": {
+          "bytes": 594,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/client.mjs": {
+          "bytes": 1471,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/adapters/web.mjs": {
+          "bytes": 342,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/web/transport.mjs": {
+          "bytes": 1245,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/binding.mjs": {
+          "bytes": 245,
+          "encoding": "identity"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/host.mjs": {
+          "bytes": 2824,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/web/worker.mjs": {
+          "bytes": 470,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/wasm.mjs": {
+          "bytes": 644,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/runtime/trace.mjs": {
+          "bytes": 552,
+          "encoding": "gzip"
+        },
+        "/assets/4c02a8a77bf82a0a/engine.wasm": {
+          "bytes": 90952,
+          "encoding": "gzip"
+        }
+      },
+      "ready": {
+        "n": 20,
+        "p50": 36.6,
+        "p95": 39,
+        "min": 30,
+        "max": 39.4
+      },
+      "samples": [
+        37.2,
+        37.2,
+        34.4,
+        36.5,
+        37,
+        36.8,
+        30.8,
+        36.7,
+        39.4,
+        38,
+        33.3,
+        36.6,
+        38,
+        36.2,
+        39,
+        36.9,
+        31.1,
+        30,
+        34.8,
+        35.4
+      ]
+    }
+  }
+}

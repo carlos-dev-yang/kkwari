@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "unit": "ms",
+  "tarball": {
+    "bytes": 149659,
+    "sha256": "0c8cfb296a10fab4415ea6c1283a0c47d856296a32e4856531997c56260808c8"
+  },
+  "profiles": "init",
+  "manifestSha256": "f3d06eadcec49b5faeb6c6ffd2e04ed1ccbec732925c6aa8507e236df549fa87",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v26.8.1",
+  "profileOverrides": {},
+  "npm": "11.19.0",
+  "rust": "rustc 1.93.0 (254b59607 2026-01-19)",
+  "install": 481,
+  "coldCheck": 5895,
+  "warmCheck": [
+    462,
+    487,
+    477
+  ],
+  "switchToStock": 1672,
+  "first": {
+    "elapsed": 7364,
+    "native": 1658,
+    "wasm": 4927,
+    "runs": 24,
+    "cacheBytes": 136516696,
+    "cacheBlockBytes": 138285056,
+    "outputBytes": 267286,
+    "wasmBytes": 164191,
+    "wasmGzip9": 61362,
+    "wireId": "dac74cdd49210793",
+    "wasmSha256": "a0e2e9eb3359cd79e8d5b6a0e78f9a21df1bb2cb10765375602b90c6b479f4cd"
+  },
+  "unchanged": [
+    {
+      "elapsed": 676,
+      "native": 249,
+      "wasm": 72,
+      "runs": 24,
+      "cacheBytes": 136516696,
+      "cacheBlockBytes": 138285056,
+      "outputBytes": 267286,
+      "wasmBytes": 164191,
+      "wasmGzip9": 61362,
+      "wireId": "dac74cdd49210793",
+      "wasmSha256": "a0e2e9eb3359cd79e8d5b6a0e78f9a21df1bb2cb10765375602b90c6b479f4cd"
+    },
+    {
+      "elapsed": 692,
+      "native": 224,
+      "wasm": 81,
+      "runs": 24,
+      "cacheBytes": 136516696,
+      "cacheBlockBytes": 138285056,
+      "outputBytes": 267286,
+      "wasmBytes": 164191,
+      "wasmGzip9": 61362,
+      "wireId": "dac74cdd49210793",
+      "wasmSha256": "a0e2e9eb3359cd79e8d5b6a0e78f9a21df1bb2cb10765375602b90c6b479f4cd"
+    },
+    {
+      "elapsed": 686,
+      "native": 239,
+      "wasm": 69,
+      "runs": 24,
+      "cacheBytes": 136516696,
+      "cacheBlockBytes": 138285056,
+      "outputBytes": 267286,
+      "wasmBytes": 164191,
+      "wasmGzip9": 61362,
+      "wireId": "dac74cdd49210793",
+      "wasmSha256": "a0e2e9eb3359cd79e8d5b6a0e78f9a21df1bb2cb10765375602b90c6b479f4cd"
+    }
+  ],
+  "edits": [
+    {
+      "amount": 101,
+      "detect": 1238,
+      "check": 1705,
+      "build": {
+        "elapsed": 2530,
+        "native": 1078,
+        "wasm": 663,
+        "runs": 30,
+        "cacheBytes": 136488729,
+        "cacheBlockBytes": 138260480,
+        "outputBytes": 267299,
+        "wasmBytes": 164204,
+        "wasmGzip9": 61370,
+        "wireId": "dac74cdd49210793",
+        "wasmSha256": "e75468728e54754ca168a8152dd2be60ae5c7368ebbe2a081c6896ffac1a4dd2"
+      }
+    },
+    {
+      "amount": 102,
+      "detect": 1222,
+      "check": 1713,
+      "build": {
+        "elapsed": 2541,
+        "native": 1043,
+        "wasm": 711,
+        "runs": 30,
+        "cacheBytes": 136488770,
+        "cacheBlockBytes": 138260480,
+        "outputBytes": 267299,
+        "wasmBytes": 164204,
+        "wasmGzip9": 61370,
+        "wireId": "dac74cdd49210793",
+        "wasmSha256": "2cc3de4895e6e09f5a8f50e4c3ad09062e99f690b81e9b1ad6b2af66a49e7c4c"
+      }
+    },
+    {
+      "amount": 103,
+      "detect": 1232,
+      "check": 1679,
+      "build": {
+        "elapsed": 2544,
+        "native": 1057,
+        "wasm": 672,
+        "runs": 30,
+        "cacheBytes": 136488729,
+        "cacheBlockBytes": 138260480,
+        "outputBytes": 267299,
+        "wasmBytes": 164204,
+        "wasmGzip9": 61371,
+        "wireId": "dac74cdd49210793",
+        "wasmSha256": "e3739cd41446d5bc887fd6affb890070020536350220f0b3e2082a811902d8ae"
+      }
+    },
+    {
+      "amount": 104,
+      "detect": 1242,
+      "check": 1747,
+      "build": {
+        "elapsed": 2539,
+        "native": 1016,
+        "wasm": 656,
+        "runs": 30,
+        "cacheBytes": 136488769,
+        "cacheBlockBytes": 138260480,
+        "outputBytes": 267299,
+        "wasmBytes": 164204,
+        "wasmGzip9": 61371,
+        "wireId": "dac74cdd49210793",
+        "wasmSha256": "1e8a44be7b8042eb11cb74e866ab6302cbf7740d36dd34b19c643d8886c4a934"
+      }
+    },
+    {
+      "amount": 105,
+      "detect": 1229,
+      "check": 1752,
+      "build": {
+        "elapsed": 2566,
+        "native": 1009,
+        "wasm": 666,
+        "runs": 30,
+        "cacheBytes": 136488729,
+        "cacheBlockBytes": 138260480,
+        "outputBytes": 267299,
+        "wasmBytes": 164204,
+        "wasmGzip9": 61371,
+        "wireId": "dac74cdd49210793",
+        "wasmSha256": "a31742579d8dc4aab52fa961156f4616ffc38bf2523f6ab9aa72805f1ff68618"
+      }
+    }
+  ],
+  "again": {
+    "elapsed": 605,
+    "native": 224,
+    "wasm": 63,
+    "runs": 30,
+    "cacheBytes": 136488729,
+    "cacheBlockBytes": 138260480,
+    "outputBytes": 267299,
+    "wasmBytes": 164204,
+    "wasmGzip9": 61371,
+    "wireId": "dac74cdd49210793",
+    "wasmSha256": "a31742579d8dc4aab52fa961156f4616ffc38bf2523f6ab9aa72805f1ff68618"
+  }
+}

@@ -1,0 +1,828 @@
+{
+  "ok": true,
+  "commit": "0126756821574e6e3b04c587f718c40230070341",
+  "date": "2026-12-24T07:46:23.812Z",
+  "system": [
+    "Debian GNU/Linux 13 (trixie) aarch64",
+    "Node v26.8.1",
+    "rustc 1.93.0 (254b59607 2026-01-19)",
+    "Version 1.62.1"
+  ],
+  "environment": "Fresh Debian ARM64 guest, 4 vCPU, 4 GiB. Linux browser checks use RELAY_BROWSERS=firefox. WebMCP uses the bundled Chromium with its test flag.",
+  "commands": [
+    "npm run check",
+    "node scripts/matrix.mjs",
+    "node tests/deployment.mjs",
+    "node tests/publication-browser.mjs",
+    "node tests/reader-browser.mjs",
+    "node tests/studio-browser.mjs",
+    "node tests/browser.mjs",
+    "node tests/packages.mjs",
+    "node tests/webmcp.mjs"
+  ],
+  "steps": {
+    "check": "PASS",
+    "matrix": "PASS",
+    "deployment": "PASS",
+    "public": "PASS",
+    "readers": "PASS",
+    "studio": "PASS",
+    "lab": "PASS",
+    "packages": "PASS",
+    "webmcp": "PASS"
+  },
+  "check": {
+    "rustPassed": 8,
+    "node": {
+      "tests": 168,
+      "passed": 168,
+      "failed": 0,
+      "skipped": 0
+    },
+    "release": "51 scenarios · 306 comparisons · native + wasm"
+  },
+  "release": "278e661b821ee653e95541dff53ef9169520ce6b34d55add48f28078321e5a7d",
+  "hashes": {
+    "engine.wasm": "56ae5e0ef8f1df95c2f96604b467a4448692fe8bf26cf9a00e3a74f2132a2f4a",
+    "guard.wasm": "73317de6ba850b4c5a30d3a7fd4e60c5368a297e35e0e888736dc6834b2b3f8e",
+    "studio/press.wasm": "277d4c9f3ca4d79a5dbc59c09eb33153d42a3df4233efe88f3666204d378044a",
+    "contract.json": "6b133a144019f5eaa888bce11160be638e214c1fcff0ad8b0b25e6237307e822",
+    "release": "da1751438b3c79ce3261f73c4b9600a961bd6b6d155ea2d89cb545668f12c257",
+    "public/current": "ab3a239f76e9ea3f90f897efe615952187bf493e308589bef66fe1983c52b904",
+    "public-form.mjs": "cc552cc88885a115af2d6247bf3f477813d7c61b725a96a0dd5e987502535ca9"
+  },
+  "matrix": {
+    "ok": true,
+    "method": "Each adapter runs against a separate fixture, with no network or real-time wait.",
+    "targets": [
+      "native",
+      "wasm"
+    ],
+    "channels": [
+      "web",
+      "cli",
+      "ai"
+    ],
+    "groups": {
+      "files": {
+        "cases": 51,
+        "runs": 306
+      },
+      "expiry": {
+        "cases": 64,
+        "runs": 384
+      },
+      "entitlement": {
+        "cases": 21,
+        "runs": 126
+      },
+      "quotes": {
+        "cases": 28,
+        "runs": 168
+      },
+      "availability": {
+        "cases": 2,
+        "runs": 12
+      }
+    },
+    "cases": 166,
+    "runs": 996,
+    "frames": 6840,
+    "effects": 2874,
+    "elapsedMs": 817.773
+  },
+  "deployment": {
+    "ok": true,
+    "transport": "local HTTPS, child-only trust",
+    "pages": 5,
+    "representations": 20,
+    "requestsPerProbe": 70,
+    "files": 30,
+    "brokenDeploymentsRejected": 7,
+    "untrustedCertificateBlocked": true,
+    "unauthorizedBlocked": true,
+    "redirectFollowed": false,
+    "sourceOffline": true,
+    "switch": [
+      28060,
+      28360,
+      28060
+    ]
+  },
+  "publication": {
+    "ok": true,
+    "results": [
+      {
+        "name": "firefox",
+        "version": "153.0",
+        "widths": [
+          320,
+          390,
+          768,
+          1280
+        ],
+        "pages": [
+          {
+            "path": "/",
+            "revision": "a3d201d3c92701ccba4c84d0cabd6be3fe5b8b1238959678f718be089a12beb8",
+            "visible": 0
+          },
+          {
+            "path": "/en/",
+            "revision": "b8914f0e29acb13ba1a536fd046d241f906113ffbd0df15215fa3ab690671cb4",
+            "visible": 0
+          },
+          {
+            "path": "/en/print/",
+            "revision": "fd65e0984022d221d5ad00ffc4847ff07a03e2c62575b6239329b4b7679a0c24",
+            "visible": 16
+          },
+          {
+            "path": "/print/",
+            "revision": "6d1493e40fcba3e2d57597399e6d4a52bce0b106e4fdbc5267375dc681948a9d",
+            "visible": 16
+          },
+          {
+            "path": "/workshops/poster/",
+            "revision": "a2c1347109889c97e8ecef0885b01047347fb71b838379ab17bae7a0dbb9c17e",
+            "visible": 4
+          }
+        ],
+        "accessibility": [
+          {
+            "page": "/",
+            "passedRules": 32,
+            "manualReview": [],
+            "violations": []
+          },
+          {
+            "page": "/en/",
+            "passedRules": 32,
+            "manualReview": [],
+            "violations": []
+          },
+          {
+            "page": "/en/print/",
+            "passedRules": 42,
+            "manualReview": [],
+            "violations": []
+          },
+          {
+            "page": "/print/",
+            "passedRules": 42,
+            "manualReview": [],
+            "violations": []
+          },
+          {
+            "page": "/workshops/poster/",
+            "passedRules": 34,
+            "manualReview": [],
+            "violations": []
+          },
+          {
+            "page": "current",
+            "passedRules": 42,
+            "manualReview": [],
+            "violations": []
+          }
+        ],
+        "actions": [
+          "ko → en → ko",
+          "keyboard 101 = 19060",
+          "201 = 28360, published 28060",
+          "reject changed bytes under an unchanged revision",
+          "reject six incorrectly typed or mismatched results with fresh revisions",
+          "discard obsolete reply",
+          "503, snapshot preserved",
+          "JS off 503 recovery to published prices",
+          "JS off document plus POST result",
+          "Googlebot, OAI-SearchBot, Yeti without JS"
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "publicReaders": {
+    "ok": true,
+    "results": [
+      {
+        "name": "firefox",
+        "version": "153.0",
+        "accessibility": [
+          {
+            "view": "React",
+            "violations": [],
+            "incomplete": [],
+            "passes": 38
+          },
+          {
+            "view": "Vue",
+            "violations": [],
+            "incomplete": [],
+            "passes": 41
+          }
+        ],
+        "malformedRefreshPreserved": true,
+        "firstReads": 1,
+        "extraReadsForSwitches": 0,
+        "views": [
+          "React",
+          "Vue",
+          "React",
+          "Vue"
+        ],
+        "checkedValuesPerView": 16,
+        "initial": "28,060원",
+        "updated": "28,360원",
+        "widths": [
+          320,
+          390,
+          768,
+          1280
+        ],
+        "failures": [],
+        "warnings": []
+      }
+    ]
+  },
+  "studio": {
+    "ok": true,
+    "browsers": [
+      {
+        "name": "firefox",
+        "version": "153.0",
+        "responses": [
+          {
+            "agent": "Relay-React/1",
+            "path": "/studio",
+            "renderer": "react",
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "agent": "Relay-Vue/1",
+            "path": "/studio",
+            "renderer": "vue",
+            "type": "text/html; charset=utf-8"
+          },
+          {
+            "agent": "Relay-Agent/1",
+            "path": "/studio",
+            "renderer": "json",
+            "type": "application/json; charset=utf-8"
+          },
+          {
+            "agent": "Mozilla/5.0 Mobile",
+            "path": "/studio",
+            "renderer": "vue",
+            "type": "text/html; charset=utf-8"
+          }
+        ],
+        "cases": [
+          "react hydration, first edit, mixed remounts, save, lost socket and status",
+          "vue hydration, first edit, mixed remounts, save, lost socket and status",
+          "one tab, fixed URL, three user agents",
+          "renderer swap before API reply",
+          "out-of-stock and recovery",
+          "responsive changes at 10 widths",
+          "two server-rendered documents with JavaScript disabled",
+          "react Worker, quote, renderer change, single SQLite write and recovery",
+          "vue Worker, quote, renderer change, single SQLite write and recovery",
+          "simultaneous React + Vue, frozen snapshots, stale commands and complete unsubscribe",
+          "read-only role in a separate service process, both engines, multiple renderers",
+          "SQLite repricing at 201 packs and maximum unit price, 320, 731 and 992 px"
+        ],
+        "problems": [],
+        "equivalence": {
+          "channels": [
+            "react-server",
+            "vue-server",
+            "agent",
+            "react-worker",
+            "vue-worker"
+          ],
+          "view": {
+            "phase": "pressReady",
+            "actions": [
+              "press.estimate",
+              "press.save"
+            ],
+            "estimate": {
+              "copies": 201,
+              "impressions": 222,
+              "inkKrw": 4300,
+              "inks": 2,
+              "packs": 3,
+              "printKrw": 23760,
+              "sheets": 111,
+              "totalKrw": 28060,
+              "vendorId": "b"
+            },
+            "printRun": {
+              "copies": 201,
+              "inks": 2
+            }
+          },
+          "trace": [
+            {
+              "revision": 1,
+              "phase": "blank",
+              "request": null,
+              "afterMs": null
+            },
+            {
+              "revision": 2,
+              "phase": "pressLoading",
+              "request": "press.estimate",
+              "afterMs": 0
+            },
+            {
+              "revision": 3,
+              "phase": "pressReady",
+              "request": null,
+              "afterMs": null
+            },
+            {
+              "revision": 4,
+              "phase": "pressLoading",
+              "request": "press.estimate",
+              "afterMs": 0
+            },
+            {
+              "revision": 5,
+              "phase": "pressReady",
+              "request": null,
+              "afterMs": null
+            }
+          ]
+        },
+        "bindings": {
+          "stable": true,
+          "sameView": true,
+          "active": 0,
+          "total": 12,
+          "stops": 12,
+          "cycles": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "firstNotifications": [
+            "pressLoading",
+            "pressLoading",
+            "pressReady",
+            "pressReady"
+          ],
+          "lastNotifications": [
+            "pressLoading",
+            "pressReady"
+          ],
+          "rejected": "STALE_VIEW"
+        }
+      }
+    ]
+  },
+  "lab": "firefox 153.0 PASS · browser Wasm, remote native, 6-way replay, CLI trace, scopes, local quote, generated vote and price list, plain and JS-off · 0 screenshots",
+  "packages": {
+    "date": "2026-12-24T07:46:23.812Z",
+    "machine": {
+      "platform": "linux",
+      "arch": "arm64",
+      "cpu": "unknown",
+      "cores": 4,
+      "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+      "node": "v26.8.1"
+    },
+    "key": "40f7245c9804c095",
+    "packages": {
+      "booking": {
+        "version": 2,
+        "wireId": "59b33ab3316a217a",
+        "sizes": {
+          "engine.wasm": {
+            "bytes": 184879,
+            "gzip9": 68331
+          },
+          "binding.mjs": {
+            "bytes": 156,
+            "gzip9": 137
+          },
+          "contract.json": {
+            "bytes": 28838,
+            "gzip9": 1956
+          },
+          "tools.json": {
+            "bytes": 9989,
+            "gzip9": 1079
+          },
+          "index.mjs": {
+            "bytes": 1949,
+            "gzip9": 896
+          },
+          "worker.mjs": {
+            "bytes": 759,
+            "gzip9": 456
+          },
+          "client.mjs": {
+            "bytes": 3457,
+            "gzip9": 1285
+          },
+          "store.mjs": {
+            "bytes": 800,
+            "gzip9": 409
+          },
+          "host.mjs": {
+            "bytes": 7571,
+            "gzip9": 2812
+          },
+          "wasm.mjs": {
+            "bytes": 1337,
+            "gzip9": 644
+          },
+          "react.mjs": {
+            "bytes": 253,
+            "gzip9": 177
+          },
+          "vue.mjs": {
+            "bytes": 483,
+            "gzip9": 281
+          }
+        },
+        "cases": 6,
+        "runs": 36,
+        "elapsedMs": 1256,
+        "gzipBytes": 75428
+      },
+      "vote": {
+        "version": 3,
+        "wireId": "d766a5578f9e6a38",
+        "sizes": {
+          "engine.wasm": {
+            "bytes": 172507,
+            "gzip9": 64825
+          },
+          "binding.mjs": {
+            "bytes": 153,
+            "gzip9": 135
+          },
+          "contract.json": {
+            "bytes": 10874,
+            "gzip9": 1226
+          },
+          "tools.json": {
+            "bytes": 2792,
+            "gzip9": 665
+          },
+          "index.mjs": {
+            "bytes": 1949,
+            "gzip9": 896
+          },
+          "worker.mjs": {
+            "bytes": 759,
+            "gzip9": 456
+          },
+          "client.mjs": {
+            "bytes": 3457,
+            "gzip9": 1285
+          },
+          "store.mjs": {
+            "bytes": 800,
+            "gzip9": 409
+          },
+          "host.mjs": {
+            "bytes": 7571,
+            "gzip9": 2812
+          },
+          "wasm.mjs": {
+            "bytes": 1337,
+            "gzip9": 644
+          },
+          "react.mjs": {
+            "bytes": 253,
+            "gzip9": 177
+          },
+          "vue.mjs": {
+            "bytes": 483,
+            "gzip9": 281
+          }
+        },
+        "cases": 14,
+        "runs": 84,
+        "elapsedMs": 1269,
+        "gzipBytes": 71920
+      },
+      "edition": {
+        "version": 1,
+        "wireId": "dd806aeaa2172c1d",
+        "sizes": {
+          "engine.wasm": {
+            "bytes": 161437,
+            "gzip9": 61487
+          },
+          "binding.mjs": {
+            "bytes": 157,
+            "gzip9": 140
+          },
+          "contract.json": {
+            "bytes": 4668,
+            "gzip9": 892
+          },
+          "tools.json": {
+            "bytes": 4969,
+            "gzip9": 733
+          },
+          "index.mjs": {
+            "bytes": 1949,
+            "gzip9": 896
+          },
+          "worker.mjs": {
+            "bytes": 759,
+            "gzip9": 456
+          },
+          "client.mjs": {
+            "bytes": 3457,
+            "gzip9": 1285
+          },
+          "store.mjs": {
+            "bytes": 800,
+            "gzip9": 409
+          },
+          "host.mjs": {
+            "bytes": 7571,
+            "gzip9": 2812
+          },
+          "wasm.mjs": {
+            "bytes": 1337,
+            "gzip9": 644
+          },
+          "react.mjs": {
+            "bytes": 253,
+            "gzip9": 177
+          },
+          "vue.mjs": {
+            "bytes": 483,
+            "gzip9": 281
+          }
+        },
+        "cases": 4,
+        "runs": 24,
+        "elapsedMs": 1061,
+        "gzipBytes": 68587
+      },
+      "supply": {
+        "version": 1,
+        "wireId": "45ed858fc2d5383d",
+        "sizes": {
+          "engine.wasm": {
+            "bytes": 183581,
+            "gzip9": 69761
+          },
+          "binding.mjs": {
+            "bytes": 155,
+            "gzip9": 139
+          },
+          "contract.json": {
+            "bytes": 7226,
+            "gzip9": 1122
+          },
+          "tools.json": {
+            "bytes": 5828,
+            "gzip9": 848
+          },
+          "index.mjs": {
+            "bytes": 1949,
+            "gzip9": 896
+          },
+          "worker.mjs": {
+            "bytes": 759,
+            "gzip9": 456
+          },
+          "client.mjs": {
+            "bytes": 3457,
+            "gzip9": 1285
+          },
+          "store.mjs": {
+            "bytes": 800,
+            "gzip9": 409
+          },
+          "host.mjs": {
+            "bytes": 7571,
+            "gzip9": 2812
+          },
+          "wasm.mjs": {
+            "bytes": 1337,
+            "gzip9": 644
+          },
+          "react.mjs": {
+            "bytes": 253,
+            "gzip9": 177
+          },
+          "vue.mjs": {
+            "bytes": 483,
+            "gzip9": 281
+          }
+        },
+        "cases": 5,
+        "runs": 30,
+        "elapsedMs": 1253,
+        "gzipBytes": 76860
+      },
+      "press": {
+        "version": 2,
+        "wireId": "cfa4ee0aae4f59da",
+        "sizes": {
+          "engine.wasm": {
+            "bytes": 188683,
+            "gzip9": 71204
+          },
+          "binding.mjs": {
+            "bytes": 154,
+            "gzip9": 134
+          },
+          "contract.json": {
+            "bytes": 13253,
+            "gzip9": 1477
+          },
+          "tools.json": {
+            "bytes": 4085,
+            "gzip9": 775
+          },
+          "index.mjs": {
+            "bytes": 1949,
+            "gzip9": 896
+          },
+          "worker.mjs": {
+            "bytes": 759,
+            "gzip9": 456
+          },
+          "client.mjs": {
+            "bytes": 3457,
+            "gzip9": 1285
+          },
+          "store.mjs": {
+            "bytes": 800,
+            "gzip9": 409
+          },
+          "host.mjs": {
+            "bytes": 7571,
+            "gzip9": 2812
+          },
+          "wasm.mjs": {
+            "bytes": 1337,
+            "gzip9": 644
+          },
+          "react.mjs": {
+            "bytes": 253,
+            "gzip9": 177
+          },
+          "vue.mjs": {
+            "bytes": 483,
+            "gzip9": 281
+          }
+        },
+        "cases": 7,
+        "runs": 42,
+        "elapsedMs": 982,
+        "gzipBytes": 78298
+      }
+    },
+    "browsers": [
+      {
+        "name": "firefox",
+        "version": "153.0",
+        "facts": {
+          "missing": "SERVICE_REQUIRED",
+          "phases": [
+            "blank",
+            "voteLoading",
+            "voteSelected",
+            "voteSending",
+            "voteUnknown",
+            "voteRecorded"
+          ],
+          "effects": [
+            [
+              "vote.select",
+              0
+            ],
+            [
+              "vote.submit",
+              0
+            ],
+            [
+              "vote.status",
+              180
+            ]
+          ],
+          "used": 1
+        },
+        "supply": {
+          "resizes": 3,
+          "initialFetches": 1,
+          "explicitRefreshes": 1
+        },
+        "paths": [
+          "/index.html",
+          "/supply/index.mjs",
+          "/supply/client.mjs",
+          "/supply/host.mjs",
+          "/supply/binding.mjs",
+          "/supply/store.mjs",
+          "/supply/worker.mjs",
+          "/supply/wasm.mjs",
+          "/supply/engine.wasm",
+          "/blue.json",
+          "/quote.html",
+          "/edition/index.mjs",
+          "/edition/client.mjs",
+          "/edition/host.mjs",
+          "/edition/binding.mjs",
+          "/edition/store.mjs",
+          "/edition/worker.mjs",
+          "/edition/wasm.mjs",
+          "/edition/engine.wasm",
+          "/vote/index.mjs",
+          "/vote/client.mjs",
+          "/vote/host.mjs",
+          "/vote/binding.mjs",
+          "/vote/store.mjs",
+          "/vote/worker.mjs",
+          "/vote/wasm.mjs",
+          "/vote/engine.wasm"
+        ]
+      }
+    ],
+    "ok": true
+  },
+  "webmcp": {
+    "ok": true,
+    "chromium": "151.0.7922.34",
+    "flag": "--enable-features=WebMCPTesting",
+    "results": [
+      {
+        "lang": "ko",
+        "tool": "estimate_print",
+        "unknownActionBlocked": true,
+        "requestsBeforeSubmit": 0,
+        "requestsAfterSubmit": 1,
+        "rows": [
+          {
+            "copies": 101,
+            "inks": 2,
+            "sheets": 61,
+            "impressions": 122,
+            "packs": 2,
+            "printKrw": 15760,
+            "inkKrw": 3300,
+            "totalKrw": 19060
+          }
+        ],
+        "total": "19,060원"
+      },
+      {
+        "lang": "en",
+        "tool": "estimate_print",
+        "unknownActionBlocked": true,
+        "requestsBeforeSubmit": 0,
+        "requestsAfterSubmit": 1,
+        "rows": [
+          {
+            "copies": 101,
+            "inks": 2,
+            "sheets": 61,
+            "impressions": 122,
+            "packs": 2,
+            "printKrw": 15760,
+            "inkKrw": 3300,
+            "totalKrw": 19060
+          }
+        ],
+        "total": "19,060 KRW"
+      }
+    ],
+    "diagnostics": [],
+    "lateScriptPreservedInput": true,
+    "externalModel": false
+  }
+}

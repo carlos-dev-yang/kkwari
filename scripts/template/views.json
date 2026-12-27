@@ -1,0 +1,3 @@
+[
+  {"case":"add","step":1,"scope":"public","grants":[],"fields":["__feature__Count"],"actions":["__feature__.add","__feature__.clear"]}
+]

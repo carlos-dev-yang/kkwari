@@ -1,0 +1,475 @@
+{
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "date": "2026-12-25T12:00:27.288Z",
+  "unit": "ms",
+  "trials": 50,
+  "edits": 10,
+  "method": "Local HTTP response fully consumed. Sequential requests after five warmups, no internet, CDN or browser time. Full CLI wall clock in a new working copy for edits. No model or token cost simulated.",
+  "runtime": {
+    "static": {
+      "startup": 50.003,
+      "html": {
+        "n": 50,
+        "p50": 1.698,
+        "p95": 1.903,
+        "min": 0.355,
+        "max": 2.198,
+        "effectsPerRequest": 0
+      },
+      "json": {
+        "n": 50,
+        "p50": 1.699,
+        "p95": 1.913,
+        "min": 0.385,
+        "max": 2.295,
+        "effectsPerRequest": 0
+      }
+    },
+    "hybrid": {
+      "startup": 15.105,
+      "html": {
+        "n": 50,
+        "p50": 1.658,
+        "p95": 1.736,
+        "min": 1.563,
+        "max": 2.029,
+        "effectsPerRequest": 0
+      },
+      "json": {
+        "n": 50,
+        "p50": 1.687,
+        "p95": 1.794,
+        "min": 0.403,
+        "max": 1.853,
+        "effectsPerRequest": 0
+      },
+      "current": {
+        "n": 50,
+        "p50": 4.464,
+        "p95": 5.989,
+        "min": 3.145,
+        "max": 7.224,
+        "effectsPerRequest": 1
+      }
+    },
+    "request": {
+      "startup": 1.243,
+      "html": {
+        "n": 50,
+        "p50": 5.935,
+        "p95": 6.466,
+        "min": 4.76,
+        "max": 6.634,
+        "effectsPerRequest": 2
+      },
+      "json": {
+        "n": 50,
+        "p50": 6.127,
+        "p95": 6.755,
+        "min": 4.713,
+        "max": 7.24,
+        "effectsPerRequest": 2
+      }
+    },
+    "wasm-static": {
+      "startup": 26.134,
+      "html": {
+        "n": 50,
+        "p50": 1.683,
+        "p95": 1.81,
+        "min": 0.386,
+        "max": 2.076,
+        "effectsPerRequest": 0
+      },
+      "json": {
+        "n": 50,
+        "p50": 1.651,
+        "p95": 1.752,
+        "min": 0.331,
+        "max": 1.87,
+        "effectsPerRequest": 0
+      }
+    },
+    "wasm-hybrid": {
+      "startup": 18.949,
+      "html": {
+        "n": 50,
+        "p50": 1.637,
+        "p95": 1.775,
+        "min": 0.361,
+        "max": 1.787,
+        "effectsPerRequest": 0
+      },
+      "json": {
+        "n": 50,
+        "p50": 1.7,
+        "p95": 1.778,
+        "min": 0.409,
+        "max": 1.854,
+        "effectsPerRequest": 0
+      },
+      "current": {
+        "n": 50,
+        "p50": 3.731,
+        "p95": 6.269,
+        "min": 2.35,
+        "max": 6.872,
+        "effectsPerRequest": 1
+      }
+    },
+    "wasm-request": {
+      "startup": 2.436,
+      "html": {
+        "n": 50,
+        "p50": 6.105,
+        "p95": 7.838,
+        "min": 3.802,
+        "max": 9.249,
+        "effectsPerRequest": 2
+      },
+      "json": {
+        "n": 50,
+        "p50": 5.955,
+        "p95": 8.267,
+        "min": 4.194,
+        "max": 8.353,
+        "effectsPerRequest": 2
+      }
+    },
+    "drafts": 0
+  },
+  "author": {
+    "cold": {
+      "ms": 7332.051,
+      "ok": true,
+      "buildMs": 6292,
+      "rebuilt": true,
+      "target": "native",
+      "pages": 1,
+      "inspected": [
+        "/print/"
+      ],
+      "reads": 2,
+      "elapsedMs": 7144
+    },
+    "contextBytes": 1047,
+    "changeCopy": {
+      "n": 10,
+      "p50": 564.166,
+      "p95": 629.245,
+      "min": 486.723,
+      "max": 629.245,
+      "samples": [
+        629.245,
+        593.327,
+        598.688,
+        597.384,
+        557.605,
+        486.723,
+        556.354,
+        538.581,
+        564.344,
+        564.166
+      ]
+    },
+    "invalidField": {
+      "n": 10,
+      "p50": 275.132,
+      "p95": 289.185,
+      "min": 248.97,
+      "max": 289.185,
+      "samples": [
+        272.569,
+        275.132,
+        289.185,
+        266.355,
+        288.649,
+        270.607,
+        248.97,
+        287.88,
+        284.607,
+        277.016
+      ]
+    },
+    "addPage": {
+      "files": [
+        "publication/pages/paper.json",
+        "publication/pages/home.json"
+      ],
+      "sourceBytes": 176,
+      "writeAndCheckMs": 482.155,
+      "all": {
+        "ms": 628.228,
+        "ok": true,
+        "buildMs": 77,
+        "rebuilt": false,
+        "target": "native",
+        "pages": 6,
+        "inspected": [
+          "/",
+          "/en/",
+          "/paper/",
+          "/workshops/poster/",
+          "/print/",
+          "/en/print/"
+        ],
+        "reads": 3,
+        "elapsedMs": 544
+      }
+    },
+    "explicitWasm": {
+      "firstMs": 7504.24,
+      "afterRuleChangeMs": 4884.98,
+      "initial": [
+        19060,
+        28060
+      ],
+      "changed": [
+        19067,
+        28067
+      ],
+      "nativeMatches": true
+    }
+  },
+  "size": {
+    "static": {
+      "page.css": {
+        "bytes": 5266,
+        "gzip": 1745,
+        "brotli": 1463
+      },
+      "print.webp": {
+        "bytes": 184410,
+        "gzip": 184488,
+        "brotli": 184415
+      },
+      "small.webp": {
+        "bytes": 57790,
+        "gzip": 57828,
+        "brotli": 57794
+      },
+      "layers.svg": {
+        "bytes": 522,
+        "gzip": 276,
+        "brotli": 245
+      },
+      "/print/": {
+        "bytes": 6778,
+        "gzip": 2052,
+        "brotli": 1566
+      },
+      "/print/document.json": {
+        "bytes": 1511,
+        "gzip": 799,
+        "brotli": 639
+      },
+      "/print/document.txt": {
+        "bytes": 884,
+        "gzip": 510,
+        "brotli": 428
+      },
+      "/print/index.md": {
+        "bytes": 926,
+        "gzip": 555,
+        "brotli": 469
+      }
+    },
+    "hybrid": {
+      "page.css": {
+        "bytes": 5266,
+        "gzip": 1745,
+        "brotli": 1463
+      },
+      "print.webp": {
+        "bytes": 184410,
+        "gzip": 184488,
+        "brotli": 184415
+      },
+      "small.webp": {
+        "bytes": 57790,
+        "gzip": 57828,
+        "brotli": 57794
+      },
+      "layers.svg": {
+        "bytes": 522,
+        "gzip": 276,
+        "brotli": 245
+      },
+      "current.mjs": {
+        "bytes": 5207,
+        "gzip": 2649,
+        "brotli": 2228
+      },
+      "/print/": {
+        "bytes": 7735,
+        "gzip": 2419,
+        "brotli": 1881
+      },
+      "/print/document.json": {
+        "bytes": 1511,
+        "gzip": 799,
+        "brotli": 639
+      },
+      "/print/document.txt": {
+        "bytes": 884,
+        "gzip": 510,
+        "brotli": 428
+      },
+      "/print/index.md": {
+        "bytes": 926,
+        "gzip": 555,
+        "brotli": 469
+      }
+    }
+  },
+  "growth": {
+    "kind": "synthetic pages sharing the same two estimates",
+    "trials": 5,
+    "focusReads": 2,
+    "fullReads": 3,
+    "contextSha256": "7acbfc7eed193e65a659d98c21842267e524042548195dcc937718166c0aae85",
+    "rows": [
+      {
+        "pages": 5,
+        "contextBytes": 1047,
+        "focus": {
+          "n": 5,
+          "p50": 582.677,
+          "p95": 608.472,
+          "min": 563.733,
+          "max": 608.472,
+          "samples": [
+            563.733,
+            569.749,
+            608.472,
+            590.024,
+            582.677
+          ]
+        },
+        "full": {
+          "n": 5,
+          "p50": 612.643,
+          "p95": 636.632,
+          "min": 591.198,
+          "max": 636.632,
+          "samples": [
+            636.632,
+            614.071,
+            612.643,
+            591.198,
+            597.7
+          ]
+        }
+      },
+      {
+        "pages": 105,
+        "contextBytes": 1047,
+        "focus": {
+          "n": 5,
+          "p50": 608.233,
+          "p95": 630.263,
+          "min": 596.62,
+          "max": 630.263,
+          "samples": [
+            608.233,
+            627.981,
+            630.263,
+            606.06,
+            596.62
+          ]
+        },
+        "full": {
+          "n": 5,
+          "p50": 671.742,
+          "p95": 690.023,
+          "min": 645.486,
+          "max": 690.023,
+          "samples": [
+            671.742,
+            656.448,
+            682.469,
+            690.023,
+            645.486
+          ]
+        }
+      },
+      {
+        "pages": 505,
+        "contextBytes": 1047,
+        "focus": {
+          "n": 5,
+          "p50": 644.682,
+          "p95": 654.945,
+          "min": 638.652,
+          "max": 654.945,
+          "samples": [
+            641.135,
+            644.682,
+            638.652,
+            654.945,
+            646.122
+          ]
+        },
+        "full": {
+          "n": 5,
+          "p50": 850.175,
+          "p95": 879.627,
+          "min": 840.098,
+          "max": 879.627,
+          "samples": [
+            840.098,
+            850.175,
+            859.675,
+            847.034,
+            879.627
+          ]
+        }
+      },
+      {
+        "pages": 1005,
+        "contextBytes": 1047,
+        "focus": {
+          "n": 5,
+          "p50": 720.418,
+          "p95": 824.377,
+          "min": 712.37,
+          "max": 824.377,
+          "samples": [
+            730.857,
+            720.418,
+            712.37,
+            719.359,
+            824.377
+          ]
+        },
+        "full": {
+          "n": 5,
+          "p50": 1082.29,
+          "p95": 1197.707,
+          "min": 1007.515,
+          "max": 1197.707,
+          "samples": [
+            1082.29,
+            1197.707,
+            1007.515,
+            1111.536,
+            1076.151
+          ]
+        }
+      }
+    ],
+    "invalid": {
+      "code": "BROKEN_LINK",
+      "path": "$.pages.example-999.links[0]",
+      "ms": 392.531
+    }
+  },
+  "ok": true
+}

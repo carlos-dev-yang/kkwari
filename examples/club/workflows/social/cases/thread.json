@@ -1,0 +1,123 @@
+{
+  "name": "Toggle sorting locally, add a reaction and a reply, then remove the post",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "social.read",
+      "input": {}
+    },
+    {
+      "action": "social.publish",
+      "input": {
+        "body": "  짙은 파랑  ",
+        "sku": "blue"
+      }
+    },
+    {
+      "action": "social.sort",
+      "input": {
+        "popular": true
+      }
+    },
+    {
+      "action": "social.like",
+      "input": {
+        "postId": "p2"
+      }
+    },
+    {
+      "action": "social.comment",
+      "input": {
+        "postId": "p2",
+        "body": "  좋아요  "
+      }
+    },
+    {
+      "action": "social.delete",
+      "input": {
+        "postId": "p2"
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "socialLoading",
+      "socialReady",
+      "socialSaving",
+      "socialReady",
+      "socialReady",
+      "socialSaving",
+      "socialReady",
+      "socialSaving",
+      "socialReady",
+      "socialSaving",
+      "socialReady"
+    ],
+    "effects": [
+      "social.read",
+      "social.publish",
+      "social.like",
+      "social.comment",
+      "social.delete"
+    ],
+    "requests": [
+      {
+        "action": "social.read",
+        "input": {},
+        "afterMs": 0
+      },
+      {
+        "action": "social.publish",
+        "input": {
+          "body": "짙은 파랑",
+          "sku": "blue",
+          "reference": "s1"
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "social.like",
+        "input": {
+          "postId": "p2",
+          "liked": true,
+          "reference": "s2"
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "social.comment",
+        "input": {
+          "postId": "p2",
+          "body": "좋아요",
+          "reference": "s3"
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "social.delete",
+        "input": {
+          "postId": "p2",
+          "reference": "s4"
+        },
+        "afterMs": 0
+      }
+    ],
+    "timeline": {
+      "sequence": 5,
+      "popular": true,
+      "outcome": "delete",
+      "subject": "p2",
+      "posts": [],
+      "comments": [],
+      "works": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "unitKrw": 28000
+        }
+      ]
+    },
+    "socialWrites": 4
+  }
+}

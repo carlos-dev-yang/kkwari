@@ -1,0 +1,25 @@
+{
+  "name": "public",
+  "scope": "public",
+  "steps": [
+    {
+      "action": "workshop.read",
+      "input": { "workshopId": "ws-7" }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "loading",
+      "ready"
+    ],
+    "effects": [
+      "workshop.read"
+    ],
+    "bookedByOwner": false,
+    "deductions": 0,
+    "actions": [
+      "workshop.read"
+    ]
+  }
+}

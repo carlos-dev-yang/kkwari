@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>하나의 투표, 세 화면 · Folio 실시간 실험</title>
+    <link rel="icon" href="/layers.svg" />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/assets/shared.css" />
+    <link rel="stylesheet" href="/assets/monitor.css" />
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <div id="network" hidden role="status"></div>
+    <div id="app" data-screen="shared">
+    <header>
+      <div class="title">
+        <b><img src="/layers.svg" alt="" />Folio</b><span>실시간 실험</span>
+      </div>
+      <span id="health" role="status">연결 중</span>
+      <label>
+        <select id="via" aria-label="전송 방식">
+          <option value="ws">WebSocket</option>
+          <option value="sse">SSE</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 9 8 7 8-7" /></svg>
+      </label>
+      <a id="other" target="_blank" rel="noopener">다른 관객으로 열기 ↗</a>
+    </header>
+    <main>
+      <p id="link-status" role="status" hidden></p>
+      <h1>하나의 투표, 세 화면</h1>
+      <p>한 작품을 고르면 다른 두 화면에도 내 선택이 표시됩니다.</p>
+      <noscript>이 실험은 자바스크립트를 사용합니다.</noscript>
+      <div class="monitor">
+        <div class="state" role="status" aria-atomic="true">
+          <b id="equal">연결 대기</b>
+          <span id="counts">구독 0개</span>
+          <span id="answer">투표 전</span>
+          <button type="button" id="check" hidden>다시 확인</button>
+        </div>
+        <button id="toggle" disabled>모두 분리</button>
+      </div>
+      <div id="cards">
+        <article id="react" aria-labelledby="title-0">
+          <div class="head">
+            <h2 id="title-0">React</h2>
+            <button type="button" disabled aria-label="React 분리">분리</button>
+          </div>
+          <div class="canvas"></div>
+          <p class="detached">연결 대기</p>
+        </article>
+        <article id="vue" aria-labelledby="title-1">
+          <div class="head">
+            <h2 id="title-1">Vue</h2>
+            <button type="button" disabled aria-label="Vue 분리">분리</button>
+          </div>
+          <div class="canvas"></div>
+          <p class="detached">연결 대기</p>
+        </article>
+        <article id="dom" aria-labelledby="title-2">
+          <div class="head">
+            <h2 id="title-2">DOM</h2>
+            <button type="button" disabled aria-label="DOM 분리">분리</button>
+          </div>
+          <div class="canvas"></div>
+          <p class="detached">연결 대기</p>
+        </article>
+      </div>
+      <footer>
+        <span id="wire">첫 수신 대기</span>
+      </footer>
+    </main>
+    </div>
+  </body>
+</html>

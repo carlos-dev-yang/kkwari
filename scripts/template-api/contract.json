@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "edges": { "blank":["reading"], "reading":["ready","unavailable"], "ready":["reading"], "unavailable":["reading"] },
+  "types": { "Item": { "itemId":"id", "available":[0,50000] } },
+  "output": { "__feature__Item":"Item" },
+  "required": { "ready":["__feature__Item"] },
+  "view":{
+    "grants":[],
+    "columns":[
+      {"path":"__feature__Item.itemId","grant":"public","unit":"id","ko":"품목","en":"Item"},
+      {"path":"__feature__Item.available","grant":"public","unit":"count","ko":"재고","en":"Available"}
+    ],
+    "omit":[]
+  },
+  "commands": [
+    {
+      "id":"Read", "action":"__feature__.read", "access":"read",
+      "scopes":["public","propose","review"], "from":["blank","ready","unavailable"],
+      "input":{"itemId":"id"}, "request":{"itemId":"id"}, "reply":"Item",
+      "description":"Read the availability of one item."
+    }
+  ]
+}

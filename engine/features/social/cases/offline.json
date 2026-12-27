@@ -1,0 +1,74 @@
+{
+  "name": "Status can be retried without posting again",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "social.read",
+      "input": {}
+    },
+    {
+      "action": "social.publish",
+      "input": {
+        "body": "  짙은 파랑  ",
+        "sku": "blue"
+      },
+      "faults": {
+        "offline": true
+      }
+    },
+    {
+      "action": "social.status",
+      "input": {}
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "socialLoading",
+      "socialReady",
+      "socialSaving",
+      "socialUnknown",
+      "socialUnknown",
+      "socialUnknown",
+      "socialStale"
+    ],
+    "effects": [
+      "social.read",
+      "social.publish",
+      "social.status",
+      "social.status"
+    ],
+    "requests": [
+      {
+        "action": "social.read",
+        "input": {},
+        "afterMs": 0
+      },
+      {
+        "action": "social.publish",
+        "input": {
+          "body": "짙은 파랑",
+          "sku": "blue",
+          "reference": "s1"
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "social.status",
+        "input": {
+          "reference": "s1"
+        },
+        "afterMs": 150
+      },
+      {
+        "action": "social.status",
+        "input": {
+          "reference": "s1"
+        },
+        "afterMs": 0
+      }
+    ],
+    "code": "NOT_FOUND",
+    "socialWrites": 0
+  }
+}

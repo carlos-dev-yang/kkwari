@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "origin": "http://127.0.0.1:4181",
+  "gets": 71,
+  "agents": 12,
+  "compared": [
+    "JSON",
+    "HTML",
+    "JSON-LD"
+  ],
+  "rejectedLocalCopies": [
+    "string",
+    "boolean",
+    "float",
+    "null",
+    "wrongTotal",
+    "wrongUnit",
+    "onlyHTML",
+    "onlyJSONLD"
+  ],
+  "fields": 36,
+  "pages": [
+    {
+      "path": "/",
+      "revision": "e36e5b3d9e94ffa5a1b838bd3c34a798c2e71d3ad5bf7722796a94099aca5387",
+      "fields": 0
+    },
+    {
+      "path": "/workshops/poster/",
+      "revision": "a0ad3c22391636edb06ad6adb5000496841d7a34c7a772d522692c853b2a6d4e",
+      "fields": 4
+    },
+    {
+      "path": "/print/",
+      "revision": "629aa251b574c7338ae543245d24dc38630029cf2f2d6b0fc7b24398f028b6c9",
+      "fields": 16
+    },
+    {
+      "path": "/en/",
+      "revision": "36c34a3583261c11fb7a0efadd1b98707302d2940e198ebbe5cc9a60c51123a0",
+      "fields": 0
+    },
+    {
+      "path": "/en/print/",
+      "revision": "58a562ebdfc08bfbe86ecea8e038d4dbce9d2498b8a2ec63d78d47700ebcc312",
+      "fields": 16
+    }
+  ]
+}

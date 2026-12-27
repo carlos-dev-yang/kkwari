@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-23T15:32:28.302Z",
+  "ok": true,
+  "rows": [
+    {
+      "input": true,
+      "checks": [
+        {
+          "target": "native",
+          "exit": 0,
+          "ok": true,
+          "runs": 3,
+          "effects": 4,
+          "requests": [
+            "workshop.read",
+            "reservation.prepare",
+            "reservation.confirm",
+            "reservation.status"
+          ]
+        },
+        {
+          "target": "wasm",
+          "exit": 0,
+          "ok": true,
+          "runs": 3,
+          "effects": 4,
+          "requests": [
+            "workshop.read",
+            "reservation.prepare",
+            "reservation.confirm",
+            "reservation.status"
+          ]
+        },
+        {
+          "target": "both",
+          "exit": 0,
+          "ok": true,
+          "runs": 6,
+          "effects": 4,
+          "requests": [
+            "workshop.read",
+            "reservation.prepare",
+            "reservation.confirm",
+            "reservation.status"
+          ]
+        }
+      ]
+    },
+    {
+      "input": false,
+      "checks": [
+        {
+          "target": "native",
+          "exit": 0,
+          "ok": true,
+          "runs": 3,
+          "effects": 3,
+          "requests": [
+            "workshop.read",
+            "reservation.prepare",
+            "reservation.confirm"
+          ]
+        },
+        {
+          "target": "wasm",
+          "exit": 0,
+          "ok": true,
+          "runs": 3,
+          "effects": 3,
+          "requests": [
+            "workshop.read",
+            "reservation.prepare",
+            "reservation.confirm"
+          ]
+        },
+        {
+          "target": "both",
+          "exit": 0,
+          "ok": true,
+          "runs": 6,
+          "effects": 3,
+          "requests": [
+            "workshop.read",
+            "reservation.prepare",
+            "reservation.confirm"
+          ]
+        }
+      ]
+    },
+    {
+      "input": "<missing>",
+      "checks": [
+        {
+          "target": "native",
+          "exit": 0,
+          "ok": true,
+          "runs": 3,
+          "effects": 3,
+          "requests": [
+            "workshop.read",
+            "reservation.prepare",
+            "reservation.confirm"
+          ]
+        },
+        {
+          "target": "wasm",
+          "exit": 0,
+          "ok": true,
+          "runs": 3,
+          "effects": 3,
+          "requests": [
+            "workshop.read",
+            "reservation.prepare",
+            "reservation.confirm"
+          ]
+        },
+        {
+          "target": "both",
+          "exit": 0,
+          "ok": true,
+          "runs": 6,
+          "effects": 3,
+          "requests": [
+            "workshop.read",
+            "reservation.prepare",
+            "reservation.confirm"
+          ]
+        }
+      ]
+    },
+    {
+      "input": "false",
+      "checks": [
+        {
+          "target": "native",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "string",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "wasm",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "string",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "both",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "string",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        }
+      ]
+    },
+    {
+      "input": 1,
+      "checks": [
+        {
+          "target": "native",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "integer",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "wasm",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "integer",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "both",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "integer",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        }
+      ]
+    },
+    {
+      "input": null,
+      "checks": [
+        {
+          "target": "native",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "null",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "wasm",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "null",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "both",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "null",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        }
+      ]
+    },
+    {
+      "input": 0,
+      "checks": [
+        {
+          "target": "native",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "integer",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "wasm",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "integer",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "both",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "integer",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        }
+      ]
+    },
+    {
+      "input": [],
+      "checks": [
+        {
+          "target": "native",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "array",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "wasm",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "array",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "both",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "array",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        }
+      ]
+    },
+    {
+      "input": {},
+      "checks": [
+        {
+          "target": "native",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "object",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "wasm",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "object",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        },
+        {
+          "target": "both",
+          "exit": 1,
+          "ok": false,
+          "runs": 0,
+          "effects": 0,
+          "error": {
+            "actual": "object",
+            "code": "INVALID_TYPE",
+            "expected": "boolean",
+            "path": "$.steps[2].faults.drop"
+          }
+        }
+      ]
+    }
+  ]
+}

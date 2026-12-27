@@ -1,0 +1,19 @@
+{
+  "name": "Offline lookup can retry and display zero",
+  "scope": "public",
+  "steps": [
+    {"action":"inventory.lookup","input":{"title":"Vellum"},"faults":{"offline":true},
+     "expect":{"phase":"unavailable","code":"TRANSPORT","actions":["inventory.lookup"]}},
+    {"action":"inventory.lookup","input":{"title":"Vellum"}}
+  ],
+  "expect": {
+    "phases":["blank","reading","unavailable","reading","ready"],
+    "effects":["inventory.lookup","inventory.lookup"],
+    "requests":[
+      {"action":"inventory.lookup","input":{"term":"Vellum","includeHeld":true,"limit":1},"afterMs":0},
+      {"action":"inventory.lookup","input":{"term":"Vellum","includeHeld":true,"limit":1},"afterMs":0}
+    ],
+    "stockItem":{"title":"Vellum","available":0},
+    "actions":["inventory.lookup"]
+  }
+}

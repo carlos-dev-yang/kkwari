@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-25T12:07:33.588Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "steps": [
+    {
+      "command": "./relay new tally",
+      "ms": 136.32
+    },
+    {
+      "command": "./relay check tally",
+      "ms": 5978.862,
+      "cases": 2,
+      "runs": 6
+    },
+    {
+      "command": "./relay check tally --against independent",
+      "ms": 376.192,
+      "cases": 3,
+      "runs": 9
+    },
+    {
+      "command": "./relay local tally tools",
+      "ms": 236.862
+    },
+    {
+      "command": "./relay local tally run tally.add {\"amount\":8}",
+      "ms": 276.417
+    },
+    {
+      "command": "npm run check",
+      "ms": 50209.779
+    },
+    {
+      "command": "./relay verify",
+      "ms": 350.942,
+      "cases": 78,
+      "runs": 468
+    },
+    {
+      "command": "./relay tools --module tally",
+      "ms": 70.604
+    },
+    {
+      "target": "native",
+      "form": true,
+      "tool": true,
+      "comparisons": 6
+    },
+    {
+      "target": "wasm",
+      "form": true,
+      "tool": true,
+      "comparisons": 6
+    }
+  ],
+  "files": [
+    "engine/features/tally/contract.json",
+    "engine/features/tally/mod.rs",
+    "engine/features/tally/views.json",
+    "engine/features/tally/cases/add.json",
+    "engine/features/tally/cases/reject.json"
+  ],
+  "heldOut": {
+    "file": "external/proof.json",
+    "diff": {
+      "path": "$.expect.tallyCount",
+      "expected": 7,
+      "actual": 9
+    },
+    "ms": 335.561
+  },
+  "browser": "151.0.7922.34",
+  "ok": true
+}

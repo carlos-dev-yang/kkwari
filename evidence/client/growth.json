@@ -1,0 +1,288 @@
+{
+  "ok": true,
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "created": "2026-12-25T17:03:16.100Z",
+  "source": [
+    {
+      "features": 10,
+      "synthetic": 0,
+      "context": "cd007ad53bc2092b1a3fe2864ad505a7b579aeddad8ebe2d2486e23f4dbaf417",
+      "sourceBytes": 23908,
+      "site": "ee2d6a9d39c23f77c623d42e2a5bfdd0a230cb5532de102f72cf074cc3b6307d",
+      "client": {
+        "ms": 5168.358,
+        "cargoMs": 5007,
+        "compiled": 32,
+        "rebuilt": [
+          "market",
+          "social",
+          "pulse",
+          "gallery"
+        ],
+        "wasmKiB": 70012,
+        "siteKiB": 2580,
+        "gzip": 325262
+      },
+      "focusedMs": 5541.923,
+      "fullMs": 4782.353,
+      "fullBuildMs": 3137,
+      "cases": 85,
+      "nativeKiB": 129124
+    },
+    {
+      "features": 40,
+      "synthetic": 30,
+      "context": "cd007ad53bc2092b1a3fe2864ad505a7b579aeddad8ebe2d2486e23f4dbaf417",
+      "sourceBytes": 23908,
+      "site": "ee2d6a9d39c23f77c623d42e2a5bfdd0a230cb5532de102f72cf074cc3b6307d",
+      "client": {
+        "ms": 285.552,
+        "cargoMs": 86,
+        "compiled": 0,
+        "rebuilt": [],
+        "wasmKiB": 70012,
+        "siteKiB": 2580,
+        "gzip": 325262
+      },
+      "focusedMs": 420.192,
+      "fullMs": 4574.255,
+      "fullBuildMs": 2151,
+      "cases": 145,
+      "nativeKiB": 181836
+    },
+    {
+      "features": 100,
+      "synthetic": 90,
+      "context": "cd007ad53bc2092b1a3fe2864ad505a7b579aeddad8ebe2d2486e23f4dbaf417",
+      "sourceBytes": 23908,
+      "site": "ee2d6a9d39c23f77c623d42e2a5bfdd0a230cb5532de102f72cf074cc3b6307d",
+      "client": {
+        "ms": 291.284,
+        "cargoMs": 80,
+        "compiled": 0,
+        "rebuilt": [],
+        "wasmKiB": 70012,
+        "siteKiB": 2580,
+        "gzip": 325262
+      },
+      "focusedMs": 438.791,
+      "fullMs": 7327.743,
+      "fullBuildMs": 3099,
+      "cases": 265,
+      "nativeKiB": 235500
+    }
+  ],
+  "packages": [
+    {
+      "count": 4,
+      "prefix": {
+        "ms": 298.497,
+        "cargoMs": 87,
+        "compiled": 0,
+        "rebuilt": [],
+        "wasmKiB": 70012,
+        "siteKiB": 2580,
+        "gzip": 325262
+      },
+      "warm": {
+        "ms": 271.73,
+        "cargoMs": 66,
+        "compiled": 0,
+        "rebuilt": [],
+        "wasmKiB": 70012,
+        "siteKiB": 2580,
+        "gzip": 325262
+      },
+      "renderer": {
+        "version": "151.0.7922.34",
+        "requests": {
+          "shop": [
+            "market"
+          ],
+          "room": [
+            "market",
+            "pulse",
+            "social"
+          ]
+        }
+      },
+      "modified": {
+        "ms": 896.201,
+        "cargoMs": 719,
+        "compiled": 1,
+        "rebuilt": [
+          "market"
+        ],
+        "wasmKiB": 70012,
+        "siteKiB": 2580,
+        "gzip": 325340
+      },
+      "restored": {
+        "ms": 870.371,
+        "cargoMs": 714,
+        "compiled": 1,
+        "rebuilt": [
+          "market"
+        ],
+        "wasmKiB": 70012,
+        "siteKiB": 2580,
+        "gzip": 325262
+      },
+      "site": "ee2d6a9d39c23f77c623d42e2a5bfdd0a230cb5532de102f72cf074cc3b6307d",
+      "workerGzip": 15518
+    },
+    {
+      "count": 12,
+      "prefix": {
+        "ms": 2468.324,
+        "cargoMs": 2254,
+        "compiled": 16,
+        "rebuilt": [
+          "stock1",
+          "stock2",
+          "stock3",
+          "stock4",
+          "stock5",
+          "stock6",
+          "stock7",
+          "stock8"
+        ],
+        "wasmKiB": 103808,
+        "siteKiB": 4604,
+        "gzip": 896229
+      },
+      "warm": {
+        "ms": 315.534,
+        "cargoMs": 92,
+        "compiled": 0,
+        "rebuilt": [],
+        "wasmKiB": 103808,
+        "siteKiB": 4604,
+        "gzip": 896229
+      },
+      "renderer": {
+        "version": "151.0.7922.34",
+        "requests": {
+          "shop": [
+            "market"
+          ],
+          "room": [
+            "market",
+            "pulse",
+            "social"
+          ]
+        }
+      },
+      "modified": {
+        "ms": 942.197,
+        "cargoMs": 718,
+        "compiled": 1,
+        "rebuilt": [
+          "market"
+        ],
+        "wasmKiB": 103808,
+        "siteKiB": 4604,
+        "gzip": 896307
+      },
+      "restored": {
+        "ms": 954.208,
+        "cargoMs": 727,
+        "compiled": 1,
+        "rebuilt": [
+          "market"
+        ],
+        "wasmKiB": 103808,
+        "siteKiB": 4604,
+        "gzip": 896229
+      },
+      "site": "0381718f20cc02d50c29b9ee1a9c7a5d84b81cbaa880ae9ee08aef3bb4d97dae",
+      "workerGzip": 16474
+    },
+    {
+      "count": 32,
+      "prefix": {
+        "ms": 5123.559,
+        "cargoMs": 4761,
+        "compiled": 40,
+        "rebuilt": [
+          "stock9",
+          "stock10",
+          "stock11",
+          "stock12",
+          "stock13",
+          "stock14",
+          "stock15",
+          "stock16",
+          "stock17",
+          "stock18",
+          "stock19",
+          "stock20",
+          "stock21",
+          "stock22",
+          "stock23",
+          "stock24",
+          "stock25",
+          "stock26",
+          "stock27",
+          "stock28"
+        ],
+        "wasmKiB": 188288,
+        "siteKiB": 9656,
+        "gzip": 2323660
+      },
+      "warm": {
+        "ms": 548.902,
+        "cargoMs": 139,
+        "compiled": 0,
+        "rebuilt": [],
+        "wasmKiB": 188288,
+        "siteKiB": 9656,
+        "gzip": 2323660
+      },
+      "renderer": {
+        "version": "151.0.7922.34",
+        "requests": {
+          "shop": [
+            "market"
+          ],
+          "room": [
+            "market",
+            "pulse",
+            "social"
+          ]
+        }
+      },
+      "modified": {
+        "ms": 1149.348,
+        "cargoMs": 763,
+        "compiled": 1,
+        "rebuilt": [
+          "market"
+        ],
+        "wasmKiB": 188288,
+        "siteKiB": 9656,
+        "gzip": 2323738
+      },
+      "restored": {
+        "ms": 1157.03,
+        "cargoMs": 783,
+        "compiled": 1,
+        "rebuilt": [
+          "market"
+        ],
+        "wasmKiB": 188288,
+        "siteKiB": 9656,
+        "gzip": 2323660
+      },
+      "site": "79fde6b252414a67daec4221be8cdeb1fe350414272a26206b1ec3f835edd720",
+      "workerGzip": 18586
+    }
+  ]
+}

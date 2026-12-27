@@ -1,0 +1,34 @@
+[
+  {
+    "case": "read",
+    "step": 2,
+    "scope": "review",
+    "grants": ["member"],
+    "fields": ["sequence", "popular", "outcome", "subject", "posts", "comments", "works"],
+    "actions": ["social.read", "social.sort", "social.publish", "social.like", "social.comment", "social.delete"]
+  },
+  {
+    "case": "read",
+    "step": 1,
+    "scope": "review",
+    "grants": ["member"],
+    "fields": ["sequence", "popular", "outcome", "subject", "posts", "comments", "works"],
+    "actions": ["social.read", "social.sort", "social.publish"]
+  },
+  {
+    "case": "sort",
+    "step": 5,
+    "scope": "review",
+    "grants": ["member"],
+    "fields": ["sequence", "popular", "outcome", "subject", "posts", "comments", "works"],
+    "actions": ["social.read", "social.sort", "social.publish", "social.like", "social.comment", "social.delete"]
+  },
+  {
+    "case": "offline",
+    "step": 2,
+    "scope": "review",
+    "grants": ["member"],
+    "fields": ["sequence", "popular", "outcome", "subject", "posts", "comments", "works"],
+    "actions": ["social.status"]
+  }
+]

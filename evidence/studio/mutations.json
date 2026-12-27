@@ -1,0 +1,723 @@
+{
+  "ok": true,
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "date": "2026-12-24T07:52:58.624Z",
+  "coldMs": 5896.499,
+  "restoredMs": 1001.015,
+  "detected": 44,
+  "probes": [
+    {
+      "label": "wrong unit price",
+      "module": "edition",
+      "file": "engine/features/edition/rules.rs",
+      "firstMs": 1410.757,
+      "case": "acceptance/edition/ceiling",
+      "diagnostic": {
+        "path": "$.expect.quote.totalKrw",
+        "expected": 1216800,
+        "actual": 1221820
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./relay local edition verify acceptance/edition/ceiling --json"
+    },
+    {
+      "label": "undeclared phase edge",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 1562.376,
+      "case": "acceptance/edition/ceiling",
+      "diagnostic": {
+        "code": "INVALID_TRANSITION",
+        "path": "$.steps[0].action",
+        "expected": "accepted",
+        "actual": "INVALID_TRANSITION",
+        "phase": "blank",
+        "actions": [
+          "edition.quote"
+        ]
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./relay local edition verify acceptance/edition/ceiling --json"
+    },
+    {
+      "label": "missing required projection",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 1480.878,
+      "case": "acceptance/edition/ceiling",
+      "diagnostic": {
+        "code": "INVALID_OUTPUT",
+        "path": "$.steps[0].action",
+        "expected": "accepted",
+        "actual": "INVALID_OUTPUT",
+        "phase": "blank",
+        "actions": [
+          "edition.quote"
+        ]
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./relay local edition verify acceptance/edition/ceiling --json"
+    },
+    {
+      "label": "denied first command",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 1431.83,
+      "case": "acceptance/edition/ceiling",
+      "diagnostic": {
+        "code": "NOT_ALLOWED",
+        "path": "$.steps[0].action",
+        "expected": "accepted",
+        "actual": "NOT_ALLOWED",
+        "phase": "blank",
+        "actions": []
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./relay local edition verify acceptance/edition/ceiling --json"
+    },
+    {
+      "label": "wall clock in feature",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 273.693,
+      "diagnostic": {
+        "code": "AMBIENT_INPUT",
+        "file": "engine/features/edition/mod.rs",
+        "line": 48,
+        "detail": "disallowed std, supply an explicit event or host effect"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "host environment macro",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 291.549,
+      "diagnostic": {
+        "code": "AMBIENT_INPUT",
+        "file": "engine/features/edition/mod.rs",
+        "line": 48,
+        "detail": "disallowed env macro"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unknown input type",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 289.204,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/edition/contract.json",
+        "path": "$.commands[0].input.inks",
+        "detail": "expected id, bool, text:<max>, [min,max] or declared result type"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wire type changed without version",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 301.438,
+      "diagnostic": {
+        "code": "VERSION_REQUIRED",
+        "file": "engine/features/edition/contract.json",
+        "path": "$.commands[0].input.copies[1]",
+        "detail": "published interface changed without a version increase"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unknown state in transition",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 305.317,
+      "diagnostic": {
+        "code": "INVALID_EDGE",
+        "file": "engine/features/edition/contract.json",
+        "path": "$.edges.blank",
+        "detail": "expected unique declared destination phases"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "forgotten handler arm",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 514.033,
+      "diagnostic": {
+        "code": "E0004",
+        "file": "engine/features/edition/mod.rs",
+        "line": 16,
+        "column": 15,
+        "detail": "non-exhaustive patterns: `workflow::edition::Command::Apply {  }` not covered",
+        "help": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "duplicate field spelling",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 211.073,
+      "diagnostic": {
+        "code": "DUPLICATE_KEY",
+        "file": "engine/features/edition/contract.json",
+        "path": "$.version",
+        "expected": "unique field",
+        "actual": "duplicate"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "array instead of fixture",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 252.359,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.fixture",
+        "expected": "object",
+        "actual": "array"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "positional command",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 293.262,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[1]",
+        "expected": "object",
+        "actual": "array"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "null request",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 299.596,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[1].request",
+        "expected": "object",
+        "actual": "null"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wrong competition hook",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 279.264,
+      "diagnostic": {
+        "code": "INVALID_FIXTURE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.fixture.compete",
+        "detail": "expected unique write command IDs"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wrong read before write",
+      "module": "booking",
+      "file": "engine/features/booking/mod.rs",
+      "firstMs": 1528.009,
+      "case": "acceptance/booking/at-expiry",
+      "diagnostic": {
+        "code": "INVALID_EFFECT",
+        "path": "$.steps[0].action",
+        "expected": "accepted",
+        "actual": "INVALID_EFFECT",
+        "phase": "blank",
+        "actions": [
+          "workshop.read",
+          "reservation.prepare",
+          "reservation.status"
+        ]
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./relay local booking verify acceptance/booking/at-expiry --json"
+    },
+    {
+      "label": "no API reply declarations",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 269.537,
+      "diagnostic": {
+        "code": "INVALID_REPLY",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[0].reply",
+        "detail": "expected a record from types for each API request"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "recursive reply",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 273.91,
+      "diagnostic": {
+        "code": "RECURSIVE_MODEL",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.types.Fact.workshop.parent",
+        "detail": "cycle through Fact"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "private payload in nested list",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 283.27,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.public.workshop.members.inner.token",
+        "detail": "host-only field"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unbounded reply list",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 291.218,
+      "diagnostic": {
+        "code": "INVALID_LIST",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.types.Fact.workshops",
+        "detail": "expected a declared record in items and max in 1..256"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "public write",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 258.118,
+      "diagnostic": {
+        "code": "PUBLIC_WRITE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[2].scopes",
+        "detail": ""
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "private field in nested public record",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 262.351,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.public.workshop.operationId",
+        "detail": "host-only field"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "recovery points to a write",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 292.82,
+      "diagnostic": {
+        "code": "UNSAFE_RECOVERY",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[2].recover",
+        "detail": "expected a read with compatible scopes"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "decision authority in user input",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 273.311,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[2].input.approved",
+        "detail": "host-only field"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "review action widened to propose",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 312.817,
+      "diagnostic": {
+        "code": "VERSION_REQUIRED",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[2].scopes[0]",
+        "detail": "published interface changed without a version increase"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "incomplete reply schema",
+      "module": "vote",
+      "file": "engine/features/vote/contract.json",
+      "firstMs": 259.793,
+      "diagnostic": {
+        "code": "INVALID_REPLY",
+        "file": "engine/features/vote/contract.json",
+        "path": "$.commands[2].reply",
+        "detail": "expected a record from types for each API request"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "receipt accidentally public",
+      "module": "vote",
+      "file": "engine/features/vote/contract.json",
+      "firstMs": 290.528,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/vote/contract.json",
+        "path": "$.public.rawReceipt.requestId",
+        "detail": "host-only field"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unversioned response change",
+      "module": "vote",
+      "file": "engine/features/vote/contract.json",
+      "firstMs": 300.794,
+      "diagnostic": {
+        "code": "VERSION_REQUIRED",
+        "file": "engine/features/vote/contract.json",
+        "path": "$.types.Receipt.used[1]",
+        "detail": "published interface changed without a version increase"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wrong lost-response delay",
+      "module": "vote",
+      "file": "engine/features/vote/mod.rs",
+      "firstMs": 1764.569,
+      "case": "vote/lost",
+      "diagnostic": {
+        "path": "$.expect.requests[2].afterMs",
+        "expected": 180,
+        "actual": 181
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 4,
+      "repro": "./relay check vote --case lost --json"
+    },
+    {
+      "label": "fixture exception interpreted as transport",
+      "module": "vote",
+      "file": "engine/features/vote/fixture.mjs",
+      "firstMs": 931.07,
+      "case": "acceptance/vote/one-left",
+      "diagnostic": {
+        "code": "FIXTURE_FAILED",
+        "path": "$.steps[1].action",
+        "expected": "accepted",
+        "actual": "FIXTURE_FAILED",
+        "phase": "voteSending",
+        "actions": []
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 2,
+      "repro": "./relay local vote verify acceptance/vote/one-left --json"
+    },
+    {
+      "label": "missing conditional quota",
+      "module": "vote",
+      "file": "engine/features/vote/fixture.mjs",
+      "firstMs": 333.182,
+      "case": "acceptance/vote/one-left",
+      "diagnostic": {
+        "code": "NOT_ALLOWED",
+        "path": "$.steps[1].action",
+        "expected": "accepted",
+        "actual": "NOT_ALLOWED",
+        "phase": "voteFull",
+        "actions": []
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 1,
+      "repro": "./relay local vote verify acceptance/vote/one-left --json"
+    },
+    {
+      "label": "positional list declaration",
+      "module": "supply",
+      "file": "engine/features/supply/contract.json",
+      "firstMs": 270.475,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/supply/contract.json",
+        "path": "$.types.Page.offers",
+        "expected": "scalar, [min,max], record name or {items,max}",
+        "actual": "array"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "insufficient inventory",
+      "module": "supply",
+      "file": "engine/features/supply/rules.rs",
+      "firstMs": 1557.809,
+      "case": "acceptance/supply/reprice",
+      "diagnostic": {
+        "path": "$.steps[0].expect.supply.choices[0].totalKrw",
+        "expected": 1200,
+        "actual": 1900
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 1,
+      "repro": "./relay local supply verify acceptance/supply/reprice --json"
+    },
+    {
+      "label": "shipping per unit",
+      "module": "supply",
+      "file": "engine/features/supply/rules.rs",
+      "firstMs": 1575.984,
+      "case": "acceptance/supply/reprice",
+      "diagnostic": {
+        "path": "$.expect.supply.choices[0].totalKrw",
+        "expected": 6300,
+        "actual": 9500
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 1,
+      "repro": "./relay local supply verify acceptance/supply/reprice --json"
+    },
+    {
+      "label": "nested sample null",
+      "module": "supply",
+      "file": "engine/features/supply/fixture.json",
+      "firstMs": 872.854,
+      "diagnostic": {
+        "actual": "null",
+        "code": "INVALID_TYPE",
+        "expected": "integer",
+        "path": "$[0].data.offers[0].inventory",
+        "file": "engine/features/supply/fixture.json"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unlisted module path",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 257.238,
+      "diagnostic": {
+        "code": "INVALID_IMPORT",
+        "file": "engine/features/press/contract.json",
+        "path": "$.imports[0]",
+        "detail": "expected a distinct module"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "undeclared rule source",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 305.293,
+      "diagnostic": {
+        "code": "MISSING_RULES",
+        "file": "engine/features/press/contract.json",
+        "path": "$.imports[2]",
+        "detail": "expected features/vote/rules.rs"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "duplicate imported rules",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 305.573,
+      "diagnostic": {
+        "code": "INVALID_IMPORT",
+        "file": "engine/features/press/contract.json",
+        "path": "$.imports[2]",
+        "detail": "expected a distinct module"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "direct shared registry access",
+      "module": "press",
+      "file": "engine/features/press/mod.rs",
+      "firstMs": 299.087,
+      "diagnostic": {
+        "code": "RULE_BOUNDARY",
+        "file": "engine/features/press/mod.rs",
+        "line": 156,
+        "detail": "disallowed shared_rules in feature source"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "external file disguised as local module",
+      "module": "press",
+      "file": "engine/features/press/mod.rs",
+      "firstMs": 303.905,
+      "diagnostic": {
+        "code": "RULE_BOUNDARY",
+        "file": "engine/features/press/mod.rs",
+        "line": 156,
+        "detail": "declare imports in contract.json"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "ambient input in shared pricing rules",
+      "module": "supply",
+      "file": "engine/features/supply/rules.rs",
+      "firstMs": 292.617,
+      "diagnostic": {
+        "code": "AMBIENT_INPUT",
+        "file": "engine/features/supply/rules.rs",
+        "line": 41,
+        "detail": "disallowed std, supply an explicit event or host effect"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "state dependency inside a shared rule",
+      "module": "edition",
+      "file": "engine/features/edition/rules.rs",
+      "firstMs": 305.826,
+      "diagnostic": {
+        "code": "RULE_BOUNDARY",
+        "file": "engine/features/edition/rules.rs",
+        "line": 19,
+        "detail": "disallowed super in feature source"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wrong pack boundary",
+      "module": "press",
+      "file": "engine/features/press/mod.rs",
+      "firstMs": 1544.252,
+      "case": "acceptance/press/boundary",
+      "diagnostic": {
+        "path": "$.steps[0].expect.estimate.inkKrw",
+        "expected": 1200,
+        "actual": 3300
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 1,
+      "repro": "./relay local press verify acceptance/press/boundary --json"
+    },
+    {
+      "label": "incorrect receipt retry delay",
+      "module": "press",
+      "file": "engine/features/press/mod.rs",
+      "firstMs": 1580.573,
+      "case": "press/lost",
+      "diagnostic": {
+        "path": "$.expect.requests[2].afterMs",
+        "expected": 150,
+        "actual": 151
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 4,
+      "repro": "./relay check press --case lost --json"
+    }
+  ]
+}

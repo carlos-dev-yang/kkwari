@@ -1,0 +1,11 @@
+# Third-party review · 제3자 자료 검토
+
+The [MIT License](LICENSE) covers the project's own work. This source example includes dependency declarations. It omits photographs, npm packages, compiled code and third-party libraries. Project publication and review of third-party notices are pending.
+
+- [Go module](server/go.mod) and [checksums](server/go.sum) pin `github.com/gorilla/websocket v1.5.3`. Check the module's notices and the Go toolchain before distributing the executable.
+- The matching framework supplies the local kkwari package. Check its third-party guide, the generated `engine/Cargo.lock`, Rust crates and toolchain notices before distributing native or Wasm builds.
+
+[MIT 라이선스](LICENSE)는 프로젝트 자체 저작물에 적용합니다. 소스 예제에는 의존성 선언을 포함하고 사진, npm 패키지, 컴파일 결과와 외부 라이브러리는 제외했습니다. 프로젝트의 외부 게시와 제3자 고지 검토는 보류 중입니다.
+
+- [Go 모듈](server/go.mod)과 [체크섬](server/go.sum)으로 위 WebSocket 라이브러리 버전을 고정합니다. 실행 파일 배포 전 모듈과 Go 도구의 고지를 확인하세요.
+- 같은 버전의 프레임워크에서 kkwari 패키지를 만듭니다. 네이티브 및 Wasm 빌드 배포 전 프레임워크의 제3자 안내, 생성된 `engine/Cargo.lock`, Rust 크레이트와 도구의 고지를 확인하세요.

@@ -1,0 +1,21 @@
+{
+  "name":"Confirm the saved estimate by receipt. Never repeat the write.",
+  "scope":"review",
+  "steps":[
+    {"action":"press.estimate","input":{"copies":201,"inks":2}},
+    {"action":"press.save","faults":{"drop":true}},
+    {"action":"press.status"}
+  ],
+  "expect":{
+    "phases":["blank","pressLoading","pressReady","pressSaving","pressUnknown","pressSaved","pressChecking","pressSaved"],
+    "effects":["press.estimate","press.save","press.status","press.status"],
+    "requests":[
+      {"action":"press.estimate","input":{"copies":201,"inks":2},"afterMs":0},
+      {"action":"press.save","input":{"reference":"job-1","copies":201,"inks":2,"revision":1},"afterMs":0},
+      {"action":"press.status","input":{"reference":"job-1"},"afterMs":150},
+      {"action":"press.status","input":{"reference":"job-1"},"afterMs":0}
+    ],
+    "estimate":{"copies":201,"inks":2,"sheets":111,"impressions":222,"packs":3,"vendorId":"b","printKrw":23760,"inkKrw":4300,"totalKrw":28060},
+    "receiptId":"job-1","actions":["press.estimate","press.status"],"estimatesSaved":1
+  }
+}

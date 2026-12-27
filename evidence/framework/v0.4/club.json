@@ -1,0 +1,801 @@
+{
+  "ok": true,
+  "install": {
+    "sourceFiles": 88,
+    "check": {
+      "ok": true,
+      "modules": [
+        "gallery",
+        "market",
+        "pulse",
+        "social"
+      ],
+      "viewChecks": 25,
+      "commands": 27,
+      "cases": 34,
+      "runs": 102,
+      "effects": 106,
+      "nativeMs": 5736,
+      "rebuilt": true,
+      "elapsedMs": 6857
+    },
+    "build": {
+      "ok": true,
+      "modules": [
+        "gallery",
+        "market",
+        "pulse",
+        "social"
+      ],
+      "viewChecks": 50,
+      "commands": 27,
+      "cases": 34,
+      "runs": 204,
+      "effects": 106,
+      "nativeMs": 211,
+      "rebuilt": false,
+      "wasmMs": 5628,
+      "entry": "dist/kkwari/index.mjs",
+      "types": "dist/kkwari/index.d.mts",
+      "requiresEndpoint": false,
+      "hosted": [
+        "gallery",
+        "market",
+        "pulse",
+        "social"
+      ],
+      "wireId": "7f9ea0336e9ace18",
+      "wasmSha256": "db11fa8b6885b2b0163b4454953c843c35ebe8b703119abbedff71ed45a0c8fe",
+      "wasmBytes": 315890,
+      "changed": true,
+      "elapsedMs": 6729
+    },
+    "archive": {
+      "version": "0.4.0",
+      "bytes": 149614,
+      "sha256": "f3ac7978844935163d5bf0674705827374e52e478975d768f7d3becd2b3c21be"
+    },
+    "go": {
+      "bytes": 9303010,
+      "sha256": "5006c9596060deffaedcbd4f01d5cd68daeed62d1eaf893c0c2a58ef27324447"
+    }
+  },
+  "server": {
+    "tests": 28,
+    "race": true,
+    "vet": true
+  },
+  "guides": {
+    "ok": true,
+    "chromium": "151.0.7922.34",
+    "guides": [
+      {
+        "guide": "HOST.md",
+        "totals": [
+          0,
+          31000,
+          56000
+        ],
+        "reviewed": true,
+        "revoked": true
+      },
+      {
+        "guide": "HOST.ko.md",
+        "totals": [
+          0,
+          31000,
+          56000
+        ],
+        "reviewed": true,
+        "revoked": true
+      }
+    ]
+  },
+  "renderers": {
+    "ok": true,
+    "views": [
+      "React",
+      "Vue",
+      "DOM"
+    ],
+    "browsers": {
+      "chromium": {
+        "version": "151.0.7922.34",
+        "workers": 1,
+        "wasmResources": 1,
+        "subscriptions": [
+          3,
+          0,
+          3
+        ],
+        "pendingKrw": 31000,
+        "reattachedKrw": 56000,
+        "localOutbound": 0,
+        "reattachOutbound": 0,
+        "staleOutbound": 0,
+        "staleRejected": 3,
+        "revokedRejected": 3,
+        "detached": [
+          "STALE_VIEW",
+          "STALE_VIEW",
+          "STALE_VIEW"
+        ],
+        "settled": "OK",
+        "raw": {
+          "stale": "STALE_VIEW",
+          "revoked": "FORBIDDEN"
+        },
+        "flow": {
+          "stale": "STALE_VIEW",
+          "revoked": "FORBIDDEN"
+        },
+        "orders": 1,
+        "orderKrw": 56000
+      },
+      "webkit": {
+        "version": "26.5",
+        "workers": 1,
+        "wasmResources": 1,
+        "subscriptions": [
+          3,
+          0,
+          3
+        ],
+        "pendingKrw": 31000,
+        "reattachedKrw": 56000,
+        "localOutbound": 0,
+        "reattachOutbound": 0,
+        "staleOutbound": 0,
+        "staleRejected": 3,
+        "revokedRejected": 3,
+        "detached": [
+          "STALE_VIEW",
+          "STALE_VIEW",
+          "STALE_VIEW"
+        ],
+        "settled": "OK",
+        "raw": {
+          "stale": "STALE_VIEW",
+          "revoked": "FORBIDDEN"
+        },
+        "flow": {
+          "stale": "STALE_VIEW",
+          "revoked": "FORBIDDEN"
+        },
+        "orders": 1,
+        "orderKrw": 56000
+      }
+    }
+  },
+  "alternate": {
+    "ok": true,
+    "archiveSha256": "f3ac7978844935163d5bf0674705827374e52e478975d768f7d3becd2b3c21be",
+    "modules": [
+      "bins",
+      "tally"
+    ],
+    "runs": [
+      12,
+      24,
+      24,
+      24
+    ],
+    "rejected": [
+      "$.modules.bins.grants[1]",
+      "$.modules.bins",
+      "$.modules.bins.open",
+      "$.modules.bins.input.itemId"
+    ],
+    "types": true,
+    "automatic": {
+      "routes": [
+        "/dock/access",
+        "/dock/stored"
+      ],
+      "denied": {},
+      "effects": 1,
+      "mixed": []
+    },
+    "interactive": {
+      "routes": [
+        "/dock/access",
+        "/dock/lookup"
+      ],
+      "denied": {
+        "guest": "FORBIDDEN",
+        "actorType": "INVALID_RESPONSE",
+        "actorValue": "INVALID_RESPONSE",
+        "id": "INVALID_RESPONSE",
+        "duplicate": "INVALID_RESPONSE",
+        "protocol": "INVALID_RESPONSE",
+        "roleType": "INVALID_RESPONSE",
+        "missing": "INVALID_RESPONSE",
+        "noEntry": "NOT_ALLOWED",
+        "repeat": "INVALID_RESPONSE",
+        "extra": "INVALID_RESPONSE",
+        "sibling": "INVALID_RESPONSE"
+      },
+      "effects": 2,
+      "mixed": [
+        [
+          "INCOMPATIBLE",
+          []
+        ],
+        [
+          "INCOMPATIBLE",
+          []
+        ]
+      ]
+    },
+    "audited": {
+      "routes": [
+        "/dock/access",
+        "/dock/stored"
+      ],
+      "denied": {},
+      "effects": 1,
+      "mixed": [
+        [
+          "INCOMPATIBLE",
+          []
+        ],
+        [
+          "INCOMPATIBLE",
+          []
+        ]
+      ]
+    }
+  },
+  "mixed": {
+    "ok": true,
+    "modules": [
+      "gallery",
+      "market",
+      "pulse",
+      "social",
+      "stock"
+    ],
+    "stockCases": 2,
+    "combinedRuns": 216,
+    "types": true,
+    "results": {
+      "chromium": {
+        "stock": [
+          84,
+          83,
+          84
+        ],
+        "orderKrw": 31000,
+        "cancelled": true,
+        "workers": 1
+      },
+      "webkit": {
+        "stock": [
+          84,
+          83,
+          84
+        ],
+        "orderKrw": 31000,
+        "cancelled": true,
+        "workers": 1
+      }
+    }
+  },
+  "product": {
+    "assets": {
+      "files": 31,
+      "sha256": "03b31a520840da8e78bb014d635bcf40f9b60da375fe0e5fadc5c1314407be0f"
+    },
+    "wasmBytes": 315890,
+    "wasmSha256": "db11fa8b6885b2b0163b4454953c843c35ebe8b703119abbedff71ed45a0c8fe",
+    "buildId": "c3bf4b1254ac012bff86b13fa05277755d159d742268749fb8ce168dbfe76975",
+    "goSha256": "5006c9596060deffaedcbd4f01d5cd68daeed62d1eaf893c0c2a58ef27324447"
+  },
+  "browsers": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "journey": {
+        "documents": 4,
+        "workers": 4,
+        "wasmResources": 4,
+        "writes": 13,
+        "orders": 1,
+        "amountKrw": 56000,
+        "stage": "cancelled",
+        "stock": 84,
+        "comments": 1,
+        "round": 2,
+        "jsErrors": 0
+      },
+      "switchAccount": {
+        "early": "mina",
+        "owner": "curator",
+        "savedBy": "curator",
+        "revoked": true
+      },
+      "race": {
+        "stock": [
+          1,
+          0
+        ],
+        "contenders": 2,
+        "statuses": [
+          200,
+          409
+        ],
+        "stored": 1,
+        "amountKrw": 29000,
+        "rejected": "STALE_RESOURCE",
+        "shortage": true
+      },
+      "resetBeforeHeaders": {
+        "http": [
+          "market.order",
+          "market.order"
+        ],
+        "references": 1,
+        "stored": 1,
+        "amountKrw": 31000
+      },
+      "continuous": {
+        "chart": {
+          "ms": 27,
+          "minutes": 5,
+          "localOutbound": 0,
+          "lateTickIgnored": true
+        },
+        "timeline": {
+          "stored": 12,
+          "observed": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "whileBehind": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "supersededWriteOffers": 0
+        }
+      },
+      "faults": {
+        "blockedLocal": 12,
+        "http": 0,
+        "ws": 0,
+        "delayed": [
+          31000,
+          84000
+        ],
+        "orderTrace": [
+          {
+            "via": "http",
+            "action": "market.order"
+          },
+          {
+            "via": "http",
+            "action": "market.status"
+          }
+        ],
+        "voteTrace": [
+          {
+            "via": "ws",
+            "action": "gallery.cast"
+          },
+          {
+            "via": "http",
+            "action": "gallery.status"
+          }
+        ],
+        "orders": 1,
+        "orderKrw": 56000,
+        "reattached": [
+          2,
+          9,
+          1
+        ],
+        "revoked": true,
+        "connection": [
+          "online",
+          "reconnecting",
+          "online"
+        ],
+        "interrupted": "CLOSED",
+        "savedOffer": "FORBIDDEN"
+      },
+      "restart": {
+        "oldCookie": 401,
+        "oldPassword": 401,
+        "orders": 1,
+        "amountKrw": 56000,
+        "post": true,
+        "votes": 2
+      },
+      "stalled": {
+        "affected": [
+          "market",
+          "pulse"
+        ],
+        "unaffected": [
+          "gallery",
+          "social"
+        ],
+        "observed": [
+          31000,
+          56000
+        ],
+        "orders": 0,
+        "transitions": [
+          "online",
+          "delayed",
+          "reconnecting",
+          "delayed",
+          "online"
+        ],
+        "reattached": true,
+        "dropped": [
+          4,
+          6
+        ]
+      },
+      "logout": {
+        "delayed": {
+          "status": 204,
+          "browserStatus": 204,
+          "lostBeforeHeaders": false,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "curator",
+          "saved": 1
+        },
+        "lost": {
+          "status": 204,
+          "browserStatus": null,
+          "lostBeforeHeaders": true,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "curator",
+          "saved": 1
+        },
+        "sameActorDelayed": {
+          "status": 204,
+          "browserStatus": 204,
+          "lostBeforeHeaders": false,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "mina",
+          "saved": 1
+        },
+        "sameActorLost": {
+          "status": 204,
+          "browserStatus": null,
+          "lostBeforeHeaders": true,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "mina",
+          "saved": 1
+        }
+      },
+      "panelLifetime": {
+        "retained": "STALE_VIEW",
+        "sameAppAction": true,
+        "secondDisposeSafe": true,
+        "outbound": 0,
+        "staleOrders": 0,
+        "orders": 1,
+        "orderKrw": 31000
+      },
+      "drafts": {
+        "posts": 4,
+        "comments": 1,
+        "lookups": 4,
+        "repeatedWrites": 0,
+        "revoked": true
+      },
+      "galleryRecovery": [
+        [
+          "gallery.cast",
+          "gallery.status",
+          "gallery.status"
+        ],
+        [
+          "gallery.finish",
+          "gallery.audit",
+          "gallery.audit"
+        ]
+      ]
+    },
+    "webkit": {
+      "version": "26.5",
+      "journey": {
+        "documents": 4,
+        "workers": 4,
+        "wasmResources": 4,
+        "writes": 13,
+        "orders": 1,
+        "amountKrw": 56000,
+        "stage": "cancelled",
+        "stock": 84,
+        "comments": 1,
+        "round": 2,
+        "jsErrors": 0
+      },
+      "switchAccount": {
+        "early": "mina",
+        "owner": "curator",
+        "savedBy": "curator",
+        "revoked": true
+      },
+      "race": {
+        "stock": [
+          1,
+          0
+        ],
+        "contenders": 2,
+        "statuses": [
+          200,
+          409
+        ],
+        "stored": 1,
+        "amountKrw": 29000,
+        "rejected": "STALE_RESOURCE",
+        "shortage": true
+      },
+      "resetBeforeHeaders": {
+        "http": [
+          "market.order",
+          "market.status"
+        ],
+        "references": 1,
+        "stored": 1,
+        "amountKrw": 31000
+      },
+      "continuous": {
+        "chart": {
+          "ms": 27,
+          "minutes": 5,
+          "localOutbound": 0,
+          "lateTickIgnored": true
+        },
+        "timeline": {
+          "stored": 12,
+          "observed": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "whileBehind": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "supersededWriteOffers": 0
+        }
+      },
+      "faults": {
+        "blockedLocal": 12,
+        "http": 0,
+        "ws": 0,
+        "delayed": [
+          31000,
+          84000
+        ],
+        "orderTrace": [
+          {
+            "via": "http",
+            "action": "market.order"
+          },
+          {
+            "via": "http",
+            "action": "market.status"
+          }
+        ],
+        "voteTrace": [
+          {
+            "via": "ws",
+            "action": "gallery.cast"
+          },
+          {
+            "via": "http",
+            "action": "gallery.status"
+          }
+        ],
+        "orders": 1,
+        "orderKrw": 56000,
+        "reattached": [
+          2,
+          9,
+          1
+        ],
+        "revoked": true,
+        "connection": [
+          "online",
+          "reconnecting",
+          "online"
+        ],
+        "interrupted": "CLOSED",
+        "savedOffer": "FORBIDDEN"
+      },
+      "restart": {
+        "oldCookie": 401,
+        "oldPassword": 401,
+        "orders": 1,
+        "amountKrw": 56000,
+        "post": true,
+        "votes": 2
+      },
+      "stalled": {
+        "affected": [
+          "market",
+          "pulse"
+        ],
+        "unaffected": [
+          "gallery",
+          "social"
+        ],
+        "observed": [
+          31000,
+          56000
+        ],
+        "orders": 0,
+        "transitions": [
+          "online",
+          "delayed",
+          "reconnecting",
+          "delayed",
+          "online"
+        ],
+        "reattached": true,
+        "dropped": [
+          2,
+          2
+        ]
+      },
+      "logout": {
+        "delayed": {
+          "status": 204,
+          "browserStatus": 204,
+          "lostBeforeHeaders": false,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "curator",
+          "saved": 1
+        },
+        "lost": {
+          "status": 204,
+          "browserStatus": null,
+          "lostBeforeHeaders": true,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "curator",
+          "saved": 1
+        },
+        "sameActorDelayed": {
+          "status": 204,
+          "browserStatus": 204,
+          "lostBeforeHeaders": false,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "mina",
+          "saved": 1
+        },
+        "sameActorLost": {
+          "status": 204,
+          "browserStatus": null,
+          "lostBeforeHeaders": true,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "mina",
+          "saved": 1
+        }
+      },
+      "panelLifetime": {
+        "retained": "STALE_VIEW",
+        "sameAppAction": true,
+        "secondDisposeSafe": true,
+        "outbound": 0,
+        "staleOrders": 0,
+        "orders": 1,
+        "orderKrw": 31000
+      },
+      "drafts": {
+        "posts": 4,
+        "comments": 1,
+        "lookups": 4,
+        "repeatedWrites": 0,
+        "revoked": true
+      },
+      "galleryRecovery": [
+        [
+          "gallery.cast",
+          "gallery.status",
+          "gallery.status"
+        ],
+        [
+          "gallery.finish",
+          "gallery.audit",
+          "gallery.audit"
+        ]
+      ]
+    }
+  },
+  "totalMs": 113110
+}

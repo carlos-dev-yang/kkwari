@@ -1,0 +1,13 @@
+{
+  "name": "A folded sheet has four page faces",
+  "scope": "public",
+  "steps": [
+    { "action": "booklet.plan", "input": { "pages": 14 } }
+  ],
+  "expect": {
+    "phases": ["blank", "planned"],
+    "effects": [],
+    "layout": { "sheets": 4, "blanks": 2 },
+    "actions": ["booklet.plan"]
+  }
+}

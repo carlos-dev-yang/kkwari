@@ -1,0 +1,2401 @@
+{
+  "ok": true,
+  "created": "2026-12-25T17:03:15.481Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1",
+    "go": "go version go1.26.3 darwin/arm64"
+  },
+  "edits": 12,
+  "compact": false,
+  "product": {
+    "files": 102,
+    "modules": {
+      "engine/gallery-83e4d7ab8615bd58.wasm": "83e4d7ab8615bd5852f1f41a961884f9706e53307d401163d7ba9b5e8c8e8e54",
+      "engine/market-9e6a94f101f627aa.wasm": "9e6a94f101f627aa58023763824221b4868a7f02a087d08937ce212efecc0f6b",
+      "engine/pulse-d2ccb6f0eaa6ee6b.wasm": "d2ccb6f0eaa6ee6b4493c19a66cc5aae5ce5187e7a70f273d70e1d1166acb1e7",
+      "engine/social-8c520ccf37ac2f2c.wasm": "8c520ccf37ac2f2cfe66f92cbca1bdda23d37e8d1e3e47d93102263b3d71dd10"
+    },
+    "site": "ee2d6a9d39c23f77c623d42e2a5bfdd0a230cb5532de102f72cf074cc3b6307d",
+    "go": "20b1cd6c1f7a36c07da0ef8dd518c24835230a1c34b37b9f779efdd96c8ba22a"
+  },
+  "method": "Private source tree. Empty project target, dist and GOCACHE. Offline, installed npm packages and Cargo/Go module sources. npm run build and ./relay check market --json timed separately. Five independent equivalent Rust rewrites run every check. Wrong totals stop at the first difference. Failed build uses a compiler error. Disk via du -sk. Go runs concurrently with client build.",
+  "warm": {
+    "web.wallMs": {
+      "n": 5,
+      "p50": 429.551,
+      "p95": 462.153,
+      "min": 411.155,
+      "max": 462.153
+    },
+    "web.rustMs": {
+      "n": 5,
+      "p50": 112,
+      "p95": 125,
+      "min": 105,
+      "max": 125
+    },
+    "web.uiMs": {
+      "n": 5,
+      "p50": 74,
+      "p95": 101,
+      "min": 69,
+      "max": 101
+    },
+    "web.goMs": {
+      "n": 5,
+      "p50": 238,
+      "p95": 246,
+      "min": 217,
+      "max": 246
+    },
+    "native.wallMs": {
+      "n": 5,
+      "p50": 418.346,
+      "p95": 430.147,
+      "min": 410.37,
+      "max": 430.147
+    },
+    "native.cargoMs": {
+      "n": 5,
+      "p50": 59,
+      "p95": 63,
+      "min": 57,
+      "max": 63
+    }
+  },
+  "passing": {
+    "web.wallMs": {
+      "n": 5,
+      "p50": 1022.753,
+      "p95": 1051.357,
+      "min": 999.063,
+      "max": 1051.357
+    },
+    "web.rustMs": {
+      "n": 5,
+      "p50": 736,
+      "p95": 790,
+      "min": 723,
+      "max": 790
+    },
+    "web.uiMs": {
+      "n": 5,
+      "p50": 75,
+      "p95": 82,
+      "min": 70,
+      "max": 82
+    },
+    "web.goMs": {
+      "n": 5,
+      "p50": 228,
+      "p95": 238,
+      "min": 221,
+      "max": 238
+    },
+    "native.wallMs": {
+      "n": 5,
+      "p50": 1630.647,
+      "p95": 1753.192,
+      "min": 1604.43,
+      "max": 1753.192
+    },
+    "native.cargoMs": {
+      "n": 5,
+      "p50": 742,
+      "p95": 777,
+      "min": 731,
+      "max": 777
+    },
+    "proof.wallMs": {
+      "n": 5,
+      "p50": 613.605,
+      "p95": 625.98,
+      "min": 548.06,
+      "max": 625.98
+    },
+    "total.wallMs": {
+      "n": 5,
+      "p50": 3286.485,
+      "p95": 3305.263,
+      "min": 3228.476,
+      "max": 3305.263
+    }
+  },
+  "changed": {
+    "web.wallMs": {
+      "n": 12,
+      "p50": 1002.099,
+      "p95": 1026.324,
+      "min": 975.508,
+      "max": 1026.324
+    },
+    "web.rustMs": {
+      "n": 12,
+      "p50": 737,
+      "p95": 752,
+      "min": 731,
+      "max": 752
+    },
+    "web.uiMs": {
+      "n": 12,
+      "p50": 72,
+      "p95": 83,
+      "min": 68,
+      "max": 83
+    },
+    "web.goMs": {
+      "n": 12,
+      "p50": 223,
+      "p95": 246,
+      "min": 215,
+      "max": 246
+    },
+    "native.wallMs": {
+      "n": 12,
+      "p50": 1538.172,
+      "p95": 1627.46,
+      "min": 1448.756,
+      "max": 1627.46
+    },
+    "native.cargoMs": {
+      "n": 12,
+      "p50": 732,
+      "p95": 778,
+      "min": 712,
+      "max": 778
+    }
+  },
+  "checkGrowthKiB": {
+    "wasm": 0,
+    "native": 14592,
+    "go": 0,
+    "site": 0,
+    "deliverable": 0
+  },
+  "repeatedGrowthKiB": {
+    "wasm": 0,
+    "native": -32,
+    "go": 0,
+    "site": 0,
+    "deliverable": 0
+  },
+  "badBuild": {
+    "status": 1,
+    "keptPrevious": true
+  },
+  "rows": [
+    {
+      "kind": "empty-project",
+      "web": {
+        "wallMs": 6760.578,
+        "scriptMs": 6582,
+        "uiMs": 72,
+        "rustMs": 6510,
+        "goMs": 5255,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9e6a94f101f627aa",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market",
+          "social",
+          "pulse",
+          "gallery"
+        ],
+        "compiled": 32,
+        "cargoMs": 6475,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 14,
+            "rebuilt": true,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "9e6a94f101f627aa"
+          },
+          {
+            "id": "social",
+            "checkedMs": 10,
+            "rebuilt": true,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 7,
+            "rebuilt": true,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": true,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 6130.101,
+        "cargoMs": 5161,
+        "rebuilt": true,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 389,
+        "testMs": 126,
+        "totalMs": 516,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.181,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 595.094
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 85344,
+        "go": 112520,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "warm-1",
+      "web": {
+        "wallMs": 460.674,
+        "scriptMs": 258,
+        "uiMs": 101,
+        "rustMs": 110,
+        "goMs": 242,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9e6a94f101f627aa",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [],
+        "compiled": 0,
+        "cargoMs": 73,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 16,
+            "rebuilt": false,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "9e6a94f101f627aa"
+          },
+          {
+            "id": "social",
+            "checkedMs": 12,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 8,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 430.147,
+        "cargoMs": 63,
+        "rebuilt": false,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 398,
+        "testMs": 114,
+        "totalMs": 514,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.19,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 596.095
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 85344,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "warm-2",
+      "web": {
+        "wallMs": 462.153,
+        "scriptMs": 263,
+        "uiMs": 69,
+        "rustMs": 125,
+        "goMs": 246,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9e6a94f101f627aa",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [],
+        "compiled": 0,
+        "cargoMs": 75,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 14,
+            "rebuilt": false,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "9e6a94f101f627aa"
+          },
+          {
+            "id": "social",
+            "checkedMs": 10,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 7,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 410.37,
+        "cargoMs": 58,
+        "rebuilt": false,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 402,
+        "testMs": 111,
+        "totalMs": 515,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.192,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 594.8
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 85344,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "warm-3",
+      "web": {
+        "wallMs": 429.551,
+        "scriptMs": 242,
+        "uiMs": 72,
+        "rustMs": 112,
+        "goMs": 225,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9e6a94f101f627aa",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [],
+        "compiled": 0,
+        "cargoMs": 77,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 14,
+            "rebuilt": false,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "9e6a94f101f627aa"
+          },
+          {
+            "id": "social",
+            "checkedMs": 10,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 7,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 414.154,
+        "cargoMs": 61,
+        "rebuilt": false,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 426,
+        "testMs": 130,
+        "totalMs": 557,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.182,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 636.531
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 85344,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "warm-4",
+      "web": {
+        "wallMs": 426.638,
+        "scriptMs": 234,
+        "uiMs": 82,
+        "rustMs": 105,
+        "goMs": 217,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9e6a94f101f627aa",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [],
+        "compiled": 0,
+        "cargoMs": 70,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 15,
+            "rebuilt": false,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "9e6a94f101f627aa"
+          },
+          {
+            "id": "social",
+            "checkedMs": 10,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 7,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 423.958,
+        "cargoMs": 57,
+        "rebuilt": false,
+        "cases": 8,
+        "runs": 24
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 85344,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "warm-5",
+      "web": {
+        "wallMs": 411.155,
+        "scriptMs": 255,
+        "uiMs": 74,
+        "rustMs": 113,
+        "goMs": 238,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9e6a94f101f627aa",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [],
+        "compiled": 0,
+        "cargoMs": 78,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 14,
+            "rebuilt": false,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "9e6a94f101f627aa"
+          },
+          {
+            "id": "social",
+            "checkedMs": 10,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 7,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 418.346,
+        "cargoMs": 59,
+        "rebuilt": false,
+        "cases": 8,
+        "runs": 24
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 85344,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "unrelated-new-feature",
+      "web": {
+        "wallMs": 413.486,
+        "scriptMs": 240,
+        "uiMs": 76,
+        "rustMs": 106,
+        "goMs": 225,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9e6a94f101f627aa",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [],
+        "compiled": 0,
+        "cargoMs": 72,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": false,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "9e6a94f101f627aa"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 369.199,
+        "cargoMs": 58,
+        "rebuilt": false,
+        "cases": 8,
+        "runs": 24
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 85344,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "equivalent-units",
+      "web": {
+        "wallMs": 1051.357,
+        "scriptMs": 885,
+        "uiMs": 82,
+        "rustMs": 790,
+        "goMs": 227,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "7564970146313d1a",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 757,
+        "gzip": 325340,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218417,
+            "compressed": 82009,
+            "hash": "7564970146313d1a"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1611.869,
+        "cargoMs": 731,
+        "rebuilt": true,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 423,
+        "testMs": 115,
+        "totalMs": 540,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.188,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 623.259
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 100120,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "equivalent-subtotal",
+      "web": {
+        "wallMs": 1022.753,
+        "scriptMs": 819,
+        "uiMs": 70,
+        "rustMs": 736,
+        "goMs": 228,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "6690beb8c42e1583",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 703,
+        "gzip": 325329,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218406,
+            "compressed": 81998,
+            "hash": "6690beb8c42e1583"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1630.647,
+        "cargoMs": 777,
+        "rebuilt": true,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 411,
+        "testMs": 132,
+        "totalMs": 544,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.188,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 625.98
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 100036,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "equivalent-shortage",
+      "web": {
+        "wallMs": 1045.198,
+        "scriptMs": 848,
+        "uiMs": 75,
+        "rustMs": 760,
+        "goMs": 238,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "885d9c5ad0f64fa5",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 726,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 14,
+            "rebuilt": true,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "885d9c5ad0f64fa5"
+          },
+          {
+            "id": "social",
+            "checkedMs": 10,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1646.46,
+        "cargoMs": 763,
+        "rebuilt": true,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 418,
+        "testMs": 112,
+        "totalMs": 532,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.193,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 613.605
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 100092,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "equivalent-purchasable",
+      "web": {
+        "wallMs": 999.063,
+        "scriptMs": 817,
+        "uiMs": 74,
+        "rustMs": 731,
+        "goMs": 221,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "a35b98e84e1ef8ba",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 698,
+        "gzip": 325272,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218026,
+            "compressed": 81941,
+            "hash": "a35b98e84e1ef8ba"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1753.192,
+        "cargoMs": 741,
+        "rebuilt": true,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 354,
+        "testMs": 119,
+        "totalMs": 474,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.189,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 548.06
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 100048,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "equivalent-can-add",
+      "web": {
+        "wallMs": 1013.151,
+        "scriptMs": 817,
+        "uiMs": 82,
+        "rustMs": 723,
+        "goMs": 237,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "a1a2f501a4ccb0ff",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 690,
+        "gzip": 325568,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 217783,
+            "compressed": 82237,
+            "hash": "a1a2f501a4ccb0ff"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1604.43,
+        "cargoMs": 742,
+        "rebuilt": true,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 405,
+        "testMs": 127,
+        "totalMs": 533,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.192,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 610.895
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99964,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-1",
+      "web": {
+        "wallMs": 1026.324,
+        "scriptMs": 826,
+        "uiMs": 71,
+        "rustMs": 742,
+        "goMs": 225,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "7c551c5be2c347f0",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 707,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 14,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "7c551c5be2c347f0"
+          },
+          {
+            "id": "social",
+            "checkedMs": 10,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 7,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1627.46,
+        "cargoMs": 759,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56001
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99960,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-2",
+      "web": {
+        "wallMs": 986.48,
+        "scriptMs": 816,
+        "uiMs": 70,
+        "rustMs": 732,
+        "goMs": 233,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "bc5da30692ce1e9f",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 698,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "bc5da30692ce1e9f"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1448.756,
+        "cargoMs": 740,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56002
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99936,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-3",
+      "web": {
+        "wallMs": 975.508,
+        "scriptMs": 812,
+        "uiMs": 69,
+        "rustMs": 731,
+        "goMs": 220,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "d5e763d5c8a733af",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 696,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 14,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "d5e763d5c8a733af"
+          },
+          {
+            "id": "social",
+            "checkedMs": 11,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 7,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1574.45,
+        "cargoMs": 736,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56003
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-4",
+      "web": {
+        "wallMs": 1003.322,
+        "scriptMs": 830,
+        "uiMs": 82,
+        "rustMs": 736,
+        "goMs": 215,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "eb17b17ac5782f4b",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 704,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 12,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "eb17b17ac5782f4b"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1538.172,
+        "cargoMs": 717,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56004
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-5",
+      "web": {
+        "wallMs": 998.668,
+        "scriptMs": 821,
+        "uiMs": 70,
+        "rustMs": 739,
+        "goMs": 246,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "01a51ebf339c87df",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 704,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 14,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "01a51ebf339c87df"
+          },
+          {
+            "id": "social",
+            "checkedMs": 10,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 7,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1544.988,
+        "cargoMs": 755,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56005
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-6",
+      "web": {
+        "wallMs": 1018.888,
+        "scriptMs": 847,
+        "uiMs": 82,
+        "rustMs": 752,
+        "goMs": 236,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "cccb0afe9a7e8505",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 720,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 12,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "cccb0afe9a7e8505"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1527.537,
+        "cargoMs": 728,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56006
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-7",
+      "web": {
+        "wallMs": 1002.824,
+        "scriptMs": 831,
+        "uiMs": 75,
+        "rustMs": 743,
+        "goMs": 219,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "3a307bfbe3909c0e",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 710,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "3a307bfbe3909c0e"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1522.353,
+        "cargoMs": 732,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56007
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-8",
+      "web": {
+        "wallMs": 1008.855,
+        "scriptMs": 838,
+        "uiMs": 74,
+        "rustMs": 752,
+        "goMs": 223,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "abcc462ab1b9bef7",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 718,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81931,
+            "hash": "abcc462ab1b9bef7"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1542.261,
+        "cargoMs": 712,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56008
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-9",
+      "web": {
+        "wallMs": 989.036,
+        "scriptMs": 815,
+        "uiMs": 68,
+        "rustMs": 734,
+        "goMs": 222,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "2d27abbfeb379e8b",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 699,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 15,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "2d27abbfeb379e8b"
+          },
+          {
+            "id": "social",
+            "checkedMs": 11,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 7,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 4,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1576.114,
+        "cargoMs": 768,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56009
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-10",
+      "web": {
+        "wallMs": 1005.009,
+        "scriptMs": 830,
+        "uiMs": 83,
+        "rustMs": 735,
+        "goMs": 227,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "638835f24a4fde60",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 703,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "638835f24a4fde60"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1535.701,
+        "cargoMs": 725,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56010
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-11",
+      "web": {
+        "wallMs": 990.478,
+        "scriptMs": 822,
+        "uiMs": 72,
+        "rustMs": 737,
+        "goMs": 218,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9b6120df964e5492",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 704,
+        "gzip": 325263,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81932,
+            "hash": "9b6120df964e5492"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1506.505,
+        "cargoMs": 723,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56011
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "wrong-total-by-12",
+      "web": {
+        "wallMs": 1002.099,
+        "scriptMs": 833,
+        "uiMs": 82,
+        "rustMs": 737,
+        "goMs": 230,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "4b0533902486a884",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 706,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 12,
+            "rebuilt": true,
+            "bytes": 218022,
+            "compressed": 81931,
+            "hash": "4b0533902486a884"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1573.087,
+        "cargoMs": 778,
+        "rebuilt": true,
+        "cases": 3,
+        "runs": 9,
+        "issue": {
+          "example": "market/free",
+          "why": {
+            "path": "$.expect.storefront.totalKrw",
+            "expected": 56000,
+            "actual": 56012
+          }
+        }
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99928,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "restored",
+      "web": {
+        "wallMs": 1000.864,
+        "scriptMs": 826,
+        "uiMs": 84,
+        "rustMs": 730,
+        "goMs": 228,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9e6a94f101f627aa",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 698,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "9e6a94f101f627aa"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 1046.725,
+        "cargoMs": 758,
+        "rebuilt": true,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 398,
+        "testMs": 130,
+        "totalMs": 529,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.191,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 603.603
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99936,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    },
+    {
+      "kind": "after-rejected-build",
+      "web": {
+        "wallMs": 1013.336,
+        "scriptMs": 844,
+        "uiMs": 75,
+        "rustMs": 757,
+        "goMs": 230,
+        "goBytes": 6377874,
+        "hashes": {
+          "market": "9e6a94f101f627aa",
+          "social": "8c520ccf37ac2f2c",
+          "pulse": "d2ccb6f0eaa6ee6b",
+          "gallery": "83e4d7ab8615bd58"
+        },
+        "rebuilt": [
+          "market"
+        ],
+        "compiled": 1,
+        "cargoMs": 724,
+        "gzip": 325262,
+        "modules": [
+          {
+            "id": "market",
+            "checkedMs": 13,
+            "rebuilt": true,
+            "bytes": 218019,
+            "compressed": 81931,
+            "hash": "9e6a94f101f627aa"
+          },
+          {
+            "id": "social",
+            "checkedMs": 9,
+            "rebuilt": false,
+            "bytes": 230176,
+            "compressed": 85902,
+            "hash": "8c520ccf37ac2f2c"
+          },
+          {
+            "id": "pulse",
+            "checkedMs": 6,
+            "rebuilt": false,
+            "bytes": 207035,
+            "compressed": 78610,
+            "hash": "d2ccb6f0eaa6ee6b"
+          },
+          {
+            "id": "gallery",
+            "checkedMs": 3,
+            "rebuilt": false,
+            "bytes": 206307,
+            "compressed": 78819,
+            "hash": "83e4d7ab8615bd58"
+          }
+        ]
+      },
+      "native": {
+        "wallMs": 976.154,
+        "cargoMs": 703,
+        "rebuilt": true,
+        "cases": 8,
+        "runs": 24
+      },
+      "proof": {
+        "ok": true,
+        "engines": [
+          "gallery",
+          "market",
+          "pulse",
+          "social"
+        ],
+        "browser": false,
+        "loadMs": 378,
+        "testMs": 126,
+        "totalMs": 505,
+        "localCommands": 43,
+        "localIO": {
+          "http": 0,
+          "ws": 0
+        },
+        "meanLocalMs": 0.189,
+        "order": 56000,
+        "ballots": 2,
+        "identicalSwitches": 2,
+        "typedFailures": 3,
+        "staleOffers": 3,
+        "wallMs": 580.193
+      },
+      "diskKiB": {
+        "wasm": 70012,
+        "native": 99232,
+        "go": 112532,
+        "site": 2580,
+        "deliverable": 8812
+      }
+    }
+  ]
+}

@@ -1,0 +1,981 @@
+{
+  "ok": true,
+  "source": "e6e5772ebe0a85f3fa6b9dac42b664b772c75f26e976292a1c492b8507002dcd",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "date": "2026-12-26T12:29:12.198Z",
+  "coldMs": 7161.697,
+  "restoredMs": 1270.776,
+  "detected": 60,
+  "probes": [
+    {
+      "label": "wrong unit price",
+      "module": "edition",
+      "file": "engine/features/edition/rules.rs",
+      "firstMs": 1916.079,
+      "case": "acceptance/edition/ceiling",
+      "diagnostic": {
+        "path": "$.expect.quote.totalKrw",
+        "expected": 1216800,
+        "actual": 1221820
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./kkwari local edition verify acceptance/edition/ceiling --json"
+    },
+    {
+      "label": "undeclared phase edge",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 2039.646,
+      "case": "acceptance/edition/ceiling",
+      "diagnostic": {
+        "code": "INVALID_TRANSITION",
+        "path": "$.steps[0].action",
+        "expected": "accepted",
+        "actual": "INVALID_TRANSITION",
+        "phase": "blank",
+        "actions": [
+          "edition.quote"
+        ]
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./kkwari local edition verify acceptance/edition/ceiling --json"
+    },
+    {
+      "label": "missing required projection",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 2519.915,
+      "case": "acceptance/edition/ceiling",
+      "diagnostic": {
+        "code": "INVALID_OUTPUT",
+        "path": "$.steps[0].action",
+        "expected": "accepted",
+        "actual": "INVALID_OUTPUT",
+        "phase": "blank",
+        "actions": [
+          "edition.quote"
+        ]
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./kkwari local edition verify acceptance/edition/ceiling --json"
+    },
+    {
+      "label": "denied first command",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 1875.242,
+      "case": "acceptance/edition/ceiling",
+      "diagnostic": {
+        "code": "NOT_ALLOWED",
+        "path": "$.steps[0].action",
+        "expected": "accepted",
+        "actual": "NOT_ALLOWED",
+        "phase": "blank",
+        "actions": []
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./kkwari local edition verify acceptance/edition/ceiling --json"
+    },
+    {
+      "label": "wall clock in feature",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 259.153,
+      "diagnostic": {
+        "code": "AMBIENT_INPUT",
+        "file": "engine/features/edition/mod.rs",
+        "line": 48,
+        "detail": "disallowed std, supply an explicit event or host effect"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "host environment macro",
+      "module": "edition",
+      "file": "engine/features/edition/mod.rs",
+      "firstMs": 324.77,
+      "diagnostic": {
+        "code": "AMBIENT_INPUT",
+        "file": "engine/features/edition/mod.rs",
+        "line": 48,
+        "detail": "disallowed env macro"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unknown input type",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 246.454,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/edition/contract.json",
+        "path": "$.commands[0].input.inks",
+        "detail": "expected id, bool, text:<max>, [min,max], an input enum or a declared result type"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wire type changed without version",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 316.628,
+      "diagnostic": {
+        "code": "VERSION_REQUIRED",
+        "file": "engine/features/edition/contract.json",
+        "path": "$.commands[0].input.copies[1]",
+        "detail": "published interface changed without a version increase"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unknown state in transition",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 259.46,
+      "diagnostic": {
+        "code": "INVALID_EDGE",
+        "file": "engine/features/edition/contract.json",
+        "path": "$.edges.blank",
+        "detail": "expected unique declared destination phases"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "forgotten handler arm",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 545.908,
+      "diagnostic": {
+        "code": "E0004",
+        "file": "engine/features/edition/mod.rs",
+        "line": 16,
+        "column": 15,
+        "detail": "non-exhaustive patterns: `workflow::edition::Command::Apply {  }` not covered",
+        "help": "ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "duplicate field spelling",
+      "module": "edition",
+      "file": "engine/features/edition/contract.json",
+      "firstMs": 232.943,
+      "diagnostic": {
+        "code": "DUPLICATE_KEY",
+        "file": "engine/features/edition/contract.json",
+        "path": "$.version",
+        "expected": "unique field",
+        "actual": "duplicate"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "array instead of fixture",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 309.816,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.fixture",
+        "expected": "object",
+        "actual": "array"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "positional command",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 274.053,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[1]",
+        "expected": "object",
+        "actual": "array"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "null request",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 243.15,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[1].request",
+        "expected": "object",
+        "actual": "null"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wrong competition hook",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 226.347,
+      "diagnostic": {
+        "code": "INVALID_FIXTURE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.fixture.compete",
+        "detail": "expected unique write command IDs"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wrong read before write",
+      "module": "booking",
+      "file": "engine/features/booking/mod.rs",
+      "firstMs": 2390.99,
+      "case": "acceptance/booking/at-expiry",
+      "diagnostic": {
+        "code": "INVALID_EFFECT",
+        "path": "$.steps[0].action",
+        "expected": "accepted",
+        "actual": "INVALID_EFFECT",
+        "phase": "blank",
+        "actions": [
+          "workshop.read",
+          "reservation.prepare",
+          "reservation.status"
+        ]
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0,
+      "repro": "./kkwari local booking verify acceptance/booking/at-expiry --json"
+    },
+    {
+      "label": "no API reply declarations",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 280.508,
+      "diagnostic": {
+        "code": "INVALID_REPLY",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[0].reply",
+        "detail": "expected a record from types for each API request"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "recursive reply",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 262.244,
+      "diagnostic": {
+        "code": "RECURSIVE_MODEL",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.types.Fact.workshop.parent",
+        "detail": "cycle through Fact"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "private payload in nested list",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 299.024,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.output.workshop.members.inner.token",
+        "detail": "host-only field"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unbounded reply list",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 237.438,
+      "diagnostic": {
+        "code": "INVALID_LIST",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.types.Fact.workshops",
+        "detail": "expected a declared record in items and max in 1..256"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "public write",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 309.445,
+      "diagnostic": {
+        "code": "PUBLIC_WRITE",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[2].scopes",
+        "detail": ""
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "private field in nested public record",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 300.662,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.output.workshop.operationId",
+        "detail": "host-only field"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "recovery points to a write",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 337.999,
+      "diagnostic": {
+        "code": "UNSAFE_RECOVERY",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[2].recover",
+        "detail": "expected a read with compatible scopes"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "decision authority in user input",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 258.697,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[2].input.approved",
+        "detail": "host-only field"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "review action widened to propose",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 307.94,
+      "diagnostic": {
+        "code": "VERSION_REQUIRED",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.commands[2].scopes[0]",
+        "detail": "published interface changed without a version increase"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "incomplete reply schema",
+      "module": "vote",
+      "file": "engine/features/vote/contract.json",
+      "firstMs": 242.764,
+      "diagnostic": {
+        "code": "INVALID_REPLY",
+        "file": "engine/features/vote/contract.json",
+        "path": "$.commands[2].reply",
+        "detail": "expected a record from types for each API request"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "receipt accidentally public",
+      "module": "vote",
+      "file": "engine/features/vote/contract.json",
+      "firstMs": 245.263,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/vote/contract.json",
+        "path": "$.output.rawReceipt.requestId",
+        "detail": "host-only field"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unversioned response change",
+      "module": "vote",
+      "file": "engine/features/vote/contract.json",
+      "firstMs": 239.052,
+      "diagnostic": {
+        "code": "VERSION_REQUIRED",
+        "file": "engine/features/vote/contract.json",
+        "path": "$.types.Receipt.used[1]",
+        "detail": "published interface changed without a version increase"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wrong lost-response delay",
+      "module": "vote",
+      "file": "engine/features/vote/mod.rs",
+      "firstMs": 2216.997,
+      "case": "vote/lost",
+      "diagnostic": {
+        "path": "$.expect.requests[2].afterMs",
+        "expected": 180,
+        "actual": 181
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 4,
+      "repro": "./kkwari check vote --case lost --json"
+    },
+    {
+      "label": "fixture exception interpreted as transport",
+      "module": "vote",
+      "file": "engine/features/vote/fixture.mjs",
+      "firstMs": 1331.011,
+      "case": "acceptance/vote/one-left",
+      "diagnostic": {
+        "code": "FIXTURE_FAILED",
+        "path": "$.steps[1].action",
+        "expected": "accepted",
+        "actual": "FIXTURE_FAILED",
+        "phase": "voteSending",
+        "actions": []
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 2,
+      "repro": "./kkwari local vote verify acceptance/vote/one-left --json"
+    },
+    {
+      "label": "missing conditional quota",
+      "module": "vote",
+      "file": "engine/features/vote/fixture.mjs",
+      "firstMs": 407.937,
+      "case": "acceptance/vote/one-left",
+      "diagnostic": {
+        "code": "NOT_ALLOWED",
+        "path": "$.steps[1].action",
+        "expected": "accepted",
+        "actual": "NOT_ALLOWED",
+        "phase": "voteFull",
+        "actions": []
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 1,
+      "repro": "./kkwari local vote verify acceptance/vote/one-left --json"
+    },
+    {
+      "label": "positional list declaration",
+      "module": "supply",
+      "file": "engine/features/supply/contract.json",
+      "firstMs": 236.896,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/supply/contract.json",
+        "path": "$.types.Page.offers",
+        "expected": "scalar, [min,max], record name or {items,max}",
+        "actual": "array"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "insufficient inventory",
+      "module": "supply",
+      "file": "engine/features/supply/rules.rs",
+      "firstMs": 1682.264,
+      "case": "acceptance/supply/reprice",
+      "diagnostic": {
+        "path": "$.steps[0].expect.supply.choices[0].totalKrw",
+        "expected": 1200,
+        "actual": 1900
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 1,
+      "repro": "./kkwari local supply verify acceptance/supply/reprice --json"
+    },
+    {
+      "label": "shipping per unit",
+      "module": "supply",
+      "file": "engine/features/supply/rules.rs",
+      "firstMs": 1703.89,
+      "case": "acceptance/supply/reprice",
+      "diagnostic": {
+        "path": "$.expect.supply.choices[0].totalKrw",
+        "expected": 6300,
+        "actual": 9500
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 1,
+      "repro": "./kkwari local supply verify acceptance/supply/reprice --json"
+    },
+    {
+      "label": "nested sample null",
+      "module": "supply",
+      "file": "engine/features/supply/fixture.json",
+      "firstMs": 1150.954,
+      "diagnostic": {
+        "actual": "null",
+        "code": "INVALID_TYPE",
+        "expected": "integer",
+        "path": "$[0].data.offers[0].inventory",
+        "file": "engine/features/supply/fixture.json"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "unlisted module path",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 233.722,
+      "diagnostic": {
+        "code": "INVALID_IMPORT",
+        "file": "engine/features/press/contract.json",
+        "path": "$.imports[0]",
+        "detail": "expected a distinct module"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "undeclared rule source",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 250.928,
+      "diagnostic": {
+        "code": "MISSING_RULES",
+        "file": "engine/features/press/contract.json",
+        "path": "$.imports[2]",
+        "detail": "expected features/vote/rules.rs"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "duplicate imported rules",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 267.516,
+      "diagnostic": {
+        "code": "INVALID_IMPORT",
+        "file": "engine/features/press/contract.json",
+        "path": "$.imports[2]",
+        "detail": "expected a distinct module"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "direct shared registry access",
+      "module": "press",
+      "file": "engine/features/press/mod.rs",
+      "firstMs": 217.043,
+      "diagnostic": {
+        "code": "RULE_BOUNDARY",
+        "file": "engine/features/press/mod.rs",
+        "line": 164,
+        "detail": "disallowed shared_rules in feature source"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "external file disguised as local module",
+      "module": "press",
+      "file": "engine/features/press/mod.rs",
+      "firstMs": 281.923,
+      "diagnostic": {
+        "code": "RULE_BOUNDARY",
+        "file": "engine/features/press/mod.rs",
+        "line": 164,
+        "detail": "declare imports in contract.json"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "ambient input in shared pricing rules",
+      "module": "supply",
+      "file": "engine/features/supply/rules.rs",
+      "firstMs": 217.241,
+      "diagnostic": {
+        "code": "AMBIENT_INPUT",
+        "file": "engine/features/supply/rules.rs",
+        "line": 41,
+        "detail": "disallowed std, supply an explicit event or host effect"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "state dependency inside a shared rule",
+      "module": "edition",
+      "file": "engine/features/edition/rules.rs",
+      "firstMs": 303.224,
+      "diagnostic": {
+        "code": "RULE_BOUNDARY",
+        "file": "engine/features/edition/rules.rs",
+        "line": 19,
+        "detail": "disallowed super in feature source"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "wrong pack boundary",
+      "module": "press",
+      "file": "engine/features/press/mod.rs",
+      "firstMs": 1584.235,
+      "case": "acceptance/press/boundary",
+      "diagnostic": {
+        "path": "$.steps[0].expect.estimate.inkKrw",
+        "expected": 1200,
+        "actual": 3300
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 1,
+      "repro": "./kkwari local press verify acceptance/press/boundary --json"
+    },
+    {
+      "label": "incorrect receipt retry delay",
+      "module": "press",
+      "file": "engine/features/press/mod.rs",
+      "firstMs": 1820.313,
+      "case": "press/lost",
+      "diagnostic": {
+        "path": "$.expect.requests[2].afterMs",
+        "expected": 150,
+        "actual": 151
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 4,
+      "repro": "./kkwari check press --case lost --json"
+    },
+    {
+      "label": "missing disclosure classification",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 259.141,
+      "diagnostic": {
+        "code": "UNCLASSIFIED_FIELD",
+        "file": "engine/features/press/contract.json",
+        "path": "$.view",
+        "detail": "declare receiptId in columns or omit"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "private reply path in a view",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 257.102,
+      "diagnostic": {
+        "code": "INVALID_VIEW_PATH",
+        "file": "engine/features/press/contract.json",
+        "path": "$.view.columns[0].path",
+        "detail": "expected an unused scalar session field"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "column grant typo",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 261.027,
+      "diagnostic": {
+        "code": "INVALID_GRANT",
+        "file": "engine/features/press/contract.json",
+        "path": "$.view.columns[0].grant",
+        "detail": "expected a declared grant"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "invalid quantity unit",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 249.764,
+      "diagnostic": {
+        "code": "INVALID_VIEW_UNIT",
+        "file": "engine/features/press/contract.json",
+        "path": "$.view.columns[0].unit",
+        "detail": "incompatible with estimate.copies"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "binding without a change source",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 279.506,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/press/contract.json",
+        "path": "$.view.watch",
+        "expected": "resource name",
+        "actual": "null"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "write access and recovery disagree",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 255.058,
+      "diagnostic": {
+        "code": "INCOMPATIBLE_GRANT",
+        "file": "engine/features/press/contract.json",
+        "path": "$.commands[1].grant",
+        "detail": "dependent read requires a different grant"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "new policy without a version",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 263.232,
+      "diagnostic": {
+        "code": "VERSION_REQUIRED",
+        "file": "engine/features/press/contract.json",
+        "path": "$.view.columns[0].ko",
+        "detail": "published interface changed without a version increase"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "versioned but unauthorized disclosure",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 1704.374,
+      "diagnostic": {
+        "code": "VIEW_MISMATCH",
+        "file": "tests/controller/press.json",
+        "target": "native",
+        "channel": "web",
+        "case": "read",
+        "step": 1,
+        "viewChecks": 1,
+        "path": "$[0].fields[8]",
+        "expected": "<missing>",
+        "actual": "vendorId",
+        "repro": "./kkwari view press --describe --case read"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "versioned but unauthorized action",
+      "module": "press",
+      "file": "engine/features/press/contract.json",
+      "firstMs": 1873.788,
+      "diagnostic": {
+        "code": "VIEW_MISMATCH",
+        "file": "tests/controller/press.json",
+        "target": "native",
+        "channel": "web",
+        "case": "read",
+        "step": 1,
+        "viewChecks": 4,
+        "path": "$[3].actions[1]",
+        "expected": "press.save",
+        "actual": "<missing>",
+        "repro": "./kkwari view press --describe --case read"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "review-only outcome requested in public",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 233.339,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.view.columns[6].path",
+        "detail": "review data needs a non-public grant and a safe leaf"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "internal operation identifier requested with owner grant",
+      "module": "booking",
+      "file": "engine/features/booking/contract.json",
+      "firstMs": 326.847,
+      "diagnostic": {
+        "code": "PRIVATE_FIELD",
+        "file": "engine/features/booking/contract.json",
+        "path": "$.view.columns[6].path",
+        "detail": "review data needs a non-public grant and a safe leaf"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "a write cannot double as a query",
+      "module": "market",
+      "file": "engine/features/market/contract.json",
+      "firstMs": 917.405,
+      "diagnostic": {
+        "code": "INVALID_QUERY",
+        "file": "engine/features/market/contract.json",
+        "path": "$.commands[6].query",
+        "detail": "expected a read from blank with a dedicated terminal output"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "the shared storefront is not an isolated result",
+      "module": "market",
+      "file": "engine/features/market/contract.json",
+      "firstMs": 318.192,
+      "diagnostic": {
+        "code": "INVALID_QUERY",
+        "file": "engine/features/market/contract.json",
+        "path": "$.commands[1].query",
+        "detail": "expected a read from blank with a dedicated terminal output"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "a query needs a named result",
+      "module": "market",
+      "file": "engine/features/market/contract.json",
+      "firstMs": 336.183,
+      "diagnostic": {
+        "code": "INVALID_TYPE",
+        "file": "engine/features/market/contract.json",
+        "path": "$.commands[1].query",
+        "expected": "string",
+        "actual": "boolean"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "a query cannot point to omitted data",
+      "module": "market",
+      "file": "engine/features/market/contract.json",
+      "firstMs": 241.484,
+      "diagnostic": {
+        "code": "INVALID_QUERY",
+        "file": "engine/features/market/contract.json",
+        "path": "$.commands[1].query",
+        "detail": "expected a read from blank with a dedicated terminal output"
+      },
+      "comparisonsInFailingCase": 0,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 0
+    },
+    {
+      "label": "shipping threshold raised only in the engine",
+      "module": "market",
+      "file": "engine/features/market/mod.rs",
+      "firstMs": 1814.001,
+      "case": "market/free",
+      "diagnostic": {
+        "path": "$.expect.storefront.shippingKrw",
+        "expected": 0,
+        "actual": 3000
+      },
+      "comparisonsInFailingCase": 3,
+      "disagreeingPaths": 0,
+      "effectsInFailingCase": 3,
+      "repro": "./kkwari check market --case free --json"
+    }
+  ]
+}

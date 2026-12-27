@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "date": "2026-12-24T07:46:54.526Z",
+  "check": {
+    "command": "npm run check",
+    "ms": 9037.017,
+    "rustPassed": 8,
+    "node": {
+      "tests": 168,
+      "passed": 168,
+      "failed": 0,
+      "skipped": 0
+    },
+    "release": "51 scenarios · 306 comparisons · native + wasm",
+    "checks": [
+      "rustfmt",
+      "clippy",
+      "modules",
+      "build",
+      "cargo test",
+      "node --test",
+      "relay verify"
+    ]
+  },
+  "browsers": {
+    "command": "node tests/browser.mjs",
+    "ms": 10444.468,
+    "passes": [
+      "chromium 151.0.7922.34 PASS · browser Wasm, remote native, 6-way replay, CLI trace, scopes, local quote, generated vote and price list, plain and JS-off · 0 screenshots",
+      "webkit 26.0 PASS · browser Wasm, remote native, 6-way replay, CLI trace, scopes, local quote, generated vote and price list, plain and JS-off · 0 screenshots"
+    ]
+  }
+}

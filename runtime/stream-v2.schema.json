@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:relay:stream:2",
+  "title": "kkwari ordered stream v2",
+  "description": "UTF-8, unique keys, integer literals only. See docs/realtime-wire.ko.md for byte limits, sequencing, authorization and recovery.",
+  "oneOf": [
+    { "$ref": "#/definitions/intent" },
+    { "$ref": "#/definitions/frame" }
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "call": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+    "revision": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "seq": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "value": {
+      "anyOf": [
+        { "type": "string" }, { "type": "boolean" }, { "type": "null" },
+        { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 },
+        { "type": "array", "items": { "$ref": "#/definitions/value" } },
+        { "$ref": "#/definitions/fields" }
+      ]
+    },
+    "fields": { "type": "object", "additionalProperties": { "$ref": "#/definitions/value" } },
+    "intent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "call", "revision", "action", "input"],
+      "properties": {
+        "protocol": { "const": "relay.stream/2" },
+        "call": { "$ref": "#/definitions/call" },
+        "revision": { "$ref": "#/definitions/revision" },
+        "action": { "$ref": "#/definitions/text" },
+        "input": {}, "form": { "type": "boolean" }
+      },
+      "if": { "required": ["form"], "properties": { "form": { "const": true } } },
+      "then": { "properties": { "input": {
+        "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } }
+      } } },
+      "else": { "properties": { "input": { "$ref": "#/definitions/fields" } } }
+    },
+    "column": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "unit", "label"],
+      "properties": {
+        "name": { "$ref": "#/definitions/text" },
+        "unit": { "$ref": "#/definitions/text" },
+        "label": { "$ref": "#/definitions/text" },
+        "columns": { "type": "array", "items": { "$ref": "#/definitions/column" } }
+      },
+      "if": { "properties": { "unit": { "const": "rows" } } },
+      "then": { "properties": { "columns": {} }, "required": ["columns"] },
+      "else": { "not": { "properties": { "columns": {} }, "required": ["columns"] } }
+    },
+    "offer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["action", "access"],
+      "properties": {
+        "action": { "$ref": "#/definitions/text" },
+        "access": { "enum": ["local", "read", "write"] },
+        "description": { "$ref": "#/definitions/text" },
+        "inputSchema": { "$ref": "#/definitions/fields" }
+      }
+    },
+    "view": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "lang", "revision", "busy", "columns", "rows", "actions"],
+      "properties": {
+        "protocol": { "const": "relay.view/1" },
+        "lang": { "enum": ["ko", "en"] },
+        "revision": { "$ref": "#/definitions/revision" },
+        "busy": { "type": "boolean" },
+        "columns": { "type": "array", "items": { "$ref": "#/definitions/column" } },
+        "rows": { "type": "array", "items": { "$ref": "#/definitions/fields" } },
+        "actions": { "type": "array", "items": { "$ref": "#/definitions/offer" } },
+        "code": { "$ref": "#/definitions/text" }
+      },
+      "if": { "properties": { "busy": { "const": true } } },
+      "then": { "properties": { "actions": { "type": "array", "maxItems": 0 } } }
+    },
+    "frame": {
+      "type": "object", "additionalProperties": false,
+      "required": ["protocol", "id", "seq", "kind"],
+      "properties": {
+        "protocol": { "const": "relay.stream/2" },
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9.-]{1,100}$" },
+        "seq": { "$ref": "#/definitions/seq" }, "kind": { "type": "string" },
+        "view": { "$ref": "#/definitions/view" },
+        "call": { "$ref": "#/definitions/call" },
+        "at": { "$ref": "#/definitions/seq" },
+        "settles": { "$ref": "#/definitions/call" },
+        "code": { "$ref": "#/definitions/text" },
+        "path": { "$ref": "#/definitions/text" }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": { "const": "view" }, "view": {}, "settles": {},
+            "at": false, "call": false, "code": false, "path": false
+          },
+          "required": ["view"],
+          "if": { "properties": { "settles": {} }, "required": ["settles"] },
+          "then": { "properties": { "view": { "type":"object", "properties": { "busy": { "const": false } } } } }
+        },
+        { "properties": { "kind": { "const": "ping" } }, "maxProperties": 4 },
+        { "properties": { "kind": { "const": "end" }, "code": {} }, "required": ["code"], "maxProperties": 5 },
+        { "properties": { "kind": { "const": "rejected" }, "call": {}, "code": {}, "view": false, "at": false, "settles": false }, "required": ["call", "code"] },
+        { "properties": { "kind": { "const": "result" }, "call": {}, "at": {}, "code": false, "path": false, "view": false, "settles": false }, "required": ["call", "at"] }
+      ]
+    }
+  }
+}

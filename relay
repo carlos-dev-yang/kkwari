@@ -1,0 +1,3 @@
+#!/usr/bin/env node
+// 0.2 compatibility entry. Keep a single dispatcher and a single module cache.
+import './kkwari'

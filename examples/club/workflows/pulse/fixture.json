@@ -1,0 +1,171 @@
+[
+  {
+    "action": "pulse.read",
+    "input": {
+      "minutes": 1
+    },
+    "data": {
+      "revision": 4,
+      "minutes": 1,
+      "asOf": 201,
+      "samples": [
+        {
+          "at": 200,
+          "requests": 3,
+          "orders": 1,
+          "amountKrw": 31000,
+          "interactions": 0
+        },
+        {
+          "at": 201,
+          "requests": 4,
+          "orders": 0,
+          "amountKrw": 0,
+          "interactions": 2
+        }
+      ],
+      "sales": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "unitKrw": 28000,
+          "sold": 1,
+          "available": 9
+        }
+      ],
+      "recent": [
+        {
+          "eventNumber": 4,
+          "kind": "order",
+          "detail": "블루 가든 × 1",
+          "at": 200
+        }
+      ]
+    }
+  },
+  {
+    "action": "pulse.tick",
+    "input": {
+      "minutes": 1
+    },
+    "data": {
+      "revision": 4,
+      "minutes": 1,
+      "asOf": 201,
+      "samples": [
+        {
+          "at": 200,
+          "requests": 3,
+          "orders": 1,
+          "amountKrw": 31000,
+          "interactions": 0
+        },
+        {
+          "at": 201,
+          "requests": 4,
+          "orders": 0,
+          "amountKrw": 0,
+          "interactions": 2
+        }
+      ],
+      "sales": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "unitKrw": 28000,
+          "sold": 1,
+          "available": 9
+        }
+      ],
+      "recent": [
+        {
+          "eventNumber": 4,
+          "kind": "order",
+          "detail": "블루 가든 × 1",
+          "at": 200
+        }
+      ]
+    }
+  },
+  {
+    "action": "pulse.resume",
+    "input": {
+      "minutes": 1
+    },
+    "data": {
+      "revision": 4,
+      "minutes": 1,
+      "asOf": 201,
+      "samples": [
+        {
+          "at": 200,
+          "requests": 3,
+          "orders": 1,
+          "amountKrw": 31000,
+          "interactions": 0
+        },
+        {
+          "at": 201,
+          "requests": 4,
+          "orders": 0,
+          "amountKrw": 0,
+          "interactions": 2
+        }
+      ],
+      "sales": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "unitKrw": 28000,
+          "sold": 1,
+          "available": 9
+        }
+      ],
+      "recent": [
+        {
+          "eventNumber": 4,
+          "kind": "order",
+          "detail": "블루 가든 × 1",
+          "at": 200
+        }
+      ]
+    }
+  },
+  {
+    "action": "pulse.read",
+    "input": { "minutes": 5 },
+    "data": {
+      "revision": 5, "minutes": 5, "asOf": 204,
+      "samples": [
+        { "at": 200, "requests": 7, "orders": 1, "amountKrw": 31000, "interactions": 2 }
+      ],
+      "sales": [{ "sku": "blue", "title": "블루 가든", "unitKrw": 28000, "sold": 1, "available": 9 }],
+      "recent": [{ "eventNumber": 4, "kind": "order", "at": 200, "detail": "블루 가든 × 1" }]
+    }
+  },
+  {
+    "action": "pulse.read",
+    "input": { "minutes": 15 },
+    "data": {
+      "revision": 6, "minutes": 15, "asOf": 209,
+      "samples": [
+        { "at": 195, "requests": 7, "orders": 1, "amountKrw": 31000, "interactions": 2 }
+      ],
+      "sales": [{ "sku": "blue", "title": "블루 가든", "unitKrw": 28000, "sold": 1, "available": 9 }],
+      "recent": [{ "eventNumber": 4, "kind": "order", "at": 200, "detail": "블루 가든 × 1" }]
+    }
+  },
+  {
+    "action": "pulse.resume",
+    "input": { "minutes": 15 },
+    "data": {
+      "revision": 7, "minutes": 15, "asOf": 224,
+      "samples": [
+        { "at": 195, "requests": 7, "orders": 1, "amountKrw": 31000, "interactions": 2 },
+        { "at": 210, "requests": 2, "orders": 1, "amountKrw": 56000, "interactions": 1 }
+      ],
+      "sales": [{ "sku": "blue", "title": "블루 가든", "unitKrw": 28000, "sold": 3, "available": 7 }],
+      "recent": [{ "eventNumber": 7, "kind": "order", "at": 221, "detail": "블루 가든 × 2" }]
+    }
+  }
+]

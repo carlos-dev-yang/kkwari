@@ -1,0 +1,13 @@
+{
+  "name":"The agent or renderer cannot elevate a viewer",
+  "scope":"public",
+  "steps":[
+    {"action":"press.estimate","input":{"copies":1,"inks":1}},
+    {"action":"press.save","reject":"NOT_ALLOWED"}
+  ],
+  "expect":{
+    "phases":["blank","pressLoading","pressReady","pressReady"],
+    "effects":["press.estimate"],"actions":["press.estimate"],"estimatesSaved":0,
+    "estimate":{"copies":1,"inks":1,"sheets":6,"impressions":6,"packs":1,"vendorId":"c","printKrw":3720,"inkKrw":1200,"totalKrw":4920}
+  }
+}

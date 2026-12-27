@@ -1,0 +1,121 @@
+{
+  "started": "2026-12-24T07:46:34.748Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "source": "7ae7abfb33a9e94eacaed997b8030d728ec2f8e526e0c7455eea3a6f30bca2d6",
+  "steps": {
+    "quality": {
+      "file": "quality.json",
+      "ms": 19587.183,
+      "sha256": "079571250280569a12878d6c7e22d760cb2500b4111d8578670acab924d14cc5"
+    },
+    "studio": {
+      "file": "studio.json",
+      "ms": 12993.066,
+      "sha256": "81b9a2e91ae40e1f6bdf6db5e92a55020b13a6a211150f7fed747857ecec978b"
+    },
+    "publication": {
+      "file": "publication.json",
+      "ms": 5653.907,
+      "sha256": "36e3863da5be482fba7d77f322e352481c34ea8e7943f9ceaece54e5b6205048"
+    },
+    "publicReaders": {
+      "file": "publicReaders.json",
+      "ms": 2542.328,
+      "sha256": "5311e39ce552612d63132121ec614b2b55771a21d9302015325c63c334dc07ca"
+    },
+    "webmcp": {
+      "file": "webmcp.json",
+      "ms": 772.45,
+      "sha256": "fda381849f8da21e78899ae3ed0cf021c900129c11a5e88f5fc162c1db6d9c3a"
+    },
+    "deployment": {
+      "file": "deployment.json",
+      "ms": 5193.132,
+      "sha256": "40589b4000e51f3d7bfe97f1f1a88ab48e0bd9b3efb1823feb8b045f8c644c95"
+    },
+    "publicationCost": {
+      "file": "publicationCost.json",
+      "ms": 62136.564,
+      "sha256": "b585147f0ef6ac92a3c749d9b40904bf1e544c2a4e9c0f8200e8bb9bd3791ac0"
+    },
+    "releaseBuild": {
+      "file": "releaseBuild.json",
+      "ms": 98049.135,
+      "sha256": "1c1ca997b3549d6cdd8ac05760cf3d260b3e6c86022946479000cddbd9c6cfc5"
+    },
+    "studioPerformance": {
+      "file": "studioPerformance.json",
+      "ms": 13621.966,
+      "sha256": "eae1319d533ef1e82b76cdde5cbe93de1ad5cfe90fada0472511a976a7bf9146"
+    },
+    "switching": {
+      "file": "switching.json",
+      "ms": 113691.458,
+      "sha256": "43310af38360d1762d8be22a0bcbfd5d7a186c710fe4f4fb0a0e5b05103c5774"
+    },
+    "scenarios": {
+      "file": "scenarios.json",
+      "ms": 247.277,
+      "sha256": "2eb46b81d0a84f8e674a2dbc6c9591edbab73590decb262f4343a157b4089234"
+    },
+    "matrix": {
+      "file": "matrix.json",
+      "ms": 722.54,
+      "sha256": "7eff909faed965b848ab9b39473a72fd3f7e777cda66c1822d222a78a51d2508"
+    },
+    "validation": {
+      "file": "validation.json",
+      "ms": 2180.033,
+      "sha256": "55552fca85c9b339e3f3618fd76fe4650e604eb216351b753c3b79914083ea2e"
+    },
+    "mutations": {
+      "file": "mutations.json",
+      "ms": 46569.17,
+      "sha256": "04669c9df303a127116bbc09ff8c720c82626814899eb50c9c0378f8014f0a17"
+    },
+    "service": {
+      "file": "service.json",
+      "ms": 19376.022,
+      "sha256": "69bc1a4252130c1739e341d99ea9156edda6673a230c6f7cae2bbc89010e39b4"
+    },
+    "scaffold": {
+      "file": "scaffold.json",
+      "ms": 47934.209,
+      "sha256": "6724994fb8a543ae4b1b91d507c6b63bbbd237c52e50104f45b0c7e8b874b30e"
+    },
+    "packages": {
+      "file": "packages.json",
+      "ms": 11165.862,
+      "sha256": "b11b06b48ea167b4af6ac3c640f69c89988308e6986bb16b6a4490d92f1fe04d"
+    },
+    "runtime": {
+      "file": "runtime.json",
+      "ms": 266.537,
+      "sha256": "e5496579b29642c529633e6ea8f147e6e5d0d9ba89b9bc46b6f6941644653a2f"
+    },
+    "browser": {
+      "file": "browser.json",
+      "ms": 6475.809,
+      "sha256": "904b722c8018b8f9ed15d001999a076aac827bd57531bfa3119ab50123541241"
+    },
+    "scale": {
+      "file": "scale.json",
+      "ms": 130769.295,
+      "sha256": "c626d7c62eacc5f9ec365d29853fa6947265d2e6c4c65a46f139d5319b767fa6"
+    },
+    "measure": {
+      "file": "measure.json",
+      "ms": 346685.599,
+      "sha256": "f118374b030243291b9db7e1abe9e31029ca29d413e53917a150c38f60001011"
+    }
+  },
+  "finished": "2026-12-24T08:02:21.635Z",
+  "ok": true
+}

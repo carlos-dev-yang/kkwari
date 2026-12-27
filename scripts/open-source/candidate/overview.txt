@@ -1,0 +1,38 @@
+# A shared interface for web pages and automation
+
+[한국어](README.ko.md) · [Setup](../../README.md)
+
+How does a bot know when it can reset a counter? A web page might signal that by enabling the Clear button. A bot can read `meter.clear` from the same list of actions the page used to decide whether to enable it.
+
+kkwari returns the current values together with the actions allowed in that state. A caller can choose an action, supply its input and read the result. With the same initial state, permissions, inputs and service replies, the client should make the same decisions even when every screen is gone.
+
+Can that same design reduce how much code an AI agent has to read and edit? The goal is to change a rule once and verify it against an example without opening a browser. Human reviewers set the requirements and acceptance criteria and evaluated the results. AI agents worked in parallel to implement and test the design.
+
+## A Rust workflow in the browser, CLI and MCP
+
+Follow the counter’s [rule template](../../scripts/template/mod.rs) and [contract](../../scripts/template/contract.json) to the [CLI](../../packages/kkwari/bin.mjs). The CLI creates those files in the app, compiles the workflows and checks each scenario against independently specified state transitions, requests and results.
+
+The [browser entry point](../../packages/kkwari/sdk/index.mjs) starts one [Worker](../../packages/kkwari/sdk/worker.mjs) per document. Screens share a [controller](../../runtime/controller.mjs) and submit actions offered with the data they display. The Rust rule determines the next state. The client runtime coordinates requests and replies. The service checks permissions and saves the results.
+
+For automation, [JSON Lines and MCP](../framework/headless.md) each start an independent native Rust session. The counter offers `meter.add` at first. After an addition, the next view also offers `meter.clear`. A bot can read the current actions directly, even if the page layout or button text changes. These sessions support only public, local workflows. Sign-in and external writes use the browser host.
+
+## An order from a closed panel
+
+The order button checked that its panel was still open. Another part of the app could hold on to the order action and call it directly after the panel closed. As long as the order revision was current, that call still worked. In a test, the Go service saved one order from the closed panel.
+
+The [SDK](../../packages/kkwari/sdk/flows.mjs) ties actions from `attach()` to the view that requested them. The [controller](../../runtime/controller.mjs) checks that the screen is still attached before accepting the command.
+
+Attach a view with `const screen = app.flows.meter.attach()` and use the actions it provides. After `screen.detach()`, calls to its saved actions fail with `STALE_VIEW`. Other screens can keep using the app. Unsubscribing alone leaves saved actions callable, and detaching cannot undo a write already sent. The original order service is in the full development project, outside this source candidate.
+
+In the [delayed approval study](../../evidence/approval/README.md), two panels displayed the same ₩31,000 order. AI agents used the controller directly in four tasks and an attached reader in four more. All eight implementations passed. In a separate control, removing a check from the panel that used the controller let one stale order through. For the attached reader, the SDK could enforce that check.
+
+## Checks you can run
+
+- **Compare independent runs.** After [setup](../../README.md), run `./node_modules/.bin/kkwari check meter --case add --brief` in the app. The [checker](../../node/checker.mjs) should compare three runs against one case. Run `./node_modules/.bin/kkwari build --brief` to check both native Rust and Wasm.
+- **Catch a faulty rule.** The [installation test](../../scripts/framework/verify-app.mjs) changes a temporary app to cap oversized additions at 10,000. The [independent case](../../examples/acceptance/capacity.json) catches the missing rejection at `$.steps[1].reject`.
+- **Reject a malformed case.** The [same test](../../scripts/framework/verify-app.mjs) replaces the boolean `true` with the string `"false"` in a simulated failure. Validation must report `$.steps[1].faults.malformed` and stop before any case runs.
+- **Replace the display.** In the [three-view counter](../../examples/renderers/README.md), add one from each view. Detach all three, then add one more. Every view should show 4 as soon as you reattach it. Run this browser exercise separately from `npm run verify`.
+
+## Cost of changing a rule
+
+The [28 independent attempts and eight paired integrations](../authoring/README.md) compared changing a policy with adding a workflow. With kkwari, agents edited fewer files to change the policy. Adding a workflow took longer and required a contract and view expectations. All three ways to add a screen passed, including the two that required the agent to handle cleanup directly. For an attached reader, the app calls `detach()` and the SDK handles cleanup. The trial cannot establish a general productivity gain.

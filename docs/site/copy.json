@@ -1,0 +1,1110 @@
+{
+  "common": {
+    "ko": {
+      "skip": "본문으로 건너뛰기",
+      "home": "꽈리 홈",
+      "navigation": "주요 메뉴",
+      "nav": {
+        "index": "소개",
+        "guide": "시작하기",
+        "reference": "API",
+        "print-club": "Print Club",
+        "architecture": "설계 기록"
+      },
+      "language": "English",
+      "theme": "다크 모드",
+      "contents": "이 페이지의 목차",
+      "version": "kkwari 0.4.0 · 공개 소스",
+      "release": "npm에 배포하지 않았습니다. [MIT 라이선스 적용 범위](architecture.html#license)",
+      "selected": "자동 복사에 실패해 코드를 선택했습니다. 기기의 복사 기능을 사용하세요.",
+      "unavailable": "코드를 복사하지 못했습니다. 필요한 부분을 직접 선택해 복사하세요.",
+      "downloads": {
+        "link": "{file} 받기",
+        "package": "안내서 폴더에서 이 파일을 찾아 앱의 package.json과 같은 폴더에 복사하세요.",
+        "club": "안내서 폴더에서 이 ZIP 파일을 찾아 새 폴더에 압축을 푸세요.",
+        "web": "웹에서는 사이트 기본 주소 뒤에 파일 경로를 붙여 다운로드하세요."
+      },
+      "sample": {
+        "title": "꽈리 카운터",
+        "total": "합계",
+        "reset": "초기화",
+        "disconnect": "화면 연결 끊기",
+        "online": "연결됨",
+        "reconnecting": "연결을 복구하고 있습니다. 마지막으로 받은 금액입니다.",
+        "delayed": "금액을 다시 확인하고 있습니다. 마지막으로 받은 금액입니다."
+      }
+    },
+    "en": {
+      "skip": "Skip to main content",
+      "home": "kkwari home",
+      "navigation": "Main menu",
+      "nav": {
+        "index": "Home",
+        "guide": "Get started",
+        "reference": "API",
+        "print-club": "Print Club",
+        "architecture": "Design notes"
+      },
+      "language": "한국어",
+      "theme": "Dark mode",
+      "contents": "On this page",
+      "version": "kkwari 0.4.0 · Public source",
+      "release": "Not published on npm. [What the MIT license covers](architecture.html#license)",
+      "selected": "Couldn’t copy automatically. Use your device’s Copy command on the selected code.",
+      "unavailable": "Couldn’t copy the code. Select the lines you need and copy them manually.",
+      "downloads": {
+        "link": "Download {file}",
+        "package": "Copy this file from the guide folder to the directory that contains your app’s package.json.",
+        "club": "Find this ZIP file in the guide folder and extract it into a new directory.",
+        "web": "To download the file online, add this path to the site’s base URL."
+      },
+      "sample": {
+        "title": "kkwari counter",
+        "total": "Total",
+        "reset": "Reset",
+        "disconnect": "Disconnect view",
+        "online": "Connected",
+        "reconnecting": "Reconnecting. The total shown is from the last update.",
+        "delayed": "Checking the total. The amount shown is from the last update."
+      }
+    }
+  },
+  "index": {
+    "ko": {
+      "title": "꽈리(kkwari) · AI와 봇을 위한 웹 UI",
+      "description": "웹 앱에서 지금 할 수 있는 일을 봇과 AI는 어떻게 알 수 있을까요? 꽈리로 카운터를 만들고 브라우저, CLI, MCP에서 같은 규칙을 실행해 보세요.",
+      "heading": ["AI와 봇도 쓴다면", "웹 UI는 어떻게", "달라져야 할까요?"],
+      "lead": "꽈리(kkwari)는 웹 앱의 현재 값과 가능한 동작을 함께 알려 주는 Rust 프레임워크입니다. 사람은 버튼으로, 봇은 CLI 명령으로, AI는 MCP 도구로 같은 기능을 씁니다.",
+      "local": "설치 파일을 앱의 `package.json`과 같은 폴더에 복사한 뒤 실행하세요.",
+      "copy": "설치 명령어 복사",
+      "copied": "설치 명령어를 복사했습니다.",
+      "start": "설치하고 시작하기",
+      "tools": "CLI와 MCP 사용법",
+      "alt": "얇은 껍질 안에 빨간 열매가 보이는 꽈리",
+      "view": "화면",
+      "input": "+1",
+      "engine": "Rust",
+      "rule": "수량 제한",
+      "event": "1 더하기",
+      "script": "스크립트로 1 더하기",
+      "limit": "초기화 버튼이 나타날 때",
+      "trial": "처음에는 `meter.add`만 쓸 수 있습니다. 1을 더하면 화면에 초기화 버튼이 나타납니다. 봇은 응답의 `actions`에서 `meter.clear`를 찾습니다. 버튼 문구를 ‘지우기’로 바꿔도 봇의 코드는 그대로 쓸 수 있습니다.",
+      "check": "브라우저, CLI, MCP의 결과 비교하기",
+      "cases": {
+        "label": "카운터에 1을 더하기 전과 후",
+        "columns": ["시점", "표시 값", "가능한 동작"],
+        "rows": [
+          ["시작", "—", "`meter.add`"],
+          ["1을 더한 뒤", "1", "`meter.add`, `meter.clear`"]
+        ]
+      },
+      "research": "AI 에이전트로 1 더하기",
+      "why": "MCP를 연결한 뒤 “카운터에 1을 더하고 지금 할 수 있는 일을 알려 줘”라고 요청해 보세요. 에이전트는 `view_get`으로 상태를 읽고 `view_send`로 명령을 보낼 수 있습니다.",
+      "finding": "브라우저, CLI, MCP는 같은 규칙을 각자 별도 세션에서 실행합니다. 꽈리 0.4의 CLI와 MCP는 외부 통신이 없는 공개 기능만 지원합니다. 로그인한 탭의 값이나 권한은 가져오지 않습니다.",
+      "mcp": "MCP 클라이언트 연결하기",
+      "action": "meter.add",
+      "background": "설계 과정과 AI 개발 실험 보기"
+    },
+    "en": {
+      "title": "kkwari · Web interfaces for people, bots and AI agents",
+      "description": "Build a counter in Rust. Add one from a browser, a script or an MCP client and see when the reset action becomes available.",
+      "heading": ["What do bots", "and AI agents", "need in a web UI?"],
+      "lead": "kkwari is a Rust framework for web apps. It returns the current state and the actions you can take next. You can click a button, run a CLI script or ask an AI agent to call an MCP tool.",
+      "local": "Before you install, put the package file next to your app’s `package.json`.",
+      "copy": "Copy the install command",
+      "copied": "Install command copied.",
+      "start": "Get started",
+      "tools": "Use the CLI or MCP",
+      "alt": "A red berry inside the papery husk of a ground cherry",
+      "view": "UI",
+      "input": "+1",
+      "engine": "Rust",
+      "rule": "Count limit",
+      "event": "Add one",
+      "script": "Run the Node.js script",
+      "limit": "When the Reset button appears",
+      "trial": "A new counter offers just one action, `meter.add`. Add one and a Reset button appears on the page. A bot finds `meter.clear` in the `actions` list. Rename the button to “Clear” and the same script still works.",
+      "check": "Compare all three clients",
+      "cases": {
+        "label": "Counter values and available actions",
+        "columns": ["Step", "Value", "Available actions"],
+        "rows": [
+          ["Start", "—", "`meter.add`"],
+          ["Add one", "1", "`meter.add`, `meter.clear`"]
+        ]
+      },
+      "research": "Ask an AI agent to add one",
+      "why": "Connect an MCP client and ask, “Add one to the counter and tell me what I can do now.” The agent can read the current state with `view_get` and send a command with `view_send`.",
+      "finding": "Each client runs the same rules in its own session. In kkwari 0.4, the CLI and MCP tools only run public workflows that need no network access. They don’t inherit data or permissions from a signed-in browser tab.",
+      "mcp": "Connect an MCP client",
+      "action": "meter.add",
+      "background": "Explore the design and AI coding trials"
+    }
+  },
+  "guide": {
+    "ko": {
+      "title": "카운터 만들기 · 꽈리 시작하기",
+      "description": "빈 npm 프로젝트에 꽈리를 설치하고 터미널에서 카운터의 수량 제한을 검사한 뒤 브라우저에 값을 표시합니다.",
+      "heading": "카운터 만들기",
+      "lead": "브라우저의 **+1** 버튼, 자동화 스크립트, AI 에이전트의 도구로 카운터에 각각 1을 더해 보세요. 세 환경에서 같은 Rust 규칙으로 수량을 검사합니다. 카운터 값은 환경마다 따로 관리합니다.",
+      "nextPage": "reference",
+      "next": "CLI, MCP, 브라우저 API",
+      "sections": {
+        "requirements": [
+          "준비물",
+          "**개발 환경** macOS 또는 Linux에 Node.js 24 이상, npm, Rust 안정 버전, Cargo, rustup, 네이티브 링커를 설치하세요. 터미널에서 `node -v`와 `cargo -V`로 버전을 확인합니다.",
+          "**설치 파일** `kkwari-0.4.0.tgz`를 준비하세요. 파일이 없다면 저장소 최상위 폴더에서 `npm run pack:framework`를 실행하세요. `dist/framework/kkwari-0.4.0.tgz`가 생깁니다.",
+          {
+            "bundle": "package"
+          },
+          "빈 폴더에서 `npm init -y`를 실행한 뒤 새로 만든 `package.json` 옆에 설치 파일을 복사하세요. 다시 설치할 때도 이 파일이 필요합니다."
+        ],
+        "install": [
+          "꽈리 설치하기",
+          "앱 폴더에서 두 명령을 차례로 실행하세요. 첫 번째 명령은 로컬 패키지를 개발 의존성으로 추가하고 두 번째 명령은 Rust 프로젝트를 만듭니다.",
+          {"snippet": "install", "label": "터미널", "copy": "설치 및 초기화 명령어 복사", "copied": "설치와 초기화 명령어를 복사했습니다."},
+          "빈 `engine/features/` 폴더가 생기면 준비가 끝납니다. `engine/` 폴더가 이미 있으면 `init`은 기존 파일을 그대로 두고 중단합니다. 이때는 새 폴더에서 시작하세요."
+        ],
+        "create": [
+          "카운터 규칙 살펴보기",
+          "첫 번째 명령은 `meter`라는 카운터를 만듭니다. 두 번째 명령으로 컴파일 전에 규칙과 `add` 사례를 확인할 수 있습니다.",
+          {"snippet": "create", "label": "터미널", "copy": "카운터 생성 및 조회 명령어 복사", "copied": "카운터 생성과 조회 명령어를 복사했습니다."},
+          "`engine/features/meter/`에서 두 파일을 열어 보세요. `contract.json`에는 입력 형식과 허용된 상태 변화를 정의합니다. `mod.rs`에는 합계가 10,000을 넘으면 덧셈을 거부하는 규칙이 있습니다.",
+          "한도를 바꾸려면 `cases/`의 입력과 기대값부터 수정하세요. 화면에 표시할 열이나 동작이 바뀐다면 `views.json`에 상태와 권한별로 무엇을 표시할지도 적습니다."
+        ],
+        "check": [
+          "수량 제한 검사하기",
+          "브라우저를 열기 전에 터미널에서 두 사례를 검사하세요. 처음 실행할 때는 Cargo가 의존성을 내려받을 수 있습니다.",
+          {"snippet": "check", "label": "터미널", "copy": "카운터 검사 명령어 복사", "copied": "카운터 검사 명령어를 복사했습니다."},
+          "결과에 `\"ok\":true`, `\"cases\":2`, `\"viewChecks\":1`이 나오면 검사를 통과한 것입니다. `cases/`에서 두 사례의 입력과 기대값을 확인할 수 있습니다.",
+          {
+            "items": ["**더하기와 초기화** 1을 더하고 0으로 초기화한 뒤 9를 더하면 합계는 9입니다.", "**한도 초과** 10,000에 1을 더하면 `INVALID_INPUT`이 나오고 합계는 10,000으로 유지됩니다."]
+          },
+          "한도 초과 검사에 실패하면 `./node_modules/.bin/kkwari check meter --case reject`로 해당 사례만 다시 실행하세요. 결과가 처음 달라진 단계에서 실제 값과 기대값을 비교할 수 있습니다."
+        ],
+        "automation": [
+          "봇과 AI로 1 더하기",
+          "[자동화 스크립트](reference.html#bot)나 [MCP 클라이언트](reference.html#tools)로 카운터를 실행해 보세요. 브라우저나 API 서버를 열 필요가 없고 Wasm 빌드도 생략할 수 있습니다.",
+          "새 세션을 열면 수량을 표시할 행이 없습니다. `meter.add`에 `{\"amount\":1}`을 보내세요. 수량이 1로 바뀌고 `meter.clear`가 동작 목록에 추가됩니다. 프로세스를 종료하고 새 세션을 열면 다시 빈 상태에서 시작합니다."
+        ],
+        "show": [
+          "브라우저에 표시하기",
+          "WebAssembly 빌드 대상은 처음 한 번만 추가하세요. `build`는 네이티브 Rust와 브라우저용 Wasm에서 같은 사례를 검사합니다.",
+          {"snippet": "build", "label": "터미널", "copy": "Wasm 빌드 명령어 복사", "copied": "Wasm 빌드 명령어를 복사했습니다."},
+          "아래 코드를 `dist/index.html`에 저장하세요. 다시 빌드해도 `dist/kkwari/`만 교체되고 HTML 파일은 그대로 남습니다.",
+          {"snippet": "counter", "label": "dist/index.html", "copy": "카운터 페이지의 HTML 복사", "copied": "카운터 HTML을 복사했습니다."},
+          "웹 서버에서는 `dist/` 폴더만 제공하세요. Python 3을 사용한다면 앱 폴더에서 다음 명령을 실행하세요.",
+          {"snippet": "serve", "label": "터미널", "copy": "로컬 웹 서버 실행 명령어 복사", "copied": "서버 실행 명령어를 복사했습니다."},
+          {
+            "steps": [
+              "브라우저에서 `http://127.0.0.1:4173/`을 여세요. 처음에는 **+1**을 눌러야 **초기화** 버튼이 나타납니다. 1이 표시되면 **+1**을 한 번 더 눌러 2가 되는지 확인하세요.",
+              "**초기화**를 누르면 합계가 0이 됩니다. 값이 없던 처음과 달리, 0도 값이므로 초기화 버튼은 남아 있습니다.",
+              "**화면 연결 끊기**를 누르세요. 숫자 대신 대시(—)가 보이고 초기화 버튼은 사라집니다. 나머지 버튼은 비활성화됩니다. 새로고침하면 처음부터 다시 시작합니다.",
+              "터미널에서 `Ctrl+C`를 눌러 서버를 종료하세요."
+            ]
+          },
+          "`attach()`로 화면을 연결하면 `screen.watch()`가 현재 값과 허용된 동작을 함께 전달합니다. 화면은 숫자를 보고 초기화 가능 여부를 판단할 필요가 없습니다. `clear`가 있을 때만 버튼을 보여 주세요.",
+          "화면을 닫을 때 `screen.detach()`를 호출하세요. 그 뒤에 [이전 동작을 다시 실행](architecture.html#detach)하면 `STALE_VIEW`로 거부됩니다. 문서마다 앱을 한 번만 열고 다른 화면에도 [같은 컨트롤러](reference.html#controller)를 연결하세요. 앱 전체를 종료할 때는 `app.close()`를 호출합니다."
+        ],
+        "compare": [
+          "세 환경의 결과 비교하기",
+          "각 환경에서 새 세션을 열고 1을 더하세요. 브라우저의 `add`와 CLI·MCP의 `meter.add`는 같은 규칙을 실행합니다.",
+          {
+            "label": "카운터에 1을 더한 직후",
+            "columns": ["실행 환경", "입력", "표시 값", "추가된 동작"],
+            "rows": [
+              ["브라우저", "+1", "1", "`clear`"],
+              ["스크립트", "`amount: 1`", "1", "`meter.clear`"],
+              ["MCP", "`amount: 1`", "1", "`meter.clear`"]
+            ]
+          },
+          "초기화 버튼의 문구를 ‘지우기’로 고쳐 보세요. 브라우저에서 호출하는 `meter.actions.clear`는 그대로입니다. [봇 스크립트](reference.html#bot)를 다시 실행해도 `meter.clear`가 나옵니다. 이때 브라우저의 값은 바뀌지 않습니다."
+        ],
+        "connect": [
+          "서버에 연결하기",
+          "카운터는 브라우저 안에서 실행됩니다. 이번에는 [공개 API에서 재고를 조회](reference.html#reads)해 보세요. Worker가 요청을 보내고 Rust 모듈이 응답을 검사합니다.",
+          "로그인이나 서버 저장, WebSocket, SSE가 필요하다면 `engine/host.json`에 [호스트 설정](reference.html#host)을 추가하고 서버를 연결하세요. [Print Club](print-club.html)에서는 네 기능을 모두 사용합니다."
+        ]
+      }
+    },
+    "en": {
+      "title": "Build a counter · Get started with kkwari",
+      "description": "Install kkwari in an empty npm app, test a counter in the terminal, then use it from a script, an MCP client or a browser.",
+      "heading": "Build a counter",
+      "lead": "Test a Rust rule in the terminal, then try the counter from a script, an AI agent or a browser. Each client starts a fresh session, so you can run them independently.",
+      "nextPage": "reference",
+      "next": "CLI, MCP and browser APIs",
+      "sections": {
+        "requirements": [
+          "What you need",
+          "Use macOS or Linux with Node.js 24 or later, npm, stable Rust, Cargo, rustup and a native linker. Check your Node.js and Cargo versions with `node -v` and `cargo -V`.",
+          "You’ll need the local package file `kkwari-0.4.0.tgz`. To build it from source, run `npm run pack:framework` at the repository root. You’ll find the file at `dist/framework/kkwari-0.4.0.tgz`.",
+          {
+            "bundle": "package"
+          },
+          "In a separate, empty directory, run `npm init -y`. Copy the package file next to the new `package.json` and leave it there for future installs."
+        ],
+        "install": [
+          "Install kkwari",
+          "In your app directory, install the local package as a development dependency and initialize the Rust project.",
+          {"snippet": "install", "label": "Terminal", "copy": "Copy the install and setup commands", "copied": "Setup commands copied."},
+          "Check that `engine/features/` exists and is empty. If your app already has an `engine/` directory, `init` stops without changing it. Use a fresh directory for this guide."
+        ],
+        "create": [
+          "Create and inspect the counter",
+          "Create a workflow called `meter`, then inspect its rule and the `add` case. Neither command compiles the app.",
+          {"snippet": "create", "label": "Terminal", "copy": "Copy the commands to create and inspect the counter", "copied": "Counter setup commands copied."},
+          "Open `engine/features/meter/`. The `contract.json` file defines the input types and allowed state transitions. In `mod.rs`, look for the rule that rejects a count above 10,000.",
+          "To change the limit, write the new expected results in `cases/` first. If the change affects what a view can show or do, update the expected fields and actions for each state and permission in `views.json`."
+        ],
+        "check": [
+          "Test the limit",
+          "Run both test cases from the terminal. Cargo may download dependencies on the first run.",
+          {"snippet": "check", "label": "Terminal", "copy": "Copy the counter test command", "copied": "Counter test command copied."},
+          "Look for `\"ok\":true`, `\"cases\":2` and `\"viewChecks\":1` in the summary. Compare the results with the two cases in `cases/`.",
+          {
+            "items": [
+              "**Add and reset.** Add 1, reset the count to 0, then add 9. The final count should be 9.",
+              "**Exceed the limit.** Add 1 to 10,000. The counter should return `INVALID_INPUT` and stay at 10,000."
+            ]
+          },
+          "If the limit check fails, run `./node_modules/.bin/kkwari check meter --case reject` to rerun that case alone. Start with the first difference between the expected and actual values."
+        ],
+        "automation": [
+          "Run the counter without a browser",
+          "Try [a Node.js script](reference.html#bot) or [an MCP client](reference.html#tools). Both run the Rust rule natively, so you can skip the browser, API server and WebAssembly build.",
+          "A fresh session has no rows. Send `{\"amount\":1}` to `meter.add` and look for a count of 1 and a new action, `meter.clear`. The count lasts only as long as the process."
+        ],
+        "show": [
+          "Display the count in a browser",
+          "Add the WebAssembly target once, then build the app. The build runs the same test cases against native Rust and the WebAssembly (Wasm) module the browser will load.",
+          {"snippet": "build", "label": "Terminal", "copy": "Copy the Wasm build commands", "copied": "Wasm build commands copied."},
+          "Save the following HTML as `dist/index.html`. Each build replaces `dist/kkwari/` and leaves your HTML file in place.",
+          {"snippet": "counter", "label": "dist/index.html", "copy": "Copy the counter HTML", "copied": "Counter HTML copied."},
+          "Serve only `dist/`. If you have Python 3, run this command from the app directory.",
+          {"snippet": "serve", "label": "Terminal", "copy": "Copy the local server command", "copied": "Server command copied."},
+          {
+            "steps": [
+              "Open `http://127.0.0.1:4173/`. Click **+1**. The count should be 1 and a **Reset** button should appear. Click **+1** again to reach 2.",
+              "Click **Reset**. The count is now 0. The button stays visible because the counter still has a value.",
+              "Click **Disconnect view**. A dash (—) replaces the count, **Reset** disappears and the remaining buttons become disabled. Reload the page to start over.",
+              "Press `Ctrl+C` in the terminal to stop the server."
+            ]
+          },
+          "`attach()` connects the view. `screen.watch()` delivers the count and available actions together. The page shows the button whenever it receives `clear`. The Rust rule decides when that action is available.",
+          "Call `screen.detach()` when you remove the view. [Try its saved action](architecture.html#detach) after detaching to see `STALE_VIEW`. Start the app once per document and [share its controller](reference.html#controller) across views. Call `app.close()` only when you’re ready to shut down the entire app."
+        ],
+        "compare": [
+          "Compare the three clients",
+          "In a fresh session on each client, add one. The browser calls `add` and the CLI and MCP clients call `meter.add`. All three run the same rule.",
+          {
+            "label": "After the first increment",
+            "columns": ["Client", "Input", "Count", "New action"],
+            "rows": [
+              ["Browser", "+1", "1", "`clear`"],
+              ["Script", "`amount: 1`", "1", "`meter.clear`"],
+              ["MCP", "`amount: 1`", "1", "`meter.clear`"]
+            ]
+          },
+          "Try changing the button label from “Reset” to “Clear”. The page still calls `meter.actions.clear`. Run [the bot script](reference.html#bot) again. It still reports `meter.clear`, and the count on the page stays the same."
+        ],
+        "connect": [
+          "Connect a service",
+          "The counter runs locally. To try a network request, [look up stock through a public API](reference.html#reads). The browser’s Web Worker sends the request and Rust validates the response.",
+          "For sign-in, writes, WebSocket or server-sent events, configure a server and add [host settings](reference.html#host) to `engine/host.json`. [Print Club](print-club.html) uses all four."
+        ]
+      }
+    }
+  },
+  "reference": {
+    "ko": {
+      "title": "CLI, MCP, 브라우저 API · 꽈리",
+      "description": "꽈리 카운터를 Node.js 스크립트와 MCP 도구로 실행하고 브라우저에서 상태를 읽습니다. 공개 API 조회와 로그인, 실시간 연결도 설정할 수 있습니다.",
+      "heading": "CLI, MCP, 브라우저 API",
+      "lead": "[카운터 만들기](guide.html#create)에서 만든 `meter`로 실습합니다. `./node_modules/.bin/kkwari`가 있는 앱 폴더를 여세요. CLI가 Rust 코드를 컴파일하므로 신뢰하는 프로젝트에서만 명령을 실행하세요.",
+      "nextPage": "print-club",
+      "next": "Print Club 실행하기",
+      "sections": {
+        "tools": [
+          "봇과 AI가 읽는 값과 동작",
+          "카운터를 열면 현재 값(`rows`), 허용된 동작 목록(`actions`), 현재 상태를 식별하는 값(`revision`)을 받습니다. 목록에서 동작을 골라 같은 응답의 `revision`과 함께 보내세요.",
+          "**지원 범위** 꽈리 0.4의 CLI와 MCP는 외부 통신이 없는 공개 업무만 실행합니다. 프로세스마다 새 세션을 열기 때문에 브라우저 탭의 값과 로그인한 사용자의 권한은 이어받지 않습니다.",
+          {
+            "terms": [
+              [
+                {
+                  "example": "run"
+                },
+                "봇은 표준 입출력으로 한 줄에 JSON 객체 하나씩 주고받습니다(JSON Lines). [터미널에서 직접 입력](#terminal)하거나 [스크립트를 실행](#bot)해 보세요."
+              ],
+              [
+                "`./node_modules/.bin/kkwari mcp meter`",
+                "AI 에이전트는 MCP(Model Context Protocol) 클라이언트를 통해 `view_get`과 `view_send`를 호출합니다. [MCP 클라이언트를 연결](#mcp)할 때는 표준 입출력(stdio)을 사용합니다."
+              ]
+            ]
+          },
+          "`engine/host.json`에 등록한 업무는 시작할 때 `HEADLESS_HOSTED`로 거부됩니다. 그 밖의 업무는 화면에 보이지 않는 동작까지 검사합니다. 외부 조회나 쓰기가 하나라도 있으면 `HEADLESS_EXTERNAL`로 거부됩니다."
+        ],
+        "bot": [
+          "Node.js로 1 더하기",
+          "앱 폴더에 아래 코드를 `bot.mjs`로 저장하세요. 스크립트는 카운터를 열고 첫 응답에서 `meter.add`를 찾아 1을 더합니다.",
+          {"snippet": "bot", "label": "bot.mjs", "copy": "Node.js 자동화 스크립트 복사", "copied": "Node.js 스크립트를 복사했습니다."},
+          "터미널에서 `node bot.mjs`를 실행하세요. 첫 줄에는 `1`, 다음 줄에는 `meter.add meter.clear`가 출력됩니다. 새로 추가된 `meter.clear`를 호출하면 수량을 초기화할 수 있습니다.",
+          "이 스크립트는 결과를 읽고 종료합니다. 한 세션에서 여러 동작을 실행하려면 프로세스의 표준 입력을 열어 두고 매번 새 응답에서 `revision`을 읽으세요."
+        ],
+        "terminal": [
+          "터미널에서 한 줄씩 실행하기",
+          "`./node_modules/.bin/kkwari run meter`를 실행하세요. 첫 응답에 `meter.add`가 있으면 예제의 `REVISION`을 방금 받은 `revision` 값으로 바꿔 같은 터미널에 한 줄로 입력하세요.",
+          {"snippet": "input", "label": "JSON Lines", "copy": "수량 3을 더하는 JSON 입력 복사", "copied": "3을 더하는 명령을 복사했습니다."},
+          "`rows[0].meterCount`가 3이 되고 `meter.clear`가 동작 목록에 추가됩니다. 이전 줄을 그대로 보내면 `STALE_VIEW`가 나옵니다. `{}`를 입력해 현재 값과 허용된 동작을 다시 확인하세요.",
+          "이번에는 `amount`를 `9997`로 바꿔 합계를 10,000으로 만든 뒤 1을 더해 보세요. 두 번 모두 최신 `revision`을 사용하세요. 마지막 덧셈은 `INVALID_INPUT`으로 거부됩니다. `{}`를 입력하면 합계가 여전히 10,000인지 확인할 수 있습니다.",
+          "`Ctrl+D`로 입력을 마치세요. 이 예제처럼 거부된 명령이 하나라도 있으면 `run`의 종료 코드는 1입니다."
+        ],
+        "mcp": [
+          "MCP 도구로 실행하기",
+          "작업 폴더를 지정할 수 있는 MCP 클라이언트에서 아래 내용을 서버 설정에 추가하세요. 두 곳의 `/path/to/app`을 모두 앱 폴더의 절대 경로로 바꾸세요.",
+          {"snippet": "mcp", "label": "MCP 서버 설정 · JSON", "copy": "MCP 서버 설정 복사", "copied": "MCP 서버 설정을 복사했습니다."},
+          {
+            "steps": [
+              "`view_get`에 빈 객체 `{}`를 보내고 `result.structuredContent`에서 `revision`과 `actions`를 읽으세요.",
+              "목록에 `meter.add`가 있으면 `view_send`를 호출하세요. 같은 응답에서 받은 `revision`을 쓰고, `action`에는 `meter.add`를, `input`에는 `{\"amount\":1}`을 넣습니다.",
+              "응답에서 `rows[0].meterCount`가 1인지, `actions`에 `meter.clear`가 있는지 확인하세요. 실행하려던 동작이 사라졌다면 새 목록에서 다음 동작을 고르세요."
+            ]
+          },
+          "AI 에이전트에는 이렇게 요청해 보세요. “카운터에서 지금 쓸 수 있는 동작을 확인해 줘. 더하기가 가능하면 1을 더하고, 결과와 새로 쓸 수 있는 동작을 알려 줘.”"
+        ],
+        "cli": [
+          "CLI 명령어",
+          "각 명령 앞에 `./node_modules/.bin/kkwari`를 붙이세요.",
+          {
+            "terms": [
+              ["`init`", "앱에 Cargo 프로젝트와 빈 `engine/features/` 폴더를 만듭니다."],
+              ["`new meter`", "로컬 카운터를 만듭니다. 공개 API를 조회하는 예제는 `new stock --api`로 시작하세요."],
+              ["`context meter --case add`", "빌드 전에 카운터 코드와 `add` 사례의 기대값을 읽습니다."],
+              ["`check meter --brief`", "카운터의 실행 사례를 검사하고 화면에 표시할 열과 동작을 확인합니다. 모든 업무를 검사하려면 `meter`를 생략하세요."],
+              ["`build`", "네이티브 Rust와 Wasm을 검사한 뒤 `dist/kkwari/`에 브라우저용 파일을 만듭니다. 빌드가 실패해도 이전 파일이 남아 있을 수 있으므로 종료 코드를 확인하세요."]
+            ]
+          }
+        ],
+        "rules": [
+          "Rust 규칙과 검사 파일",
+          "`engine/features/` 아래에 업무별로 폴더를 만듭니다. `cases/`에는 입력과 기대값을, `views.json`에는 상태와 권한별로 허용할 열 이름과 동작을 적습니다.",
+          "`contract.json`에 타입, 권한, 상태 전이, 외부 요청과 공개할 필드를 선언합니다. `mod.rs`의 규칙에 따라 외부 요청이 필요하면 호스트가 요청을 보내고 응답을 Rust에 전달합니다.",
+          "도구는 계약이나 필수 사례가 빠졌는지 검사합니다. 기대값이 요구사항에 맞는지, [화면에 표시된 값](architecture.html#reproduce)이 정확한지는 따로 확인하세요."
+        ],
+        "controller": [
+          "브라우저에서 상태 읽기",
+          "문서를 열 때 `startKkwari()`를 한 번 호출하세요. 여러 화면이 Worker 하나와 `app.controller`를 공유합니다. 한 업무만 읽으려면 `app.flows`에서 해당 업무를 선택하세요.",
+          "[카운터 페이지](guide.html#show)에 합계를 한 번 더 표시해 보세요. 첫 번째 `output` 바로 다음에 `<output id=\"summary\" aria-label=\"요약\"></output>`을 넣고 같은 모듈 스크립트 끝에 아래 코드를 추가하세요.",
+          {"snippet": "startup", "label": "JavaScript", "copy": "카운터 요약 화면 코드 복사", "copied": "요약 화면 코드를 복사했습니다."},
+          {
+            "terms": [
+              [
+                "`app.flows.meter.watch(render)`",
+                "구독을 시작하면 현재 값을 바로 받습니다. **+1**을 두 번 눌러 두 곳에 2가 보이는지 확인하세요. **화면 연결 끊기**를 누르면 첫 번째 숫자는 사라지고 요약에는 2가 남습니다. `stopSummary()`로 요약 구독을 해제해도 공용 객체에서 받은 동작은 여전히 유효할 수 있습니다."
+              ],
+              [
+                "`app.flows.meter.attach()`",
+                "버튼이 있는 화면은 연결한 뒤 `screen.watch()`로 동작을 받으세요. 화면을 닫을 때 `screen.detach()`를 호출하면 구독자가 마지막으로 `undefined`를 받고 [저장해 둔 동작이 만료](architecture.html#detach)됩니다. 다시 연결하면 현재 값을 받습니다."
+              ],
+              ["`meter?.actions.add`", "동작이 있으면 `add({ amount: 1 })`를 호출해 1을 더합니다. 동작이 사라지면 버튼을 비활성화하고 클릭 핸들러를 제거하세요."]
+            ]
+          },
+          {
+            "heading": "여러 업무에서 컨트롤러 공유하기"
+          },
+          "`const { controller } = app`으로 컨트롤러를 가져오세요. `watch`는 최신 상태를 전달하므로 값이 빠르게 바뀌면 중간 값을 건너뛸 수 있습니다. 명령마다 처리 결과가 필요하면 각 명령의 응답을 확인하세요.",
+          {
+            "terms": [
+              ["`controller.getSnapshot()`", "현재 상태를 동기적으로 읽습니다. 반환값은 읽기 전용입니다. 앱이 종료되는 동안 일부 업무가 사라질 수 있습니다."],
+              ["`controller.watch(render)`", "현재 상태를 즉시 받고 이후에는 최신 값으로 화면을 갱신합니다. 행이 사라지면 화면에서도 이전 값을 지우세요. 반환된 함수를 호출하면 구독이 끝납니다."],
+              [
+                "`controller.send(offer, input)`",
+                "`try` 블록에서 `const receipt = await controller.send(offer, input)`으로 화면에 표시한 동작을 실행하세요. 덧셈 한도를 넘기면 `error.code`가 `INVALID_INPUT`인 예외가 발생합니다. 재고 조회가 끝나도 `receipt.code`가 `INVALID_RESPONSE`일 수 있습니다."
+              ],
+              ["`app.actor`", "세션 호스트를 쓰는 앱에서 Worker가 확인한 사용자 이름입니다. 앱을 종료하면 `undefined`가 됩니다. 권한은 서버가 확인합니다."],
+              ["`app.close()`", "이 문서의 앱을 종료합니다. 같은 페이지에서 화면만 교체할 때는 `screen.detach()`를 호출하세요. 문서의 `pagehide`와 `pageshow`는 SDK가 처리합니다."]
+            ]
+          },
+          "카운터 예제는 일반 JavaScript로 동작합니다. `kkwari/react`는 React 18 이상, `kkwari/vue`는 Vue 3.3 이상에서 사용할 수 있습니다."
+        ],
+        "reads": [
+          "공개 API에서 재고 조회하기",
+          "[카운터 예제](guide.html#show)를 완성한 앱에서 다음 명령을 한 번 실행해 `stock`을 추가하세요.",
+          {"snippet": "stock", "label": "터미널", "copy": "재고 조회 생성 명령어 복사", "copied": "재고 조회 생성 명령어를 복사했습니다."},
+          {
+            "heading": "GET으로 JSON 파일 읽기"
+          },
+          "아래 내용을 `engine/reads.json`에 저장하세요. Worker는 `itemId`를 `sku`라는 이름으로 보내고 응답의 `paper.qty`에서 수량을 읽습니다. Rust는 응답이 계약에 맞는지 검사합니다.",
+          {"snippet": "routes", "label": "engine/reads.json", "copy": "공개 GET 설정 복사", "copied": "GET 경로 설정을 복사했습니다."},
+          "검사한 뒤 다시 빌드하세요. 결과에 `\"requiresEndpoint\":false`가 나오면 `startKkwari()`는 그대로 두세요. `check`는 `fixture.json`으로 검사하므로 실제 파일과의 연결은 브라우저에서 확인합니다.",
+          {"snippet": "rebuild", "label": "터미널", "copy": "재고 검사 및 빌드 명령어 복사", "copied": "재고 검사와 빌드 명령어를 복사했습니다."},
+          "`dist/warehouse/` 폴더를 만들고 `available.json`에 아래 내용을 저장하세요. 예제 서버는 어떤 품목을 조회해도 이 파일을 반환합니다.",
+          {"snippet": "ink", "label": "dist/warehouse/available.json", "copy": "잉크 재고 응답 복사", "copied": "잉크 재고 데이터를 복사했습니다."},
+          "`dist/index.html`의 카운터 아래에 `<output id=\"stock\" aria-label=\"재고\">—</output>`을 넣고 같은 모듈 스크립트 끝에 다음 코드를 추가하세요.",
+          {"snippet": "lookup", "label": "JavaScript", "copy": "잉크 재고 조회 코드 복사", "copied": "재고 조회 코드를 복사했습니다."},
+          "[로컬 서버를 실행](guide.html#show)하고 페이지를 새로고침하세요. 브라우저 개발자 도구의 네트워크 탭에는 `GET /warehouse/available.json?sku=ink`가, 페이지에는 42가 표시됩니다. 파일에서 `qty`를 지우고 페이지를 다시 열면 콘솔에는 `INVALID_RESPONSE`가, 페이지에는 대시(—)가 나타납니다. 확인한 뒤 파일을 원래대로 되돌리세요.",
+          "이 GET 요청은 같은 출처의 공개 데이터만 읽으며 쿠키, 세션 헤더, 참조 페이지 주소를 보내지 않습니다. 서버 로그에 URL이 남을 수 있으니 민감한 정보는 넣지 마세요.",
+          {
+            "heading": "POST로 재고 조회하기"
+          },
+          "GET 경로를 지정하지 않은 공개 조회가 하나라도 있으면 `./node_modules/.bin/kkwari build --brief` 결과에서 `requiresEndpoint`가 `true`로 표시됩니다. 이때는 로그인 업무를 함께 쓰더라도 `endpoint`에 `/`로 시작하는 같은 출처의 경로를 지정하세요. GET 경로를 지정한 조회는 계속 GET을 사용합니다.",
+          "이 예제에서 POST로 전환하려면 경로가 하나뿐인 `engine/reads.json`을 삭제하고 다시 빌드하세요. 빈 `routes` 배열은 허용되지 않습니다. 앞서 사용한 정적 파일 서버는 POST를 처리할 수 없습니다. `/api/effect`에서 POST 요청을 받는 서버를 준비하고 앱을 여는 코드를 다음과 같이 바꾸세요.",
+          {"snippet": "endpoint", "label": "JavaScript", "copy": "POST 경로를 지정하는 코드 복사", "copied": "POST 경로 설정을 복사했습니다."},
+          "`ink`를 대상으로 `stock.read`를 실행하면 Worker가 다음 요청 본문을 보냅니다.",
+          {"snippet": "request", "label": "POST /api/effect", "copy": "재고 조회 요청 본문 복사", "copied": "재고 조회 요청을 복사했습니다."},
+          "잉크가 42개 남았을 때 서버가 돌려줄 응답입니다.",
+          {"snippet": "response", "label": "HTTP 200 · JSON", "copy": "재고 조회 응답 본문 복사", "copied": "재고 조회 응답을 복사했습니다."}
+        ],
+        "host": [
+          "로그인과 실시간 연결",
+          "로그인, 데이터 저장, 실시간 알림이 필요한 앱이라면 [Print Club 설정](print-club.html#host)을 참고해 `engine/host.json`을 작성하고 다시 빌드하세요.",
+          "`version`은 1로 설정하고 `session`과 `effects`에는 같은 출처의 경로를 적으세요. `modules`의 각 항목에서 `scope`로 실행 범위를, `grants`로 권한의 상한을 정합니다. 실제 권한은 서버가 부여하고 요청마다 확인합니다.",
+          "`open`은 처음 실행할 조회입니다. `follow`로 알림을 받으려면 `open`과 추가 입력 없이 실행할 수 있는 `refresh`가 있어야 합니다. 첫 조회에 사용한 권한으로 정수 열 `sequence`도 읽을 수 있어야 합니다.",
+          {
+            "items": [
+              "WebSocket을 쓰려면 `follow: \"ws\"`와 `socket` 경로를 지정하세요. 같은 소켓으로 요청도 보내려면 `via: \"ws\"`를 추가하세요.",
+              "서버 전송 이벤트(SSE)를 쓰려면 `follow: \"sse\"`와 `events` 경로를 지정하세요. 요청은 HTTP로 보냅니다."
+            ]
+          },
+          {
+            "heading": "연결 상태 표시하기",
+            "id": "connection"
+          },
+          "`follow`를 지정한 앱에서는 `app.connection`으로 구독 중인 업무별 연결 상태를 확인할 수 있습니다.",
+          {
+            "items": [
+              "`online` 채널에서 `ready` 메시지를 받았습니다. 최신 값은 아직 도착하지 않았을 수 있습니다.",
+              "`reconnecting` Worker가 끊어진 연결을 복구하고 있습니다.",
+              "`delayed` 연결은 유지되지만 새 값을 읽지 못해 다시 조회하고 있습니다."
+            ]
+          },
+          "`market`을 구독하는 앱에 연결 상태를 표시해 보세요. 장바구니 옆에 `<span id=\"market-link\" role=\"status\"></span>`을 넣고 `app`을 연 모듈에서 다음 코드를 실행하세요.",
+          {"snippet": "connection", "label": "JavaScript", "copy": "장바구니 연결 상태 코드 복사", "copied": "연결 상태 코드를 복사했습니다."},
+          "연결 상태는 안내용입니다. 버튼은 현재 허용된 동작에 맞춰 표시하고 주문 처리 결과는 별도로 확인하세요. 상태 표시를 없앨 때는 `stop()`을 호출하세요. 앱을 종료하거나 Worker가 권한 철회를 확인하면 현재 값과 초기값이 모두 `undefined`가 됩니다."
+        ],
+        "failures": [
+          "오류별 해결 방법",
+          {
+            "terms": [
+              ["`CASE_MISMATCH`", "결과가 기대값과 처음 달라진 단계를 찾으세요. 코드와 사례가 각각 요구사항에 맞는지 확인하세요."],
+              ["`INVALID_INPUT`", "입력의 타입과 범위를 살펴보세요. 앱을 열 때 오류가 발생했다면 `requiresEndpoint`에 맞게 `endpoint`를 지정했는지 확인하세요."],
+              ["`INVALID_RESPONSE`", "응답의 형식과 버전, 값을 계약과 비교하세요. 행이 사라졌다면 화면에서도 이전 값을 지우세요."],
+              ["`STALE_VIEW`", "현재 상태를 다시 읽고 다음 입력에는 새로 받은 동작을 사용하세요."],
+              ["`DUPLICATE_OWNER`", "앱을 처음 열 때 받은 컨트롤러를 사용하세요. 앱 전체를 종료했다면 새 문서에서 다시 시작하세요."],
+              ["`FORBIDDEN`", "인증된 요청에 401 또는 403 응답이 오면 앱이 종료되고 화면의 값이 지워집니다. 서버에서 접근 권한을 확인한 뒤 새 문서를 여세요."]
+            ]
+          }
+        ]
+      }
+    },
+    "en": {
+      "title": "CLI, MCP and browser APIs · kkwari",
+      "description": "Run a Rust workflow from a script, an MCP client or a browser. Read the current state, choose an action and check the result.",
+      "heading": "CLI, MCP and browser APIs",
+      "lead": "These examples use the `meter` workflow from [Build a counter](guide.html#create). Run the commands in the app directory that contains `./node_modules/.bin/kkwari`. Use only projects you trust. The commands compile and run Rust code.",
+      "nextPage": "print-club",
+      "next": "Run Print Club",
+      "sections": {
+        "tools": [
+          "Available actions for bots and agents",
+          "When you open the counter, `rows` contains the current values and `actions` lists what you can do next. To run an action, send its name and input with the `revision` from that same response.",
+          "In kkwari 0.4, the CLI and MCP tools run public workflows locally. Each process starts a fresh session. It can’t read an open browser tab or use a signed-in user’s permissions.",
+          {
+            "terms": [
+              [
+                {
+                  "example": "run"
+                },
+                "Read and write one JSON object per line (JSON Lines). [Send a command in the terminal](#terminal) or [run a Node.js script](#bot)."
+              ],
+              [
+                "`./node_modules/.bin/kkwari mcp meter`",
+                "An AI agent can call `view_get` and `view_send` through a Model Context Protocol (MCP) client. [Connect the client](#mcp) over standard input and output (stdio)."
+              ]
+            ]
+          },
+          "Startup checks `engine/host.json` first. A workflow listed there returns `HEADLESS_HOSTED`. For other workflows, any external read or write returns `HEADLESS_EXTERNAL`, even if the view hides that action."
+        ],
+        "bot": [
+          "Add one with Node.js",
+          "Save this script as `bot.mjs` in the app directory. It starts the counter, finds `meter.add` in the first reply and asks the counter to add one.",
+          {"snippet": "bot", "label": "bot.mjs", "copy": "Copy the Node.js automation script", "copied": "Node.js script copied."},
+          "Run `node bot.mjs`. The first line should show `1`. The second should list `meter.add meter.clear`. The new action lets the script reset the count.",
+          "The example exits after one command. To send more commands, keep the process open and use the latest `revision` from each reply."
+        ],
+        "terminal": [
+          "Send commands in the terminal",
+          "Run `./node_modules/.bin/kkwari run meter` and look for `meter.add` in the first reply. Replace `REVISION` with the `revision` you received, then enter the following line in the same terminal.",
+          {"snippet": "input", "label": "JSON Lines", "copy": "Copy the JSON command to add three", "copied": "JSON command to add three copied."},
+          "Look for 3 in `rows[0].meterCount` and a new action, `meter.clear`. Send the same line again with the old revision. You should get `STALE_VIEW`. Send `{}` to read the current values and actions.",
+          "Set `amount` to `9997` to reach 10,000, then try adding 1. Use the latest `revision` each time. The last addition should return `INVALID_INPUT`. Send `{}` to confirm the count is still 10,000.",
+          "Press `Ctrl+D` to close standard input. If the counter rejected a command, as it did here, `run` exits with status 1."
+        ],
+        "mcp": [
+          "Connect an MCP client",
+          "In a client that lets you set a working directory, add this server to the configuration. Replace both instances of `/path/to/app` with the absolute path to your app.",
+          {"snippet": "mcp", "label": "MCP server · JSON", "copy": "Copy the MCP server configuration", "copied": "MCP server settings copied."},
+          {
+            "steps": [
+              "Call `view_get` with `{}`. Read `revision` and `actions` from `result.structuredContent`.",
+              "If you see `meter.add`, call `view_send` with that `revision`, `action` set to `meter.add` and `input` set to `{\"amount\":1}`.",
+              "Check that `rows[0].meterCount` is 1 and `actions` includes `meter.clear`. If an action disappears, check the current state before choosing another one."
+            ]
+          },
+          "Ask your agent, “What can I do with the counter? If you can add one, do that and tell me the new count and which actions are available now.”"
+        ],
+        "cli": [
+          "CLI commands",
+          "Start each command with `./node_modules/.bin/kkwari`.",
+          {
+            "terms": [
+              ["`init`", "Create a Cargo project and an empty `engine/features/` directory."],
+              ["`new meter`", "Create a local counter. For a workflow that reads a public API, try `new stock --api`."],
+              ["`context meter --case add`", "Inspect the counter code and the expected result of `add` before you build."],
+              [
+                "`check meter --brief`",
+                "Check the counter’s test cases, visible columns and available actions. Omit `meter` to check every workflow."
+              ],
+              [
+                "`build`",
+                "Run the native and Wasm checks, then write the browser files to `dist/kkwari/`. Check the exit status before using the files. A failed build can leave an older version in place."
+              ]
+            ]
+          }
+        ],
+        "rules": [
+          "Rust rules and tests",
+          "Each directory under `engine/features/` defines one workflow. Put test inputs and expected results in `cases/`. In `views.json`, specify the columns and actions each permission level should expose in each state.",
+          "Declare types, permissions, state transitions, external requests and visible fields in `contract.json`. Write the rules in `mod.rs`. The host sends requests and returns the responses to Rust.",
+          "The CLI checks the contract and runs the required cases. Review the expected results against your requirements, then [check what the page displays](architecture.html#reproduce)."
+        ],
+        "controller": [
+          "Read state in the browser",
+          "Call `startKkwari()` once per document. All views share a Web Worker and one `app.controller`. To read a single workflow, select it from `app.flows`.",
+          "To show the count twice, add `<output id=\"summary\" aria-label=\"Summary\"></output>` below the first output on the [counter page](guide.html#show). Append this code to the same module script.",
+          {"snippet": "startup", "label": "JavaScript", "copy": "Copy the counter summary code", "copied": "Counter summary code copied."},
+          {
+            "terms": [
+              [
+                "`app.flows.meter.watch(render)`",
+                "The summary gets the current count immediately. Click **+1** twice to see 2 in both places. Click **Disconnect view**. The first count clears, but the summary stays at 2. Calling `stopSummary()` stops updates to the summary. Actions saved from the shared reader may still work."
+              ],
+              [
+                "`app.flows.meter.attach()`",
+                "For a view with buttons, use the actions from `screen.watch()`. When you remove the view, call `screen.detach()`. The subscription receives `undefined` and [saved actions expire](architecture.html#detach). A new view gets the current state as soon as it attaches."
+              ],
+              [
+                "`meter?.actions.add`",
+                "When this action is available, call `add({ amount: 1 })` to add one. If it disappears, disable the button and remove its click handler."
+              ]
+            ]
+          },
+          {
+            "heading": "Share a controller across workflows"
+          },
+          "Use `const { controller } = app` to work with multiple workflows. A subscription gives you the latest state and can skip intermediate values. To check the result of one command, read its receipt.",
+          {
+            "terms": [
+              ["`controller.getSnapshot()`", "Read the current immutable state synchronously. A workflow may be missing during cleanup."],
+              [
+                "`controller.watch(render)`",
+                "Render the current state immediately, then update the display as new values arrive. Clear any rows that disappear. Call the returned function to stop the subscription."
+              ],
+              [
+                "`controller.send(offer, input)`",
+                "Use `const receipt = await controller.send(offer, input)` inside a `try` block, passing the action you displayed. If an addition would exceed the limit, the promise rejects with `INVALID_INPUT` in `error.code`. A stock lookup can resolve with `INVALID_RESPONSE` in `receipt.code`."
+              ],
+              [
+                "`app.actor`",
+                "For a signed-in session, this is the username the Worker verified. It becomes `undefined` when the app closes. The server checks access."
+              ],
+              [
+                "`app.close()`",
+                "Shut down the app for this document. To switch views on the same page, use `screen.detach()`. The SDK handles `pagehide` and `pageshow`."
+              ]
+            ]
+          },
+          "The counter uses plain JavaScript. If you’re using a framework, the optional `kkwari/react` adapter requires React 18 or later and `kkwari/vue` requires Vue 3.3 or later."
+        ],
+        "reads": [
+          "Read stock from a public API",
+          "In the [counter app](guide.html#show), run this command once to add a stock lookup.",
+          {"snippet": "stock", "label": "Terminal", "copy": "Copy the command to create a stock lookup", "copied": "Stock setup command copied."},
+          {
+            "heading": "Read a JSON file with GET"
+          },
+          "Save this mapping as `engine/reads.json`. The Worker sends `itemId` as the `sku` query parameter and reads the quantity from `paper.qty`. Rust validates the response.",
+          {"snippet": "routes", "label": "engine/reads.json", "copy": "Copy the public GET mapping", "copied": "GET mapping copied."},
+          "Check the workflow and rebuild. If you see `\"requiresEndpoint\":false`, keep `startKkwari()` as it is. The check uses `fixture.json`, so you’ll test the actual HTTP response next.",
+          {"snippet": "rebuild", "label": "Terminal", "copy": "Copy the stock check and build commands", "copied": "Stock test and build commands copied."},
+          "Create `dist/warehouse/` and save this JSON in `available.json`. The static server returns the same file for every item.",
+          {"snippet": "ink", "label": "dist/warehouse/available.json", "copy": "Copy the stock data for ink", "copied": "Ink stock data copied."},
+          "In `dist/index.html`, add `<output id=\"stock\" aria-label=\"Stock\">—</output>` below the counter. Append this code to the same module script.",
+          {"snippet": "lookup", "label": "JavaScript", "copy": "Copy the stock lookup code", "copied": "Stock lookup code copied."},
+          "[Serve the app](guide.html#show) and reload the page. Look for `GET /warehouse/available.json?sku=ink` in the browser’s network panel and 42 on the page. Delete `qty` from the file and reload. You should see `INVALID_RESPONSE` in the console and a dash (—) on the page. Restore the file after the test.",
+          "Use GET for public data at a fixed path on the same origin. The Worker omits cookies, session headers and the referrer. Keep sensitive data out of URLs because servers may log them.",
+          {
+            "heading": "Send a POST to your server"
+          },
+          "If any public read has no GET route, `./node_modules/.bin/kkwari build --brief` reports `requiresEndpoint` as true. Set `endpoint` to a same-origin path starting with `/`, even if your app also supports sign-in. Reads with GET routes still use GET.",
+          "To switch this example to POST, delete `engine/reads.json` and rebuild. The file has only one route, and an empty `routes` array is invalid. The static server in the guide can’t handle POST. Use a server that accepts POST at `/api/effect`, then replace the line that starts the app with the following code.",
+          {"snippet": "endpoint", "label": "JavaScript", "copy": "Copy the POST endpoint settings", "copied": "POST endpoint copied."},
+          "When you call `stock.read` for `ink`, the Worker sends this request body.",
+          {"snippet": "request", "label": "POST /api/effect", "copy": "Copy the stock request body", "copied": "Stock request copied."},
+          "Return this response if 42 units are available.",
+          {"snippet": "response", "label": "HTTP 200 · JSON", "copy": "Copy the stock response body", "copied": "Stock response copied."}
+        ],
+        "host": [
+          "Sign-in and live updates",
+          "For sign-in, writes or live updates, create `engine/host.json` and rebuild. The [Print Club configuration](print-club.html#host) shows how to combine all three.",
+          "Set `version` to 1. Use same-origin paths for `session` and `effects`. For each workflow in `modules`, specify its `scope` and the maximum set of `grants`. The server assigns permissions and checks each request.",
+          "`open` names the initial read. To receive notifications through `follow`, specify `open` and a `refresh` read that takes no further input. The permissions for the initial read must also allow access to the integer `sequence` column.",
+          {
+            "items": [
+              "For WebSocket, set `follow: \"ws\"` and provide a `socket` path. Add `via: \"ws\"` if you also want to send requests over that socket.",
+              "For server-sent events (SSE), set `follow: \"sse\"` and provide an `events` path. Requests use HTTP."
+            ]
+          },
+          {
+            "heading": "Display the connection state",
+            "id": "connection"
+          },
+          "If any workflow uses `follow`, you can read the connection state of each subscribed workflow from `app.connection`.",
+          {
+            "items": [
+              "`online` means the channel has sent `ready`. The data on screen may still be out of date.",
+              "`reconnecting` means the Worker is restoring a lost connection.",
+              "`delayed` means a read failed while the channel was open. The Worker is retrying the read."
+            ]
+          },
+          "To show the connection state for `market`, add `<span id=\"market-link\" role=\"status\"></span>` beside the cart. Put this code in the module that opened `app`.",
+          {"snippet": "connection", "label": "JavaScript", "copy": "Copy the cart connection status example", "copied": "Connection status code copied."},
+          "Use the label to explain why updates are late. Choose which buttons to enable from the current actions and check each order’s receipt separately. Call `stop()` when you remove the label. When the app closes or the Worker detects a loss of access, both the current and initial connection snapshots become `undefined`."
+        ],
+        "failures": [
+          "Handle errors",
+          {
+            "terms": [
+              ["`CASE_MISMATCH`", "Find the first mismatch. Compare the rule and the expected result separately with the requirement."],
+              [
+                "`INVALID_INPUT`",
+                "Check the input type and range. If startup fails, check that your `endpoint` matches the build’s `requiresEndpoint` setting."
+              ],
+              [
+                "`INVALID_RESPONSE`",
+                "Compare the response type, version and values with the contract. If a row disappears, clear its old values from the page."
+              ],
+              ["`STALE_VIEW`", "Read the current state again. Choose an action from the latest response before sending more input."],
+              ["`DUPLICATE_OWNER`", "Reuse the controller you opened at startup. If you closed the app, start again in a new document."],
+              [
+                "`FORBIDDEN`",
+                "A 401 or 403 from the signed-in service closes the app and clears its views. Confirm your access with the server, then open a new document."
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "print-club": {
+    "ko": {
+      "title": "Print Club · 꽈리 예제 앱",
+      "description": "로컬에서 작품을 주문하고 다른 브라우저의 매출 차트에서 주문 금액을 확인하세요. 두 계정으로 댓글을 주고받거나 투표 결과도 비교할 수 있습니다.",
+      "heading": "Print Club",
+      "lead": "작품을 주문하고 글을 쓰거나 투표할 수 있는 예제 앱입니다. 브라우저 탭 두 개를 열고 한쪽에서 수량을 바꿔 보세요. 다른 쪽 주문서에도 새 금액이 표시됩니다. 실제로 결제되지는 않습니다.",
+      "nextPage": "architecture",
+      "next": "웹 UI 설계와 검증 기록",
+      "sections": {
+        "run": [
+          "앱 실행하기",
+          "[카운터 실습에 필요한 도구](guide.html#requirements)와 Go 1.23 이상을 준비하세요. 예제 앱은 꽈리 설치 파일과 별도로 제공합니다.",
+          {
+            "bundle": "club"
+          },
+          "`print-club.zip`의 압축을 푼 뒤 `package.json`, `package-lock.json`, `vendor/kkwari-0.4.0.tgz`가 모두 있는 폴더에서 아래 명령을 실행하세요. `npm ci`는 동봉된 패키지를 사용합니다. 첫 빌드에서는 Rust와 Go가 필요한 파일을 내려받을 수 있습니다.",
+          "`kkwari-0.4.0-club-source.zip`이나 개발 저장소의 `examples/club/`을 사용한다면 먼저 해당 폴더의 `README.ko.md`에 따라 패키지를 준비하세요.",
+          {"snippet": "club", "label": "터미널", "copy": "Print Club 설치와 실행 명령어 복사", "copied": "Print Club 실행 명령어를 복사했습니다."},
+          "터미널을 열어 둔 채 `npm start`가 출력한 `url`로 접속하세요."
+        ],
+        "sign-in": [
+          "두 계정으로 로그인하기",
+          {
+            "steps": [
+              "첫 번째 브라우저에서 `mina`를 선택하세요. 터미널에 표시된 `codes.mina` 값을 **입장 코드**에 입력하고 **입장하기**를 누르세요.",
+              "같은 브라우저에서 새 탭을 열고 같은 주소로 이동하세요. 두 탭에 모두 `mina`의 장바구니가 보입니다.",
+              "다른 브라우저나 별도 프로필에서 `jun`을 선택하고 `codes.jun`으로 입장하세요. **라이브**에서 **매출**을 선택한 뒤 이 창을 열어 두세요."
+            ]
+          },
+          "코드는 서버를 시작할 때마다 바뀝니다. 다른 사람과 공유하지 마세요."
+        ],
+        "order": [
+          "두 탭에서 주문 검토하기",
+          "`mina`로 로그인한 첫 번째 탭에서 빈 장바구니에 **블루 가든** 한 장을 담고 **주문 검토**를 누르세요. 합계는 31,000원입니다. 같은 계정의 두 번째 탭에서 한 장을 더 담으세요.",
+          {
+            "label": "블루 가든 수량에 따른 주문 금액(원)",
+            "columns": ["수량", "상품 금액", "배송비", "합계"],
+            "rows": [
+              ["1", "28,000", "3,000", "31,000"],
+              ["2", "56,000", "0", "56,000"]
+            ]
+          },
+          "첫 번째 탭에서 **주문 확정** 버튼이 사라집니다. 상품 금액이 50,000원 이상이면 배송비가 0원입니다. 장바구니가 비어 있을 때도 배송비는 0원입니다.",
+          "첫 번째 탭에서 **주문 검토**를 다시 눌러 56,000원을 확인하세요. **돌아가기**와 **주문 검토**를 눌러도 서버에 요청을 보내지 않습니다. 검토를 마치고 **주문 확정**을 한 번 누르면 Go 서버가 주문을 저장합니다. `jun`의 매출 차트에 주문 금액이 반영됐는지 확인하세요.",
+          {
+            "heading": "첫 번째 탭에 31,000원이 남아 있을 때"
+          },
+          "연결이 복구돼도 새 금액을 읽기 전까지는 마지막으로 받은 금액이 보입니다. [연결 상태](reference.html#connection)가 `delayed`라면 새 금액이 표시될 때까지 기다리세요.",
+          {
+            "heading": "주문 확정 후 응답을 받지 못했을 때"
+          },
+          "앱을 열어 두면 엔진이 처음 주문할 때 쓴 요청 키로 `market.status`를 한 번 조회합니다. 조회에도 실패하면 **결과 확인**을 누르세요. 이 버튼은 처음 보낸 주문의 처리 결과만 조회합니다."
+        ],
+        "feed": [
+          "글과 댓글 확인하기",
+          "`mina` 계정의 **한눈에**에서 글을 쓰고 **게시하기**를 누르세요. `jun`의 창에서 그 글에 댓글을 달면 `mina`의 화면에도 새로고침 없이 댓글이 보입니다.",
+          "글과 댓글은 서버에 저장하고 브라우저에서 정렬합니다. 피드(`social`)와 차트(`pulse`)는 서버 전송 이벤트(SSE)로 변경 알림을 받습니다. 엔진은 `social.read`로 피드를, `pulse.tick`으로 차트를 갱신합니다. 차트에는 처음에 최근 1분의 데이터가 표시됩니다."
+        ],
+        "vote": [
+          "투표한 작품 바꾸기",
+          "투표가 열려 있을 때 **투표** 메뉴에서 `mina`와 `jun` 계정으로 각각 작품을 하나씩 선택하세요. 한 계정에서 선택한 작품을 바꿔도 참여자 수는 두 명입니다.",
+          "`jun` 계정에서 로그아웃한 뒤 `curator`로 입장하세요. 진행자는 **즉시 마감**과 **다음 회차**를 사용할 수 있지만 직접 투표할 수는 없습니다.",
+          "장바구니와 투표는 모두 WebSocket으로 변경 알림을 받습니다. 장바구니(`market`) 명령은 HTTP로, 투표(`gallery`) 명령은 WebSocket으로 보냅니다."
+        ],
+        "host": [
+          "호스트 설정과 서버 재시작",
+          "각 탭의 네 업무는 Worker 하나를 공유합니다. 이 설정은 Print Club의 Rust 모듈을 사용하며 Go 서버가 앱과 같은 출처에서 실행돼야 합니다.",
+          {"snippet": "manifest", "label": "engine/host.json", "copy": "Print Club 호스트 설정 복사", "copied": "호스트 설정을 복사했습니다."},
+          "로그인한 뒤 `startKkwari({ lang: 'ko' })`로 앱을 여세요. 서버는 요청마다 권한을 확인합니다. `app.actor`는 현재 사용자 이름입니다. Worker가 세션 취소를 확인하면 네 업무의 화면 값이 사라집니다. 앱이 종료되면 `app.actor`는 `undefined`가 됩니다.",
+          "첫 빌드 때 `workflows/`와 `host.json`이 각각 `engine/features/`와 `engine/host.json`에 복사됩니다. 이후에는 `engine/`에서 복사본을 수정하고 `npm run build`를 실행하세요.",
+          "서버는 시작할 때 웹 파일을 읽습니다. 화면을 수정했다면 `Ctrl+C`로 서버를 멈추고 `npm start`를 다시 실행한 뒤 새 주소와 코드로 접속하세요. 장바구니, 글, 주문, 투표가 담긴 `club.json`은 비공개로 보관하세요."
+        ]
+      }
+    },
+    "en": {
+      "title": "Print Club · kkwari example app",
+      "description": "Run a local print shop. Place an order and check the sales chart in another browser. Try posting a comment and voting in a poll with two accounts.",
+      "heading": "Print Club",
+      "lead": "Run a print shop on your computer. Change the cart in one tab, review the total in another, then place the order. Watch the sale appear in a second browser. The app saves orders locally and never charges a card.",
+      "nextPage": "architecture",
+      "next": "Design notes and experiments",
+      "sections": {
+        "run": [
+          "Run the app",
+          "You’ll need the [counter prerequisites](guide.html#requirements), Go 1.23 or later and the separate Print Club archive.",
+          {
+            "bundle": "club"
+          },
+          "Extract `print-club.zip`. Run the commands below in the directory that contains `package.json`, `package-lock.json` and `vendor/kkwari-0.4.0.tgz`. npm installs the bundled package. Rust and Go may download dependencies on the first build.",
+          "If you’re starting from `kkwari-0.4.0-club-source.zip` or the `examples/club/` directory in the development repository, follow its `README.md` to prepare the package first.",
+          {"snippet": "club", "label": "Terminal", "copy": "Copy the Print Club setup and run commands", "copied": "Print Club commands copied."},
+          "Keep the terminal open and visit the `url` that `npm start` prints. The app is in Korean. The steps below include the labels you’ll see."
+        ],
+        "sign-in": [
+          "Sign in with two accounts",
+          {
+            "steps": [
+              "Select `mina`. Copy `codes.mina` from the terminal into **입장 코드** (Access code), then click **입장하기** (Sign in).",
+              "In the same browser profile, open the address in a second tab. Both tabs show the same cart.",
+              "In a different browser or profile, sign in as `jun` with `codes.jun`. Open **라이브** (Live), select **매출** (Sales) and leave this window open."
+            ]
+          },
+          "Keep the codes private. The server generates new ones each time it starts."
+        ],
+        "order": [
+          "Review an order across two tabs",
+          "Start with an empty cart in the first tab. Add one **블루 가든** (Blue Garden) print and click **주문 검토** (Review order). The total should be ₩31,000. In the second tab, use the same account to add another Blue Garden print.",
+          {
+            "label": "Blue Garden order totals in KRW",
+            "columns": ["Prints", "Subtotal", "Shipping", "Total"],
+            "rows": [
+              ["1", "28,000", "3,000", "31,000"],
+              ["2", "56,000", "0", "56,000"]
+            ]
+          },
+          "Return to the first tab. The **주문 확정** (Place order) button for the old total should be gone. Shipping is free on orders of ₩50,000 or more. An empty cart also has no shipping charge.",
+          "Review the new total of ₩56,000. Click **돌아가기** (Back) and review again. Both actions run locally. Click **주문 확정** once to save the order on the Go server. Check the sales chart in the other browser or profile.",
+          {
+            "heading": "If the first tab still shows ₩31,000"
+          },
+          "After reconnecting, the app shows the last total until it receives fresh data. If the [connection state](reference.html#connection) is `delayed`, wait for the new total.",
+          {
+            "heading": "If the order reply never arrives"
+          },
+          "Leave the app open. The engine calls `market.status` once with the original request key. If that check also fails, click **결과 확인** (Check result) to look up the original order without placing another one."
+        ],
+        "feed": [
+          "Post and reply",
+          "In the first tab, open **한눈에** (Overview), write a post and click **게시하기** (Publish). Reply from the other account. The comment should appear in the first tab without a reload.",
+          "The server stores posts and replies, and the browser sorts the feed. The feed (`social`) and sales chart (`pulse`) receive notifications through server-sent events (SSE). The engine calls `social.read` for posts and `pulse.tick` for the chart, which opens with the last minute of activity."
+        ],
+        "vote": [
+          "Change a vote",
+          "During an open round, go to **투표** (Vote) and vote once from each account. Change one vote to a different print. The voter count should stay at two.",
+          "Sign out of the second account and sign in as `curator`. Only the curator can end voting with **즉시 마감** (Close now) and start **다음 회차** (Next round). The curator can’t vote.",
+          "The cart and poll both receive updates over WebSocket. The cart (`market`) sends commands over HTTP, and the poll (`gallery`) sends them over WebSocket."
+        ],
+        "host": [
+          "Configure and restart the app",
+          "All four workflows in a tab share one Web Worker. This configuration uses the Print Club Rust modules and requires the Go server to share the app’s origin.",
+          {"snippet": "manifest", "label": "engine/host.json", "copy": "Copy the Print Club host settings", "copied": "Host settings copied."},
+          "After sign-in, the app calls `startKkwari({ lang: 'ko' })`. The server checks access on every request. `app.actor` identifies the current user. If the Worker detects that the server has revoked the session, all four views clear. When the app closes, `app.actor` becomes `undefined`.",
+          "The first build copies `workflows/` into `engine/features/` and `host.json` into `engine/`. Edit the copies in `engine/`, then run `npm run build`.",
+          "The server loads web files at startup. After editing a page, stop the server with `Ctrl+C`, run `npm start` and use the new URL and codes. Keep `club.json` private. It stores carts, orders, posts and votes across restarts."
+        ]
+      }
+    }
+  },
+  "architecture": {
+    "ko": {
+      "title": "자동화를 위한 웹 UI · 꽈리 설계 기록",
+      "description": "봇과 AI가 웹 앱의 현재 값과 허용된 동작을 읽는 방법, 오래된 명령을 거부하는 기준, 브라우저에서 발견한 오류와 AI 개발 실험 결과를 정리했습니다.",
+      "heading": "자동화를 위한 웹 UI",
+      "lead": "봇이 버튼에 쓰인 글자를 보고 동작을 고른다면, 문구를 고칠 때마다 자동화 코드도 살펴봐야 합니다. 꽈리에서는 화면을 열지 않고도 각 세션에서 지금 할 수 있는 일을 조회할 수 있습니다.",
+      "nextPage": "guide",
+      "next": "카운터 만들기",
+      "sections": {
+        "origin": [
+          "현재 값과 허용된 동작",
+          "수량을 입력한 뒤에만 초기화할 수 있는 카운터를 생각해 보세요. 사람은 초기화 버튼이 나타나면 값을 지울 수 있다는 걸 압니다. 봇도 언제 초기화할 수 있는지, 그때 어떤 명령을 보내야 하는지 알아야 합니다.",
+          "꽈리는 한 번의 조회로 현재 값과 허용된 동작을 돌려줍니다. 카운터가 비어 있으면 `meter.add`만 보이고, 1을 더하면 `meter.clear`가 추가됩니다. React 화면은 이 동작을 버튼에 연결하고 [자동화 스크립트](reference.html#bot)는 응답에서 동작을 찾습니다.",
+          "AI 에이전트는 [MCP 도구](reference.html#mcp) `view_get`으로 상태를 읽고 `view_send`로 명령을 보냅니다. 봇이나 AI가 값을 읽은 뒤 상태가 바뀌면 이전 `revision`으로 보낸 명령은 `STALE_VIEW`로 거부됩니다. 이때는 현재 상태를 다시 읽고 다음 동작을 결정해야 합니다.",
+          "브라우저와 CLI, MCP는 같은 규칙을 각자 새 세션에서 실행합니다. 꽈리 0.4의 CLI와 MCP로는 외부 통신이 없는 공개 업무만 실행할 수 있습니다. 로그인한 탭을 조작하거나 주문할 수는 없습니다. 실제로 봇을 운영할 때 유지 비용이 줄어드는지는 아직 측정하지 않았습니다."
+        ],
+        "decisions": [
+          "화면과 업무 모듈의 역할",
+          "화면은 입력과 포커스를 처리하고 HTML 등으로 결과를 배치해 보여 줍니다. 입력이 유효한지, 다음에 어떤 동작을 허용할지, 언제 서버에 요청을 보낼지는 업무 모듈이 결정합니다.",
+          {
+            "terms": [
+              [
+                "**브라우저, CLI, MCP의 실행 방식**",
+                "브라우저에서는 Worker가 Rust 모듈을 Wasm으로 실행합니다. 화면은 `app.flows`에서 필요한 값과 동작을 읽습니다. CLI와 MCP는 각각 새 네이티브 세션에서 같은 규칙을 실행합니다. [세 환경에서 결과를 비교](guide.html#compare)해 같은 조건에서 같은 값과 동작이 나오는지 확인할 수 있습니다."
+              ],
+              [
+                "**AI가 코드를 수정할 때 확인할 범위**",
+                "먼저 `cases/`에 입력과 기대값을, `views.json`에 상태와 권한별로 허용할 열과 동작을 적습니다. `check`는 실행 결과를 이 기대값과 비교합니다. 기대값이 요구사항과 다른 경우나 [화면이 다른 값을 표시하는 경우](#reproduce)는 별도로 확인해야 합니다."
+              ],
+              [
+                "**서버에 저장된 주문 확인**",
+                "[Print Club](print-club.html#order)에서는 서버가 주문을 저장한 뒤 브라우저가 응답을 받지 못할 수 있습니다. 이때 엔진은 같은 요청 키로 `market.status`를 조회합니다. 서버는 권한을 최종 확인하고 주문을 저장한 뒤 처리 결과를 보관합니다."
+              ]
+            ]
+          }
+        ],
+        "detach": [
+          "화면을 닫은 뒤의 동작",
+          "시험용 주문 버튼을 없애고 구독을 해제한 뒤에도 미리 저장해 둔 버튼 함수로 주문을 보낼 수 있었습니다. 다른 화면에서 같은 앱을 사용하고 있어 앱 전체를 종료할 수는 없었습니다.",
+          "닫은 화면에서 받은 동작만 만료시키도록 바꿨습니다. `app.flows.meter.attach()`로 화면을 연결하고 `screen.watch()`에서 받은 동작을 사용하세요. 화면을 닫을 때는 `screen.detach()`를 호출하세요. HTML을 지워도 연결은 유지됩니다.",
+          {
+            "heading": "카운터에서 재현하기"
+          },
+          "[요약을 추가한 카운터](reference.html#controller)에서 `disconnect.onclick` 한 줄을 아래 코드로 바꾸세요. 연결을 끊기 직전에 동작을 저장하고, 끊은 뒤에 그 동작을 호출합니다.",
+          {"snippet": "probe", "label": "JavaScript", "copy": "연결을 끊은 뒤 동작을 호출하는 코드 복사", "copied": "이전 동작을 검사하는 코드를 복사했습니다."},
+          "새로고침하고 **+1**을 누르세요. 두 곳에 1이 보이면 **화면 연결 끊기**를 누르세요. 콘솔에 `STALE_VIEW`가 표시되고 첫 번째 숫자는 사라집니다. 요약에는 1이 남습니다. 확인한 뒤 코드를 원래대로 되돌리세요.",
+          {
+            "heading": "화면을 닫은 뒤 도착한 주문 승인",
+            "id": "approval"
+          },
+          "Print Club의 Worker와 Go 서버에 실험용 화면 두 개를 연결했습니다. 한쪽에서 주문 승인을 요청한 뒤 승인이 도착하기 전에 그 화면을 닫았습니다. 다른 화면에서는 여전히 같은 주문을 보낼 수 있었습니다.",
+          "대조 시험에서는 컨트롤러를 직접 쓰는 화면에서 종료 여부를 확인하는 코드 한 줄을 일부러 지웠습니다. 뒤늦게 승인이 도착하자 31,000원짜리 주문 1건이 저장됐습니다. `attach()`로 연결한 화면에서 `detach()` 후에 같은 동작을 호출했을 때 전송은 0건이었습니다. 이미 접수된 주문은 화면을 닫아도 처리가 완료됐습니다.",
+          "[작성 실험](#measurement) 28건과 별도로 AI에 주문 화면 과제 8개를 맡겼습니다. 두 방식으로 4개씩 작성했고, 한 과제에서는 검사를 통과한 뒤 코드를 한 번 더 수정했습니다. 총 9개 판본이 모두 Chromium 검사 19개를 통과했습니다. 같은 금액으로 새 주문을 보내는 경우도 검사했습니다.",
+          "두 방식 모두 AI가 작성한 코드에 화면 종료 여부를 확인하는 조건이 있었습니다. 이 결과만으로 SDK가 AI의 실수를 줄였다고 볼 수 없습니다. 개발 저장소의 `evidence/approval/README.ko.md`에서 과제와 대조 시험을 확인할 수 있습니다."
+        ],
+        "reproduce": [
+          "엔진은 1, 화면은 2",
+          "카운터 화면이 엔진에서 받은 값에 1을 더해 표시하도록 일부러 코드를 바꿨습니다. 빌드는 통과했지만 브라우저에서 **+1**을 한 번 누르자 엔진의 값과 화면의 값이 달랐습니다.",
+          {
+            "label": "표시 오류를 넣은 카운터에서 +1을 한 번 누른 결과",
+            "columns": ["검사 대상", "기대값", "실제 값", "결과"],
+            "rows": [
+              ["엔진", "1", "1", "일치"],
+              ["HTML", "1", "2", "**불일치**"]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "text": "실습용으로 복사한 `dist/index.html`에서 `output.value`에 값을 넣는 줄을 다음 코드로 바꾸세요.",
+                "example": "fault"
+              },
+              {
+                "text": "바로 다음 줄에 아래 코드를 넣어 엔진의 값과 화면에 표시한 값을 나란히 출력하세요.",
+                "example": "trace"
+              },
+              "앱 폴더에서 `./node_modules/.bin/kkwari build`를 실행하세요. `dist/kkwari/`만 교체되므로 방금 수정한 HTML은 그대로 남습니다.",
+              "[로컬 서버를 실행](guide.html#show)하고 새 페이지에서 **+1**을 한 번 누르세요. 콘솔에 `1 2`가 표시됩니다.",
+              {
+                "text": "값을 넣는 줄을 아래 코드로 되돌리세요. 페이지를 다시 열고 같은 버튼을 누른 뒤 콘솔에 `1 1`이 나오면 로그를 출력하는 줄을 지우세요.",
+                "example": "repair"
+              }
+            ]
+          },
+          "업무 규칙 검사는 엔진의 결과를 기대값과 비교합니다. 이 오류를 찾으려면 브라우저에서 실제로 표시한 값까지 읽어야 합니다."
+        ],
+        "measurement": [
+          "AI의 코드 작성 시간",
+          "꽈리를 개발할 때는 AI 에이전트들이 구현과 검증을 병렬로 맡았습니다. AI가 꽈리를 사용해 기능을 개발할 때 걸리는 시간과 코드 작성량은 별도 실험에서 측정했습니다. 7가지 조건에서 4회씩 실행한 과제 28건 모두 첫 자체 검사와 Chromium 독립 검사를 재수정 없이 통과했습니다.",
+          "미리 준비한 앱에서 제본 규칙을 바꿀 때는 꽈리 0.4.0을 쓴 쪽이 공용 JavaScript 모듈을 쓴 쪽보다 빨랐습니다. 포장 업무를 추가할 때는 꽈리에서 시간이 더 걸렸습니다. 과제를 연 순간부터 자체 검사를 거쳐 제출할 때까지의 시간을 쟀습니다. 독립 채점 시간은 모든 비교에서 뺐습니다.",
+          {
+            "tables": [
+              {
+                "caption": "업무 변경에 걸린 시간 · 중앙값(초)",
+                "columns": ["과제", "공용 JS", "꽈리"],
+                "rows": [
+                  ["제본 규칙 변경", "28.4", "23.8"],
+                  ["포장 업무 추가", "24.5", "32.4"]
+                ]
+              },
+              {
+                "caption": "두 번째 화면 추가 · 중앙값",
+                "columns": ["연결 방법", "초", "작성량(바이트)"],
+                "rows": [
+                  ["컨트롤러 직접 사용", "14.1", "824"],
+                  ["공용 리더", "14.4", "795"],
+                  ["`attach()`", "13.0", "635.5"]
+                ]
+              }
+            ]
+          },
+          "제본 과제에서 매번 앱을 만드는 준비 시간까지 더하면 중앙값은 공용 JS 28.4초, 꽈리 31.0초로 순서가 바뀝니다. JavaScript 쪽은 입력 형식 오류를 더 많이 검사했고, 꽈리 쪽은 새 업무의 계약과 화면 기대값을 파일에 적어야 했습니다.",
+          "카운터에 두 번째 화면을 추가하는 과제에서는 [연결을 끊은 뒤의 동작](#detach)을 확인했습니다. `attach()`를 쓰는 과제는 각 조에서 마지막에 실행했고 지시문에 연결을 끊는 방법도 포함했습니다. 준비 시간을 더하면 컨트롤러를 직접 쓸 때는 28.86초, `attach()`를 쓸 때는 30.44초가 걸렸습니다.",
+          "표본이 작고 조건마다 지시문과 검사 범위가 달랐습니다. 이 결과만으로 장기 생산성이 높아지거나 모델 비용이 줄어든다고 판단하기는 어렵습니다.",
+          "개발 저장소의 `evidence/authoring/README.ko.md`에서 실험 조건과 원자료를 확인할 수 있습니다. 집계 결과를 대조하려면 저장소 최상위 폴더에서 다음 명령을 실행하세요.",
+          {
+            "example": "report"
+          }
+        ],
+        "license": [
+          "라이선스와 배포 상태",
+          "배포 권한이 있는 꽈리 자체 코드, 문서, 예제에는 MIT 라이선스를 적용합니다. 소개 페이지의 꽈리 그림을 비롯한 이미지와 제3자 자료는 별도 이용 조건을 확인하세요.",
+          "꽈리 0.4.0 소스는 GitHub에 공개했습니다. npm에 배포하지 않았으므로 [설치 파일을 직접 만들어 사용하세요](guide.html)."
+        ]
+      }
+    },
+    "en": {
+      "title": "Designing web apps for automation · kkwari",
+      "description": "How kkwari exposes actions to bots and AI agents, why saved actions expire and what the browser tests and AI coding trials found.",
+      "heading": "Designing web apps for automation",
+      "lead": "If a script looks for a button called “Reset”, even a small change to the label can break it. With kkwari, a bot can ask which actions are available in its own session without opening a page.",
+      "nextPage": "guide",
+      "next": "Build a counter",
+      "sections": {
+        "origin": [
+          "Actions a bot can discover",
+          "The counter allows a reset only after you’ve added a number. A person can look for a Reset button. A bot needs to know when it can reset the count and which command to send.",
+          "In kkwari, one read returns both the current values and the available actions. An empty counter offers only `meter.add`. Add one and `meter.clear` appears. A React component can bind it to a button. [A script](reference.html#bot) can find it in the reply.",
+          "An AI agent can use [MCP tools](reference.html#mcp) to read the state with `view_get` and send a command with `view_send`. If the state changes between those calls, a command with the old `revision` returns `STALE_VIEW`. The agent can read the state again before deciding how to proceed.",
+          "Each client starts a separate session. In 0.4, the CLI and MCP tools only run public workflows with no external calls. They can’t control a signed-in tab or place an order. We haven’t measured the long-term cost of maintaining bots that use this interface."
+        ],
+        "decisions": [
+          "Where the rules live",
+          "An HTML view handles input, focus, layout and display. The Rust workflow validates the input, decides which actions to offer next and determines when to contact a service.",
+          {
+            "terms": [
+              [
+                "**One rule, three clients**",
+                "A Web Worker runs the Rust module as Wasm in the browser. Views read values and actions through `app.flows`. Each CLI or MCP process runs the rule natively in its own session. [Compare the three clients](guide.html#compare) with the same input."
+              ],
+              [
+                "**Tests a coding agent can run**",
+                "Put expected results in `cases/`. In `views.json`, specify the columns and actions available in each state and at each permission level. The `check` command compares the workflow with those expectations. You still need to review the requirements and [verify what the page shows](#reproduce)."
+              ],
+              [
+                "**A record of each order**",
+                "In [Print Club](print-club.html#order), the server checks access, saves the order and keeps the result. If the reply gets lost, the engine calls `market.status` with the original request key to find out what the server saved."
+              ]
+            ]
+          }
+        ],
+        "detach": [
+          "When saved actions expire",
+          "In a checkout test, a saved click handler could still place an order after the test order button was removed and its subscription stopped. Closing the whole app would have interrupted another view that was still in use.",
+          "An attached view now owns its actions. For the counter, call `app.flows.meter.attach()` and use the actions from `screen.watch()`. Call `screen.detach()` when you remove the view. Removing the HTML alone leaves the view attached.",
+          {
+            "heading": "Try a saved action"
+          },
+          "Start with the [counter with two outputs](reference.html#controller). Replace the `disconnect.onclick` line with the code below. It saves the action just before disconnecting, then tries to use it afterward.",
+          {"snippet": "probe", "label": "JavaScript", "copy": "Copy the saved action test", "copied": "Saved action test copied."},
+          "Reload the page and click **+1**. When both outputs show 1, click **Disconnect view**. Look for `STALE_VIEW` in the console. The first count clears and the second stays at 1. Restore the original line after the test.",
+          {
+            "heading": "Approval after a panel closes",
+            "id": "approval"
+          },
+          "Two experimental panels showed the same order using the Print Club Worker and Go server. One panel closed while it waited for approval. The other view could still submit the order.",
+          "A control test deliberately removed the check for a closed panel from the UI that used the controller directly. A late approval then saved one ₩31,000 order. With `attach()`, the same call after `detach()` sent zero requests. An order already accepted for processing still completed after its panel closed.",
+          "In a trial separate from the 28 [timed tasks](#measurement), AI agents built eight panels, four with each approach. One agent revised a passing submission. All nine versions passed 19 checks in Chromium, including a test that replaced the order with another for the same amount.",
+          "Both groups added their own checks for closed panels. The trial does not show that the SDK reduced AI mistakes. See `evidence/approval/README.md` in the development repository for the tasks and control tests."
+        ],
+        "reproduce": [
+          "The engine returned 1. The page showed 2.",
+          "In a test copy of the counter, the view deliberately added one to the count from Rust. The build passed, but one click on **+1** exposed the error.",
+          {
+            "label": "Counter after one click with an extra increment in the view",
+            "columns": ["Check", "Expected", "Observed", "Result"],
+            "rows": [
+              ["Engine", "1", "1", "Match"],
+              ["HTML", "1", "2", "**Mismatch**"]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "text": "In a copy of `dist/index.html`, replace the line that sets `output.value`.",
+                "example": "fault"
+              },
+              {
+                "text": "On the next line, log the engine’s count and the displayed count.",
+                "example": "trace"
+              },
+              "From your app directory, run `./node_modules/.bin/kkwari build`. It replaces `dist/kkwari/` and leaves your edited page in place.",
+              "[Start the local server](guide.html#show), open a fresh page and click **+1** once. Look for `1 2` in the browser console.",
+              {
+                "text": "Restore the original assignment and try again. When the console shows `1 1`, remove the log.",
+                "example": "repair"
+              }
+            ]
+          },
+          "The rule test checks the engine’s result against the expected count. To catch a display error, compare that count with the number the page actually shows."
+        ],
+        "measurement": [
+          "Time spent on AI coding tasks",
+          "AI agents worked in parallel to build and test kkwari. A separate trial measured the time agents took and the amount of code they wrote when using it. There were seven conditions with four independent runs each. All 28 submissions passed the first self-check and an independent Chromium test without revisions.",
+          "With the apps already set up, agents changed a booklet binding rule faster with kkwari 0.4.0 than with a shared JavaScript module. Adding a packing workflow took longer with kkwari. The tables show elapsed time from opening the task through the self-check and submission. All times exclude independent grading.",
+          {
+            "tables": [
+              {
+                "caption": "Changing business rules · median seconds",
+                "columns": ["Task", "Shared JS", "kkwari"],
+                "rows": [
+                  ["Change the binding rule", "28.4", "23.8"],
+                  ["Add a packing workflow", "24.5", "32.4"]
+                ]
+              },
+              {
+                "caption": "Adding a second view · medians",
+                "columns": ["Interface", "Seconds", "Bytes written"],
+                "rows": [
+                  ["Direct controller", "14.1", "824"],
+                  ["Shared reader", "14.4", "795"],
+                  ["`attach()`", "13.0", "635.5"]
+                ]
+              }
+            ]
+          },
+          "Including setup in each run reversed the result for the binding rule. The median was 28.4 seconds for shared JS and 31.0 seconds for kkwari. The JavaScript submissions tested more malformed inputs. For the new workflow, kkwari required a contract and a file listing the expected fields and actions for each view.",
+          "The second view task checked whether [a saved action still worked after the view closed](#detach). The `attach()` condition ran last in every group, and its prompt explained how to disconnect. Including setup, the median was 28.86 seconds for the direct controller and 30.44 seconds for `attach()`.",
+          "The sample was small, and the prompts and test coverage varied. These results don’t establish a long-term productivity gain or lower model costs.",
+          "See `evidence/authoring/README.md` for the trial design and data. Run the following command at the root of the development repository to check the totals against the recorded runs.",
+          {
+            "example": "report"
+          }
+        ],
+        "license": [
+          "License and availability",
+          "The MIT license applies to the project’s own code, documentation and examples where kkwari has distribution rights. Third-party materials and images, including the plant illustration, require separate review.",
+          "The source for kkwari 0.4.0 is public on GitHub. The package is not published on npm. [Build a local package from source](guide.html)."
+        ]
+      }
+    }
+  }
+}

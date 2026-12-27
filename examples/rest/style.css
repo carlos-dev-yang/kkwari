@@ -1,0 +1,15 @@
+:root { color: #182d27; background: #f3f0e9; font: 1rem/1.5 system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 34rem; margin: clamp(2rem, 12vh, 9rem) auto; padding: 0 1.25rem; }
+header, section, .controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+header { border-bottom: 1px solid; padding-bottom: .6rem; }
+header, label { font-size: .875rem; }
+h1 { font: normal clamp(2.5rem, 8vw, 4rem)/1.1 Georgia, serif; letter-spacing: -.045em; }
+.controls { margin: .5rem 0 2rem; flex-wrap: wrap; }
+button, select { padding: .8rem 1rem; font: inherit; border: 1px solid #31584a; border-radius: .25rem; }
+select { flex: 1 1 13rem; background: #fffdf8; color: inherit; }
+button { flex: 1 1 auto; background: #22573f; color: white; cursor: pointer; }
+button:disabled { background: #5e726a; cursor: default; }
+section { border-block: 1px solid #c7c8bc; min-height: 6rem; margin-bottom: 1rem; flex-wrap: wrap; }
+output { font-size: 1.5rem; font-weight: 600; }
+small { color: #42574f; }

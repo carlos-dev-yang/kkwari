@@ -1,0 +1,126 @@
+{
+  "docs/brand/kkwari.svg": {
+    "sha256": "df96e1bf0dfd6bb0ddd8a6b1ca7e482f746bbafd12e956505372283f45c32209",
+    "kind": "brand",
+    "commit": "483c4a21ba073bda28b93763e14c6f9fbf7288df"
+  },
+  "docs/brand/mark.svg": {
+    "sha256": "852f791e24208d4af44a3d151709d8f88ad204ecfb3d85a4489b4818724412a1",
+    "kind": "brand",
+    "commit": "483c4a21ba073bda28b93763e14c6f9fbf7288df"
+  },
+  "docs/screens/controller/before-1360.png": {
+    "sha256": "002b64e0fc9fcace8b15be8319fd47ba0f459e30587fbfc97ccafd54a5fcc8ee",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "docs/screens/controller/before-390.png": {
+    "sha256": "032f3887e659138cbeb2915e0c77c7e30c335bb69da36049425cfc945523a30c",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "docs/screens/controller/outdated-390.png": {
+    "sha256": "4218f76adef4a33a402c96e6c7d114682d72ffa152ffaeb0afb8aad9d56fb852",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "docs/screens/controller/personal-1360.png": {
+    "sha256": "1ff52aa257d41fa0439fd8b2048f092f7ea01d9a94b4b99f8bd90557977d4cda",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "docs/screens/controller/pricing-1360.png": {
+    "sha256": "4951f16c19ab881cf53f7eff7efc9c35c9d4a4dd01130770450b9eedc8aaa631",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "docs/screens/controller/published-1360.png": {
+    "sha256": "a7fecc9171c07d611845f90aca550f16f0bae6b1293e3d6541e0f07a2f294989",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "docs/screens/controller/published-390.png": {
+    "sha256": "ff634e1a95222744a1a1fa3023fccda5014aa6701e6feff21c5d1a68b40ff3ba",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "docs/screens/controller/purchasing-390.png": {
+    "sha256": "d1fff7be26372118c9bbdda05271ffbdcc7d248442725f473b67727739b16ccc",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "docs/screens/controller/receipt-320.png": {
+    "sha256": "63b5142f55d949974a8ae8f2293edeadba6df62dd397b511d8cabfb815bcc0b8",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "docs/screens/controller/refreshed-1360.png": {
+    "sha256": "549134cb9fc5ecdeaf12ed28404787fb2b9196a44151703e7eb321669b6333e7",
+    "kind": "controller-capture",
+    "commit": "3de589d582c87f1ed9a1d196d85cfbfdb10e3691"
+  },
+  "examples/folio/layers.svg": {
+    "sha256": "f4789e215ce6e4b3f4ba0193d1bd5a57fab08207defd0baf15521339569b5594",
+    "kind": "local-vector",
+    "commit": "7343daf9d572f15d129ffc56f21596cb25d18cca"
+  },
+  "examples/folio/media/people.webp": {
+    "sha256": "9b8d744802f74e14232a99cedc99afe3953240fb48044294aa9ef74c7f595754",
+    "kind": "generated-image",
+    "sourcePngSha256": "cd0a654380dcf4ec201bde37d8b36955ef64c625c7c636836f83437e5fe9e0fa",
+    "cwebp": "-q 90 -resize 480 160",
+    "commit": "7343daf9d572f15d129ffc56f21596cb25d18cca"
+  },
+  "examples/folio/media/prints.webp": {
+    "sha256": "6f8c9ac3dae7bdf1840abc7223c262fe5b3a887306668188cfc40f5c6a54328d",
+    "kind": "generated-image",
+    "sourcePngSha256": "950da169eab1be78fd6f93cb2454451b288e37d2ba8b2756f11e98b4def3b977",
+    "cwebp": "-q 88",
+    "commit": "7343daf9d572f15d129ffc56f21596cb25d18cca"
+  },
+  "examples/folio/media/room.webp": {
+    "sha256": "84f1d2a5a0869be81864e1a6fb798ff13b3d9925897a34f3e310e301b73f7c2b",
+    "kind": "generated-image",
+    "sourcePngSha256": "ac8b763303c118d31d37dddd006d93745ad249e89df87167cbbf462caf045e09",
+    "cwebp": "-q 83",
+    "commit": "7343daf9d572f15d129ffc56f21596cb25d18cca"
+  },
+  "web/icons.svg": {
+    "sha256": "40ed62a4ac1a4a3fd6de3fa0144bf41a33b7b30d610ee06ca25d686b1689aec9",
+    "kind": "local-vector",
+    "commit": "c486a7decbbeea42f85a950ed71e2e418713338d"
+  },
+  "web/layers.svg": {
+    "sha256": "6862f60019be7582eade22414cfaef7c223df72100fb2de3804b9e5164d07097",
+    "kind": "local-vector",
+    "commit": "c486a7decbbeea42f85a950ed71e2e418713338d"
+  },
+  "web/media/print-small.webp": {
+    "sha256": "532accb2669899141a4cbcf4c53f7d7e004ffc57e0064e11fa1947dbcfcfb298",
+    "kind": "generated-image",
+    "sourcePngSha256": "52b60caddec77f10c8a2cf89f067ec7c3eec4ec1925b9b75b572b9414521b359",
+    "cwebp": "-m 6 -q 74 -resize 720 0",
+    "commit": "c486a7decbbeea42f85a950ed71e2e418713338d"
+  },
+  "web/media/print.webp": {
+    "sha256": "87a3e87006461276db06f2c8b94f65ad44d476feb834c6c52d5911609412c110",
+    "kind": "generated-image",
+    "sourcePngSha256": "52b60caddec77f10c8a2cf89f067ec7c3eec4ec1925b9b75b572b9414521b359",
+    "cwebp": "-m 6 -q 78 -resize 1280 0",
+    "commit": "c486a7decbbeea42f85a950ed71e2e418713338d"
+  },
+  "examples/club/web/prints.webp": {
+    "sha256": "6f8c9ac3dae7bdf1840abc7223c262fe5b3a887306668188cfc40f5c6a54328d",
+    "kind": "generated-image",
+    "sourcePngSha256": "950da169eab1be78fd6f93cb2454451b288e37d2ba8b2756f11e98b4def3b977",
+    "cwebp": "-q 88",
+    "commit": "e41fb228c24efcaa765aeb4d937da6c10308a6d6"
+  },
+  "docs/site/assets/physalis.webp": {
+    "sha256": "6d52715484acb5858c7225eb126f181e193033023f95139228cd2508111907cd",
+    "kind": "generated-image",
+    "commit": "64a6d627bab5b6f5c575682abc141a882cd79aee",
+    "sourcePngSha256": "b6bcd7460da14cbf72fb40df02b0e70d4bf8533689450475df9f4370b36099b5",
+    "cwebp": "-q 86 -m 5 -alpha_q 60 -metadata none"
+  }
+}

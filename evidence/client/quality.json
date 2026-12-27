@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "commands": [
+    "./relay check --brief",
+    "npm run check",
+    "npm run verify",
+    "npm run test:realtime",
+    "npm run test:realtime:elapsed",
+    "npm run test:client:repro",
+    "npm run smoke:client",
+    "npm run smoke:realtime",
+    "npm run test:go:race"
+  ],
+  "cases": 85,
+  "comparisons": 510,
+  "rust": 12,
+  "node": 321,
+  "failed": 0,
+  "realtimeSubset": 81,
+  "onlyController": 47,
+  "goRace": true,
+  "focused": [
+    {
+      "ok": true,
+      "cases": 8,
+      "runs": 24,
+      "viewChecks": 1,
+      "elapsedMs": 522
+    },
+    {
+      "ok": true,
+      "cases": 5,
+      "runs": 15,
+      "viewChecks": 1,
+      "elapsedMs": 529
+    },
+    {
+      "ok": true,
+      "cases": 5,
+      "runs": 15,
+      "viewChecks": 1,
+      "elapsedMs": 560
+    },
+    {
+      "ok": true,
+      "cases": 9,
+      "runs": 27,
+      "viewChecks": 4,
+      "elapsedMs": 557
+    },
+    {
+      "ok": true,
+      "cases": 85,
+      "runs": 255,
+      "viewChecks": 30,
+      "publicReads": 2,
+      "elapsedMs": 1493
+    }
+  ],
+  "repeat": {
+    "site": "ee2d6a9d39c23f77c623d42e2a5bfdd0a230cb5532de102f72cf074cc3b6307d",
+    "groups": 22,
+    "environments": [
+      "chromium",
+      "webkit"
+    ],
+    "ms": 96638
+  },
+  "smoke": {
+    "ok": true,
+    "ms": 11189,
+    "site": "ee2d6a9d39c23f77",
+    "groups": 3,
+    "pages": 18,
+    "browsers": [
+      "chromium",
+      "webkit"
+    ]
+  }
+}

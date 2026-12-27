@@ -1,0 +1,216 @@
+{
+  "platform": "Android WebView android-36.1;google_apis_playstore;arm64-v8a (Emulator 36.1.9.0)",
+  "android": "16",
+  "probe": "Test-only event fields. Times use the emulator clock. No changes to Go or the browser bundle.",
+  "original": {
+    "source": "3856106ee59c5e29e10dce955c7b1d4e1cdfdbbb83734aed8fcfc21d6ab637cf",
+    "started": 2,
+    "required": 1,
+    "ok": false
+  },
+  "relaunchAfterStart": [
+    {
+      "stage": "created",
+      "trial": 84287378,
+      "at": 31248
+    },
+    {
+      "stage": "active",
+      "trial": 84287378,
+      "at": 32170
+    },
+    {
+      "stage": "finished",
+      "trial": 84287378,
+      "at": 33494
+    },
+    {
+      "stage": "started",
+      "trial": 84287378,
+      "at": 33502,
+      "origin": 1798272673682,
+      "invocation": 1
+    },
+    {
+      "stage": "background",
+      "trial": 84287378,
+      "at": 35267
+    },
+    {
+      "stage": "destroyed",
+      "trial": 84287378,
+      "at": 35271,
+      "configChanged": true
+    },
+    {
+      "stage": "created",
+      "trial": 188171168,
+      "at": 35309
+    },
+    {
+      "stage": "active",
+      "trial": 188171168,
+      "at": 35374
+    },
+    {
+      "stage": "finished",
+      "trial": 188171168,
+      "at": 36323
+    },
+    {
+      "stage": "started",
+      "trial": 188171168,
+      "at": 36328,
+      "origin": 1798272676924.2,
+      "invocation": 1
+    }
+  ],
+  "relaunchBeforeStart": [
+    {
+      "stage": "config",
+      "trial": 178283327,
+      "at": 34339,
+      "assetsSeq": 2
+    },
+    {
+      "stage": "created",
+      "trial": 178283327,
+      "at": 34382
+    },
+    {
+      "stage": "active",
+      "trial": 178283327,
+      "at": 36153
+    },
+    {
+      "stage": "background",
+      "trial": 178283327,
+      "at": 36226
+    },
+    {
+      "stage": "destroyed",
+      "trial": 178283327,
+      "at": 36230,
+      "configChanged": true,
+      "flags": -2147483648
+    },
+    {
+      "stage": "config",
+      "trial": 86197332,
+      "at": 36292,
+      "assetsSeq": 3
+    },
+    {
+      "stage": "created",
+      "trial": 86197332,
+      "at": 36293
+    },
+    {
+      "stage": "active",
+      "trial": 86197332,
+      "at": 36386
+    },
+    {
+      "stage": "finished",
+      "trial": 86197332,
+      "at": 37075
+    },
+    {
+      "stage": "started",
+      "trial": 86197332,
+      "at": 37089,
+      "origin": 1798272757469.1,
+      "invocation": 1
+    },
+    {
+      "stage": "detached",
+      "trial": 86197332,
+      "at": 39473
+    },
+    {
+      "stage": "background",
+      "trial": 86197332,
+      "at": 41573
+    },
+    {
+      "stage": "active",
+      "trial": 86197332,
+      "at": 42898
+    },
+    {
+      "stage": "refreshed",
+      "trial": 86197332,
+      "at": 43374
+    },
+    {
+      "stage": "local",
+      "trial": 86197332,
+      "at": 44488
+    },
+    {
+      "stage": "ordered",
+      "trial": 86197332,
+      "at": 45485
+    },
+    {
+      "stage": "disconnected",
+      "trial": 86197332,
+      "at": 45593
+    },
+    {
+      "stage": "complete",
+      "trial": 86197332,
+      "at": 46746
+    },
+    {
+      "stage": "background",
+      "trial": 86197332,
+      "at": 48770
+    },
+    {
+      "stage": "active",
+      "trial": 86197332,
+      "at": 49948
+    },
+    {
+      "stage": "revoked",
+      "trial": 86197332,
+      "at": 50012
+    }
+  ],
+  "steadyForeground": {
+    "waitMs": 5000,
+    "ok": true,
+    "phases": [
+      "active",
+      "started",
+      "detached",
+      "background",
+      "active",
+      "refreshed",
+      "local",
+      "ordered",
+      "disconnected",
+      "complete",
+      "background",
+      "active",
+      "revoked"
+    ],
+    "orders": 1,
+    "local": {
+      "command": 2,
+      "http": 0,
+      "ws": 0,
+      "open": 0
+    }
+  },
+  "forcedRecreationAfterStart": {
+    "phases": [
+      "active",
+      "started",
+      "background",
+      "failed"
+    ],
+    "rejected": true
+  }
+}

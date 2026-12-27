@@ -1,0 +1,53 @@
+/* The entry sheet, shop, cart and poll all use the same six prints. */
+.sheet { display: grid; grid-template-columns: repeat(3, 1fr) }
+.art {
+  display: block; width: 100%; aspect-ratio: 1; flex: none; container-type: inline-size;
+  position: relative; color: #14191a;
+}
+.art::after {
+  content: var(--caption); position: absolute; left: 6%; top: 5%;
+  font: 700 max(10px, 5.3cqi)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.025em;
+}
+@container (width < 10rem) { .art::after { display: none } }
+.art[data-sku=blue] {
+  --caption: "01 · Blue Garden"; color: white;
+  background:
+    radial-gradient(circle at 50% 54%, #ff7045 9%, transparent 9.5%),
+    radial-gradient(ellipse 16% 21% at 50% 36%, #bed4ff 99%, transparent),
+    radial-gradient(ellipse 16% 21% at 50% 72%, #bed4ff 99%, transparent),
+    radial-gradient(ellipse 21% 16% at 32% 54%, #bed4ff 99%, transparent),
+    radial-gradient(ellipse 21% 16% at 68% 54%, #bed4ff 99%, transparent) var(--blue);
+}
+.art[data-sku=coast] {
+  --caption: "02 · Coast";
+  background:
+    radial-gradient(ellipse 90% 37% at 114% 108%, var(--blue) 99%, transparent),
+    radial-gradient(ellipse 90% 46% at -8% 103%, #fff8e5 99%, transparent),
+    radial-gradient(ellipse 98% 50% at 105% 94%, var(--blue) 99%, transparent),
+    radial-gradient(circle at 69% 39%, #fff8e5 18%, transparent 18.5%) #73d4db;
+}
+.art[data-sku=sun] {
+  --caption: "03 · Afternoon";
+  background:
+    repeating-linear-gradient(transparent 0 3%, #ffbda2 3% 5%) 0 100% / 100% 43% no-repeat,
+    radial-gradient(circle at 50% 57%, #ec4023 36%, transparent 36.5%) #ffbda2;
+}
+.art[data-sku=forest] {
+  --caption: "04 · Forest";
+  background:
+    linear-gradient(149deg, transparent 62%, #114331 62.3%),
+    linear-gradient(40deg, #008561 45%, transparent 45.3%),
+    radial-gradient(circle at 75% 29%, #fff8e5 10%, transparent 10.5%) #abd5c1;
+}
+.art[data-sku=ink] {
+  --caption: "05 · Cycle"; color: white;
+  background:
+    radial-gradient(circle at 50% 54%, transparent 48%, #14191a 49%),
+    repeating-radial-gradient(circle at 50% 54%, #14191a 0 4%, #fff8e5 4.3% 6.3%, #14191a 6.6% 8%);
+}
+.art[data-sku=lemon] {
+  --caption: "06 · Lemon Tree";
+  background:
+    radial-gradient(ellipse 19% 10% at 69% 28%, #008561 99%, transparent),
+    radial-gradient(ellipse 28% 31% at 44% 62%, #ffdf27 99%, transparent) #fff8e5;
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Two Blue Garden prints total 56000 KRW with no shipping charge",
+  "scope": "review",
+  "steps": [
+    { "action": "market.read", "input": {} },
+    { "action": "market.adjust", "input": { "sku": "blue", "direction": "add" } },
+    { "action": "market.adjust", "input": { "sku": "blue", "direction": "add" } }
+  ],
+  "expect": {
+    "phases": ["blank", "marketLoading", "marketReady", "marketSaving", "marketReady", "marketSaving", "marketReady"],
+    "effects": ["market.read", "market.adjust", "market.adjust"],
+    "requests": [
+      { "action": "market.read", "input": {}, "afterMs": 0 },
+      { "action": "market.adjust", "input": { "sku": "blue", "quantity": 1, "reference": "m1", "cartRevision": 1 }, "afterMs": 0 },
+      { "action": "market.adjust", "input": { "sku": "blue", "quantity": 2, "reference": "m2", "cartRevision": 2 }, "afterMs": 0 }
+    ],
+    "storefront": {
+      "sequence": 3,
+      "reviewing": false,
+      "reviewInvalidatedAt": 0,
+      "units": 2,
+      "subtotalKrw": 56000,
+      "freeShippingFromKrw": 50000,
+      "baseShippingKrw": 3000,
+      "shippingKrw": 0,
+      "totalKrw": 56000,
+      "shortage": false,
+      "outcome": "cart",
+      "subject": "blue",
+      "products": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "category": "art",
+          "unitKrw": 28000,
+          "available": 2,
+          "quantity": 2,
+          "canDecrease": true,
+          "canAdd": false,
+          "lineKrw": 56000,
+          "shortage": false
+        }
+      ],
+      "orders": []
+    },
+    "actions": ["market.read", "market.adjust", "market.clear", "market.review"]
+  }
+}

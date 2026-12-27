@@ -1,0 +1,96 @@
+{
+  "name": "webkit",
+  "version": "26.5",
+  "test": "data: text/html",
+  "context": "ko-KR",
+  "mode": "process",
+  "noWindowAnimation": true,
+  "attempted": 90,
+  "completed": 90,
+  "requests": 0,
+  "workers": 0,
+  "crashes": 0,
+  "timeout": 8000,
+  "records": [
+    {
+      "i": 10,
+      "newMs": 150,
+      "gotoMs": 4.4,
+      "totalMs": 1718
+    },
+    {
+      "i": 20,
+      "newMs": 152.4,
+      "gotoMs": 4.5,
+      "totalMs": 3284
+    },
+    {
+      "i": 30,
+      "newMs": 189.8,
+      "gotoMs": 4.8,
+      "totalMs": 4899
+    },
+    {
+      "i": 40,
+      "newMs": 152.9,
+      "gotoMs": 4.4,
+      "totalMs": 6502
+    },
+    {
+      "i": 50,
+      "newMs": 151.3,
+      "gotoMs": 4.4,
+      "totalMs": 8067
+    },
+    {
+      "i": 60,
+      "newMs": 155.3,
+      "gotoMs": 4.3,
+      "totalMs": 9655
+    },
+    {
+      "i": 62,
+      "newMs": 148.8,
+      "gotoMs": 4.4,
+      "totalMs": 9965
+    },
+    {
+      "i": 63,
+      "newMs": 150.8,
+      "gotoMs": 4.4,
+      "totalMs": 10121
+    },
+    {
+      "i": 64,
+      "newMs": 150.9,
+      "gotoMs": 4.6,
+      "totalMs": 10277
+    },
+    {
+      "i": 65,
+      "newMs": 151.4,
+      "gotoMs": 4.7,
+      "totalMs": 10434
+    },
+    {
+      "i": 70,
+      "newMs": 149.1,
+      "gotoMs": 4.4,
+      "totalMs": 11211
+    },
+    {
+      "i": 80,
+      "newMs": 151.9,
+      "gotoMs": 4.5,
+      "totalMs": 12846
+    },
+    {
+      "i": 90,
+      "newMs": 150.8,
+      "gotoMs": 4.4,
+      "totalMs": 14451
+    }
+  ],
+  "ok": true,
+  "totalMs": 14451
+}

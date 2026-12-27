@@ -1,0 +1,13 @@
+{
+  "name": "quote", "scope": "public",
+  "steps": [
+    {"action":"edition.quote","input":{"copies":101,"inks":2}},
+    {"action":"edition.quote","input":{"copies":10000,"inks":4}},
+    {"action":"edition.undo"}
+  ],
+  "expect": {
+    "phases":["blank","quoted","quoted","quoted"], "effects":[],
+    "quote":{"copies":101,"inks":2,"sheets":61,"impressions":122,"totalKrw":15760},
+    "actions":["edition.quote"]
+  }
+}

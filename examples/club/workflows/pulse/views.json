@@ -1,0 +1,34 @@
+[
+  {
+    "case": "read",
+    "step": 1,
+    "scope": "review",
+    "grants": ["observer"],
+    "fields": ["sequence", "minutes", "asOf", "paused", "requestCount", "orderCount", "revenueKrw", "actionCount", "points", "sales", "recent"],
+    "actions": ["pulse.read", "pulse.tick", "pulse.pause"]
+  },
+  {
+    "case": "window",
+    "step": 3,
+    "scope": "review",
+    "grants": ["observer"],
+    "fields": ["sequence", "minutes", "asOf", "paused", "requestCount", "orderCount", "revenueKrw", "actionCount", "points", "sales", "recent"],
+    "actions": ["pulse.read", "pulse.resume"]
+  },
+  {
+    "case": "window",
+    "step": 5,
+    "scope": "review",
+    "grants": ["observer"],
+    "fields": ["sequence", "minutes", "asOf", "paused", "requestCount", "orderCount", "revenueKrw", "actionCount", "points", "sales", "recent"],
+    "actions": ["pulse.read", "pulse.tick", "pulse.pause"]
+  },
+  {
+    "case": "offline",
+    "step": 2,
+    "scope": "review",
+    "grants": ["observer"],
+    "fields": ["sequence", "minutes", "asOf", "paused", "requestCount", "orderCount", "revenueKrw", "actionCount", "points", "sales", "recent"],
+    "actions": ["pulse.read", "pulse.tick"]
+  }
+]

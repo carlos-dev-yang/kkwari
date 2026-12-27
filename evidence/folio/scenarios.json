@@ -1,0 +1,2891 @@
+{
+  "ok": true,
+  "cases": 76,
+  "runs": 456,
+  "reports": [
+    {
+      "name": "At exactly ten minutes a lost confirmation may only reveal expiration",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "preparing",
+        "awaitingConfirmation",
+        "submitting",
+        "outcomeUnknown",
+        "closed",
+        "closed"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.confirm",
+        "reservation.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "closed",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 2,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "One millisecond before expiration confirm one seat and expose the new availability",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "preparing",
+        "awaitingConfirmation",
+        "submitting",
+        "confirmed",
+        "confirmed",
+        "loading",
+        "confirmed"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.confirm",
+        "reservation.status"
+      ],
+      "inputs": 4,
+      "final": {
+        "phase": "confirmed",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 42,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Maximum run uses 5,000 sheets plus five setup sheets per ink",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "quoted"
+      ],
+      "effects": [],
+      "inputs": 1,
+      "final": {
+        "phase": "quoted",
+        "actions": [
+          "edition.quote"
+        ],
+        "quote": {
+          "copies": 10000,
+          "impressions": 20080,
+          "inks": 4,
+          "sheets": 5020,
+          "totalKrw": 1216800
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Round the last sheet up and restore the prior result after undo",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "quoted",
+        "quoted",
+        "quoted",
+        "quoted"
+      ],
+      "effects": [],
+      "inputs": 4,
+      "final": {
+        "phase": "quoted",
+        "actions": [
+          "edition.quote"
+        ],
+        "quote": {
+          "copies": 1,
+          "impressions": 6,
+          "inks": 1,
+          "sheets": 6,
+          "totalKrw": 3720
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Exactly 100 impressions consume one pack. Another sheet requires two.",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pressLoading",
+        "pressReady",
+        "pressLoading",
+        "pressReady",
+        "pressSaving",
+        "pressSaved",
+        "pressSaved"
+      ],
+      "effects": [
+        "press.estimate",
+        "press.estimate",
+        "press.save"
+      ],
+      "inputs": 4,
+      "final": {
+        "phase": "pressSaved",
+        "actions": [
+          "press.estimate",
+          "press.status"
+        ],
+        "estimate": {
+          "copies": 81,
+          "impressions": 102,
+          "inkKrw": 3300,
+          "inks": 2,
+          "packs": 2,
+          "printKrw": 14160,
+          "sheets": 51,
+          "totalKrw": 17460,
+          "vendorId": "a"
+        },
+        "printRun": {
+          "copies": 81,
+          "inks": 2
+        },
+        "receiptId": "job-2"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "A price revision between quote and save invalidates the offer",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pressLoading",
+        "pressReady",
+        "pressSaving",
+        "pressUnavailable"
+      ],
+      "effects": [
+        "press.estimate",
+        "press.save"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "pressUnavailable",
+        "actions": [
+          "press.estimate"
+        ],
+        "printRun": {
+          "copies": 101,
+          "inks": 2
+        },
+        "code": "STALE_RESOURCE"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Never display another item's availability",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "fetchingOffers",
+        "offersUnavailable"
+      ],
+      "effects": [
+        "supply.compare"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "offersUnavailable",
+        "actions": [
+          "supply.compare"
+        ],
+        "code": "INVALID_RESPONSE"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "One shipment per order and exact inventory boundary with no second API read",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "fetchingOffers",
+        "compared",
+        "compared"
+      ],
+      "effects": [
+        "supply.compare"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "compared",
+        "actions": [
+          "supply.compare",
+          "supply.resize"
+        ],
+        "supply": {
+          "choices": [
+            {
+              "totalKrw": 6300,
+              "vendorId": "b"
+            },
+            {
+              "totalKrw": 7500,
+              "vendorId": "a"
+            }
+          ],
+          "itemId": "blue",
+          "quantity": 5
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "unknown poll first, then exhausted public poll",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteUnavailable",
+        "voteUnavailable",
+        "voteLoading",
+        "voteFull"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.select"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "voteFull",
+        "actions": [],
+        "ballot": {
+          "candidateId": "green",
+          "limit": 1,
+          "pollId": "open",
+          "remaining": 0,
+          "used": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "independent remaining quota",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteUnknown",
+        "voteRecorded",
+        "voteChecking",
+        "voteRecorded",
+        "voteRecorded",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRecorded",
+        "voteRecorded"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit",
+        "vote.status",
+        "vote.status",
+        "vote.select",
+        "vote.submit"
+      ],
+      "inputs": 7,
+      "final": {
+        "phase": "voteRecorded",
+        "actions": [
+          "vote.status"
+        ],
+        "ballot": {
+          "candidateId": "sand",
+          "limit": 3,
+          "pollId": "club",
+          "remaining": 0,
+          "used": 3
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "revocation before receipt lookup",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRecorded",
+        "voteChecking",
+        "voteRevoked",
+        "voteRevoked"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit",
+        "vote.status"
+      ],
+      "inputs": 4,
+      "final": {
+        "phase": "voteRevoked",
+        "actions": [],
+        "code": "FORBIDDEN"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "approval",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "ready",
+        "preparing",
+        "recoveringProposal",
+        "awaitingConfirmation",
+        "submitting",
+        "outcomeUnknown",
+        "confirmed",
+        "loading",
+        "confirmed"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.status",
+        "reservation.confirm",
+        "reservation.status",
+        "reservation.status"
+      ],
+      "inputs": 4,
+      "final": {
+        "phase": "confirmed",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 0,
+          "resourceVersion": 42,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "declined",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "preparing",
+        "awaitingConfirmation",
+        "declining",
+        "outcomeUnknown",
+        "closed"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.decline",
+        "reservation.status"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "closed",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "forbidden",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "preparing",
+        "awaitingConfirmation",
+        "awaitingConfirmation"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "awaitingConfirmation",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        },
+        "userGuidance": "reviewProposal"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Public preview of a workshop with two seats",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "ready",
+        "ready"
+      ],
+      "effects": [
+        "workshop.read"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "ready",
+        "actions": [
+          "workshop.read"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 2,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "decline",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "preparing",
+        "awaitingConfirmation",
+        "declining",
+        "outcomeUnknown",
+        "closed"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.decline",
+        "reservation.status"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "closed",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "delegated",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "preparing",
+        "awaitingConfirmation",
+        "loading",
+        "awaitingConfirmation"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.status"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "awaitingConfirmation",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        },
+        "userGuidance": "reviewProposal"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "no-history",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "quoted",
+        "quoted"
+      ],
+      "effects": [],
+      "inputs": 2,
+      "final": {
+        "phase": "quoted",
+        "actions": [
+          "edition.quote"
+        ],
+        "quote": {
+          "copies": 1,
+          "impressions": 6,
+          "inks": 1,
+          "sheets": 6,
+          "totalKrw": 3720
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "quote",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "quoted",
+        "quoted",
+        "quoted"
+      ],
+      "effects": [],
+      "inputs": 3,
+      "final": {
+        "phase": "quoted",
+        "actions": [
+          "edition.quote"
+        ],
+        "quote": {
+          "copies": 101,
+          "impressions": 122,
+          "inks": 2,
+          "sheets": 61,
+          "totalKrw": 15760
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "expired",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "preparing",
+        "awaitingConfirmation",
+        "submitting",
+        "closed"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.confirm"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "closed",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "invalid-response",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "unavailable"
+      ],
+      "effects": [
+        "workshop.read"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "unavailable",
+        "actions": [
+          "workshop.read",
+          "reservation.status"
+        ],
+        "userGuidance": "refresh",
+        "code": "INVALID_RESPONSE"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "last-seat",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "ready",
+        "preparing",
+        "awaitingConfirmation",
+        "submitting",
+        "confirmed"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.confirm"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "confirmed",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 0,
+          "resourceVersion": 42,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "lost-conflict",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "ready",
+        "preparing",
+        "awaitingConfirmation",
+        "submitting",
+        "outcomeUnknown",
+        "conflict"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.confirm",
+        "reservation.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "conflict",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 0,
+          "resourceVersion": 42,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "lost-proposal",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "preparing",
+        "recoveringProposal",
+        "awaitingConfirmation"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.status"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "awaitingConfirmation",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        },
+        "userGuidance": "reviewProposal"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "lost-reply",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "ready",
+        "preparing",
+        "awaitingConfirmation",
+        "submitting",
+        "outcomeUnknown",
+        "confirmed"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.confirm",
+        "reservation.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "confirmed",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 0,
+          "resourceVersion": 42,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "A lost clear is not repeated",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "marketLoading",
+        "marketReady",
+        "marketSaving",
+        "marketReady",
+        "marketSaving",
+        "marketUnknown",
+        "marketReady"
+      ],
+      "effects": [
+        "market.read",
+        "market.adjust",
+        "market.clear",
+        "market.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "marketReady",
+        "actions": [
+          "market.read",
+          "market.adjust"
+        ],
+        "storefront": {
+          "orders": [],
+          "outcome": "clear",
+          "products": [
+            {
+              "available": 2,
+              "canAdd": true,
+              "category": "art",
+              "lineKrw": 0,
+              "quantity": 0,
+              "shortage": false,
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ],
+          "reviewing": false,
+          "sequence": 3,
+          "shippingKrw": 0,
+          "shortage": false,
+          "subject": "none",
+          "subtotalKrw": 0,
+          "totalKrw": 0,
+          "units": 0
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Read fails before any checkout",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "marketLoading",
+        "marketStale"
+      ],
+      "effects": [
+        "market.read"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "marketStale",
+        "actions": [
+          "market.read"
+        ],
+        "code": "TRANSPORT"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Two Blue Garden prints total 56000 KRW with no shipping charge",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "marketLoading",
+        "marketReady",
+        "marketSaving",
+        "marketReady",
+        "marketSaving",
+        "marketReady"
+      ],
+      "effects": [
+        "market.read",
+        "market.adjust",
+        "market.adjust"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "marketReady",
+        "actions": [
+          "market.read",
+          "market.adjust",
+          "market.clear",
+          "market.review"
+        ],
+        "storefront": {
+          "orders": [],
+          "outcome": "cart",
+          "products": [
+            {
+              "available": 2,
+              "canAdd": false,
+              "category": "art",
+              "lineKrw": 56000,
+              "quantity": 2,
+              "shortage": false,
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ],
+          "reviewing": false,
+          "sequence": 3,
+          "shippingKrw": 0,
+          "shortage": false,
+          "subject": "blue",
+          "subtotalKrw": 56000,
+          "totalKrw": 56000,
+          "units": 2
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Every lost acknowledgement uses the original operation key",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "marketLoading",
+        "marketReady",
+        "marketSaving",
+        "marketUnknown",
+        "marketReady",
+        "marketReview",
+        "marketSaving",
+        "marketUnknown",
+        "marketReady",
+        "marketSaving",
+        "marketUnknown",
+        "marketReady"
+      ],
+      "effects": [
+        "market.read",
+        "market.adjust",
+        "market.status",
+        "market.order",
+        "market.status",
+        "market.cancel",
+        "market.status"
+      ],
+      "inputs": 5,
+      "final": {
+        "phase": "marketReady",
+        "actions": [
+          "market.read",
+          "market.adjust"
+        ],
+        "storefront": {
+          "orders": [
+            {
+              "amountKrw": 31000,
+              "canCancel": false,
+              "items": "블루 가든 × 1",
+              "orderNumber": "F3",
+              "placedAt": 200,
+              "quantity": 1,
+              "stage": "cancelled"
+            }
+          ],
+          "outcome": "cancel",
+          "products": [
+            {
+              "available": 2,
+              "canAdd": true,
+              "category": "art",
+              "lineKrw": 0,
+              "quantity": 0,
+              "shortage": false,
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ],
+          "reviewing": false,
+          "sequence": 4,
+          "shippingKrw": 0,
+          "shortage": false,
+          "subject": "F3",
+          "subtotalKrw": 0,
+          "totalKrw": 0,
+          "units": 0
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "No writes while a result is uncertain",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "marketLoading",
+        "marketReady",
+        "marketSaving",
+        "marketReady",
+        "marketReview",
+        "marketSaving",
+        "marketUnknown",
+        "marketUnknown",
+        "marketUnknown",
+        "marketStale"
+      ],
+      "effects": [
+        "market.read",
+        "market.adjust",
+        "market.order",
+        "market.status",
+        "market.status"
+      ],
+      "inputs": 5,
+      "final": {
+        "phase": "marketStale",
+        "actions": [
+          "market.read"
+        ],
+        "storefront": {
+          "orders": [],
+          "outcome": "cart",
+          "products": [
+            {
+              "available": 2,
+              "canAdd": true,
+              "category": "art",
+              "lineKrw": 28000,
+              "quantity": 1,
+              "shortage": false,
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ],
+          "reviewing": false,
+          "sequence": 2,
+          "shippingKrw": 3000,
+          "shortage": false,
+          "subject": "blue",
+          "subtotalKrw": 28000,
+          "totalKrw": 31000,
+          "units": 1
+        },
+        "code": "NOT_FOUND"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Open, back, review, order and cancel",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "marketLoading",
+        "marketReady",
+        "marketSaving",
+        "marketReady",
+        "marketReview",
+        "marketReady",
+        "marketReview",
+        "marketSaving",
+        "marketReady",
+        "marketSaving",
+        "marketReady"
+      ],
+      "effects": [
+        "market.read",
+        "market.adjust",
+        "market.order",
+        "market.cancel"
+      ],
+      "inputs": 7,
+      "final": {
+        "phase": "marketReady",
+        "actions": [
+          "market.read",
+          "market.adjust"
+        ],
+        "storefront": {
+          "orders": [
+            {
+              "amountKrw": 31000,
+              "canCancel": false,
+              "items": "블루 가든 × 1",
+              "orderNumber": "F3",
+              "placedAt": 200,
+              "quantity": 1,
+              "stage": "cancelled"
+            }
+          ],
+          "outcome": "cancel",
+          "products": [
+            {
+              "available": 2,
+              "canAdd": true,
+              "category": "art",
+              "lineKrw": 0,
+              "quantity": 0,
+              "shortage": false,
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ],
+          "reviewing": false,
+          "sequence": 4,
+          "shippingKrw": 0,
+          "shortage": false,
+          "subject": "F3",
+          "subtotalKrw": 0,
+          "totalKrw": 0,
+          "units": 0
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "One print pays 3000 KRW for shipping",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "marketLoading",
+        "marketReady",
+        "marketSaving",
+        "marketReady"
+      ],
+      "effects": [
+        "market.read",
+        "market.adjust"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "marketReady",
+        "actions": [
+          "market.read",
+          "market.adjust",
+          "market.clear",
+          "market.review"
+        ],
+        "storefront": {
+          "orders": [],
+          "outcome": "cart",
+          "products": [
+            {
+              "available": 2,
+              "canAdd": true,
+              "category": "art",
+              "lineKrw": 28000,
+              "quantity": 1,
+              "shortage": false,
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ],
+          "reviewing": false,
+          "sequence": 2,
+          "shippingKrw": 3000,
+          "shortage": false,
+          "subject": "blue",
+          "subtotalKrw": 28000,
+          "totalKrw": 31000,
+          "units": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Reject empty checkout, invalid SKU and skipping review",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "marketLoading",
+        "marketReady",
+        "marketReady",
+        "marketReady",
+        "marketSaving",
+        "marketReady",
+        "marketReady"
+      ],
+      "effects": [
+        "market.read",
+        "market.adjust"
+      ],
+      "inputs": 5,
+      "final": {
+        "phase": "marketReady",
+        "actions": [
+          "market.read",
+          "market.adjust",
+          "market.clear",
+          "market.review"
+        ],
+        "storefront": {
+          "orders": [],
+          "outcome": "cart",
+          "products": [
+            {
+              "available": 2,
+              "canAdd": true,
+              "category": "art",
+              "lineKrw": 28000,
+              "quantity": 1,
+              "shortage": false,
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ],
+          "reviewing": false,
+          "sequence": 2,
+          "shippingKrw": 3000,
+          "shortage": false,
+          "subject": "blue",
+          "subtotalKrw": 28000,
+          "totalKrw": 31000,
+          "units": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "offline",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "ready",
+        "preparing",
+        "awaitingConfirmation",
+        "submitting",
+        "outcomeUnknown",
+        "outcomeUnknown",
+        "outcomeUnknown"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.confirm",
+        "reservation.status",
+        "reservation.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "outcomeUnknown",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        },
+        "userGuidance": "checkStatus",
+        "code": "TRANSPORT"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "other-first",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "ready",
+        "preparing",
+        "awaitingConfirmation",
+        "submitting",
+        "conflict"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.confirm"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "conflict",
+        "actions": [
+          "reservation.status"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 0,
+          "resourceVersion": 42,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Confirm the saved estimate by receipt. Never repeat the write.",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pressLoading",
+        "pressReady",
+        "pressSaving",
+        "pressUnknown",
+        "pressSaved",
+        "pressChecking",
+        "pressSaved"
+      ],
+      "effects": [
+        "press.estimate",
+        "press.save",
+        "press.status",
+        "press.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "pressSaved",
+        "actions": [
+          "press.estimate",
+          "press.status"
+        ],
+        "estimate": {
+          "copies": 201,
+          "impressions": 222,
+          "inkKrw": 4300,
+          "inks": 2,
+          "packs": 3,
+          "printKrw": 23760,
+          "sheets": 111,
+          "totalKrw": 28060,
+          "vendorId": "b"
+        },
+        "printRun": {
+          "copies": 201,
+          "inks": 2
+        },
+        "receiptId": "job-1"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Discard an old quote if the new prices cannot be fetched",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pressLoading",
+        "pressReady",
+        "pressLoading",
+        "pressUnavailable",
+        "pressUnavailable"
+      ],
+      "effects": [
+        "press.estimate",
+        "press.estimate"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "pressUnavailable",
+        "actions": [
+          "press.estimate"
+        ],
+        "printRun": {
+          "copies": 100,
+          "inks": 1
+        },
+        "code": "TRANSPORT"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Two packs tie. Select the earlier supplier ID and add shipping just once.",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pressLoading",
+        "pressReady"
+      ],
+      "effects": [
+        "press.estimate"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "pressReady",
+        "actions": [
+          "press.estimate",
+          "press.save"
+        ],
+        "estimate": {
+          "copies": 101,
+          "impressions": 122,
+          "inkKrw": 3300,
+          "inks": 2,
+          "packs": 2,
+          "printKrw": 15760,
+          "sheets": 61,
+          "totalKrw": 19060,
+          "vendorId": "a"
+        },
+        "printRun": {
+          "copies": 101,
+          "inks": 2
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "The agent or renderer cannot elevate a viewer",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pressLoading",
+        "pressReady",
+        "pressReady"
+      ],
+      "effects": [
+        "press.estimate"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "pressReady",
+        "actions": [
+          "press.estimate"
+        ],
+        "estimate": {
+          "copies": 1,
+          "impressions": 6,
+          "inkKrw": 1200,
+          "inks": 1,
+          "packs": 1,
+          "printKrw": 3720,
+          "sheets": 6,
+          "totalKrw": 4920,
+          "vendorId": "c"
+        },
+        "printRun": {
+          "copies": 1,
+          "inks": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "No vendor has 201 packs. Do not quote the print cost alone.",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pressLoading",
+        "pressUnavailable"
+      ],
+      "effects": [
+        "press.estimate"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "pressUnavailable",
+        "actions": [
+          "press.estimate"
+        ],
+        "printRun": {
+          "copies": 10000,
+          "inks": 4
+        },
+        "code": "UNAVAILABLE"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "print-quote",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "quoted",
+        "quoted",
+        "quoted"
+      ],
+      "effects": [],
+      "inputs": 3,
+      "final": {
+        "phase": "quoted",
+        "actions": [
+          "edition.quote"
+        ],
+        "quote": {
+          "copies": 101,
+          "impressions": 122,
+          "inks": 2,
+          "sheets": 61,
+          "totalKrw": 15760
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "public",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "ready"
+      ],
+      "effects": [
+        "workshop.read"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "ready",
+        "actions": [
+          "workshop.read"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Resume reads the selected interval after a pause",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pulseLoading",
+        "pulseReady",
+        "pulseLoading",
+        "pulseReady",
+        "pulsePaused",
+        "pulseLoading",
+        "pulseReady"
+      ],
+      "effects": [
+        "pulse.read",
+        "pulse.tick",
+        "pulse.resume"
+      ],
+      "inputs": 4,
+      "final": {
+        "phase": "pulseReady",
+        "actions": [
+          "pulse.read",
+          "pulse.tick",
+          "pulse.pause"
+        ],
+        "report": {
+          "actionCount": 2,
+          "asOf": 201,
+          "minutes": 1,
+          "orderCount": 1,
+          "paused": false,
+          "points": [
+            {
+              "amountKrw": 31000,
+              "at": 200,
+              "interactions": 0,
+              "orders": 1,
+              "requests": 3
+            },
+            {
+              "amountKrw": 0,
+              "at": 201,
+              "interactions": 2,
+              "orders": 0,
+              "requests": 4
+            }
+          ],
+          "recent": [
+            {
+              "at": 200,
+              "detail": "블루 가든 × 1",
+              "eventNumber": 4,
+              "kind": "order"
+            }
+          ],
+          "requestCount": 7,
+          "revenueKrw": 31000,
+          "sales": [
+            {
+              "available": 9,
+              "salesKrw": 28000,
+              "sku": "blue",
+              "sold": 1,
+              "title": "블루 가든"
+            }
+          ],
+          "sequence": 4
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Reject malformed data before display",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pulseLoading",
+        "pulseStale"
+      ],
+      "effects": [
+        "pulse.read"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "pulseStale",
+        "actions": [
+          "pulse.read",
+          "pulse.tick"
+        ],
+        "code": "INVALID_RESPONSE"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Keep last confirmed report when the refresh fails",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pulseLoading",
+        "pulseReady",
+        "pulseLoading",
+        "pulseStale"
+      ],
+      "effects": [
+        "pulse.read",
+        "pulse.tick"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "pulseStale",
+        "actions": [
+          "pulse.read",
+          "pulse.tick"
+        ],
+        "report": {
+          "actionCount": 2,
+          "asOf": 201,
+          "minutes": 1,
+          "orderCount": 1,
+          "paused": false,
+          "points": [
+            {
+              "amountKrw": 31000,
+              "at": 200,
+              "interactions": 0,
+              "orders": 1,
+              "requests": 3
+            },
+            {
+              "amountKrw": 0,
+              "at": 201,
+              "interactions": 2,
+              "orders": 0,
+              "requests": 4
+            }
+          ],
+          "recent": [
+            {
+              "at": 200,
+              "detail": "블루 가든 × 1",
+              "eventNumber": 4,
+              "kind": "order"
+            }
+          ],
+          "requestCount": 7,
+          "revenueKrw": 31000,
+          "sales": [
+            {
+              "available": 9,
+              "salesKrw": 28000,
+              "sku": "blue",
+              "sold": 1,
+              "title": "블루 가든"
+            }
+          ],
+          "sequence": 4
+        },
+        "code": "TRANSPORT"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Report combines actual counts, paid total and item sales",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pulseLoading",
+        "pulseReady"
+      ],
+      "effects": [
+        "pulse.read"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "pulseReady",
+        "actions": [
+          "pulse.read",
+          "pulse.tick",
+          "pulse.pause"
+        ],
+        "report": {
+          "actionCount": 2,
+          "asOf": 201,
+          "minutes": 1,
+          "orderCount": 1,
+          "paused": false,
+          "points": [
+            {
+              "amountKrw": 31000,
+              "at": 200,
+              "interactions": 0,
+              "orders": 1,
+              "requests": 3
+            },
+            {
+              "amountKrw": 0,
+              "at": 201,
+              "interactions": 2,
+              "orders": 0,
+              "requests": 4
+            }
+          ],
+          "recent": [
+            {
+              "at": 200,
+              "detail": "블루 가든 × 1",
+              "eventNumber": 4,
+              "kind": "order"
+            }
+          ],
+          "requestCount": 7,
+          "revenueKrw": 31000,
+          "sales": [
+            {
+              "available": 9,
+              "salesKrw": 28000,
+              "sku": "blue",
+              "sold": 1,
+              "title": "블루 가든"
+            }
+          ],
+          "sequence": 4
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Unsupported intervals and ticks during pause never reach the API",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "pulseLoading",
+        "pulseReady",
+        "pulseReady",
+        "pulsePaused",
+        "pulsePaused"
+      ],
+      "effects": [
+        "pulse.read"
+      ],
+      "inputs": 4,
+      "final": {
+        "phase": "pulsePaused",
+        "actions": [
+          "pulse.read",
+          "pulse.resume"
+        ],
+        "report": {
+          "actionCount": 2,
+          "asOf": 201,
+          "minutes": 1,
+          "orderCount": 1,
+          "paused": true,
+          "points": [
+            {
+              "amountKrw": 31000,
+              "at": 200,
+              "interactions": 0,
+              "orders": 1,
+              "requests": 3
+            },
+            {
+              "amountKrw": 0,
+              "at": 201,
+              "interactions": 2,
+              "orders": 0,
+              "requests": 4
+            }
+          ],
+          "recent": [
+            {
+              "at": 200,
+              "detail": "블루 가든 × 1",
+              "eventNumber": 4,
+              "kind": "order"
+            }
+          ],
+          "requestCount": 7,
+          "revenueKrw": 31000,
+          "sales": [
+            {
+              "available": 9,
+              "salesKrw": 28000,
+              "sku": "blue",
+              "sold": 1,
+              "title": "블루 가든"
+            }
+          ],
+          "sequence": 4
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "The reviewed price is out of date",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "rateLoading",
+        "rateReady",
+        "rateSaving",
+        "rateUnavailable"
+      ],
+      "effects": [
+        "rates.read",
+        "rates.change"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "rateUnavailable",
+        "actions": [
+          "rates.read"
+        ],
+        "code": "STALE_RESOURCE"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Two deliberate edits, two independently reviewed references",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "rateLoading",
+        "rateReady",
+        "rateSaving",
+        "rateReady",
+        "rateSaving",
+        "rateReady"
+      ],
+      "effects": [
+        "rates.read",
+        "rates.change",
+        "rates.change"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "rateReady",
+        "actions": [
+          "rates.read",
+          "rates.change"
+        ],
+        "rate": {
+          "unitKrw": 1200,
+          "vendorId": "b"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Find the committed amount after losing one reply",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "rateLoading",
+        "rateReady",
+        "rateSaving",
+        "rateUnknown",
+        "rateChanged",
+        "rateChanged"
+      ],
+      "effects": [
+        "rates.read",
+        "rates.change",
+        "rates.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "rateChanged",
+        "actions": [
+          "rates.read"
+        ],
+        "rate": {
+          "unitKrw": 1100,
+          "vendorId": "b"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Never claim to know the result when the service is offline",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "rateLoading",
+        "rateReady",
+        "rateSaving",
+        "rateUnknown",
+        "rateUnknown"
+      ],
+      "effects": [
+        "rates.read",
+        "rates.change",
+        "rates.status"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "rateUnknown",
+        "actions": [
+          "rates.status"
+        ],
+        "code": "TRANSPORT"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Reprice the reviewed vendor",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "rateLoading",
+        "rateReady",
+        "rateSaving",
+        "rateReady"
+      ],
+      "effects": [
+        "rates.read",
+        "rates.change"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "rateReady",
+        "actions": [
+          "rates.read",
+          "rates.change"
+        ],
+        "rate": {
+          "unitKrw": 1100,
+          "vendorId": "b"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "A read only task cannot reprice",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "rateLoading",
+        "rateReady",
+        "rateReady"
+      ],
+      "effects": [
+        "rates.read"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "rateReady",
+        "actions": [
+          "rates.read"
+        ],
+        "rate": {
+          "unitKrw": 1000,
+          "vendorId": "b"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Explicit check after a failed automatic lookup never repeats the write",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "rateLoading",
+        "rateReady",
+        "rateSaving",
+        "rateUnknown",
+        "rateUnknown",
+        "rateUnknown",
+        "rateUnknown"
+      ],
+      "effects": [
+        "rates.read",
+        "rates.change",
+        "rates.status",
+        "rates.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "rateUnknown",
+        "actions": [
+          "rates.status"
+        ],
+        "code": "NOT_FOUND"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "read-only",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "ready"
+      ],
+      "effects": [
+        "workshop.read"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "ready",
+        "actions": [
+          "workshop.read"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 1,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "revoked",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "preparing",
+        "awaitingConfirmation",
+        "submitting",
+        "revoked"
+      ],
+      "effects": [
+        "workshop.read",
+        "reservation.prepare",
+        "reservation.confirm"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "revoked",
+        "actions": [],
+        "userGuidance": "authenticate",
+        "code": "FORBIDDEN"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Resolve all committed operations by key, without duplicate posts or comments",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "socialLoading",
+        "socialReady",
+        "socialSaving",
+        "socialUnknown",
+        "socialReady",
+        "socialSaving",
+        "socialUnknown",
+        "socialReady",
+        "socialSaving",
+        "socialUnknown",
+        "socialReady",
+        "socialSaving",
+        "socialUnknown",
+        "socialReady"
+      ],
+      "effects": [
+        "social.read",
+        "social.publish",
+        "social.status",
+        "social.like",
+        "social.status",
+        "social.comment",
+        "social.status",
+        "social.delete",
+        "social.status"
+      ],
+      "inputs": 5,
+      "final": {
+        "phase": "socialReady",
+        "actions": [
+          "social.read",
+          "social.sort",
+          "social.publish"
+        ],
+        "timeline": {
+          "comments": [],
+          "outcome": "delete",
+          "popular": false,
+          "posts": [],
+          "sequence": 5,
+          "subject": "p2",
+          "works": [
+            {
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ]
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Status can be retried without posting again",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "socialLoading",
+        "socialReady",
+        "socialSaving",
+        "socialUnknown",
+        "socialUnknown",
+        "socialUnknown",
+        "socialStale"
+      ],
+      "effects": [
+        "social.read",
+        "social.publish",
+        "social.status",
+        "social.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "socialStale",
+        "actions": [
+          "social.read"
+        ],
+        "timeline": {
+          "comments": [],
+          "outcome": "read",
+          "popular": false,
+          "posts": [],
+          "sequence": 1,
+          "subject": "none",
+          "works": [
+            {
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ]
+        },
+        "code": "NOT_FOUND"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Publish a print and trim the text before sending",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "socialLoading",
+        "socialReady",
+        "socialSaving",
+        "socialReady"
+      ],
+      "effects": [
+        "social.read",
+        "social.publish"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "socialReady",
+        "actions": [
+          "social.read",
+          "social.sort",
+          "social.publish",
+          "social.like",
+          "social.comment",
+          "social.delete"
+        ],
+        "timeline": {
+          "comments": [],
+          "outcome": "publish",
+          "popular": false,
+          "posts": [
+            {
+              "author": "한서윤",
+              "avatar": "seoyun",
+              "body": "짙은 파랑",
+              "canDelete": true,
+              "liked": false,
+              "likes": 0,
+              "photo": "none",
+              "postId": "p2",
+              "postedAt": 200,
+              "replyCount": 0,
+              "sku": "blue"
+            }
+          ],
+          "sequence": 2,
+          "subject": "p2",
+          "works": [
+            {
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ]
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Reject blank text, foreign art, and an inaccessible target",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "socialLoading",
+        "socialReady",
+        "socialReady",
+        "socialReady",
+        "socialReady"
+      ],
+      "effects": [
+        "social.read"
+      ],
+      "inputs": 4,
+      "final": {
+        "phase": "socialReady",
+        "actions": [
+          "social.read",
+          "social.sort",
+          "social.publish"
+        ],
+        "timeline": {
+          "comments": [],
+          "outcome": "read",
+          "popular": false,
+          "posts": [],
+          "sequence": 1,
+          "subject": "none",
+          "works": [
+            {
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ]
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Toggle sorting locally, add a reaction and a reply, then remove the post",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "socialLoading",
+        "socialReady",
+        "socialSaving",
+        "socialReady",
+        "socialReady",
+        "socialSaving",
+        "socialReady",
+        "socialSaving",
+        "socialReady",
+        "socialSaving",
+        "socialReady"
+      ],
+      "effects": [
+        "social.read",
+        "social.publish",
+        "social.like",
+        "social.comment",
+        "social.delete"
+      ],
+      "inputs": 6,
+      "final": {
+        "phase": "socialReady",
+        "actions": [
+          "social.read",
+          "social.sort",
+          "social.publish"
+        ],
+        "timeline": {
+          "comments": [],
+          "outcome": "delete",
+          "popular": true,
+          "posts": [],
+          "sequence": 5,
+          "subject": "p2",
+          "works": [
+            {
+              "sku": "blue",
+              "title": "블루 가든",
+              "unitKrw": 28000
+            }
+          ]
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "sold-out",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "loading",
+        "soldOut"
+      ],
+      "effects": [
+        "workshop.read"
+      ],
+      "inputs": 1,
+      "final": {
+        "phase": "soldOut",
+        "actions": [
+          "workshop.read"
+        ],
+        "workshop": {
+          "endsAt": "2027-03-20T16:00:00+09:00",
+          "remainingSeats": 0,
+          "resourceVersion": 41,
+          "startsAt": "2027-03-20T14:00:00+09:00",
+          "title": "리소그래프 포스터 워크숍",
+          "venue": "성수동 프린트 스튜디오",
+          "workshopId": "ws-7"
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Insufficient stock is a valid empty result. A local edit can make a vendor eligible",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "fetchingOffers",
+        "compared",
+        "compared"
+      ],
+      "effects": [
+        "supply.compare"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "compared",
+        "actions": [
+          "supply.compare",
+          "supply.resize"
+        ],
+        "supply": {
+          "choices": [
+            {
+              "totalKrw": 11700,
+              "vendorId": "a"
+            }
+          ],
+          "itemId": "blue",
+          "quantity": 8
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "Keep in-stock offers, order total prices including shipping, then break ties by vendor",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "fetchingOffers",
+        "compared",
+        "compared"
+      ],
+      "effects": [
+        "supply.compare"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "compared",
+        "actions": [
+          "supply.compare",
+          "supply.resize"
+        ],
+        "supply": {
+          "choices": [
+            {
+              "totalKrw": 4300,
+              "vendorId": "b"
+            },
+            {
+              "totalKrw": 4700,
+              "vendorId": "a"
+            }
+          ],
+          "itemId": "blue",
+          "quantity": 3
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "A duplicate vendor is ambiguous. Drop the previous list on a failed refresh",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "fetchingOffers",
+        "compared",
+        "fetchingOffers",
+        "offersUnavailable",
+        "offersUnavailable"
+      ],
+      "effects": [
+        "supply.compare",
+        "supply.compare"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "offersUnavailable",
+        "actions": [
+          "supply.compare"
+        ],
+        "code": "INVALID_RESPONSE"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "changed",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteFull"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.select",
+        "vote.submit"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "voteFull",
+        "actions": [],
+        "ballot": {
+          "candidateId": "green",
+          "limit": 1,
+          "pollId": "open",
+          "remaining": 0,
+          "used": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "denied",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSelected"
+      ],
+      "effects": [
+        "vote.select"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "voteSelected",
+        "actions": [
+          "vote.select"
+        ],
+        "ballot": {
+          "candidateId": "blue",
+          "limit": 1,
+          "pollId": "open",
+          "remaining": 1,
+          "used": 0
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "full",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteFull",
+        "voteFull"
+      ],
+      "effects": [
+        "vote.select"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "voteFull",
+        "actions": [],
+        "ballot": {
+          "candidateId": "blue",
+          "limit": 1,
+          "pollId": "club",
+          "remaining": 0,
+          "used": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "lost",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteUnknown",
+        "voteRecorded",
+        "voteChecking",
+        "voteRecorded"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit",
+        "vote.status",
+        "vote.status"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "voteRecorded",
+        "actions": [
+          "vote.status"
+        ],
+        "ballot": {
+          "candidateId": "green",
+          "limit": 1,
+          "pollId": "open",
+          "remaining": 0,
+          "used": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "member",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteUnknown",
+        "voteRecorded",
+        "voteRecorded",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRecorded",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRecorded",
+        "voteRecorded"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit",
+        "vote.status",
+        "vote.select",
+        "vote.submit",
+        "vote.select",
+        "vote.submit"
+      ],
+      "inputs": 8,
+      "final": {
+        "phase": "voteRecorded",
+        "actions": [
+          "vote.status"
+        ],
+        "ballot": {
+          "candidateId": "sand",
+          "limit": 3,
+          "pollId": "club",
+          "remaining": 0,
+          "used": 3
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "member-open",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRecorded",
+        "voteRecorded"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "voteRecorded",
+        "actions": [
+          "vote.status"
+        ],
+        "ballot": {
+          "candidateId": "blue",
+          "limit": 1,
+          "pollId": "open",
+          "remaining": 0,
+          "used": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "ordinary-club",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRecorded"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "voteRecorded",
+        "actions": [
+          "vote.status"
+        ],
+        "ballot": {
+          "candidateId": "sand",
+          "limit": 1,
+          "pollId": "club",
+          "remaining": 0,
+          "used": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "revoked",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRevoked"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit"
+      ],
+      "inputs": 2,
+      "final": {
+        "phase": "voteRevoked",
+        "actions": [],
+        "code": "FORBIDDEN"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "revoked-second",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRecorded",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRevoked",
+        "voteRevoked"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit",
+        "vote.select",
+        "vote.submit"
+      ],
+      "inputs": 5,
+      "final": {
+        "phase": "voteRevoked",
+        "actions": [],
+        "code": "FORBIDDEN"
+      },
+      "mismatches": []
+    },
+    {
+      "name": "single",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteRecorded",
+        "voteRecorded"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit"
+      ],
+      "inputs": 3,
+      "final": {
+        "phase": "voteRecorded",
+        "actions": [
+          "vote.status"
+        ],
+        "ballot": {
+          "candidateId": "blue",
+          "limit": 1,
+          "pollId": "open",
+          "remaining": 0,
+          "used": 1
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "name": "unknown",
+      "ok": true,
+      "runs": 6,
+      "phases": [
+        "blank",
+        "voteLoading",
+        "voteSelected",
+        "voteSending",
+        "voteUnknown",
+        "voteUnknown",
+        "voteUnknown",
+        "voteChecking",
+        "voteUnknown"
+      ],
+      "effects": [
+        "vote.select",
+        "vote.submit",
+        "vote.status",
+        "vote.status"
+      ],
+      "inputs": 4,
+      "final": {
+        "phase": "voteUnknown",
+        "actions": [
+          "vote.status"
+        ],
+        "ballot": {
+          "candidateId": "blue",
+          "limit": 1,
+          "pollId": "open",
+          "remaining": 1,
+          "used": 0
+        },
+        "userGuidance": "checkStatus",
+        "code": "INVALID_RESPONSE"
+      },
+      "mismatches": []
+    }
+  ]
+}

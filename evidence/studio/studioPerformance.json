@@ -1,0 +1,570 @@
+{
+  "ok": true,
+  "date": "2026-12-24T07:50:02.275Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "browser": "151.0.7922.34",
+  "samples": 20,
+  "unit": "ms",
+  "method": "Real SQLite child over loopback. New Chromium context per sample. Navigation until renderer reports ready and a 19,060 KRW result is present. Form submit event until a 28,060 KRW DOM change. Excludes display paint, typing and browser launch. Encoded GET bodies include HTML, CSS, scripts and Worker dependencies, exclude POST and headers.",
+  "pages": {
+    "react-server": {
+      "measurements": [
+        {
+          "ready": 73.2,
+          "recalculate": 32.2
+        },
+        {
+          "ready": 40.8,
+          "recalculate": 31.2
+        },
+        {
+          "ready": 41.2,
+          "recalculate": 28.4
+        },
+        {
+          "ready": 40.7,
+          "recalculate": 31.1
+        },
+        {
+          "ready": 40.6,
+          "recalculate": 27.8
+        },
+        {
+          "ready": 40.7,
+          "recalculate": 30.4
+        },
+        {
+          "ready": 49.4,
+          "recalculate": 34.8
+        },
+        {
+          "ready": 40.6,
+          "recalculate": 31
+        },
+        {
+          "ready": 41.5,
+          "recalculate": 27.3
+        },
+        {
+          "ready": 40.2,
+          "recalculate": 32.1
+        },
+        {
+          "ready": 43.3,
+          "recalculate": 31.2
+        },
+        {
+          "ready": 42.8,
+          "recalculate": 33.8
+        },
+        {
+          "ready": 42.7,
+          "recalculate": 32
+        },
+        {
+          "ready": 41.3,
+          "recalculate": 32.4
+        },
+        {
+          "ready": 40.7,
+          "recalculate": 30.7
+        },
+        {
+          "ready": 38.6,
+          "recalculate": 31.2
+        },
+        {
+          "ready": 40.6,
+          "recalculate": 32.8
+        },
+        {
+          "ready": 40.1,
+          "recalculate": 30.5
+        },
+        {
+          "ready": 40.4,
+          "recalculate": 30.7
+        },
+        {
+          "ready": 40.6,
+          "recalculate": 30.2
+        }
+      ],
+      "assets": {
+        "/studio": {
+          "bytes": 4377,
+          "encoding": "identity"
+        },
+        "/studio-ui/studio.css": {
+          "bytes": 3242,
+          "encoding": "gzip"
+        },
+        "/studio-ui/app.mjs": {
+          "bytes": 2776,
+          "encoding": "gzip"
+        },
+        "/studio-ui/react.mjs": {
+          "bytes": 69955,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-UT3QZGQM.mjs": {
+          "bytes": 882,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-V6JT4VQA.mjs": {
+          "bytes": 1612,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-ER6OIO4S.mjs": {
+          "bytes": 361,
+          "encoding": "gzip"
+        }
+      },
+      "encodedBytes": {
+        "js": 75586,
+        "wasm": 0,
+        "html": 4377,
+        "total": 83205
+      },
+      "ready": {
+        "n": 20,
+        "p50": 40.7,
+        "p95": 49.4,
+        "min": 38.6,
+        "max": 73.2
+      },
+      "recalculate": {
+        "n": 20,
+        "p50": 31.1,
+        "p95": 33.8,
+        "min": 27.3,
+        "max": 34.8
+      }
+    },
+    "vue-server": {
+      "measurements": [
+        {
+          "ready": 38.2,
+          "recalculate": 30.4
+        },
+        {
+          "ready": 36,
+          "recalculate": 30.7
+        },
+        {
+          "ready": 34.3,
+          "recalculate": 30.6
+        },
+        {
+          "ready": 34.8,
+          "recalculate": 29.3
+        },
+        {
+          "ready": 33.8,
+          "recalculate": 30.2
+        },
+        {
+          "ready": 33.8,
+          "recalculate": 30.7
+        },
+        {
+          "ready": 34.7,
+          "recalculate": 31.3
+        },
+        {
+          "ready": 34.5,
+          "recalculate": 31.1
+        },
+        {
+          "ready": 34.4,
+          "recalculate": 29.5
+        },
+        {
+          "ready": 34.1,
+          "recalculate": 30.8
+        },
+        {
+          "ready": 35,
+          "recalculate": 32.4
+        },
+        {
+          "ready": 36,
+          "recalculate": 32
+        },
+        {
+          "ready": 37.3,
+          "recalculate": 33.9
+        },
+        {
+          "ready": 33.6,
+          "recalculate": 28.9
+        },
+        {
+          "ready": 33.8,
+          "recalculate": 31
+        },
+        {
+          "ready": 34.4,
+          "recalculate": 30.7
+        },
+        {
+          "ready": 33,
+          "recalculate": 30.8
+        },
+        {
+          "ready": 33.9,
+          "recalculate": 28.2
+        },
+        {
+          "ready": 33.8,
+          "recalculate": 31.3
+        },
+        {
+          "ready": 33.5,
+          "recalculate": 30.6
+        }
+      ],
+      "assets": {
+        "/studio": {
+          "bytes": 4539,
+          "encoding": "identity"
+        },
+        "/studio-ui/studio.css": {
+          "bytes": 3242,
+          "encoding": "gzip"
+        },
+        "/studio-ui/app.mjs": {
+          "bytes": 2776,
+          "encoding": "gzip"
+        },
+        "/studio-ui/vue.mjs": {
+          "bytes": 32151,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-UT3QZGQM.mjs": {
+          "bytes": 882,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-V6JT4VQA.mjs": {
+          "bytes": 1612,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-ER6OIO4S.mjs": {
+          "bytes": 361,
+          "encoding": "gzip"
+        }
+      },
+      "encodedBytes": {
+        "js": 37782,
+        "wasm": 0,
+        "html": 4539,
+        "total": 45563
+      },
+      "ready": {
+        "n": 20,
+        "p50": 34.3,
+        "p95": 37.3,
+        "min": 33,
+        "max": 38.2
+      },
+      "recalculate": {
+        "n": 20,
+        "p50": 30.7,
+        "p95": 32.4,
+        "min": 28.2,
+        "max": 33.9
+      }
+    },
+    "react-worker": {
+      "measurements": [
+        {
+          "ready": 53,
+          "recalculate": 33.1
+        },
+        {
+          "ready": 51.1,
+          "recalculate": 28.1
+        },
+        {
+          "ready": 52.9,
+          "recalculate": 30.7
+        },
+        {
+          "ready": 50.1,
+          "recalculate": 29.9
+        },
+        {
+          "ready": 51.2,
+          "recalculate": 32.5
+        },
+        {
+          "ready": 50.6,
+          "recalculate": 29.3
+        },
+        {
+          "ready": 50.6,
+          "recalculate": 29.5
+        },
+        {
+          "ready": 51.8,
+          "recalculate": 30.1
+        },
+        {
+          "ready": 50.6,
+          "recalculate": 30.9
+        },
+        {
+          "ready": 51.5,
+          "recalculate": 28.1
+        },
+        {
+          "ready": 50.6,
+          "recalculate": 30.2
+        },
+        {
+          "ready": 51.3,
+          "recalculate": 32.3
+        },
+        {
+          "ready": 53.9,
+          "recalculate": 32.6
+        },
+        {
+          "ready": 50.7,
+          "recalculate": 30.5
+        },
+        {
+          "ready": 51.5,
+          "recalculate": 32.3
+        },
+        {
+          "ready": 51.8,
+          "recalculate": 30.7
+        },
+        {
+          "ready": 50.6,
+          "recalculate": 30.5
+        },
+        {
+          "ready": 51,
+          "recalculate": 32.8
+        },
+        {
+          "ready": 50.1,
+          "recalculate": 29.7
+        },
+        {
+          "ready": 50.3,
+          "recalculate": 27.8
+        }
+      ],
+      "assets": {
+        "/studio": {
+          "bytes": 3539,
+          "encoding": "identity"
+        },
+        "/studio-ui/studio.css": {
+          "bytes": 3242,
+          "encoding": "gzip"
+        },
+        "/studio-ui/app.mjs": {
+          "bytes": 2776,
+          "encoding": "gzip"
+        },
+        "/studio-ui/react.mjs": {
+          "bytes": 69955,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-UT3QZGQM.mjs": {
+          "bytes": 882,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-V6JT4VQA.mjs": {
+          "bytes": 1612,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-ER6OIO4S.mjs": {
+          "bytes": 361,
+          "encoding": "gzip"
+        },
+        "/studio-ui/worker.mjs": {
+          "bytes": 970,
+          "encoding": "gzip"
+        },
+        "/studio-ui/engine.wasm": {
+          "bytes": 71249,
+          "encoding": "gzip"
+        }
+      },
+      "encodedBytes": {
+        "js": 76556,
+        "wasm": 71249,
+        "html": 3539,
+        "total": 154586
+      },
+      "ready": {
+        "n": 20,
+        "p50": 51,
+        "p95": 53,
+        "min": 50.1,
+        "max": 53.9
+      },
+      "recalculate": {
+        "n": 20,
+        "p50": 30.5,
+        "p95": 32.8,
+        "min": 27.8,
+        "max": 33.1
+      }
+    },
+    "vue-worker": {
+      "measurements": [
+        {
+          "ready": 43.3,
+          "recalculate": 31.5
+        },
+        {
+          "ready": 41.6,
+          "recalculate": 30.5
+        },
+        {
+          "ready": 42.1,
+          "recalculate": 33.5
+        },
+        {
+          "ready": 42.3,
+          "recalculate": 31.5
+        },
+        {
+          "ready": 41.6,
+          "recalculate": 30
+        },
+        {
+          "ready": 40.5,
+          "recalculate": 33.1
+        },
+        {
+          "ready": 43.6,
+          "recalculate": 31.5
+        },
+        {
+          "ready": 41.9,
+          "recalculate": 31.3
+        },
+        {
+          "ready": 41.2,
+          "recalculate": 29.6
+        },
+        {
+          "ready": 41.4,
+          "recalculate": 30.4
+        },
+        {
+          "ready": 41,
+          "recalculate": 33.6
+        },
+        {
+          "ready": 45,
+          "recalculate": 31.9
+        },
+        {
+          "ready": 43.5,
+          "recalculate": 31.8
+        },
+        {
+          "ready": 42.8,
+          "recalculate": 31
+        },
+        {
+          "ready": 44.6,
+          "recalculate": 30.5
+        },
+        {
+          "ready": 41,
+          "recalculate": 30.6
+        },
+        {
+          "ready": 40.6,
+          "recalculate": 30.3
+        },
+        {
+          "ready": 41.4,
+          "recalculate": 32.7
+        },
+        {
+          "ready": 41,
+          "recalculate": 29.2
+        },
+        {
+          "ready": 41,
+          "recalculate": 30.4
+        }
+      ],
+      "assets": {
+        "/studio": {
+          "bytes": 3533,
+          "encoding": "identity"
+        },
+        "/studio-ui/studio.css": {
+          "bytes": 3242,
+          "encoding": "gzip"
+        },
+        "/studio-ui/app.mjs": {
+          "bytes": 2776,
+          "encoding": "gzip"
+        },
+        "/studio-ui/vue.mjs": {
+          "bytes": 32151,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-UT3QZGQM.mjs": {
+          "bytes": 882,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-V6JT4VQA.mjs": {
+          "bytes": 1612,
+          "encoding": "gzip"
+        },
+        "/studio-ui/shared-ER6OIO4S.mjs": {
+          "bytes": 361,
+          "encoding": "gzip"
+        },
+        "/studio-ui/worker.mjs": {
+          "bytes": 970,
+          "encoding": "gzip"
+        },
+        "/studio-ui/engine.wasm": {
+          "bytes": 71249,
+          "encoding": "gzip"
+        }
+      },
+      "encodedBytes": {
+        "js": 38752,
+        "wasm": 71249,
+        "html": 3533,
+        "total": 116776
+      },
+      "ready": {
+        "n": 20,
+        "p50": 41.6,
+        "p95": 44.6,
+        "min": 40.5,
+        "max": 45
+      },
+      "recalculate": {
+        "n": 20,
+        "p50": 31,
+        "p95": 33.5,
+        "min": 29.2,
+        "max": 33.6
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "focus": "companion",
+  "product": {
+    "assets": {
+      "files": 30,
+      "sha256": "e3de5b1f862f3fb293a84c404f03705c1f319a1402b64a118b2d98a6f2011220"
+    },
+    "wasmBytes": 315890,
+    "wasmSha256": "db11fa8b6885b2b0163b4454953c843c35ebe8b703119abbedff71ed45a0c8fe",
+    "buildId": "c3bf4b1254ac012bff86b13fa05277755d159d742268749fb8ce168dbfe76975",
+    "goSha256": "047ef77d27db060bae306e08944cb4269cf1b246a671f165d4d05bedab00020f"
+  },
+  "together": {
+    "versions": {
+      "chromium": "151.0.7922.34",
+      "webkit": "26.5",
+      "firefox": "153.0"
+    },
+    "rounds": [
+      {
+        "roles": {
+          "mina": "chromium",
+          "jun": "webkit",
+          "curator": "firefox"
+        },
+        "documents": 4,
+        "workers": 4,
+        "wasmResources": 4,
+        "writes": 13,
+        "orders": 1,
+        "amountKrw": 56000,
+        "stage": "cancelled",
+        "stock": 84,
+        "comments": 1,
+        "round": 2,
+        "jsErrors": 0
+      },
+      {
+        "roles": {
+          "mina": "webkit",
+          "jun": "firefox",
+          "curator": "chromium"
+        },
+        "documents": 4,
+        "workers": 4,
+        "wasmResources": 4,
+        "writes": 13,
+        "orders": 1,
+        "amountKrw": 56000,
+        "stage": "cancelled",
+        "stock": 84,
+        "comments": 1,
+        "round": 2,
+        "jsErrors": 0
+      },
+      {
+        "roles": {
+          "mina": "firefox",
+          "jun": "chromium",
+          "curator": "webkit"
+        },
+        "documents": 4,
+        "workers": 4,
+        "wasmResources": 4,
+        "writes": 13,
+        "orders": 1,
+        "amountKrw": 56000,
+        "stage": "cancelled",
+        "stock": 84,
+        "comments": 1,
+        "round": 2,
+        "jsErrors": 0
+      }
+    ]
+  },
+  "totalMs": 15625
+}

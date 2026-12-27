@@ -1,0 +1,30 @@
+[
+  {
+    "ok": true,
+    "node": "v24.11.1",
+    "npm": "11.6.2",
+    "chromium": "151.0.7922.34",
+    "ui": [
+      "react@19.3.1",
+      "react-dom@19.3.1",
+      "vue@3.5.48"
+    ],
+    "esbuild": "0.28.2",
+    "preserved": 53,
+    "archiveSha256": "f3ac7978844935163d5bf0674705827374e52e478975d768f7d3becd2b3c21be"
+  },
+  {
+    "ok": true,
+    "node": "v26.8.1",
+    "npm": "11.19.0",
+    "chromium": "151.0.7922.34",
+    "ui": [
+      "react@19.3.1",
+      "react-dom@19.3.1",
+      "vue@3.5.48"
+    ],
+    "esbuild": "0.28.2",
+    "preserved": 53,
+    "archiveSha256": "f3ac7978844935163d5bf0674705827374e52e478975d768f7d3becd2b3c21be"
+  }
+]

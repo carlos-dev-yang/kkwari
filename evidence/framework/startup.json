@@ -1,0 +1,196 @@
+{
+  "engine": "Chromium",
+  "version": "151.0.7922.34",
+  "platform": "darwin",
+  "arch": "arm64",
+  "contextsPerApp": 10,
+  "method": "Uncompressed loopback HTTP, no-store, Playwright request interception, 1280x820. Action readiness plus two frames. Local click to mutation of all live views. Body bytes exclude headers.",
+  "printBench": {
+    "wasmSha256": "5fcf56e63fbfb02235768ffa86755528be3c4965d5f5e29b6007f79159924c5a",
+    "wasmBytes": 163441,
+    "summary": {
+      "readyMs": 52.05,
+      "localMs": 1.8,
+      "requests": 26,
+      "bytes": 294025,
+      "wasmMs": 0.85,
+      "localRequests": 0
+    },
+    "rows": [
+      {
+        "readyMs": 79.7,
+        "localMs": 1.7,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 1.1,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 49.9,
+        "localMs": 1.8,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 0.8,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 53.8,
+        "localMs": 1.8,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 0.9,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 52.4,
+        "localMs": 1.8,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 0.8,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 51.2,
+        "localMs": 1.8,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 0.8,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 48.2,
+        "localMs": 1.8,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 0.8,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 51.2,
+        "localMs": 1.7,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 0.8,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 51.7,
+        "localMs": 1.8,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 1,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 52.4,
+        "localMs": 1.8,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 1,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 53.2,
+        "localMs": 2.1,
+        "requests": 26,
+        "bytes": 294025,
+        "wasmMs": 0.9,
+        "localRequests": 0
+      }
+    ]
+  },
+  "sharedCounter": {
+    "wasmSha256": "318ad9fcac23fee16ecca58c3e32320fbc890bdce974d4fc1d07402ecaa9bf1c",
+    "wasmBytes": 149837,
+    "summary": {
+      "readyMs": 67.35,
+      "localMs": 1.9,
+      "requests": 26,
+      "bytes": 556164,
+      "wasmMs": 0.8,
+      "localRequests": 0
+    },
+    "rows": [
+      {
+        "readyMs": 67.4,
+        "localMs": 1.9,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 0.7,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 66.9,
+        "localMs": 1.8,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 0.8,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 67.3,
+        "localMs": 2,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 0.8,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 75.8,
+        "localMs": 1.9,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 0.7,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 73,
+        "localMs": 2,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 1,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 63.9,
+        "localMs": 1.9,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 0.9,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 72.6,
+        "localMs": 2,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 1.1,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 67,
+        "localMs": 1.9,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 0.6,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 65.6,
+        "localMs": 2,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 0.9,
+        "localRequests": 0
+      },
+      {
+        "readyMs": 73.1,
+        "localMs": 1.8,
+        "requests": 26,
+        "bytes": 556164,
+        "wasmMs": 0.8,
+        "localRequests": 0
+      }
+    ]
+  }
+}

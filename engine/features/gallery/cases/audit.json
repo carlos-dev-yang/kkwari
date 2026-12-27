@@ -1,0 +1,74 @@
+{
+  "name": "An unavailable timer is followed by lookup only",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "gallery.read",
+      "input": {}
+    },
+    {
+      "action": "gallery.timer",
+      "input": {
+        "seconds": 5
+      },
+      "faults": {
+        "offline": true
+      }
+    },
+    {
+      "action": "gallery.audit",
+      "input": {}
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "galleryLoading",
+      "galleryReady",
+      "gallerySaving",
+      "galleryUnknown",
+      "galleryUnknown",
+      "galleryUnknown",
+      "galleryStale"
+    ],
+    "effects": [
+      "gallery.read",
+      "gallery.timer",
+      "gallery.audit",
+      "gallery.audit"
+    ],
+    "requests": [
+      {
+        "action": "gallery.read",
+        "input": {},
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.timer",
+        "input": {
+          "seconds": 5,
+          "round": 1,
+          "turn": 1,
+          "reference": "g1"
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.audit",
+        "input": {
+          "reference": "g1"
+        },
+        "afterMs": 100
+      },
+      {
+        "action": "gallery.audit",
+        "input": {
+          "reference": "g1"
+        },
+        "afterMs": 0
+      }
+    ],
+    "code": "NOT_FOUND",
+    "galleryWrites": 0
+  }
+}

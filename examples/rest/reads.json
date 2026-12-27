@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "routes": [{
+    "module": "stock",
+    "action": "inventory.lookup",
+    "path": "/catalog/paper.json",
+    "query": {"term":"q", "includeHeld":"include_held", "limit":"limit"},
+    "reply": {"title":"item.name", "onHand":"item.on_hand", "held":"item.on_hold"}
+  }]
+}

@@ -1,0 +1,709 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "name": "chromium",
+      "version": "151.0.7922.34",
+      "target": "native",
+      "layouts": [
+        [
+          "feed",
+          1536,
+          1024
+        ],
+        [
+          "feed",
+          1360,
+          900
+        ],
+        [
+          "feed",
+          768,
+          844
+        ],
+        [
+          "feed",
+          390,
+          844
+        ],
+        [
+          "feed",
+          320,
+          844
+        ],
+        [
+          "empty",
+          1536,
+          1024
+        ],
+        [
+          "first",
+          1536,
+          1024
+        ],
+        [
+          "detail",
+          390,
+          844
+        ],
+        [
+          "cart",
+          390,
+          844
+        ],
+        [
+          "shop",
+          1536,
+          1024
+        ],
+        [
+          "shop",
+          1360,
+          900
+        ],
+        [
+          "shop",
+          768,
+          844
+        ],
+        [
+          "shop",
+          390,
+          844
+        ],
+        [
+          "shop",
+          320,
+          844
+        ],
+        [
+          "review",
+          1536,
+          1024
+        ],
+        [
+          "ordered",
+          1536,
+          1024
+        ],
+        [
+          "conversation",
+          1536,
+          1024
+        ],
+        [
+          "paused",
+          1536,
+          1024
+        ],
+        [
+          "live",
+          1536,
+          1024
+        ],
+        [
+          "live",
+          1360,
+          900
+        ],
+        [
+          "live",
+          768,
+          844
+        ],
+        [
+          "live",
+          390,
+          844
+        ],
+        [
+          "live",
+          320,
+          844
+        ],
+        [
+          "inspector",
+          390,
+          844
+        ],
+        [
+          "receipt",
+          1536,
+          1024
+        ],
+        [
+          "facts-dl",
+          1536,
+          1024
+        ],
+        [
+          "shop-dl",
+          390,
+          844
+        ],
+        [
+          "facts-table",
+          1536,
+          1024
+        ],
+        [
+          "shop-table",
+          390,
+          844
+        ],
+        [
+          "feed-dl",
+          320,
+          844
+        ],
+        [
+          "feed-table",
+          320,
+          844
+        ],
+        [
+          "live-dl",
+          390,
+          844
+        ],
+        [
+          "live-table",
+          390,
+          844
+        ]
+      ],
+      "rendered": [
+        {
+          "screen": "feed",
+          "actor": "daon",
+          "observations": 22,
+          "states": 12,
+          "busy": 6,
+          "first": 1,
+          "last": 11
+        },
+        {
+          "screen": "shop",
+          "actor": "seoyun",
+          "observations": 75,
+          "states": 46,
+          "busy": 26,
+          "first": 1,
+          "last": 18
+        },
+        {
+          "screen": "feed",
+          "actor": "seoyun",
+          "observations": 46,
+          "states": 18,
+          "busy": 9,
+          "first": 1,
+          "last": 21
+        },
+        {
+          "screen": "live",
+          "actor": "seoyeon",
+          "observations": 66,
+          "states": 37,
+          "busy": 10,
+          "first": 1,
+          "last": 19
+        },
+        {
+          "screen": "shop",
+          "actor": "seoyun",
+          "observations": 20,
+          "states": 20,
+          "busy": 6,
+          "first": 1,
+          "last": 18
+        },
+        {
+          "screen": "shop",
+          "actor": "daon",
+          "observations": 6,
+          "states": 3,
+          "busy": 0,
+          "first": 8,
+          "last": 18
+        },
+        {
+          "screen": "shop",
+          "actor": "seoyun",
+          "observations": 14,
+          "states": 1,
+          "busy": 0,
+          "first": 18,
+          "last": 18
+        },
+        {
+          "screen": "feed",
+          "actor": "seoyeon",
+          "observations": 7,
+          "states": 5,
+          "busy": 2,
+          "first": 19,
+          "last": 21
+        }
+      ],
+      "verified": [
+        "catalogue → mobile cart → sibling tab",
+        "invalidated review → one confirmed order → stock and ledger",
+        "post → account boundary → reaction and reply → product",
+        "pause → independent changes → resume → sixty buckets and hover",
+        "changed basket revokes a bulk clear confirmation before any DELETE",
+        "Vue and React read same version from one stream",
+        "two losses → status only → persisted rows after reload",
+        "Unicode lengths and draft cleanup after status confirmation",
+        "React list ↔ Vue table → eight groups match one snapshot without a new session or REST call",
+        "overlapping POSTs and one lost automatic GET → one copy of each article, confirmed draft cleared",
+        "every observed DOM state → same actor and Go revision, no blanks or rollback"
+      ],
+      "audits": [
+        {
+          "key": "shop empty",
+          "violations": [],
+          "incomplete": [],
+          "passes": 45
+        },
+        {
+          "key": "feed",
+          "violations": [],
+          "incomplete": [],
+          "passes": 43
+        },
+        {
+          "key": "shop with cart",
+          "violations": [],
+          "incomplete": [],
+          "passes": 45
+        },
+        {
+          "key": "checkout",
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        },
+        {
+          "key": "live paused",
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ],
+          "passes": 46
+        },
+        {
+          "key": "live",
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ],
+          "passes": 46
+        },
+        {
+          "key": "shop React 목록",
+          "violations": [],
+          "incomplete": [],
+          "passes": 26
+        },
+        {
+          "key": "shop Vue 표",
+          "violations": [],
+          "incomplete": [],
+          "passes": 27
+        }
+      ],
+      "intents": [
+        "market.adjust",
+        "market.adjust",
+        "market.adjust",
+        "market.adjust",
+        "market.review",
+        "market.adjust",
+        "market.adjust",
+        "market.review",
+        "market.back",
+        "market.review",
+        "market.order",
+        "social.publish",
+        "social.like",
+        "social.comment",
+        "social.status",
+        "social.sort",
+        "pulse.read",
+        "pulse.read",
+        "pulse.read",
+        "pulse.pause",
+        "market.cancel",
+        "social.delete",
+        "pulse.resume",
+        "market.adjust",
+        "market.adjust",
+        "market.clear",
+        "market.adjust",
+        "market.review",
+        "market.order",
+        "market.status",
+        "social.publish",
+        "social.status",
+        "pulse.pause",
+        "social.publish",
+        "social.publish"
+      ],
+      "http": 79,
+      "problems": []
+    },
+    {
+      "name": "webkit",
+      "version": "26.0",
+      "target": "wasm",
+      "layouts": [
+        [
+          "feed",
+          1536,
+          1024
+        ],
+        [
+          "feed",
+          1360,
+          900
+        ],
+        [
+          "feed",
+          768,
+          844
+        ],
+        [
+          "feed",
+          390,
+          844
+        ],
+        [
+          "feed",
+          320,
+          844
+        ],
+        [
+          "empty",
+          1536,
+          1024
+        ],
+        [
+          "first",
+          1536,
+          1024
+        ],
+        [
+          "detail",
+          390,
+          844
+        ],
+        [
+          "cart",
+          390,
+          844
+        ],
+        [
+          "shop",
+          1536,
+          1024
+        ],
+        [
+          "shop",
+          1360,
+          900
+        ],
+        [
+          "shop",
+          768,
+          844
+        ],
+        [
+          "shop",
+          390,
+          844
+        ],
+        [
+          "shop",
+          320,
+          844
+        ],
+        [
+          "review",
+          1536,
+          1024
+        ],
+        [
+          "ordered",
+          1536,
+          1024
+        ],
+        [
+          "conversation",
+          1536,
+          1024
+        ],
+        [
+          "paused",
+          1536,
+          1024
+        ],
+        [
+          "live",
+          1536,
+          1024
+        ],
+        [
+          "live",
+          1360,
+          900
+        ],
+        [
+          "live",
+          768,
+          844
+        ],
+        [
+          "live",
+          390,
+          844
+        ],
+        [
+          "live",
+          320,
+          844
+        ],
+        [
+          "inspector",
+          390,
+          844
+        ],
+        [
+          "receipt",
+          1536,
+          1024
+        ],
+        [
+          "facts-dl",
+          1536,
+          1024
+        ],
+        [
+          "shop-dl",
+          390,
+          844
+        ],
+        [
+          "facts-table",
+          1536,
+          1024
+        ],
+        [
+          "shop-table",
+          390,
+          844
+        ],
+        [
+          "feed-dl",
+          320,
+          844
+        ],
+        [
+          "feed-table",
+          320,
+          844
+        ],
+        [
+          "live-dl",
+          390,
+          844
+        ],
+        [
+          "live-table",
+          390,
+          844
+        ]
+      ],
+      "rendered": [
+        {
+          "screen": "feed",
+          "actor": "daon",
+          "observations": 22,
+          "states": 12,
+          "busy": 6,
+          "first": 1,
+          "last": 11
+        },
+        {
+          "screen": "shop",
+          "actor": "seoyun",
+          "observations": 75,
+          "states": 46,
+          "busy": 26,
+          "first": 1,
+          "last": 18
+        },
+        {
+          "screen": "shop",
+          "actor": "seoyun",
+          "observations": 20,
+          "states": 20,
+          "busy": 6,
+          "first": 1,
+          "last": 18
+        },
+        {
+          "screen": "feed",
+          "actor": "seoyun",
+          "observations": 46,
+          "states": 18,
+          "busy": 9,
+          "first": 1,
+          "last": 21
+        },
+        {
+          "screen": "live",
+          "actor": "seoyeon",
+          "observations": 68,
+          "states": 38,
+          "busy": 10,
+          "first": 1,
+          "last": 19
+        },
+        {
+          "screen": "shop",
+          "actor": "daon",
+          "observations": 6,
+          "states": 3,
+          "busy": 0,
+          "first": 8,
+          "last": 18
+        },
+        {
+          "screen": "shop",
+          "actor": "seoyun",
+          "observations": 14,
+          "states": 1,
+          "busy": 0,
+          "first": 18,
+          "last": 18
+        },
+        {
+          "screen": "feed",
+          "actor": "seoyeon",
+          "observations": 7,
+          "states": 5,
+          "busy": 2,
+          "first": 19,
+          "last": 21
+        }
+      ],
+      "verified": [
+        "catalogue → mobile cart → sibling tab",
+        "invalidated review → one confirmed order → stock and ledger",
+        "post → account boundary → reaction and reply → product",
+        "pause → independent changes → resume → sixty buckets and hover",
+        "changed basket revokes a bulk clear confirmation before any DELETE",
+        "Vue and React read same version from one stream",
+        "two losses → status only → persisted rows after reload",
+        "Unicode lengths and draft cleanup after status confirmation",
+        "React list ↔ Vue table → eight groups match one snapshot without a new session or REST call",
+        "overlapping POSTs and one lost automatic GET → one copy of each article, confirmed draft cleared",
+        "every observed DOM state → same actor and Go revision, no blanks or rollback"
+      ],
+      "audits": [
+        {
+          "key": "shop empty",
+          "violations": [],
+          "incomplete": [],
+          "passes": 45
+        },
+        {
+          "key": "feed",
+          "violations": [],
+          "incomplete": [],
+          "passes": 43
+        },
+        {
+          "key": "shop with cart",
+          "violations": [],
+          "incomplete": [],
+          "passes": 45
+        },
+        {
+          "key": "checkout",
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        },
+        {
+          "key": "live paused",
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ],
+          "passes": 46
+        },
+        {
+          "key": "live",
+          "violations": [],
+          "incomplete": [
+            "color-contrast"
+          ],
+          "passes": 46
+        },
+        {
+          "key": "shop React 목록",
+          "violations": [],
+          "incomplete": [],
+          "passes": 26
+        },
+        {
+          "key": "shop Vue 표",
+          "violations": [],
+          "incomplete": [],
+          "passes": 27
+        }
+      ],
+      "intents": [
+        "market.adjust",
+        "market.adjust",
+        "market.adjust",
+        "market.adjust",
+        "market.review",
+        "market.adjust",
+        "market.adjust",
+        "market.review",
+        "market.back",
+        "market.review",
+        "market.order",
+        "social.publish",
+        "social.like",
+        "social.comment",
+        "social.status",
+        "social.sort",
+        "pulse.read",
+        "pulse.read",
+        "pulse.read",
+        "pulse.pause",
+        "market.cancel",
+        "social.delete",
+        "pulse.resume",
+        "market.adjust",
+        "market.adjust",
+        "market.clear",
+        "market.adjust",
+        "market.review",
+        "market.order",
+        "market.status",
+        "social.publish",
+        "social.status",
+        "pulse.pause",
+        "social.publish",
+        "social.publish"
+      ],
+      "http": 80,
+      "problems": []
+    }
+  ]
+}

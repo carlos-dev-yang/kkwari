@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared counter · kkwari</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <h1>Shared counter</h1>
+    <span class="demo">kkwari demo</span>
+  </header>
+  <main>
+    <div class="sheet">
+      <div id="views" hidden>
+        <section aria-labelledby="react-name"><h2 id="react-name">React</h2><div id="react"></div></section>
+        <section aria-labelledby="vue-name"><h2 id="vue-name">Vue</h2><div id="vue"></div></section>
+        <section aria-labelledby="dom-name"><h2 id="dom-name">DOM</h2><div id="dom"></div></section>
+      </div>
+      <div id="empty">
+        <p id="message">Starting the counter…</p>
+        <button id="once" hidden>Add one</button>
+      </div>
+    </div>
+    <footer>
+      <p id="notice" role="status"></p>
+      <button id="toggle" disabled>Detach views</button>
+      <button id="clear" disabled>Clear</button>
+    </footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

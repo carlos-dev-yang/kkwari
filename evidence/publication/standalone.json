@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "origin": "http://127.0.0.1:58499",
+  "canonicalOrigin": "https://relay.example",
+  "preview": true,
+  "release": "278e661b821ee653e95541dff53ef9169520ce6b34d55add48f28078321e5a7d",
+  "pages": 5,
+  "representations": 20,
+  "files": 30,
+  "redirects": 12,
+  "gone": 3,
+  "requests": 70
+}

@@ -1,0 +1,13 @@
+{
+  "name":"denied","scope":"propose",
+  "steps":[
+    {"action":"vote.select","input":{"pollId":"open","candidateId":"blue"}},
+    {"action":"vote.submit","reject":"NOT_ALLOWED"}
+  ],
+  "expect":{
+    "phases":["blank","voteLoading","voteSelected","voteSelected"],
+    "effects":["vote.select"],"votesWritten":0,"actions":["vote.select"],
+    "ballot":{"pollId":"open","candidateId":"blue","used":0,"limit":1,"remaining":1},
+    "forbid":["vote.submit","vote.status"]
+  }
+}

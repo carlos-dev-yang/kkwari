@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "edges": {
+    "blank":["galleryLoading"],
+    "galleryLoading":["galleryReady","galleryStale"],
+    "galleryReady":["galleryLoading","gallerySaving"],
+    "gallerySaving":["galleryReady","galleryUnknown","galleryStale"],
+    "galleryUnknown":["galleryReady","galleryUnknown","galleryStale"],
+    "galleryStale":["galleryLoading"]
+  },
+  "types": {
+    "Candidate":{"sku":"id","title":"text:48","votes":[0,1000000]},
+    "Artwork":{"sku":"id","title":"text:48","votes":[0,1000000],"percent":[0,100],"leader":"bool"},
+    "Packet":{"revision":[1,4294967295],"turn":[1,4294967295],"round":[1,4294967295],"open":"bool","timed":"bool","remaining":[0,600],"choice":"id","works":{"items":"Candidate","max":3},"reference":"id","nextReference":"id","outcome":"id"},
+    "Poll":{"sequence":[1,4294967295],"turn":[1,4294967295],"round":[1,4294967295],"open":"bool","timed":"bool","remaining":[0,600],"choice":"id","total":[0,1000000],"leaders":[0,3],"works":{"items":"Artwork","max":3}}
+  },
+  "output":{"poll":"Poll"},
+  "required":{"galleryReady":["poll"]},
+  "fixture":{"stats":{"galleryWrites":[0,128]}},
+  "view":{
+    "grants":["audience","voter","curator"],
+    "groups":[{"path":"poll.works","ko":"작품","en":"Artworks"}],
+    "columns":[
+      {"path":"poll.sequence","grant":"audience","unit":"count","ko":"반영 순번","en":"Sequence"},
+      {"path":"poll.turn","grant":"audience","unit":"count","ko":"동작 기준","en":"Control version"},
+      {"path":"poll.round","grant":"audience","unit":"count","ko":"회차","en":"Round"},
+      {"path":"poll.open","grant":"audience","unit":"boolean","ko":"진행 중","en":"Open"},
+      {"path":"poll.timed","grant":"audience","unit":"boolean","ko":"시간 제한","en":"Timed"},
+      {"path":"poll.remaining","grant":"audience","unit":"count","ko":"남은 초","en":"Seconds left"},
+      {"path":"poll.total","grant":"audience","unit":"count","ko":"참여자 수","en":"Voters"},
+      {"path":"poll.leaders","grant":"audience","unit":"count","ko":"최다 득표작 수","en":"Winners"},
+      {"path":"poll.choice","grant":"voter","unit":"id","ko":"내 선택","en":"My vote"},
+      {"path":"poll.works[].sku","grant":"audience","unit":"id","ko":"작품 코드","en":"Artwork ID"},
+      {"path":"poll.works[].title","grant":"audience","unit":"text","ko":"작품명","en":"Title"},
+      {"path":"poll.works[].votes","grant":"audience","unit":"count","ko":"득표수","en":"Votes"},
+      {"path":"poll.works[].percent","grant":"audience","unit":"count","ko":"득표율","en":"Vote share (%)"},
+      {"path":"poll.works[].leader","grant":"audience","unit":"boolean","ko":"최다 득표","en":"Winner"}
+    ],
+    "omit":[]
+  },
+  "commands":[
+    {"id":"Read","action":"gallery.read","grant":"audience","access":"read","scopes":["review"],"from":["blank","galleryReady","galleryStale"],"input":{},"request":{},"reply":"Packet","description":"호스트가 받은 최신 회차 전체를 확인합니다."},
+    {"id":"Cast","action":"gallery.cast","grant":"voter","access":"write","scopes":["review"],"from":["galleryReady"],"input":{"sku":"id"},"request":{"reference":"id","round":[1,4294967295],"turn":[1,4294967295],"sku":"id"},"reply":"Packet","recover":"Status","description":"작품에 투표하거나 내 표를 옮깁니다."},
+    {"id":"Timer","action":"gallery.timer","grant":"curator","access":"write","scopes":["review"],"from":["galleryReady"],"input":{"seconds":[1,600]},"request":{"reference":"id","round":[1,4294967295],"turn":[1,4294967295],"seconds":[1,600]},"reply":"Packet","recover":"Audit","description":"5초부터 600초까지 투표 시간을 정합니다."},
+    {"id":"Finish","action":"gallery.finish","grant":"curator","access":"write","scopes":["review"],"from":["galleryReady"],"input":{},"request":{"reference":"id","round":[1,4294967295],"turn":[1,4294967295]},"reply":"Packet","recover":"Audit","description":"현재 회차를 마감합니다."},
+    {"id":"Next","action":"gallery.next","grant":"curator","access":"write","scopes":["review"],"from":["galleryReady"],"input":{},"request":{"reference":"id","round":[1,4294967295],"turn":[1,4294967295]},"reply":"Packet","recover":"Audit","description":"마감한 다음 새 회차를 엽니다."},
+    {"id":"Status","action":"gallery.status","grant":"voter","access":"read","scopes":["review"],"from":["galleryUnknown"],"input":{},"request":{"reference":"id"},"reply":"Packet","description":"직전 투표가 반영되었는지 확인합니다."},
+    {"id":"Audit","action":"gallery.audit","grant":"curator","access":"read","scopes":["review"],"from":["galleryUnknown"],"input":{},"request":{"reference":"id"},"reply":"Packet","description":"직전 진행 요청 결과를 확인합니다."}
+  ]
+}

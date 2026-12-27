@@ -1,0 +1,31 @@
+{
+  "name": "Read fails before any checkout",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "market.read",
+      "input": {},
+      "faults": {
+        "offline": true
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "marketLoading",
+      "marketStale"
+    ],
+    "effects": [
+      "market.read"
+    ],
+    "requests": [
+      {
+        "action": "market.read",
+        "input": {},
+        "afterMs": 0
+      }
+    ],
+    "code": "TRANSPORT"
+  }
+}

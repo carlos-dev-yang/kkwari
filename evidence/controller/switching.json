@@ -1,0 +1,575 @@
+{
+  "ok": true,
+  "date": "2026-12-25T07:12:42.595Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "unit": "ms",
+  "sequence": [
+    "edition",
+    "supply",
+    "press",
+    "vote",
+    "all"
+  ],
+  "count": 5,
+  "method": "Two new directories, same modules and registry cache, wall clock including Cargo, validator and tests. First sweep reported separately.",
+  "ui": {
+    "initial": 154.436,
+    "rustInvocations": 0,
+    "react": {
+      "times": [
+        143.447,
+        132.049,
+        141.936,
+        140.723,
+        144.637
+      ],
+      "wall": {
+        "n": 5,
+        "p50": 141.936,
+        "p95": 144.637,
+        "min": 132.049,
+        "max": 144.637
+      }
+    },
+    "vue": {
+      "times": [
+        139.105,
+        141.579,
+        132.059,
+        138.524,
+        139.518
+      ],
+      "wall": {
+        "n": 5,
+        "p50": 139.105,
+        "p95": 141.579,
+        "min": 132.059,
+        "max": 141.579
+      }
+    }
+  },
+  "shared": {
+    "first": [
+      {
+        "id": "edition",
+        "ms": 6599.428,
+        "cargoMs": 5578,
+        "rebuilt": true,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 2069.821,
+        "cargoMs": 1225,
+        "rebuilt": true,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 2037.73,
+        "cargoMs": 1183,
+        "rebuilt": true,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 2096.309,
+        "cargoMs": 1175,
+        "rebuilt": true,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 2860.054,
+        "cargoMs": 1536,
+        "rebuilt": true,
+        "runs": 171
+      }
+    ],
+    "samples": [
+      {
+        "id": "edition",
+        "ms": 1446.799,
+        "cargoMs": 1188,
+        "rebuilt": true,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 1472.083,
+        "cargoMs": 1175,
+        "rebuilt": true,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 1506.5,
+        "cargoMs": 1190,
+        "rebuilt": true,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 1499.169,
+        "cargoMs": 1153,
+        "rebuilt": true,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 2208.048,
+        "cargoMs": 1461,
+        "rebuilt": true,
+        "runs": 171
+      },
+      {
+        "id": "edition",
+        "ms": 1450.844,
+        "cargoMs": 1192,
+        "rebuilt": true,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 1471.285,
+        "cargoMs": 1206,
+        "rebuilt": true,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 1651.611,
+        "cargoMs": 1354,
+        "rebuilt": true,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 1505.777,
+        "cargoMs": 1139,
+        "rebuilt": true,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 2188.956,
+        "cargoMs": 1457,
+        "rebuilt": true,
+        "runs": 171
+      },
+      {
+        "id": "edition",
+        "ms": 1414.029,
+        "cargoMs": 1174,
+        "rebuilt": true,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 1507.829,
+        "cargoMs": 1214,
+        "rebuilt": true,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 1499.609,
+        "cargoMs": 1177,
+        "rebuilt": true,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 1497.292,
+        "cargoMs": 1148,
+        "rebuilt": true,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 2220.823,
+        "cargoMs": 1441,
+        "rebuilt": true,
+        "runs": 171
+      },
+      {
+        "id": "edition",
+        "ms": 1408.884,
+        "cargoMs": 1172,
+        "rebuilt": true,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 1404.185,
+        "cargoMs": 1147,
+        "rebuilt": true,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 1508.831,
+        "cargoMs": 1189,
+        "rebuilt": true,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 1544.084,
+        "cargoMs": 1169,
+        "rebuilt": true,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 2287.751,
+        "cargoMs": 1565,
+        "rebuilt": true,
+        "runs": 171
+      },
+      {
+        "id": "edition",
+        "ms": 1440.197,
+        "cargoMs": 1200,
+        "rebuilt": true,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 1461.784,
+        "cargoMs": 1176,
+        "rebuilt": true,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 1450.788,
+        "cargoMs": 1162,
+        "rebuilt": true,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 1525.367,
+        "cargoMs": 1163,
+        "rebuilt": true,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 2270.464,
+        "cargoMs": 1533,
+        "rebuilt": true,
+        "runs": 171
+      }
+    ],
+    "diskKiB": 112880,
+    "reused": 0,
+    "wall": {
+      "n": 25,
+      "p50": 1499.609,
+      "p95": 2270.464,
+      "min": 1404.185,
+      "max": 2287.751
+    },
+    "cargo": {
+      "n": 25,
+      "p50": 1188,
+      "p95": 1533,
+      "min": 1139,
+      "max": 1565
+    },
+    "focusedEdit": {
+      "n": 5,
+      "p50": 1162.742,
+      "p95": 2083.611,
+      "min": 1144.091,
+      "max": 2083.611
+    },
+    "focusedEditSamples": [
+      2083.611,
+      1146.361,
+      1162.742,
+      1144.091,
+      1166.915
+    ]
+  },
+  "isolated": {
+    "first": [
+      {
+        "id": "edition",
+        "ms": 5973.503,
+        "cargoMs": 5208,
+        "rebuilt": true,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 2481.467,
+        "cargoMs": 1627,
+        "rebuilt": true,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 2580.08,
+        "cargoMs": 1642,
+        "rebuilt": true,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 2531.46,
+        "cargoMs": 1621,
+        "rebuilt": true,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 3796.388,
+        "cargoMs": 2801,
+        "rebuilt": true,
+        "runs": 171
+      }
+    ],
+    "samples": [
+      {
+        "id": "edition",
+        "ms": 362.53,
+        "cargoMs": 59,
+        "rebuilt": false,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 347.048,
+        "cargoMs": 56,
+        "rebuilt": false,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 451.839,
+        "cargoMs": 62,
+        "rebuilt": false,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 524.282,
+        "cargoMs": 81,
+        "rebuilt": false,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 903.857,
+        "cargoMs": 69,
+        "rebuilt": false,
+        "runs": 171
+      },
+      {
+        "id": "edition",
+        "ms": 384.018,
+        "cargoMs": 68,
+        "rebuilt": false,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 450.493,
+        "cargoMs": 70,
+        "rebuilt": false,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 454.141,
+        "cargoMs": 77,
+        "rebuilt": false,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 500.174,
+        "cargoMs": 66,
+        "rebuilt": false,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 921.043,
+        "cargoMs": 78,
+        "rebuilt": false,
+        "runs": 171
+      },
+      {
+        "id": "edition",
+        "ms": 367.125,
+        "cargoMs": 67,
+        "rebuilt": false,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 437.415,
+        "cargoMs": 68,
+        "rebuilt": false,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 354.302,
+        "cargoMs": 59,
+        "rebuilt": false,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 491.586,
+        "cargoMs": 66,
+        "rebuilt": false,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 872.879,
+        "cargoMs": 58,
+        "rebuilt": false,
+        "runs": 171
+      },
+      {
+        "id": "edition",
+        "ms": 380.288,
+        "cargoMs": 67,
+        "rebuilt": false,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 433.449,
+        "cargoMs": 66,
+        "rebuilt": false,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 467.051,
+        "cargoMs": 69,
+        "rebuilt": false,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 511.522,
+        "cargoMs": 63,
+        "rebuilt": false,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 895.981,
+        "cargoMs": 83,
+        "rebuilt": false,
+        "runs": 171
+      },
+      {
+        "id": "edition",
+        "ms": 343.749,
+        "cargoMs": 66,
+        "rebuilt": false,
+        "runs": 12
+      },
+      {
+        "id": "supply",
+        "ms": 445.558,
+        "cargoMs": 71,
+        "rebuilt": false,
+        "runs": 15
+      },
+      {
+        "id": "press",
+        "ms": 423.2,
+        "cargoMs": 65,
+        "rebuilt": false,
+        "runs": 21
+      },
+      {
+        "id": "vote",
+        "ms": 476.112,
+        "cargoMs": 65,
+        "rebuilt": false,
+        "runs": 42
+      },
+      {
+        "id": "all",
+        "ms": 746.651,
+        "cargoMs": 66,
+        "rebuilt": false,
+        "runs": 171
+      }
+    ],
+    "diskKiB": 218624,
+    "reused": 25,
+    "wall": {
+      "n": 25,
+      "p50": 451.839,
+      "p95": 903.857,
+      "min": 343.749,
+      "max": 921.043
+    },
+    "cargo": {
+      "n": 25,
+      "p50": 66,
+      "p95": 81,
+      "min": 56,
+      "max": 83
+    },
+    "focusedEdit": {
+      "n": 5,
+      "p50": 1210.196,
+      "p95": 1579.922,
+      "min": 1100.054,
+      "max": 1579.922
+    },
+    "focusedEditSamples": [
+      1579.922,
+      1210.196,
+      1223.185,
+      1100.054,
+      1102.691
+    ]
+  },
+  "change": {
+    "parallel": [
+      "press",
+      "edition",
+      "vote"
+    ],
+    "errors": {
+      "press": {
+        "path": "$.steps[0].expect.estimate.printKrw",
+        "expected": 14000,
+        "actual": 14050
+      },
+      "edition": {
+        "path": "$.expect.quote.totalKrw",
+        "expected": 1216800,
+        "actual": 1221820
+      }
+    },
+    "unrelatedRebuilt": false,
+    "caseOnly": {
+      "path": "$.expect.estimate.totalKrw",
+      "expected": 19061,
+      "actual": 19060
+    }
+  }
+}

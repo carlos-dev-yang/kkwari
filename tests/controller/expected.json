@@ -1,0 +1,15 @@
+{
+  "first":{"copies":101,"inks":2,"sheets":61,"impressions":122,"packs":2,"printKrw":15760,"inkKrw":3300,"totalKrw":19060},
+  "next":{"copies":201,"inks":2,"sheets":111,"impressions":222,"packs":3,"printKrw":23760,"inkKrw":4300,"totalKrw":28060},
+  "after":{"copies":201,"inks":2,"sheets":111,"impressions":222,"packs":3,"printKrw":23760,"inkKrw":4600,"totalKrw":28360},
+  "units":["copy","colour","sheet","impression","pack","KRW","KRW","KRW"],
+  "rights":[
+    {"scope":"public","grants":[],"vendor":false,"save":false},
+    {"scope":"review","grants":[],"vendor":false,"save":false},
+    {"scope":"propose","grants":["owner"],"vendor":false,"save":false},
+    {"scope":"review","grants":["owner"],"vendor":false,"save":true},
+    {"scope":"review","grants":["sourcing"],"vendor":true,"save":false},
+    {"scope":"review","grants":["owner","sourcing"],"vendor":true,"save":true},
+    {"scope":"review","grants":["owner","sourcing"],"readOnly":true,"vendor":true,"save":false}
+  ]
+}

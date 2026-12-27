@@ -1,0 +1,71 @@
+{
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "date": "2026-12-24T07:54:17.520Z",
+  "unit": "ms",
+  "release": "b172373f8eca795b",
+  "wireId": "7c05e031b6b57952",
+  "binaries": {
+    "client": {
+      "bytes": 234059,
+      "gzip9": 82979
+    },
+    "labOnly": {
+      "bytes": 247469,
+      "gzip9": 81292
+    },
+    "native": {
+      "bytes": 518272,
+      "gzip9": 251796
+    }
+  },
+  "plainBindingBytes": 245,
+  "labMetadataBytes": 14659,
+  "workload": "edition.quote via JS client and host + frozen snapshot, compiled Rust. Native includes stdio. Wasm same thread. No I/O effect or rendering.",
+  "targets": {
+    "native": {
+      "firstOpen": 18.606,
+      "warmedOpen": {
+        "n": 50,
+        "p50": 0.023,
+        "p95": 0.061,
+        "min": 0.018,
+        "max": 0.12
+      },
+      "dispatch": {
+        "n": 3000,
+        "p50": 0.017,
+        "p95": 0.023,
+        "min": 0.014,
+        "max": 0.127
+      },
+      "totalMs": 52.429,
+      "effects": 0
+    },
+    "wasm": {
+      "firstOpen": 2.109,
+      "warmedOpen": {
+        "n": 50,
+        "p50": 0.041,
+        "p95": 0.067,
+        "min": 0.036,
+        "max": 0.188
+      },
+      "dispatch": {
+        "n": 3000,
+        "p50": 0.009,
+        "p95": 0.013,
+        "min": 0.008,
+        "max": 0.098
+      },
+      "totalMs": 30.575,
+      "effects": 0
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Popular sorting moves an older liked print ahead without refreshing the feed",
+  "scope": "review",
+  "steps": [
+    { "action": "social.read", "input": {} },
+    { "action": "social.publish", "input": { "body": "  먼저 올린 작품  ", "sku": "blue" } },
+    { "action": "social.publish", "input": { "body": "새 소식", "sku": "none" } },
+    {
+      "action": "social.like",
+      "input": { "postId": "p2" },
+      "faults": { "drop": true },
+      "expect": {
+        "phase": "socialReady",
+        "actions": ["social.read", "social.sort", "social.publish", "social.like", "social.comment", "social.delete"],
+        "timeline": {
+          "sequence": 4, "popular": false, "outcome": "like", "subject": "p2",
+          "posts": [
+            { "postId": "p3", "author": "한서윤", "avatar": "seoyun", "postedAt": 201, "body": "새 소식", "sku": "none", "photo": "none", "canDelete": true, "likes": 0, "liked": false, "replyCount": 0 },
+            { "postId": "p2", "author": "한서윤", "avatar": "seoyun", "postedAt": 200, "body": "먼저 올린 작품", "sku": "blue", "photo": "none", "canDelete": true, "likes": 1, "liked": true, "replyCount": 0 }
+          ],
+          "comments": [],
+          "works": [{ "sku": "blue", "title": "블루 가든", "unitKrw": 28000 }]
+        }
+      }
+    },
+    { "action": "social.sort", "input": { "popular": true } }
+  ],
+  "expect": {
+    "phases": ["blank", "socialLoading", "socialReady", "socialSaving", "socialReady", "socialSaving", "socialReady", "socialSaving", "socialUnknown", "socialReady", "socialReady"],
+    "effects": ["social.read", "social.publish", "social.publish", "social.like", "social.status"],
+    "requests": [
+      { "action": "social.read", "input": {}, "afterMs": 0 },
+      { "action": "social.publish", "input": { "reference": "s1", "sku": "blue", "body": "먼저 올린 작품" }, "afterMs": 0 },
+      { "action": "social.publish", "input": { "reference": "s2", "sku": "none", "body": "새 소식" }, "afterMs": 0 },
+      { "action": "social.like", "input": { "reference": "s3", "postId": "p2", "liked": true }, "afterMs": 0 },
+      { "action": "social.status", "input": { "reference": "s3" }, "afterMs": 150 }
+    ],
+    "socialWrites": 3,
+    "timeline": {
+      "sequence": 4, "popular": true, "outcome": "like", "subject": "p2",
+      "posts": [
+        { "postId": "p2", "author": "한서윤", "avatar": "seoyun", "postedAt": 200, "body": "먼저 올린 작품", "sku": "blue", "photo": "none", "canDelete": true, "likes": 1, "liked": true, "replyCount": 0 },
+        { "postId": "p3", "author": "한서윤", "avatar": "seoyun", "postedAt": 201, "body": "새 소식", "sku": "none", "photo": "none", "canDelete": true, "likes": 0, "liked": false, "replyCount": 0 }
+      ],
+      "comments": [],
+      "works": [{ "sku": "blue", "title": "블루 가든", "unitKrw": 28000 }]
+    }
+  }
+}

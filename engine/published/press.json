@@ -1,0 +1,60 @@
+{
+  "version": 4, "imports": ["edition","supply"],
+  "edges":{
+    "blank":["pressLoading"],
+    "pressLoading":["pressReady","pressUnavailable"],
+    "pressReady":["pressLoading","pressSaving","pressUnavailable"],
+    "pressSaving":["pressSaved","pressUnknown","pressUnavailable"],
+    "pressUnknown":["pressChecking","pressUnknown","pressSaved","pressUnavailable"],
+    "pressChecking":["pressSaved","pressUnknown","pressUnavailable"],
+    "pressSaved":["pressLoading","pressChecking"],
+    "pressUnavailable":["pressLoading"]
+  },
+  "types":{
+    "PrintRun":{"copies":[1,10000],"inks":[1,4]},
+    "Offer":{"vendorId":"id","inventory":[0,1000000],"unitKrw":[1,10000000],"deliveryKrw":[0,1000000]},
+    "Market":{"reference":"id","revision":[1,4294967295],"copies":[1,10000],"inks":[1,4],"offers":{"items":"Offer","max":64}},
+    "Receipt":{"reference":"id","revision":[1,4294967295],"copies":[1,10000],"inks":[1,4],"saved":"bool"},
+    "Estimate":{
+      "copies":[1,10000],"inks":[1,4],"sheets":[1,5020],"impressions":[1,20080],"packs":[1,201],
+      "vendorId":"id","printKrw":[1,2000000],"inkKrw":[1,2011000000],"totalKrw":[1,2013000000]
+    }
+  },
+  "output":{"printRun":"PrintRun","estimate":"Estimate","receiptId":"id"},
+  "required":{"pressLoading":["printRun"],"pressUnavailable":["printRun"],"pressReady":["printRun","estimate"],"pressSaving":["estimate"],"pressUnknown":["estimate"],"pressChecking":["estimate"],"pressSaved":["estimate","receiptId"]},
+  "fixture":{"stats":{"estimatesSaved":[0,128]},"compete":["Save"]},
+  "view":{
+    "watch":"pricebook",
+    "grants":["sourcing","owner"],
+    "columns":[
+      {"path":"estimate.copies","grant":"public","unit":"copy","ko":"인쇄 부수","en":"Copies"},
+      {"path":"estimate.inks","grant":"public","unit":"colour","ko":"잉크 색 수","en":"Colours"},
+      {"path":"estimate.sheets","grant":"public","unit":"sheet","ko":"용지","en":"Sheets"},
+      {"path":"estimate.impressions","grant":"public","unit":"impression","ko":"인쇄 횟수","en":"Impressions"},
+      {"path":"estimate.packs","grant":"public","unit":"pack","ko":"잉크","en":"Ink packs"},
+      {"path":"estimate.printKrw","grant":"public","unit":"KRW","ko":"인쇄비","en":"Printing"},
+      {"path":"estimate.inkKrw","grant":"public","unit":"KRW","ko":"잉크비","en":"Ink and delivery"},
+      {"path":"estimate.totalKrw","grant":"public","unit":"KRW","ko":"합계","en":"Total"},
+      {"path":"estimate.vendorId","grant":"sourcing","unit":"id","ko":"공급사","en":"Supplier"},
+      {"path":"receiptId","grant":"owner","unit":"id","ko":"보관 번호","en":"Receipt"}
+    ],
+    "omit":["printRun.copies","printRun.inks"]
+  },
+  "commands":[
+    {
+      "id":"Estimate","action":"press.estimate","access":"read","scopes":["public","propose","review"],
+      "from":["blank","pressReady","pressUnavailable","pressSaved"],
+      "input":{"copies":[1,10000],"inks":[1,4]},"request":{"copies":[1,10000],"inks":[1,4]},"reply":"Market",
+      "description":"인쇄 부수와 색상 수로 인쇄비와 배송비를 포함한 잉크 비용을 계산합니다."
+    },
+    {
+      "id":"Save","action":"press.save","grant":"owner","access":"write","scopes":["review"],"from":["pressReady"],
+      "input":{},"request":{"reference":"id","revision":[1,4294967295],"copies":[1,10000],"inks":[1,4]},
+      "reply":"Receipt","recover":"Status","description":"마지막으로 계산한 견적의 조건과 가격표를 보관합니다. 주문은 발생하지 않습니다."
+    },
+    {
+      "id":"Status","action":"press.status","grant":"owner","access":"read","scopes":["review"],"from":["pressUnknown","pressSaved"],
+      "input":{},"request":{"reference":"id"},"reply":"Receipt","description":"보관 결과를 확인합니다."
+    }
+  ]
+}

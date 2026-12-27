@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "action": "press.estimate",
+  "contract": 4,
+  "inputs": [{"copies":101,"inks":2},{"copies":201,"inks":2}],
+  "fields": ["copies","inks","sheets","impressions","packs","printKrw","inkKrw","totalKrw"]
+}

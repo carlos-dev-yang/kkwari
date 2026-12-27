@@ -1,0 +1,6 @@
+{
+ "name":"Never claim to know the result when the service is offline", "scope":"review",
+ "steps":[{"action":"rates.read","input":{"vendorId":"b"}},{"action":"rates.change","input":{"unitKrw":1100},"faults":{"offline":true}}],
+ "expect":{"phases":["blank","rateLoading","rateReady","rateSaving","rateUnknown","rateUnknown"],
+ "effects":["rates.read","rates.change","rates.status"],"code":"TRANSPORT","actions":["rates.status"],"priceChanges":0}
+}

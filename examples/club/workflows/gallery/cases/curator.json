@@ -1,0 +1,32 @@
+{
+  "name": "A curator can close a five-second round with no winner despite a lost reply",
+  "scope": "review",
+  "steps": [
+    { "action": "gallery.read", "input": {} },
+    { "action": "gallery.timer", "input": { "seconds": 4 }, "reject": "INVALID_INPUT" },
+    { "action": "gallery.timer", "input": { "seconds": 5 } },
+    { "action": "gallery.timer", "input": { "seconds": 10 }, "reject": "NOT_ALLOWED" },
+    { "action": "gallery.finish", "input": {}, "faults": { "drop": true } }
+  ],
+  "expect": {
+    "phases": ["blank", "galleryLoading", "galleryReady", "galleryReady", "gallerySaving", "galleryReady", "galleryReady", "gallerySaving", "galleryUnknown", "galleryReady"],
+    "effects": ["gallery.read", "gallery.timer", "gallery.finish", "gallery.audit"],
+    "requests": [
+      { "action": "gallery.read", "input": {}, "afterMs": 0 },
+      { "action": "gallery.timer", "input": { "reference": "g1", "round": 1, "turn": 1, "seconds": 5 }, "afterMs": 0 },
+      { "action": "gallery.finish", "input": { "reference": "g2", "round": 1, "turn": 2 }, "afterMs": 0 },
+      { "action": "gallery.audit", "input": { "reference": "g2" }, "afterMs": 100 }
+    ],
+    "galleryWrites": 2,
+    "actions": ["gallery.read", "gallery.next"],
+    "poll": {
+      "sequence": 3, "turn": 3, "round": 1, "open": false, "timed": true, "remaining": 0,
+      "choice": "none", "total": 0, "leaders": 0,
+      "works": [
+        { "sku": "blue", "title": "블루 가든", "votes": 0, "percent": 0, "leader": false, "canCast": false },
+        { "sku": "coast", "title": "여름의 해안", "votes": 0, "percent": 0, "leader": false, "canCast": false },
+        { "sku": "sun", "title": "오후의 온도", "votes": 0, "percent": 0, "leader": false, "canCast": false }
+      ]
+    }
+  }
+}

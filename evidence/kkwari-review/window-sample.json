@@ -1,0 +1,11 @@
+{
+  "probe": "shop-defaults-stalled-close",
+  "source": "macOS sample",
+  "intervalMs": 5,
+  "durationSeconds": 1,
+  "observedThreads": 69,
+  "animationWaitThreads": 65,
+  "reachedCompletionMarker": 60,
+  "stoppedByTester": true,
+  "finishedClose": false
+}

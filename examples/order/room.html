@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>장바구니 요약 · kkwari</title>
+  <link rel="icon" href="/layers.svg">
+  <link rel="stylesheet" href="/assets/order.css">
+  <script type="module" src="/assets/order.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand" lang="en">kkwari</span>
+      <button id="toggle" aria-controls="sheet" aria-expanded="true" disabled>요약 떼기</button>
+    </header>
+    <section aria-labelledby="title">
+      <h1 id="title">장바구니 요약</h1>
+      <div id="sheet">
+        <dl>
+          <div><dt>인쇄 수량</dt><dd id="units"></dd></div>
+          <div><dt>상품 금액</dt><dd id="subtotal"></dd></div>
+          <div><dt>배송비</dt><dd id="shipping"></dd></div>
+          <div class="sum"><dt>합계</dt><dd id="total" aria-live="polite"></dd></div>
+        </dl>
+        <button id="review" disabled>금액 검토</button>
+      </div>
+      <p role="status" id="status">장바구니를 열고 있습니다.</p>
+      <noscript>자바스크립트를 켜 주세요.</noscript>
+    </section>
+    <a href="/shop" target="_blank" rel="noopener">새 탭에서 스토어 열기 <span aria-hidden="true">↗</span></a>
+  </main>
+</body>
+</html>

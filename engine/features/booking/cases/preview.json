@@ -1,0 +1,19 @@
+{
+  "name": "Public preview of a workshop with two seats",
+  "scope": "public",
+  "initial": {"seats":2},
+  "steps": [
+    {"action":"workshop.read","input":{"workshopId":"ws-7"}},
+    {"action":"reservation.prepare","input":{"workshopId":"ws-7","quantity":1},"reject":"NOT_ALLOWED"}
+  ],
+  "expect": {
+    "phases":["blank","loading","ready","ready"],
+    "effects":["workshop.read"],"forbid":["reservation.prepare","reservation.confirm"],
+    "workshop":{
+      "workshopId":"ws-7","title":"리소그래프 포스터 워크숍","venue":"성수동 프린트 스튜디오",
+      "startsAt":"2027-03-20T14:00:00+09:00","endsAt":"2027-03-20T16:00:00+09:00",
+      "remainingSeats":2,"resourceVersion":41
+    },
+    "actions":["workshop.read"],"bookedByOwner":false,"deductions":0
+  }
+}

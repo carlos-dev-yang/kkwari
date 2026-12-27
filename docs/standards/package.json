@@ -1,0 +1,16 @@
+{
+  "name": "kkwari-local-standards-probe",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "jsonld": "9.0.0",
+    "vnu-jar": "26.12.22"
+  },
+  "scripts": {
+    "references": "node references.mjs",
+    "check": "node check.mjs"
+  }
+}

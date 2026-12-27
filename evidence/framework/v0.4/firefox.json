@@ -1,0 +1,240 @@
+{
+  "ok": true,
+  "product": {
+    "assets": {
+      "files": 31,
+      "sha256": "03b31a520840da8e78bb014d635bcf40f9b60da375fe0e5fadc5c1314407be0f"
+    },
+    "wasmBytes": 315890,
+    "wasmSha256": "db11fa8b6885b2b0163b4454953c843c35ebe8b703119abbedff71ed45a0c8fe",
+    "buildId": "c3bf4b1254ac012bff86b13fa05277755d159d742268749fb8ce168dbfe76975",
+    "goSha256": "5006c9596060deffaedcbd4f01d5cd68daeed62d1eaf893c0c2a58ef27324447"
+  },
+  "browsers": {
+    "firefox": {
+      "version": "153.0",
+      "journey": {
+        "documents": 4,
+        "workers": 4,
+        "wasmResources": 4,
+        "writes": 13,
+        "orders": 1,
+        "amountKrw": 56000,
+        "stage": "cancelled",
+        "stock": 84,
+        "comments": 1,
+        "round": 2,
+        "jsErrors": 0
+      },
+      "switchAccount": {
+        "early": "mina",
+        "owner": "curator",
+        "savedBy": "curator",
+        "revoked": true
+      },
+      "race": {
+        "stock": [
+          1,
+          0
+        ],
+        "contenders": 2,
+        "statuses": [
+          200,
+          409
+        ],
+        "stored": 1,
+        "amountKrw": 29000,
+        "rejected": "STALE_RESOURCE",
+        "shortage": true
+      },
+      "resetBeforeHeaders": {
+        "http": [
+          "market.order",
+          "market.order"
+        ],
+        "references": 1,
+        "stored": 1,
+        "amountKrw": 31000
+      },
+      "continuous": {
+        "chart": {
+          "ms": 27,
+          "minutes": 5,
+          "localOutbound": 0,
+          "lateTickIgnored": true
+        },
+        "timeline": {
+          "stored": 12,
+          "observed": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "whileBehind": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "supersededWriteOffers": 0
+        }
+      },
+      "faults": {
+        "blockedLocal": 12,
+        "http": 0,
+        "ws": 0,
+        "delayed": [
+          31000,
+          84000
+        ],
+        "orderTrace": [
+          {
+            "via": "http",
+            "action": "market.order"
+          },
+          {
+            "via": "http",
+            "action": "market.status"
+          }
+        ],
+        "voteTrace": [
+          {
+            "via": "ws",
+            "action": "gallery.cast"
+          },
+          {
+            "via": "http",
+            "action": "gallery.status"
+          }
+        ],
+        "orders": 1,
+        "orderKrw": 56000,
+        "reattached": [
+          2,
+          9,
+          1
+        ],
+        "revoked": true,
+        "connection": [
+          "online",
+          "reconnecting",
+          "online"
+        ],
+        "interrupted": "CLOSED",
+        "savedOffer": "FORBIDDEN"
+      },
+      "restart": {
+        "oldCookie": 401,
+        "oldPassword": 401,
+        "orders": 1,
+        "amountKrw": 56000,
+        "post": true,
+        "votes": 2
+      },
+      "stalled": {
+        "affected": [
+          "market",
+          "pulse"
+        ],
+        "unaffected": [
+          "gallery",
+          "social"
+        ],
+        "observed": [
+          31000,
+          56000
+        ],
+        "orders": 0,
+        "transitions": [
+          "online",
+          "delayed",
+          "reconnecting",
+          "delayed",
+          "online"
+        ],
+        "reattached": true,
+        "dropped": [
+          4,
+          7
+        ]
+      },
+      "logout": {
+        "delayed": {
+          "status": 204,
+          "browserStatus": 204,
+          "lostBeforeHeaders": false,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "curator",
+          "saved": 1
+        },
+        "lost": {
+          "status": 204,
+          "browserStatus": null,
+          "lostBeforeHeaders": true,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "curator",
+          "saved": 1
+        },
+        "sameActorDelayed": {
+          "status": 204,
+          "browserStatus": 204,
+          "lostBeforeHeaders": false,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "mina",
+          "saved": 1
+        },
+        "sameActorLost": {
+          "status": 204,
+          "browserStatus": null,
+          "lostBeforeHeaders": true,
+          "setsCookie": false,
+          "posts": 1,
+          "wirePosts": 1,
+          "reloads": 1,
+          "reads": 1,
+          "bound": true,
+          "missing": 403,
+          "stale": 403,
+          "cookieKept": true,
+          "draftKept": true,
+          "savedBy": "mina",
+          "saved": 1
+        }
+      }
+    }
+  },
+  "totalMs": 30238
+}

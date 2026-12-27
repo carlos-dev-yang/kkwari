@@ -1,0 +1,12 @@
+{
+  "name":"add","scope":"public",
+  "steps":[
+    {"action":"__feature__.add","input":{"amount":1}},
+    {"action":"__feature__.clear"},
+    {"action":"__feature__.add","input":{"amount":9}}
+  ],
+  "expect":{
+    "phases":["blank","counted","counted","counted"],"effects":[],
+    "__feature__Count":9,"actions":["__feature__.add","__feature__.clear"]
+  }
+}

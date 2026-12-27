@@ -1,0 +1,36 @@
+name: Reproducible bug
+description: Show where a workflow, adapter or example first differs from its expected behavior.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic inputs only. Keep security and conduct reports out of public issues. Read SECURITY.md or CODE_OF_CONDUCT.md before sharing details."
+  - type: input
+    id: environment
+    attributes:
+      label: Revision, OS, Node.js, Rust and other relevant versions
+      description: Say whether you used a checkout or a review ZIP. For the ZIP, include the commit in REVIEW.txt and the ZIP checksum.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal steps or case
+      description: Include the module, scope, initial state and command. Remove secrets and personal data.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected decisions, requests and saved results
+      description: Include requests that must never reach the service and how you checked for duplicate writes.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: First difference
+      description: Include a short sanitized error or field path and the affected interface.
+    validations:
+      required: true

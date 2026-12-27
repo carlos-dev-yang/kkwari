@@ -1,0 +1,10 @@
+{
+ "name":"Find the committed amount after losing one reply", "scope":"review",
+ "steps":[{"action":"rates.read","input":{"vendorId":"b"}},{"action":"rates.change","input":{"unitKrw":1100},"faults":{"drop":true}},{"action":"rates.change","input":{"unitKrw":1200},"reject":"NOT_ALLOWED"}],
+ "expect":{"phases":["blank","rateLoading","rateReady","rateSaving","rateUnknown","rateChanged","rateChanged"],
+ "effects":["rates.read","rates.change","rates.status"],"requests":[
+ {"action":"rates.read","input":{"vendorId":"b"},"afterMs":0},
+ {"action":"rates.change","input":{"vendorId":"b","unitKrw":1100,"reference":"change-1","revision":1},"afterMs":0},
+ {"action":"rates.status","input":{"reference":"change-1"},"afterMs":150}],
+ "rate":{"vendorId":"b","unitKrw":1100},"actions":["rates.read"],"priceChanges":1}
+}

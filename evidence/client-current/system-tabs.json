@@ -1,0 +1,21 @@
+{
+  "name": "system-wk",
+  "target": 90,
+  "completed": 90,
+  "reads": 90,
+  "writes": 0,
+  "product": {
+    "files": 112,
+    "modules": {
+      "engine/gallery-82fbbc44dc326b81.wasm": "82fbbc44dc326b810c06df071cd9d9776b464af39bf3007d050358f7f8c2602e",
+      "engine/market-25aa31c1e2b51498.wasm": "25aa31c1e2b5149821043d1ee5a033461f6d0bc4ec5e01566f4b0d870c769f87",
+      "engine/pulse-8aea290bcdf8d3b9.wasm": "8aea290bcdf8d3b9fe7789700cafff15135c30ef741fb091c51ec4c466efb1af",
+      "engine/social-2f63bd110027431d.wasm": "2f63bd110027431d893b875381c8b68dab7c738a9867b27d483cde8d6d107b44"
+    },
+    "site": "4cba5e6f87c305f623907931d659a3b35fd56613830d44a14ca8839269223498",
+    "go": "8047369b00e072a915286389ddd4717d2c403d06fba0b8c66558973311dfb630"
+  },
+  "ok": true,
+  "version": "22626.1.17.11.6",
+  "engines": 90
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Edit copy.json, then run node docs/site/render.mjs -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Build a counter in Rust. Add one from a browser, a script or an MCP client and see when the reset action becomes available.">
+  <title>kkwari · Web interfaces for people, bots and AI agents</title>
+  <link rel="alternate" hreflang="ko" href="ko/index.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2080%22%20width%3D%2272%22%20height%3D%2280%22%20color%3D%22%23bc3c1c%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M36%2017C36%2010%2041%205%2048%205M36%2017C17%2014%204%2025%207%2040C10%2055%2027%2062%2036%2074C45%2062%2062%2055%2065%2040C68%2025%2055%2014%2036%2017Z%22%2F%3E%20%3Cpath%20d%3D%22M36%2017C11%2029%2020%2054%2036%2074C52%2054%2061%2029%2036%2017Z%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20fill%3D%22currentColor%22%20cx%3D%2236%22%20cy%3D%2241.5%22%20r%3D%229.5%22%2F%3E%20%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="kkwari home"><svg viewBox="0 0 292 80" width="146" height="40" fill="currentColor" aria-hidden="true">
+        <g class="berry">
+          <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M36 17C36 10 41 5 48 5M36 17C17 14 4 25 7 40C10 55 27 62 36 74C45 62 62 55 65 40C68 25 55 14 36 17Z"/>
+            <path d="M36 17C11 29 20 54 36 74C52 54 61 29 36 17Z"/>
+          </g>
+          <circle fill="currentColor" cx="36" cy="41.5" r="9.5"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M89 18V61M110 32L89 49M98 42L112 61"/>
+          <path d="M125 18V61M146 32L125 49M134 42L148 61"/>
+          <path d="M158 32L167 61L178 34L189 61L198 32"/>
+          <path d="M236 32V61M236 46.5a14.5 14.5 0 1 1-29 0a14.5 14.5 0 1 1 29 0Z"/>
+          <path d="M251 32V61M251 46C251 38 257 31 267 31M280 32V61"/>
+        </g>
+        <circle class="berry" cx="280" cy="18" r="5"/>
+      </svg></a>
+    <nav aria-label="Main menu">
+      <a href="index.html" aria-current="page">Home</a>
+<a href="guide.html">Get started</a>
+<a href="reference.html">API</a>
+<a href="print-club.html">Print Club</a>
+<a href="architecture.html">Design notes</a>
+    </nav>
+    <div class="tools">
+      <a class="language" href="ko/index.html" hreflang="ko" lang="ko"><svg class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>한국어</a>
+      <button type="button" class="theme" aria-label="Dark mode" aria-pressed="false" hidden><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.2A9.45 9.45 0 0 1 9.8 3.2a9.25 9.25 0 1 0 11 11Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="intro">
+      <div class="pitch">
+        <h1 id="intro"><span>What do bots</span> <span>and AI agents</span> <span><em>need in a web UI?</em></span></h1>
+        <p class="lead">kkwari is a Rust framework for web apps. It returns the current state and the actions you can take next. You can click a button, run a CLI script or ask an AI agent to call an MCP tool.</p>
+        <p class="install-note">Before you install, put the package file next to your app’s <code>package.json</code>.</p>
+        <div class="install-command">
+          <code data-example="install">npm install --save-dev <span>./kkwari-0.4.0.tgz</span></code>
+          <button type="button" class="copy-button" aria-label="Copy the install command" data-copied="Install command copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
+        <div class="actions">
+          <a class="primary" href="guide.html">Get started<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+          <span><a href="reference.html#tools">Use the CLI or MCP</a></span>
+        </div>
+        <!-- optional:package -->
+      </div>
+      <figure class="specimen">
+        <div class="plate">
+          <img src="assets/physalis.webp" width="1254" height="1254" fetchpriority="high" alt="A red berry inside the papery husk of a ground cherry">
+          <svg class="lines" aria-hidden="true" viewBox="0 0 625 500" fill="none" stroke="currentColor">
+            <g id="pointers">
+              <path fill="none" d="M428 212 500 140H539M340 275l-84 84H145"/>
+              <circle cx="428" cy="212" r="5"/><circle cx="340" cy="275" r="5"/>
+            </g>
+            <use href="#pointers"/>
+          </svg>
+          <div class="label input"><b>UI</b><span>+1</span></div>
+          <div class="label rule"><b>Rust</b><span>Count limit</span></div>
+        </div>
+        <figcaption>
+          <span>Add one <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg> <code>meter.add</code></span>
+          <a href="reference.html#bot">Run the Node.js script</a>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="comparison" aria-labelledby="outcomes">
+      <div>
+        <h2 id="outcomes">When the Reset button appears</h2>
+        <p>A new counter offers just one action, <code>meter.add</code>. Add one and a Reset button appears on the page. A bot finds <code>meter.clear</code> in the <code>actions</code> list. Rename the button to “Clear” and the same script still works.</p>
+        <a class="text-link" href="guide.html#compare">Compare all three clients<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+      </div>
+      <table aria-label="Counter values and available actions">
+    <thead><tr><th scope="col">Step</th><th scope="col">Value</th><th scope="col">Available actions</th></tr></thead>
+    <tbody><tr><th scope="row" data-column="Step">Start</th><td data-column="Value">—</td><td data-column="Available actions"><code>meter.add</code></td></tr>
+<tr><th scope="row" data-column="Step">Add one</th><td data-column="Value">1</td><td data-column="Available actions"><code>meter.add</code>, <code>meter.clear</code></td></tr></tbody>
+  </table>
+    </section>
+    <section class="comparison" aria-labelledby="research">
+      <div>
+        <h2 id="research">Ask an AI agent to add one</h2>
+        <p>Connect an MCP client and ask, “Add one to the counter and tell me what I can do now.” The agent can read the current state with <code>view_get</code> and send a command with <code>view_send</code>.</p>
+        <a class="text-link" href="reference.html#mcp">Connect an MCP client<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+      </div>
+      <div>
+        <p>Each client runs the same rules in its own session. In kkwari 0.4, the CLI and MCP tools only run public workflows that need no network access. They don’t inherit data or permissions from a signed-in browser tab.</p>
+        <a class="text-link" href="architecture.html">Explore the design and AI coding trials<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>kkwari 0.4.0 · Public source</span>
+    <span>Not published on npm. <a href="architecture.html#license">What the MIT license covers</a></span>
+  </footer>
+  <div class="feedback" role="status" aria-atomic="true" data-selected="Couldn’t copy automatically. Use your device’s Copy command on the selected code." data-unavailable="Couldn’t copy the code. Select the lines you need and copy them manually."></div>
+</body>
+</html>

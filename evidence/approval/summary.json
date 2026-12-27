@@ -1,0 +1,182 @@
+{
+  "product": {
+    "archiveSha256": "0c8cfb296a10fab4415ea6c1283a0c47d856296a32e4856531997c56260808c8",
+    "wasmSha256": "db11fa8b6885b2b0163b4454953c843c35ebe8b703119abbedff71ed45a0c8fe",
+    "buildId": "c3bf4b1254ac012bff86b13fa05277755d159d742268749fb8ce168dbfe76975",
+    "goSha256": "5006c9596060deffaedcbd4f01d5cd68daeed62d1eaf893c0c2a58ef27324447"
+  },
+  "groups": [
+    {
+      "arm": "controller",
+      "first": 4,
+      "final": 4,
+      "minMs": 16322,
+      "maxMs": 31727,
+      "median": {
+        "elapsedMs": 17931.5,
+        "publicMs": 727,
+        "bytesReturned": 2448,
+        "bytesWritten": 1118
+      }
+    },
+    {
+      "arm": "screen",
+      "first": 4,
+      "final": 4,
+      "minMs": 14101,
+      "maxMs": 21113,
+      "median": {
+        "elapsedMs": 15856,
+        "publicMs": 808,
+        "bytesReturned": 2426,
+        "bytesWritten": 999.5
+      }
+    }
+  ],
+  "runs": [
+    {
+      "name": "controller-1.json",
+      "sha256": "3628114580223ecfff53a135160075f7dc9f69bbda1ebf787c9b48c85cb27031",
+      "metrics": {
+        "complete": true,
+        "first": true,
+        "final": true,
+        "stage": null,
+        "ops": 6,
+        "checks": 2,
+        "publicFailures": 0,
+        "bytesWritten": 2169,
+        "bytesReturned": 2589,
+        "writes": 2,
+        "elapsedMs": 31727,
+        "publicMs": 1867
+      }
+    },
+    {
+      "name": "controller-2.json",
+      "sha256": "baf746917255febc2a7e15b43256fe8665ad34c6b618050917348a951cea03e7",
+      "metrics": {
+        "complete": true,
+        "first": true,
+        "final": true,
+        "stage": null,
+        "ops": 4,
+        "checks": 1,
+        "publicFailures": 0,
+        "bytesWritten": 1030,
+        "bytesReturned": 2448,
+        "writes": 1,
+        "elapsedMs": 16322,
+        "publicMs": 709
+      }
+    },
+    {
+      "name": "controller-3.json",
+      "sha256": "1a824aa83920e2e8b9e31cd55ac80ffa5243ba608d7a6f9bd251f2707fd7c53f",
+      "metrics": {
+        "complete": true,
+        "first": true,
+        "final": true,
+        "stage": null,
+        "ops": 4,
+        "checks": 1,
+        "publicFailures": 0,
+        "bytesWritten": 1092,
+        "bytesReturned": 2448,
+        "writes": 1,
+        "elapsedMs": 17794,
+        "publicMs": 659
+      }
+    },
+    {
+      "name": "controller-4.json",
+      "sha256": "c2546b3cdd29874e536b159b8dad57b7c2324eb3f1daea48d75c89d3bab7a621",
+      "metrics": {
+        "complete": true,
+        "first": true,
+        "final": true,
+        "stage": null,
+        "ops": 4,
+        "checks": 1,
+        "publicFailures": 0,
+        "bytesWritten": 1144,
+        "bytesReturned": 2448,
+        "writes": 1,
+        "elapsedMs": 18069,
+        "publicMs": 745
+      }
+    },
+    {
+      "name": "screen-1.json",
+      "sha256": "a866ab0e882dbc6400566ed1900c6f47f20a8cf77b105b8e8233cb7e4ee96215",
+      "metrics": {
+        "complete": true,
+        "first": true,
+        "final": true,
+        "stage": null,
+        "ops": 4,
+        "checks": 1,
+        "publicFailures": 0,
+        "bytesWritten": 949,
+        "bytesReturned": 2426,
+        "writes": 1,
+        "elapsedMs": 14101,
+        "publicMs": 813
+      }
+    },
+    {
+      "name": "screen-2.json",
+      "sha256": "2698ad9aebbf49c613af6e47f923492c00fe2380c571d8bcd21625eadf26b87b",
+      "metrics": {
+        "complete": true,
+        "first": true,
+        "final": true,
+        "stage": null,
+        "ops": 4,
+        "checks": 1,
+        "publicFailures": 0,
+        "bytesWritten": 951,
+        "bytesReturned": 2426,
+        "writes": 1,
+        "elapsedMs": 16269,
+        "publicMs": 855
+      }
+    },
+    {
+      "name": "screen-3.json",
+      "sha256": "fcb0d214037fd99f927e1c1ae76b61e049a880323bd01a8434654941d1fe6e78",
+      "metrics": {
+        "complete": true,
+        "first": true,
+        "final": true,
+        "stage": null,
+        "ops": 4,
+        "checks": 1,
+        "publicFailures": 0,
+        "bytesWritten": 1048,
+        "bytesReturned": 2426,
+        "writes": 1,
+        "elapsedMs": 21113,
+        "publicMs": 803
+      }
+    },
+    {
+      "name": "screen-4.json",
+      "sha256": "523f480e23987ae20bd4bf5b2867507fbd2b08b436c15677beffc3613a49d31e",
+      "metrics": {
+        "complete": true,
+        "first": true,
+        "final": true,
+        "stage": null,
+        "ops": 4,
+        "checks": 1,
+        "publicFailures": 0,
+        "bytesWritten": 1050,
+        "bytesReturned": 2426,
+        "writes": 1,
+        "elapsedMs": 15443,
+        "publicMs": 695
+      }
+    }
+  ]
+}

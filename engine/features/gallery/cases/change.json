@@ -1,0 +1,100 @@
+{
+  "name": "Changing a vote keeps participation at one",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "gallery.read",
+      "input": {}
+    },
+    {
+      "action": "gallery.cast",
+      "input": {
+        "sku": "blue"
+      }
+    },
+    {
+      "action": "gallery.cast",
+      "input": {
+        "sku": "coast"
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "galleryLoading",
+      "galleryReady",
+      "gallerySaving",
+      "galleryReady",
+      "gallerySaving",
+      "galleryReady"
+    ],
+    "effects": [
+      "gallery.read",
+      "gallery.cast",
+      "gallery.cast"
+    ],
+    "requests": [
+      {
+        "action": "gallery.read",
+        "input": {},
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.cast",
+        "input": {
+          "sku": "blue",
+          "reference": "g1",
+          "round": 1,
+          "turn": 1
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.cast",
+        "input": {
+          "sku": "coast",
+          "reference": "g2",
+          "round": 1,
+          "turn": 2
+        },
+        "afterMs": 0
+      }
+    ],
+    "poll": {
+      "sequence": 3,
+      "turn": 3,
+      "round": 1,
+      "open": true,
+      "timed": false,
+      "remaining": 0,
+      "choice": "coast",
+      "total": 1,
+      "leaders": 0,
+      "works": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "votes": 0,
+          "percent": 0,
+          "leader": false
+        },
+        {
+          "sku": "coast",
+          "title": "여름의 해안",
+          "votes": 1,
+          "percent": 100,
+          "leader": false
+        },
+        {
+          "sku": "sun",
+          "title": "오후의 온도",
+          "votes": 0,
+          "percent": 0,
+          "leader": false
+        }
+      ]
+    },
+    "galleryWrites": 2
+  }
+}

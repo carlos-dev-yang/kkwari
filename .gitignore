@@ -1,0 +1,29 @@
+# Dependencies, compiler caches and generated browser bundles
+node_modules/
+target/
+dist/
+.kkwari/
+.kkwari-init-*/
+__pycache__/
+.DS_Store
+*.log
+
+# Local configuration and demo storage
+.env
+.env.*
+.npmrc
+/.relay/
+*.sqlite
+*.sqlite-*
+/store.json
+/store.json.gallery
+/club.json*
+/examples/client-kit/store.json
+/examples/client-kit/store.json.gallery
+
+# Print Club generates its own app, lockfile and executable in a copy
+/examples/club/engine/
+/examples/club/club
+/examples/club/club.json*
+/examples/club/vendor/
+/examples/club/package-lock.json

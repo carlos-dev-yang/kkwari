@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "action": "workshop.read",
+  "contract": 4,
+  "inputs": [{"workshopId":"ws-7"}],
+  "fields": ["title","startsAt","endsAt","venue"]
+}

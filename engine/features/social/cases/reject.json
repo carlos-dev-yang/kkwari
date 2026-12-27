@@ -1,0 +1,54 @@
+{
+  "name": "Reject blank text, foreign art, and an inaccessible target",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "social.read",
+      "input": {}
+    },
+    {
+      "action": "social.publish",
+      "input": {
+        "body": "  ",
+        "sku": "none"
+      },
+      "reject": "INVALID_INPUT"
+    },
+    {
+      "action": "social.publish",
+      "input": {
+        "body": "글",
+        "sku": "foreign"
+      },
+      "reject": "INVALID_INPUT"
+    },
+    {
+      "action": "social.like",
+      "input": {
+        "postId": "foreign"
+      },
+      "reject": "NOT_ALLOWED"
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "socialLoading",
+      "socialReady",
+      "socialReady",
+      "socialReady",
+      "socialReady"
+    ],
+    "effects": [
+      "social.read"
+    ],
+    "requests": [
+      {
+        "action": "social.read",
+        "input": {},
+        "afterMs": 0
+      }
+    ],
+    "socialWrites": 0
+  }
+}

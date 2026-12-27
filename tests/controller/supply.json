@@ -1,0 +1,4 @@
+[
+  {"case":"prices","step":1,"scope":"public","grants":[],"fields":["itemId","quantity","totalKrw"],"actions":["supply.compare","supply.resize"]},
+  {"case":"prices","step":1,"scope":"review","grants":["sourcing"],"fields":["itemId","quantity","vendorId","totalKrw"],"actions":["supply.compare","supply.resize"]}
+]

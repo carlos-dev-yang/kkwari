@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "views": [
+    "React",
+    "Vue",
+    "DOM"
+  ],
+  "browsers": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "workers": 1,
+      "wasmResources": 1,
+      "subscriptions": [
+        3,
+        0,
+        3
+      ],
+      "pendingKrw": 31000,
+      "reattachedKrw": 56000,
+      "localOutbound": 0,
+      "reattachOutbound": 0,
+      "staleOutbound": 0,
+      "staleRejected": 3,
+      "revokedRejected": 3,
+      "detached": [
+        "STALE_VIEW",
+        "STALE_VIEW",
+        "STALE_VIEW"
+      ],
+      "settled": "OK",
+      "raw": {
+        "stale": "STALE_VIEW",
+        "revoked": "FORBIDDEN"
+      },
+      "flow": {
+        "stale": "STALE_VIEW",
+        "revoked": "FORBIDDEN"
+      },
+      "orders": 1,
+      "orderKrw": 56000
+    },
+    "webkit": {
+      "version": "26.5",
+      "workers": 1,
+      "wasmResources": 1,
+      "subscriptions": [
+        3,
+        0,
+        3
+      ],
+      "pendingKrw": 31000,
+      "reattachedKrw": 56000,
+      "localOutbound": 0,
+      "reattachOutbound": 0,
+      "staleOutbound": 0,
+      "staleRejected": 3,
+      "revokedRejected": 3,
+      "detached": [
+        "STALE_VIEW",
+        "STALE_VIEW",
+        "STALE_VIEW"
+      ],
+      "settled": "OK",
+      "raw": {
+        "stale": "STALE_VIEW",
+        "revoked": "FORBIDDEN"
+      },
+      "flow": {
+        "stale": "STALE_VIEW",
+        "revoked": "FORBIDDEN"
+      },
+      "orders": 1,
+      "orderKrw": 56000
+    }
+  }
+}

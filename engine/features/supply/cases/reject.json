@@ -1,0 +1,14 @@
+{
+  "name":"A duplicate vendor is ambiguous. Drop the previous list on a failed refresh",
+  "scope":"review",
+  "steps":[
+    {"action":"supply.compare","input":{"itemId":"blue","quantity":2}},
+    {"action":"supply.compare","input":{"itemId":"duplicate","quantity":1},
+     "expect":{"phase":"offersUnavailable","actions":["supply.compare"],"code":"INVALID_RESPONSE"}},
+    {"action":"supply.resize","input":{"quantity":3},"reject":"NOT_ALLOWED"}
+  ],
+  "expect":{
+    "phases":["blank","fetchingOffers","compared","fetchingOffers","offersUnavailable","offersUnavailable"],
+    "effects":["supply.compare","supply.compare"],"actions":["supply.compare"],"code":"INVALID_RESPONSE"
+  }
+}

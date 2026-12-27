@@ -1,0 +1,48 @@
+# Late approval of a ₩31,000 order
+
+[한국어](README.ko.md) · [Design decision](../../docs/architecture/README.md) · [Earlier 28 tasks](../../docs/authoring/README.md) · [Install](../../README.md)
+
+A buyer asks for approval in one panel, then closes it. A second panel still shows the same valid order. What happens if approval arrives now?
+
+**The closed panel must send nothing.** An order the engine accepted before the panel closed can still complete. Going back and reopening review at the same price must never transfer an old approval to a new order action.
+
+The study asked whether the SDK could handle this check for every screen. AI agents wrote test panels that connected to the original Print Club Worker and Go service. Commit `7e48aa8` fixed the [plan](../../experiments/approval/plan.md), [task](../../experiments/approval/brief.mjs) and [rubric](../../experiments/approval/rubric.md) before the eight independent attempts.
+
+## Offline comparison of submissions
+
+Run these commands from the extracted folder with Node.js 24 or later. They read submitted code as data without executing it. They require no installation, Git, network access, browser or model calls.
+
+```sh
+node experiments/approval/report.mjs --check
+node experiments/approval/report.mjs
+node experiments/approval/report.mjs --submissions
+```
+
+The first command runs the [report](../../experiments/approval/report.mjs) to verify SHA-256 checksums for the task, modules and [eight records](summary.json). It also checks the event sequence, bytes returned and written, public checks and independent results. The second command prints the recalculated summary. The third prints the graded code, source hash and outcome for each version and identifies first and final submissions.
+
+In [controller-1](runs/controller-1.json), the agent revised a solution that had already passed. Both versions passed. The other seven agents each submitted the first version they checked. That left **nine graded versions across eight AI tasks**.
+
+| Interface | First / final passes | Public checks | Median time in seconds (range) | Median bytes returned / written | Median public check (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Controller | 4/4 · 4/4 | 5 | 17.93 (16.32–31.73) | 2448 / 1118 | 727 |
+| Attached reader | 4/4 · 4/4 | 4 | 15.86 (14.10–21.11) | 2426 / 999.5 | 808 |
+
+Every version passed all 6 public checkpoints and all 19 independent checkpoints. The [observer](../../experiments/approval/observer.mjs.txt) verified that the approval request used the number `31000`, compared the button state and displayed amount with the Worker’s state, and checked actual order messages against Go storage.
+
+Each version sent zero stale order messages and one valid order, which the service saved once for ₩31,000. When the delayed reply arrived, the remaining panel showed `0` and the closed panel stayed clear. The page made no direct requests and reported no errors. The records retain counts and outcomes but omit individual display samples, so recalculating the totals cannot verify what appeared at each checkpoint.
+
+## A missing check in the controller panel
+
+In a [separate control](../../experiments/approval/observer.test.mjs.txt), removing the `removed` check from the panel that used the controller directly let a late approval place one order. In the panel that used an attached reader, `screen.detach()` invalidated the saved action while leaving the other panel’s action valid. No stale message went out.
+
+The eight attempts exclude the pre-existing controls and the [reference panel](../../experiments/approval/panel.mjs.txt) added after grading. All four attached-reader solutions still included a flag to track whether the panel was open. The study found no difference in error rates.
+
+Each AI agent started with a fresh context and edited one module. Times include public checks and waiting. They exclude app setup and independent grading. The ranges overlap. The two groups read different API instructions, and all attempts used Chromium on one machine. The study did not measure long-term benefits, token savings or monetary cost.
+
+## Package versions
+
+Both studies used 0.4.0. The [earlier package](../authoring/summary.json) had SHA-256 `88c889a94bd2de5fbc05e17453ebbbc46e848162ecc1e73a896721870a360792`. After the adapter import fix, the package used for the approval study had SHA-256 `0c8cfb296a10fab4415ea6c1283a0c47d856296a32e4856531997c56260808c8`. Compare the checksums when rebuilding. The original app and Go server are outside this candidate. The study did not use the separate `kkwari-@VERSION@-club-source.zip`, which omits the photographs.
+
+With npm 11.6.2, `npm ci --omit=peer` could remove a direct app dependency. The first review build after the study dropped two optional UI peer declarations to fix that issue. On the review machine that tarball had SHA-256 `f3ac7978844935163d5bf0674705827374e52e478975d768f7d3becd2b3c21be`. Only `package.json` changed from the approval archive. The other 103 files matched byte for byte.
+
+The current review package updates both READMEs, the package description and the project credits. Its SHA-256 on the review machine was `47352bcc4a5e5b93777b62d5e5bb0ac714a3c8ed59784725262f8a53666beaa6` (150,367 bytes). Apart from the READMEs, `package.json` and `LICENSE`, all 100 files match the preceding review archive byte for byte. When switching between builds of 0.4.0, use a clean app or a new tarball path and check the integrity value in the lockfile.

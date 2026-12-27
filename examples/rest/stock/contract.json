@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "edges": {
+    "blank":["reading"], "reading":["ready","unavailable"],
+    "ready":["reading"], "unavailable":["reading"]
+  },
+  "types": {
+    "Paper":{"title":"text:80", "onHand":[0,50000], "held":[0,50000]},
+    "Quote":{"title":"text:80", "available":[0,50000]}
+  },
+  "output":{"stockItem":"Quote"},
+  "required":{"ready":["stockItem"]},
+  "view":{
+    "grants":[],
+    "columns":[
+      {"path":"stockItem.title","grant":"public","unit":"text","en":"Paper","ko":"종이"},
+      {"path":"stockItem.available","grant":"public","unit":"count","en":"Available","ko":"주문 가능 수량"}
+    ],
+    "omit":[]
+  },
+  "commands":[{
+    "id":"Lookup", "action":"inventory.lookup", "access":"read", "scopes":["public"],
+    "from":["blank","ready","unavailable"],
+    "input":{"title":"text:80"},
+    "request":{"term":"text:80","includeHeld":"bool","limit":[1,1]},
+    "reply":"Paper", "description":"Check unreserved sheets for an exact paper title."
+  }]
+}

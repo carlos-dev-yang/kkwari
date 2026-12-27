@@ -1,0 +1,32 @@
+{
+  "name": "Invalid server data disables voting",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "gallery.read",
+      "input": {},
+      "faults": {
+        "malformed": true
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "galleryLoading",
+      "galleryStale"
+    ],
+    "effects": [
+      "gallery.read"
+    ],
+    "requests": [
+      {
+        "action": "gallery.read",
+        "input": {},
+        "afterMs": 0
+      }
+    ],
+    "code": "INVALID_RESPONSE",
+    "galleryWrites": 0
+  }
+}

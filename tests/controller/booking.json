@@ -1,0 +1,6 @@
+[
+  {"case":"approval","step":1,"scope":"public","grants":[],"fields":["title","startsAt","endsAt","venue"],"actions":["workshop.read"]},
+  {"case":"approval","step":1,"scope":"review","grants":["seats"],"fields":["title","startsAt","endsAt","venue","remainingSeats"],"actions":["workshop.read"]},
+  {"case":"approval","step":2,"scope":"review","grants":["owner"],"fields":["title","startsAt","endsAt","venue","quantity","outcome"],"actions":["reservation.confirm","reservation.decline","reservation.status"]},
+  {"case":"approval","step":3,"scope":"review","grants":["owner"],"fields":["title","startsAt","endsAt","venue","quantity","outcome"],"actions":["reservation.status"]}
+]

@@ -1,0 +1,3 @@
+[
+  {"case":"read","step":1,"scope":"public","grants":[],"fields":["itemId","available"],"actions":["__feature__.read"]}
+]

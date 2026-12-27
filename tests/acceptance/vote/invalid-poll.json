@@ -1,0 +1,16 @@
+{
+  "name":"unknown poll first, then exhausted public poll","scope":"review","initial":{"member":true,"votesUsed":1},
+  "steps":[
+    {"action":"vote.select","input":{"pollId":"other","candidateId":"blue"},"expect":{
+      "phase":"voteUnavailable","actions":["vote.select"],"code":"NOT_FOUND"
+    }},
+    {"action":"vote.submit","reject":"NOT_ALLOWED"},
+    {"action":"vote.select","input":{"pollId":"open","candidateId":"green"}}
+  ],
+  "expect":{
+    "phases":["blank","voteLoading","voteUnavailable","voteUnavailable","voteLoading","voteFull"],
+    "effects":["vote.select","vote.select"],"forbid":["vote.submit","vote.status"],
+    "actions":[],"votesWritten":0,
+    "ballot":{"pollId":"open","candidateId":"green","limit":1,"used":1,"remaining":0}
+  }
+}

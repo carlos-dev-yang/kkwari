@@ -1,0 +1,18 @@
+{
+  "name": "print-club",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "node setup.mjs",
+    "test": "node setup.mjs && kkwari check --brief",
+    "build": "node setup.mjs && kkwari build --brief",
+    "server": "cd server && go build -trimpath -o ../club .",
+    "start": "./club -addr 127.0.0.1:0 -data club.json"
+  },
+  "devDependencies": {
+    "kkwari": "file:vendor/kkwari-0.4.0.tgz"
+  }
+}

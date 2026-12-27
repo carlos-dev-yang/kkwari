@@ -1,0 +1,15 @@
+{
+  "name": "The batch accepts only the remaining capacity",
+  "scope": "public",
+  "steps": [
+    { "action": "meter.add", "input": { "amount": 9999 } },
+    { "action": "meter.add", "input": { "amount": 2 }, "reject": "INVALID_INPUT" },
+    { "action": "meter.add", "input": { "amount": 1 } }
+  ],
+  "expect": {
+    "phases": ["blank", "counted", "counted", "counted"],
+    "effects": [],
+    "meterCount": 10000,
+    "actions": ["meter.add", "meter.clear"]
+  }
+}

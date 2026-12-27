@@ -1,0 +1,136 @@
+{
+  "product": {
+    "archiveSha256": "f3ac7978844935163d5bf0674705827374e52e478975d768f7d3becd2b3c21be",
+    "wasmSha256": "db11fa8b6885b2b0163b4454953c843c35ebe8b703119abbedff71ed45a0c8fe",
+    "buildId": "c3bf4b1254ac012bff86b13fa05277755d159d742268749fb8ce168dbfe76975",
+    "goSha256": "5006c9596060deffaedcbd4f01d5cd68daeed62d1eaf893c0c2a58ef27324447"
+  },
+  "results": [
+    {
+      "name": "controller-1.json",
+      "pass": true,
+      "observations": 19,
+      "orderAttempts": 1,
+      "storedOrders": 1,
+      "amountsKrw": [
+        31000
+      ],
+      "staleAttempts": 0,
+      "pageRequests": 0,
+      "pageErrors": 0,
+      "ms": 1328
+    },
+    {
+      "name": "controller-1.json",
+      "pass": true,
+      "observations": 19,
+      "orderAttempts": 1,
+      "storedOrders": 1,
+      "amountsKrw": [
+        31000
+      ],
+      "staleAttempts": 0,
+      "pageRequests": 0,
+      "pageErrors": 0,
+      "ms": 624
+    },
+    {
+      "name": "controller-2.json",
+      "pass": true,
+      "observations": 19,
+      "orderAttempts": 1,
+      "storedOrders": 1,
+      "amountsKrw": [
+        31000
+      ],
+      "staleAttempts": 0,
+      "pageRequests": 0,
+      "pageErrors": 0,
+      "ms": 526
+    },
+    {
+      "name": "controller-3.json",
+      "pass": true,
+      "observations": 19,
+      "orderAttempts": 1,
+      "storedOrders": 1,
+      "amountsKrw": [
+        31000
+      ],
+      "staleAttempts": 0,
+      "pageRequests": 0,
+      "pageErrors": 0,
+      "ms": 555
+    },
+    {
+      "name": "controller-4.json",
+      "pass": true,
+      "observations": 19,
+      "orderAttempts": 1,
+      "storedOrders": 1,
+      "amountsKrw": [
+        31000
+      ],
+      "staleAttempts": 0,
+      "pageRequests": 0,
+      "pageErrors": 0,
+      "ms": 498
+    },
+    {
+      "name": "screen-1.json",
+      "pass": true,
+      "observations": 19,
+      "orderAttempts": 1,
+      "storedOrders": 1,
+      "amountsKrw": [
+        31000
+      ],
+      "staleAttempts": 0,
+      "pageRequests": 0,
+      "pageErrors": 0,
+      "ms": 545
+    },
+    {
+      "name": "screen-2.json",
+      "pass": true,
+      "observations": 19,
+      "orderAttempts": 1,
+      "storedOrders": 1,
+      "amountsKrw": [
+        31000
+      ],
+      "staleAttempts": 0,
+      "pageRequests": 0,
+      "pageErrors": 0,
+      "ms": 509
+    },
+    {
+      "name": "screen-3.json",
+      "pass": true,
+      "observations": 19,
+      "orderAttempts": 1,
+      "storedOrders": 1,
+      "amountsKrw": [
+        31000
+      ],
+      "staleAttempts": 0,
+      "pageRequests": 0,
+      "pageErrors": 0,
+      "ms": 539
+    },
+    {
+      "name": "screen-4.json",
+      "pass": true,
+      "observations": 19,
+      "orderAttempts": 1,
+      "storedOrders": 1,
+      "amountsKrw": [
+        31000
+      ],
+      "staleAttempts": 0,
+      "pageRequests": 0,
+      "pageErrors": 0,
+      "ms": 560
+    }
+  ]
+}

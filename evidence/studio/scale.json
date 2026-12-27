@@ -1,0 +1,228 @@
+{
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1"
+  },
+  "date": "2026-12-24T07:54:24.215Z",
+  "unit": "ms",
+  "samples": 20,
+  "kind": "synthetic local workflows",
+  "runs": [
+    {
+      "features": 1,
+      "contextBytes": 2660,
+      "sourceBytes": 1593,
+      "sourceFiles": 3,
+      "contextSha256": "8bd1d4de792e426adf5524b0140514f194fe0d3454011212c4ebfc3438eccd51",
+      "incremental": {
+        "n": 20,
+        "p50": 886.657,
+        "p95": 1000.436,
+        "min": 854.902,
+        "max": 1493.692
+      },
+      "samples": [
+        1493.692,
+        907.173,
+        892.081,
+        1000.436,
+        868.138,
+        854.902,
+        883.177,
+        903.945,
+        905.014,
+        885.045,
+        881.509,
+        880.11,
+        886.657,
+        889.715,
+        866.572,
+        868.702,
+        911.571,
+        923.356,
+        915.674,
+        875.973
+      ],
+      "fullMs": 3055.69,
+      "fullBuildMs": 2291,
+      "fullValidationMs": 715,
+      "package": {
+        "dir": "dist/packages/tally/115c9c9cb93d0205",
+        "wireId": "695308f9abdfca1f",
+        "clientGzip": 67915,
+        "wasm": {
+          "bytes": 160128,
+          "gzip9": 60814
+        },
+        "runs": 12,
+        "ms": 5970.429
+      }
+    },
+    {
+      "features": 10,
+      "contextBytes": 2660,
+      "sourceBytes": 1593,
+      "sourceFiles": 3,
+      "contextSha256": "8bd1d4de792e426adf5524b0140514f194fe0d3454011212c4ebfc3438eccd51",
+      "incremental": {
+        "n": 20,
+        "p50": 898.724,
+        "p95": 945.164,
+        "min": 862.256,
+        "max": 962.225
+      },
+      "samples": [
+        897.691,
+        890.518,
+        898.724,
+        922.143,
+        926.667,
+        962.225,
+        862.256,
+        876.056,
+        892.127,
+        906.82,
+        893.022,
+        889.046,
+        900.037,
+        945.164,
+        872.114,
+        900.2,
+        883.522,
+        909.194,
+        911.472,
+        902.891
+      ],
+      "fullMs": 1865.907,
+      "fullBuildMs": 1126,
+      "fullValidationMs": 693,
+      "package": {
+        "dir": "dist/packages/tally/115c9c9cb93d0205",
+        "wireId": "695308f9abdfca1f",
+        "clientGzip": 67915,
+        "wasm": {
+          "bytes": 160128,
+          "gzip9": 60814
+        },
+        "runs": 12,
+        "ms": 1796.003
+      }
+    },
+    {
+      "features": 100,
+      "contextBytes": 2660,
+      "sourceBytes": 1593,
+      "sourceFiles": 3,
+      "contextSha256": "8bd1d4de792e426adf5524b0140514f194fe0d3454011212c4ebfc3438eccd51",
+      "incremental": {
+        "n": 20,
+        "p50": 897.362,
+        "p95": 910.559,
+        "min": 873.992,
+        "max": 936.682
+      },
+      "samples": [
+        902.097,
+        897.639,
+        894.308,
+        908.463,
+        910.559,
+        889.437,
+        902.15,
+        901.286,
+        891.043,
+        907.043,
+        897.311,
+        897.519,
+        900.206,
+        889.743,
+        874.292,
+        936.682,
+        897.362,
+        873.992,
+        886.246,
+        888.288
+      ],
+      "fullMs": 3572.804,
+      "fullBuildMs": 2322,
+      "fullValidationMs": 1200,
+      "package": {
+        "dir": "dist/packages/tally/115c9c9cb93d0205",
+        "wireId": "695308f9abdfca1f",
+        "clientGzip": 67915,
+        "wasm": {
+          "bytes": 160128,
+          "gzip9": 60814
+        },
+        "runs": 12,
+        "ms": 1786.244
+      }
+    },
+    {
+      "features": 300,
+      "contextBytes": 2660,
+      "sourceBytes": 1593,
+      "sourceFiles": 3,
+      "contextSha256": "8bd1d4de792e426adf5524b0140514f194fe0d3454011212c4ebfc3438eccd51",
+      "incremental": {
+        "n": 20,
+        "p50": 901.589,
+        "p95": 921.189,
+        "min": 852.689,
+        "max": 930.04
+      },
+      "samples": [
+        870.597,
+        903.719,
+        908.789,
+        901.782,
+        873.701,
+        881.972,
+        921.189,
+        901.589,
+        896.185,
+        918.15,
+        888.175,
+        918.914,
+        852.689,
+        930.04,
+        890.799,
+        903.459,
+        903.404,
+        899.135,
+        902.175,
+        898.786
+      ],
+      "fullMs": 8938.989,
+      "fullBuildMs": 5908,
+      "fullValidationMs": 2984,
+      "package": {
+        "dir": "dist/packages/tally/115c9c9cb93d0205",
+        "wireId": "695308f9abdfca1f",
+        "clientGzip": 67915,
+        "wasm": {
+          "bytes": 160128,
+          "gzip9": 60814
+        },
+        "runs": 12,
+        "ms": 1821.366
+      }
+    }
+  ],
+  "coldMs": 5648.643,
+  "localRun": {
+    "ms": 349.727,
+    "state": "counted",
+    "usesLatestSource": true
+  },
+  "isolation": {
+    "targetPass": true,
+    "brokenModuleRejected": true,
+    "code": "COMPILE_ERROR"
+  },
+  "ok": true
+}

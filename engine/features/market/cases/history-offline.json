@@ -1,0 +1,14 @@
+{
+  "name": "A failed history read never offers a write or a receipt lookup",
+  "scope": "review",
+  "steps": [
+    {"action":"market.history","input":{"cursor":"first"},"faults":{"offline":true}}
+  ],
+  "expect": {
+    "phases":["blank","marketHistoryLoading","marketHistoryFailed"],
+    "effects":["market.history"],
+    "requests":[{"action":"market.history","input":{"cursor":"first"},"afterMs":0}],
+    "code":"TRANSPORT",
+    "actions":[]
+  }
+}

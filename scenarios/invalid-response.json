@@ -1,0 +1,25 @@
+{
+  "name": "invalid-response",
+  "scope": "propose",
+  "steps": [
+    {
+      "action": "workshop.read",
+      "input": { "workshopId": "ws-7" },
+      "faults": {
+        "malformed": true
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "loading",
+      "unavailable"
+    ],
+    "effects": [
+      "workshop.read"
+    ],
+    "bookedByOwner": false,
+    "deductions": 0
+  }
+}

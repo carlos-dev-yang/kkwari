@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "focus": "panels",
+  "product": {
+    "assets": {
+      "files": 31,
+      "sha256": "03b31a520840da8e78bb014d635bcf40f9b60da375fe0e5fadc5c1314407be0f"
+    },
+    "wasmBytes": 315890,
+    "wasmSha256": "db11fa8b6885b2b0163b4454953c843c35ebe8b703119abbedff71ed45a0c8fe",
+    "buildId": "c3bf4b1254ac012bff86b13fa05277755d159d742268749fb8ce168dbfe76975",
+    "goSha256": "5006c9596060deffaedcbd4f01d5cd68daeed62d1eaf893c0c2a58ef27324447"
+  },
+  "browsers": {
+    "firefox": {
+      "version": "153.0",
+      "panelLifetime": {
+        "retained": "STALE_VIEW",
+        "sameAppAction": true,
+        "secondDisposeSafe": true,
+        "outbound": 0,
+        "staleOrders": 0,
+        "orders": 1,
+        "orderKrw": 31000
+      },
+      "drafts": {
+        "posts": 4,
+        "comments": 1,
+        "lookups": 4,
+        "repeatedWrites": 0,
+        "revoked": true
+      },
+      "galleryRecovery": [
+        [
+          "gallery.cast",
+          "gallery.status",
+          "gallery.status"
+        ],
+        [
+          "gallery.finish",
+          "gallery.audit",
+          "gallery.audit"
+        ]
+      ]
+    }
+  },
+  "totalMs": 9818
+}

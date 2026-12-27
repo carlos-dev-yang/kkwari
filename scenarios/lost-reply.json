@@ -1,0 +1,40 @@
+{
+  "name": "lost-reply",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "workshop.read",
+      "input": { "workshopId": "ws-7" }
+    },
+    {
+      "action": "reservation.prepare",
+      "input": { "workshopId": "ws-7", "quantity": 1 }
+    },
+    {
+      "action": "reservation.confirm",
+      "faults": {
+        "drop": true
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "loading",
+      "ready",
+      "preparing",
+      "awaitingConfirmation",
+      "submitting",
+      "outcomeUnknown",
+      "confirmed"
+    ],
+    "effects": [
+      "workshop.read",
+      "reservation.prepare",
+      "reservation.confirm",
+      "reservation.status"
+    ],
+    "bookedByOwner": true,
+    "deductions": 1
+  }
+}

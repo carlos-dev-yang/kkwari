@@ -1,0 +1,4277 @@
+{
+  "ok": true,
+  "ms": 106127,
+  "product": {
+    "files": 102,
+    "modules": {
+      "engine/gallery-83e4d7ab8615bd58.wasm": "83e4d7ab8615bd5852f1f41a961884f9706e53307d401163d7ba9b5e8c8e8e54",
+      "engine/market-9e6a94f101f627aa.wasm": "9e6a94f101f627aa58023763824221b4868a7f02a087d08937ce212efecc0f6b",
+      "engine/pulse-d2ccb6f0eaa6ee6b.wasm": "d2ccb6f0eaa6ee6b4493c19a66cc5aae5ce5187e7a70f273d70e1d1166acb1e7",
+      "engine/social-8c520ccf37ac2f2c.wasm": "8c520ccf37ac2f2cfe66f92cbca1bdda23d37e8d1e3e47d93102263b3d71dd10"
+    },
+    "site": "ee2d6a9d39c23f77c623d42e2a5bfdd0a230cb5532de102f72cf074cc3b6307d",
+    "go": "20b1cd6c1f7a36c07da0ef8dd518c24835230a1c34b37b9f779efdd96c8ba22a"
+  },
+  "data": {
+    "headless": {
+      "ok": true,
+      "engines": [
+        "gallery",
+        "market",
+        "pulse",
+        "social"
+      ],
+      "browser": false,
+      "loadMs": 367,
+      "testMs": 148,
+      "totalMs": 516,
+      "localCommands": 43,
+      "localIO": {
+        "http": 0,
+        "ws": 0
+      },
+      "meanLocalMs": 0.186,
+      "order": 56000,
+      "ballots": 2,
+      "identicalSwitches": 2,
+      "typedFailures": 3,
+      "staleOffers": 3,
+      "ms": 597
+    },
+    "boot": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "live",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "pulse"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "starts": [
+            {
+              "key": "room",
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ],
+              "downloaded": [
+                "market",
+                "pulse",
+                "social"
+              ],
+              "apis": [
+                "/v1/changes/socket",
+                "/v1/feed",
+                "/v1/live/stream",
+                "/v1/session",
+                "/v1/store"
+              ]
+            },
+            {
+              "key": "shop",
+              "modules": [
+                "market"
+              ],
+              "downloaded": [],
+              "apis": [
+                "/v1/changes/socket",
+                "/v1/session",
+                "/v1/store"
+              ]
+            },
+            {
+              "key": "feed",
+              "modules": [
+                "social"
+              ],
+              "downloaded": [],
+              "apis": [
+                "/v1/changes/socket",
+                "/v1/feed",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "live",
+              "modules": [
+                "pulse"
+              ],
+              "downloaded": [],
+              "apis": [
+                "/v1/live/stream",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "vote",
+              "modules": [
+                "gallery"
+              ],
+              "downloaded": [
+                "gallery"
+              ],
+              "apis": [
+                "/v1/gallery/socket",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "shared",
+              "modules": [
+                "gallery"
+              ],
+              "downloaded": [],
+              "apis": [
+                "/v1/gallery/socket",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "host",
+              "modules": [
+                "gallery"
+              ],
+              "downloaded": [
+                "gallery"
+              ],
+              "apis": [
+                "/v1/gallery/stream",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "wall",
+              "modules": [
+                "gallery"
+              ],
+              "downloaded": [
+                "gallery"
+              ],
+              "apis": [
+                "/v1/gallery/stream",
+                "/v1/session"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "live",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "pulse"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "starts": [
+            {
+              "key": "room",
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ],
+              "downloaded": [
+                "market",
+                "pulse",
+                "social"
+              ],
+              "apis": [
+                "/v1/changes/socket",
+                "/v1/feed",
+                "/v1/live/stream",
+                "/v1/session",
+                "/v1/store"
+              ]
+            },
+            {
+              "key": "shop",
+              "modules": [
+                "market"
+              ],
+              "downloaded": [
+                "market"
+              ],
+              "apis": [
+                "/v1/changes/socket",
+                "/v1/session",
+                "/v1/store"
+              ]
+            },
+            {
+              "key": "feed",
+              "modules": [
+                "social"
+              ],
+              "downloaded": [
+                "social"
+              ],
+              "apis": [
+                "/v1/changes/socket",
+                "/v1/feed",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "live",
+              "modules": [
+                "pulse"
+              ],
+              "downloaded": [
+                "pulse"
+              ],
+              "apis": [
+                "/v1/live/stream",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "vote",
+              "modules": [
+                "gallery"
+              ],
+              "downloaded": [
+                "gallery"
+              ],
+              "apis": [
+                "/v1/gallery/socket",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "shared",
+              "modules": [
+                "gallery"
+              ],
+              "downloaded": [
+                "gallery"
+              ],
+              "apis": [
+                "/v1/gallery/socket",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "host",
+              "modules": [
+                "gallery"
+              ],
+              "downloaded": [
+                "gallery"
+              ],
+              "apis": [
+                "/v1/gallery/stream",
+                "/v1/session"
+              ]
+            },
+            {
+              "key": "wall",
+              "modules": [
+                "gallery"
+              ],
+              "downloaded": [
+                "gallery"
+              ],
+              "apis": [
+                "/v1/gallery/stream",
+                "/v1/session"
+              ]
+            }
+          ]
+        }
+      ],
+      "ms": 6429
+    },
+    "cache": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "keys": [
+            "/engine/gallery.wasm",
+            "/engine/market.wasm",
+            "/engine/pulse.wasm",
+            "/engine/social.wasm"
+          ],
+          "otherTabDownloads": 0,
+          "rejected": {
+            "social": "slot",
+            "market": "fetch",
+            "pulse": "fetch"
+          },
+          "recovered": true,
+          "eviction": true
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "keys": [
+            "/engine/gallery.wasm",
+            "/engine/market.wasm",
+            "/engine/pulse.wasm",
+            "/engine/social.wasm"
+          ],
+          "otherTabDownloads": 0,
+          "rejected": {
+            "social": "slot",
+            "pulse": "fetch",
+            "market": "fetch"
+          },
+          "recovered": true,
+          "eviction": true
+        }
+      ],
+      "ms": 4228
+    },
+    "boundary": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            },
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            },
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            },
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            },
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            },
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            }
+          ],
+          "result": {
+            "read": "blocked",
+            "write": "blocked",
+            "ws": "blocked",
+            "sse": "blocked",
+            "wasm": "blocked",
+            "denied": [
+              "connect-src",
+              "connect-src",
+              "connect-src",
+              "script-src",
+              "connect-src"
+            ]
+          },
+          "unauthorized": [],
+          "allowed": [
+            [
+              "PUT",
+              "/v1/cart"
+            ]
+          ]
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            },
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            },
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            },
+            {
+              "key": "shop",
+              "reason": "blocked-renderer-connection"
+            }
+          ],
+          "result": {
+            "read": "blocked",
+            "write": "blocked",
+            "ws": "blocked",
+            "sse": "blocked",
+            "wasm": "blocked",
+            "denied": [
+              "connect-src",
+              "connect-src",
+              "connect-src",
+              "connect-src"
+            ]
+          },
+          "unauthorized": [],
+          "allowed": [
+            [
+              "PUT",
+              "/v1/cart"
+            ]
+          ]
+        }
+      ],
+      "ms": 1896
+    },
+    "layout": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "live",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "pulse"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "audits": [
+            {
+              "key": "room",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room detached",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room detached",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk shop",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk shop",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk live",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk live",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk feed",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk feed",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk room",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk room",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room monitor",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": true,
+              "overflow": 0
+            },
+            {
+              "key": "room monitor",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": true,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop monitor",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": true,
+              "overflow": 0
+            },
+            {
+              "key": "shop monitor",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": true,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shared",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                437,
+                633,
+                829
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                437,
+                638,
+                839
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                653,
+                653,
+                653
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                713,
+                713,
+                713
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                863,
+                863,
+                863
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                973,
+                973,
+                973
+              ]
+            },
+            {
+              "key": "shared monitor",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": true,
+              "overflow": 0,
+              "actions": [
+                437,
+                638,
+                839
+              ]
+            },
+            {
+              "key": "shared monitor",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": true,
+              "overflow": 0,
+              "actions": [
+                713,
+                713,
+                713
+              ]
+            },
+            {
+              "key": "host",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            }
+          ],
+          "violations": 0,
+          "axeScans": 33
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "live",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "pulse"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "audits": [
+            {
+              "key": "room",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room + Vue",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room detached",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room detached",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk shop",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk shop",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk live",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk live",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk feed",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk feed",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk room",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "desk room",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "room monitor",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": true,
+              "overflow": 0
+            },
+            {
+              "key": "room monitor",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": true,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shop monitor",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": true,
+              "overflow": 0
+            },
+            {
+              "key": "shop monitor",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": true,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "feed",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "live",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "vote",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "shared",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                437,
+                633,
+                829
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                437,
+                638,
+                839
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                653,
+                653,
+                653
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                713,
+                713,
+                713
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                863,
+                863,
+                863
+              ]
+            },
+            {
+              "key": "shared",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0,
+              "actions": [
+                973,
+                973,
+                973
+              ]
+            },
+            {
+              "key": "shared monitor",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": true,
+              "overflow": 0,
+              "actions": [
+                437,
+                638,
+                839
+              ]
+            },
+            {
+              "key": "shared monitor",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": true,
+              "overflow": 0,
+              "actions": [
+                713,
+                713,
+                713
+              ]
+            },
+            {
+              "key": "host",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "host",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 320,
+              "height": 640,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 390,
+              "height": 844,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 768,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 1280,
+              "height": 720,
+              "audit": true,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 1440,
+              "height": 900,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            },
+            {
+              "key": "wall",
+              "width": 1536,
+              "height": 1024,
+              "audit": false,
+              "modal": false,
+              "overflow": 0
+            }
+          ],
+          "violations": 0,
+          "axeScans": 33
+        }
+      ],
+      "ms": 12963
+    },
+    "offline": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "live",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "pulse"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "localActions": [
+            "market.review",
+            "market.back",
+            "social.sort",
+            "pulse.pause"
+          ],
+          "readings": [
+            {
+              "command": 6,
+              "http": 0,
+              "ws": 0,
+              "open": 0
+            },
+            {
+              "command": 1,
+              "http": 0,
+              "ws": 0,
+              "open": 0
+            },
+            {
+              "command": 1,
+              "http": 0,
+              "ws": 0,
+              "open": 0
+            }
+          ],
+          "cycles": 3,
+          "roundtripIncludingPaintMs": [
+            179,
+            84,
+            81
+          ],
+          "stoppedMs": 433,
+          "local": {
+            "http": 0,
+            "ws": 0
+          },
+          "browserRequests": 0,
+          "controls": {
+            "cartWrites": 1,
+            "ws": 1,
+            "wsBytes": 94
+          }
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "live",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "pulse"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "localActions": [
+            "market.review",
+            "market.back",
+            "social.sort",
+            "pulse.pause"
+          ],
+          "readings": [
+            {
+              "command": 6,
+              "http": 0,
+              "ws": 0,
+              "open": 0
+            },
+            {
+              "command": 1,
+              "http": 0,
+              "ws": 0,
+              "open": 0
+            },
+            {
+              "command": 1,
+              "http": 0,
+              "ws": 0,
+              "open": 0
+            }
+          ],
+          "cycles": 3,
+          "roundtripIncludingPaintMs": [
+            88,
+            82,
+            105
+          ],
+          "stoppedMs": 398,
+          "local": {
+            "http": 0,
+            "ws": 0
+          },
+          "browserRequests": 0,
+          "controls": {
+            "cartWrites": 1,
+            "ws": 1,
+            "wsBytes": 94
+          }
+        }
+      ],
+      "ms": 6674
+    },
+    "journey": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "live",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "pulse"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "writes": [
+            "seoyun PUT /v1/cart",
+            "seoyun PUT /v1/cart",
+            "seoyun POST /v1/orders",
+            "seoyun POST /v1/posts",
+            "daon PUT /v1/posts/p000005/like",
+            "daon POST /v1/posts/p000005/comments",
+            "seoyun POST /v1/orders/F000004/cancel",
+            "seoyun DELETE /v1/posts/p000005"
+          ],
+          "orders": 1,
+          "paid": 56000,
+          "stockAfterOrder": 82,
+          "stockAfterCancel": 84,
+          "initialChannels": [
+            "/v1/changes/stream",
+            "/v1/changes/socket",
+            "/v1/changes/socket",
+            "/v1/live/stream",
+            "/v1/changes/socket",
+            "/v1/live/socket",
+            "/v1/changes/socket",
+            "/v1/changes/stream"
+          ],
+          "comments": 1,
+          "activity": [
+            "order",
+            "publish",
+            "like",
+            "comment",
+            "cancel",
+            "delete"
+          ],
+          "frozenAndResumed": true
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "live",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "pulse"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "writes": [
+            "seoyun PUT /v1/cart",
+            "seoyun PUT /v1/cart",
+            "seoyun POST /v1/orders",
+            "seoyun POST /v1/posts",
+            "daon PUT /v1/posts/p000005/like",
+            "daon POST /v1/posts/p000005/comments",
+            "seoyun POST /v1/orders/F000004/cancel",
+            "seoyun DELETE /v1/posts/p000005"
+          ],
+          "orders": 1,
+          "paid": 56000,
+          "stockAfterOrder": 82,
+          "stockAfterCancel": 84,
+          "initialChannels": [
+            "/v1/changes/stream",
+            "/v1/changes/socket",
+            "/v1/changes/stream",
+            "/v1/changes/socket",
+            "/v1/changes/socket",
+            "/v1/changes/socket",
+            "/v1/live/socket",
+            "/v1/live/stream"
+          ],
+          "comments": 1,
+          "activity": [
+            "order",
+            "publish",
+            "like",
+            "comment",
+            "cancel",
+            "delete"
+          ],
+          "frozenAndResumed": true
+        }
+      ],
+      "ms": 4967
+    },
+    "panels": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "tasks": [
+            "market",
+            "pulse",
+            "social"
+          ],
+          "workers": 1,
+          "observerSequence": [
+            3,
+            4,
+            0,
+            1,
+            4,
+            3
+          ],
+          "additionalLinks": 0,
+          "remountIO": 0,
+          "firstCart": 31000,
+          "amount": 31000
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "tasks": [
+            "market",
+            "pulse",
+            "social"
+          ],
+          "workers": 1,
+          "observerSequence": [
+            3,
+            4,
+            0,
+            1,
+            4,
+            3
+          ],
+          "additionalLinks": 0,
+          "remountIO": 0,
+          "firstCart": 31000,
+          "amount": 31000
+        }
+      ],
+      "ms": 4060
+    },
+    "gallery": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyeon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "before": 1,
+          "first": [
+            [
+              "vue",
+              "2",
+              "총 1명 · 내 선택 없음"
+            ],
+            [
+              "dom",
+              "2",
+              "총 1명 · 내 선택 없음"
+            ],
+            [
+              "react",
+              "2",
+              "총 1명 · 내 선택 없음"
+            ]
+          ],
+          "finalRound": 2,
+          "commands": [
+            [
+              "daon",
+              "POST",
+              "/v1/gallery/command"
+            ],
+            [
+              "seoyun",
+              "WS",
+              "/v1/gallery/socket"
+            ],
+            [
+              "seoyeon",
+              "WS",
+              "/v1/gallery/socket"
+            ],
+            [
+              "seoyun",
+              "POST",
+              "/v1/gallery/command"
+            ],
+            [
+              "seoyun",
+              "WS",
+              "/v1/gallery/socket"
+            ],
+            [
+              "seoyun",
+              "WS",
+              "/v1/gallery/socket"
+            ],
+            [
+              "curator",
+              "POST",
+              "/v1/gallery/command"
+            ],
+            [
+              "curator",
+              "POST",
+              "/v1/gallery/command"
+            ]
+          ],
+          "timerSeconds": 5,
+          "zeroReaders": true,
+          "engineReused": true
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "vote",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyeon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "before": 1,
+          "first": [
+            [
+              "vue",
+              "2",
+              "총 1명 · 내 선택 없음"
+            ],
+            [
+              "dom",
+              "2",
+              "총 1명 · 내 선택 없음"
+            ],
+            [
+              "react",
+              "2",
+              "총 1명 · 내 선택 없음"
+            ]
+          ],
+          "finalRound": 2,
+          "commands": [
+            [
+              "daon",
+              "POST",
+              "/v1/gallery/command"
+            ],
+            [
+              "seoyun",
+              "WS",
+              "/v1/gallery/socket"
+            ],
+            [
+              "seoyeon",
+              "WS",
+              "/v1/gallery/socket"
+            ],
+            [
+              "seoyun",
+              "POST",
+              "/v1/gallery/command"
+            ],
+            [
+              "seoyun",
+              "WS",
+              "/v1/gallery/socket"
+            ],
+            [
+              "seoyun",
+              "WS",
+              "/v1/gallery/socket"
+            ],
+            [
+              "curator",
+              "POST",
+              "/v1/gallery/command"
+            ],
+            [
+              "curator",
+              "POST",
+              "/v1/gallery/command"
+            ]
+          ],
+          "timerSeconds": 5,
+          "zeroReaders": true,
+          "engineReused": true
+        }
+      ],
+      "ms": 13941
+    },
+    "switch": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "links": [
+            "/v1/gallery/socket",
+            "/v1/gallery/stream",
+            "/v1/gallery/socket"
+          ],
+          "sends": [
+            "WS",
+            "POST",
+            "WS"
+          ],
+          "detached": 0,
+          "swaps": 5,
+          "retained": 4,
+          "refusedBusy": 1,
+          "failedCandidate": 1,
+          "revoked": true,
+          "receipts": 6
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "links": [
+            "/v1/gallery/socket",
+            "/v1/gallery/stream",
+            "/v1/gallery/socket"
+          ],
+          "sends": [
+            "WS",
+            "POST",
+            "WS"
+          ],
+          "detached": 0,
+          "swaps": 5,
+          "retained": 4,
+          "refusedBusy": 1,
+          "failedCandidate": 1,
+          "revoked": true,
+          "receipts": 6
+        }
+      ],
+      "ms": 2880
+    },
+    "burst": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyeon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "ms": 394,
+          "ws": 48,
+          "rest": 48,
+          "receipts": 96,
+          "shown": [
+            49,
+            50,
+            90,
+            84
+          ],
+          "final": 97,
+          "readers": 5,
+          "reversed": 0,
+          "addedReads": 0
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyeon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "host",
+              "actor": "curator",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "ms": 528,
+          "ws": 48,
+          "rest": 48,
+          "receipts": 96,
+          "shown": [
+            53,
+            58,
+            92,
+            94
+          ],
+          "final": 97,
+          "readers": 5,
+          "reversed": 0,
+          "addedReads": 0
+        }
+      ],
+      "ms": 3170
+    },
+    "delayed": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "elapsedMs": 95,
+          "outgoing": {
+            "http": 0,
+            "ws": 0
+          }
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "elapsedMs": 114,
+          "outgoing": {
+            "http": 0,
+            "ws": 0
+          }
+        }
+      ],
+      "ms": 2273
+    },
+    "read-loss": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "lost": 1,
+          "backgroundReads": 2,
+          "localOutgoing": {
+            "http": 0,
+            "ws": 0
+          },
+          "old": 31000,
+          "current": 56000,
+          "writesOnRefresh": 0
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "lost": 1,
+          "backgroundReads": 2,
+          "localOutgoing": {
+            "http": 0,
+            "ws": 0
+          },
+          "old": 31000,
+          "current": 56000,
+          "writesOnRefresh": 0
+        }
+      ],
+      "ms": 2902
+    },
+    "concurrent": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "parallelMs": 101,
+          "totals": [
+            "56000",
+            "112000"
+          ],
+          "postCount": 1,
+          "finalQuantity": 4
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "feed",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "parallelMs": 124,
+          "totals": [
+            "56000",
+            "112000"
+          ],
+          "postCount": 1,
+          "finalQuantity": 4
+        }
+      ],
+      "ms": 5716
+    },
+    "receipts": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "droppedCommittedReplies": 2,
+          "droppedQueries": 2,
+          "orderWrites": 1,
+          "postWrites": 1,
+          "statusReads": 5,
+          "rejectedSave": 503,
+          "automaticWriteReplays": 0,
+          "manualCartRetry": 1
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [
+            {
+              "key": "shop",
+              "reason": "injected-network-fault"
+            },
+            {
+              "key": "shop",
+              "reason": "injected-network-fault"
+            }
+          ],
+          "droppedCommittedReplies": 2,
+          "droppedQueries": 2,
+          "orderWrites": 1,
+          "postWrites": 1,
+          "statusReads": 5,
+          "rejectedSave": 503,
+          "automaticWriteReplays": 0,
+          "manualCartRetry": 1
+        }
+      ],
+      "ms": 3991
+    },
+    "restart": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "resumeMs": 818,
+          "sources": [
+            "/v1/changes/socket",
+            "/v1/changes/stream",
+            "/v1/gallery/socket",
+            "/v1/gallery/stream",
+            "/v1/gallery/stream",
+            "/v1/live/stream"
+          ],
+          "workersUnchanged": true,
+          "before": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "replays": 0
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [
+            {
+              "key": "shared",
+              "reason": "injected-network-fault"
+            },
+            {
+              "key": "room",
+              "reason": "injected-network-fault"
+            },
+            {
+              "key": "room",
+              "reason": "injected-network-fault"
+            },
+            {
+              "key": "vote",
+              "reason": "injected-network-fault"
+            },
+            {
+              "key": "wall",
+              "reason": "injected-network-fault"
+            },
+            {
+              "key": "shop",
+              "reason": "injected-network-fault"
+            }
+          ],
+          "resumeMs": 1384,
+          "sources": [
+            "/v1/changes/socket",
+            "/v1/changes/stream",
+            "/v1/gallery/socket",
+            "/v1/gallery/stream",
+            "/v1/gallery/stream",
+            "/v1/live/stream"
+          ],
+          "workersUnchanged": true,
+          "before": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "replays": 0
+        }
+      ],
+      "ms": 5022
+    },
+    "link": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "startup": [
+            {
+              "actor": "seoyun",
+              "transport": "ws",
+              "dials": 2,
+              "authorizedAgain": true
+            },
+            {
+              "actor": "daon",
+              "transport": "sse",
+              "dials": 2,
+              "authorizedAgain": true
+            }
+          ],
+          "go": "controlled delivery after commit",
+          "actions": [
+            "seoyun cast",
+            "seoyun status",
+            "seoyun cast"
+          ],
+          "duplicateThenOlder": [
+            "gallery/ws",
+            "changes/ws",
+            "live/sse"
+          ],
+          "unexpectedReconnects": 0
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "vote",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "daon",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [
+            {
+              "key": "vote",
+              "reason": "injected-network-fault"
+            },
+            {
+              "key": "vote",
+              "reason": "injected-network-fault"
+            }
+          ],
+          "startup": [
+            {
+              "actor": "seoyun",
+              "transport": "ws",
+              "dials": 2,
+              "authorizedAgain": true
+            },
+            {
+              "actor": "daon",
+              "transport": "sse",
+              "dials": 2,
+              "authorizedAgain": true
+            }
+          ],
+          "go": "controlled delivery after commit",
+          "actions": [
+            "seoyun cast",
+            "seoyun status",
+            "seoyun cast"
+          ],
+          "duplicateThenOlder": [
+            "gallery/ws",
+            "changes/ws",
+            "live/sse"
+          ],
+          "unexpectedReconnects": 0
+        }
+      ],
+      "ms": 6315
+    },
+    "access": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "missingWasmNoFallback": true,
+          "deniedWrites": 1,
+          "remainingPrivateRows": 0,
+          "restricted": [
+            [
+              "/facts/shop",
+              404
+            ],
+            [
+              "/view/shop",
+              404
+            ],
+            [
+              "/studio/send",
+              404
+            ],
+            [
+              "/v1/store",
+              401
+            ],
+            [
+              "/room",
+              404
+            ],
+            [
+              "/assets/../store.json",
+              404
+            ]
+          ]
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "feed",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [
+            {
+              "key": "feed",
+              "reason": "injected-network-fault"
+            }
+          ],
+          "missingWasmNoFallback": true,
+          "deniedWrites": 1,
+          "remainingPrivateRows": 0,
+          "restricted": [
+            [
+              "/facts/shop",
+              404
+            ],
+            [
+              "/view/shop",
+              404
+            ],
+            [
+              "/studio/send",
+              404
+            ],
+            [
+              "/v1/store",
+              401
+            ],
+            [
+              "/room",
+              404
+            ],
+            [
+              "/assets/../store.json",
+              404
+            ]
+          ]
+        }
+      ],
+      "ms": 3123
+    },
+    "confirm": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "submitted": [
+            "cast",
+            "status",
+            "status"
+          ],
+          "accepted": 1,
+          "discardedResponses": 2,
+          "reattachCommands": 0
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shared",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            },
+            {
+              "key": "wall",
+              "actor": "wall",
+              "workers": 1,
+              "modules": [
+                "gallery"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "submitted": [
+            "cast",
+            "status",
+            "status"
+          ],
+          "accepted": 1,
+          "discardedResponses": 2,
+          "reattachCommands": 0
+        }
+      ],
+      "ms": 2453
+    },
+    "handoff": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "posts": 1,
+          "orders": 1,
+          "lookups": 5,
+          "failedLookups": 3,
+          "additionalWrites": 0,
+          "confirmedByVue": 2,
+          "workerReplacements": 0
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "posts": 1,
+          "orders": 1,
+          "lookups": 5,
+          "failedLookups": 3,
+          "additionalWrites": 0,
+          "confirmedByVue": 2,
+          "workerReplacements": 0
+        }
+      ],
+      "ms": 3690
+    },
+    "authority": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            },
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "denied": 401,
+          "releasedTasks": 3,
+          "lateRead": "cancelled",
+          "otherTab": 56000,
+          "automaticReopens": 0
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            },
+            {
+              "key": "shop",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [
+            {
+              "key": "room",
+              "reason": "injected-network-fault"
+            }
+          ],
+          "denied": 401,
+          "releasedTasks": 3,
+          "lateRead": "cancelled",
+          "otherTab": 56000,
+          "automaticReopens": 0
+        }
+      ],
+      "ms": 2665
+    },
+    "session": {
+      "ok": true,
+      "results": [
+        {
+          "name": "chromium",
+          "version": "151.0.7922.34",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [],
+          "actors": 5,
+          "rejectedSessions": 11,
+          "sameAccountChangedGrants": true,
+          "unauthorizedConnections": 0
+        },
+        {
+          "name": "webkit",
+          "version": "26.5",
+          "contents": [
+            "folio",
+            "site"
+          ],
+          "pages": [
+            {
+              "key": "room",
+              "actor": "seoyun",
+              "workers": 1,
+              "modules": [
+                "market",
+                "pulse",
+                "social"
+              ]
+            }
+          ],
+          "issues": [],
+          "expectedEvents": [
+            {
+              "key": "room",
+              "reason": "injected-network-fault"
+            }
+          ],
+          "actors": 5,
+          "rejectedSessions": 11,
+          "sameAccountChangedGrants": true,
+          "unauthorizedConnections": 0
+        }
+      ],
+      "ms": 5942
+    }
+  }
+}

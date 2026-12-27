@@ -1,0 +1,12 @@
+{
+  "name":"revoked","scope":"review",
+  "steps":[
+    {"action":"vote.select","input":{"pollId":"open","candidateId":"blue"}},
+    {"action":"vote.submit","faults":{"revoke":true}}
+  ],
+  "expect":{
+    "phases":["blank","voteLoading","voteSelected","voteSending","voteRevoked"],
+    "effects":["vote.select","vote.submit"],"votesWritten":0,
+    "code":"FORBIDDEN","actions":[],"forbid":["vote.status"]
+  }
+}

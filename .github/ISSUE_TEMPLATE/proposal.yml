@@ -1,0 +1,27 @@
+name: Workflow or API proposal
+description: Discuss a change to behavior, contracts, examples or adapters.
+title: "[Proposal] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use a synthetic example. Keep security and conduct reports out of public issues. Check CONTRIBUTING.md before submitting code."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who is affected and what is hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Smallest example and proposed behavior
+      description: Describe one success, one refusal and an external failure where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Compatibility and scope
+      description: Which users, adapters, permissions or saved data change? Which checks would detect a regression?
+    validations:
+      required: true

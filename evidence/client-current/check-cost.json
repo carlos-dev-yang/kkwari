@@ -1,0 +1,315 @@
+{
+  "ok": true,
+  "created": "2026-12-26T12:39:23.301Z",
+  "provenance": {
+    "format": "relay.cost/1",
+    "kind": "check-cost",
+    "source": "e6e5772ebe0a85f3fa6b9dac42b664b772c75f26e976292a1c492b8507002dcd",
+    "conditions": {
+      "target": "empty",
+      "goCache": "unused",
+      "devIncremental": "both",
+      "gzipLevel": null,
+      "offline": true
+    }
+  },
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12,
+    "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "node": "v26.8.1",
+    "cargo": "cargo 1.93.0 (083ac5135 2025-12-15)",
+    "go": "go version go1.26.3 darwin/arm64",
+    "npm": "11.19.0",
+    "zlib": "1.3.2.1-motley-8002e91",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "playwright": "1.62.1"
+  },
+  "incremental": [
+    {
+      "features": 10,
+      "incremental": true,
+      "initial": {
+        "label": "initial",
+        "rebuilt": true,
+        "cases": 87,
+        "runs": 261,
+        "totalMs": 9258.728,
+        "buildMs": 7451,
+        "validationMs": 1663,
+        "diskKiB": 113948
+      },
+      "warm": {
+        "label": "unchanged",
+        "rebuilt": false,
+        "cases": 87,
+        "runs": 261,
+        "totalMs": 1370.683,
+        "buildMs": 74,
+        "validationMs": 1249,
+        "diskKiB": 113948
+      },
+      "changes": [
+        {
+          "label": "units",
+          "rebuilt": true,
+          "cases": 87,
+          "runs": 261,
+          "totalMs": 2893.456,
+          "buildMs": 1190,
+          "validationMs": 1656,
+          "diskKiB": 145092
+        },
+        {
+          "label": "subtotal",
+          "rebuilt": true,
+          "cases": 87,
+          "runs": 261,
+          "totalMs": 2884.323,
+          "buildMs": 1189,
+          "validationMs": 1642,
+          "diskKiB": 144884
+        },
+        {
+          "label": "shortage",
+          "rebuilt": true,
+          "cases": 87,
+          "runs": 261,
+          "totalMs": 2705.672,
+          "buildMs": 1161,
+          "validationMs": 1500,
+          "diskKiB": 144904
+        }
+      ],
+      "build": {
+        "n": 3,
+        "p50": 1189,
+        "p95": 1190,
+        "min": 1161,
+        "max": 1190
+      },
+      "total": {
+        "n": 3,
+        "p50": 2884.323,
+        "p95": 2893.456,
+        "min": 2705.672,
+        "max": 2893.456
+      }
+    },
+    {
+      "features": 100,
+      "incremental": true,
+      "initial": {
+        "label": "initial",
+        "rebuilt": true,
+        "cases": 267,
+        "runs": 801,
+        "totalMs": 8414.368,
+        "buildMs": 4408,
+        "validationMs": 3952,
+        "diskKiB": 205188
+      },
+      "warm": {
+        "label": "unchanged",
+        "rebuilt": false,
+        "cases": 267,
+        "runs": 801,
+        "totalMs": 4565.114,
+        "buildMs": 90,
+        "validationMs": 4415,
+        "diskKiB": 205188
+      },
+      "changes": [
+        {
+          "label": "units",
+          "rebuilt": true,
+          "cases": 267,
+          "runs": 801,
+          "totalMs": 6615.47,
+          "buildMs": 2086,
+          "validationMs": 4474,
+          "diskKiB": 242180
+        },
+        {
+          "label": "subtotal",
+          "rebuilt": true,
+          "cases": 267,
+          "runs": 801,
+          "totalMs": 6118.114,
+          "buildMs": 1752,
+          "validationMs": 4319,
+          "diskKiB": 241464
+        },
+        {
+          "label": "shortage",
+          "rebuilt": true,
+          "cases": 267,
+          "runs": 801,
+          "totalMs": 5704.758,
+          "buildMs": 1684,
+          "validationMs": 3969,
+          "diskKiB": 241600
+        }
+      ],
+      "build": {
+        "n": 3,
+        "p50": 1752,
+        "p95": 2086,
+        "min": 1684,
+        "max": 2086
+      },
+      "total": {
+        "n": 3,
+        "p50": 6118.114,
+        "p95": 6615.47,
+        "min": 5704.758,
+        "max": 6615.47
+      }
+    }
+  ],
+  "compact": [
+    {
+      "features": 10,
+      "incremental": false,
+      "initial": {
+        "label": "initial",
+        "rebuilt": true,
+        "cases": 87,
+        "runs": 261,
+        "totalMs": 7935.204,
+        "buildMs": 5829,
+        "validationMs": 1778,
+        "diskKiB": 60960
+      },
+      "warm": {
+        "label": "unchanged",
+        "rebuilt": false,
+        "cases": 87,
+        "runs": 261,
+        "totalMs": 1198.903,
+        "buildMs": 68,
+        "validationMs": 1082,
+        "diskKiB": 60960
+      },
+      "changes": [
+        {
+          "label": "units",
+          "rebuilt": true,
+          "cases": 87,
+          "runs": 261,
+          "totalMs": 3256.161,
+          "buildMs": 1588,
+          "validationMs": 1621,
+          "diskKiB": 60948
+        },
+        {
+          "label": "subtotal",
+          "rebuilt": true,
+          "cases": 87,
+          "runs": 261,
+          "totalMs": 3365.29,
+          "buildMs": 1443,
+          "validationMs": 1877,
+          "diskKiB": 60948
+        },
+        {
+          "label": "shortage",
+          "rebuilt": true,
+          "cases": 87,
+          "runs": 261,
+          "totalMs": 3613.425,
+          "buildMs": 1840,
+          "validationMs": 1725,
+          "diskKiB": 60960
+        }
+      ],
+      "build": {
+        "n": 3,
+        "p50": 1588,
+        "p95": 1840,
+        "min": 1443,
+        "max": 1840
+      },
+      "total": {
+        "n": 3,
+        "p50": 3365.29,
+        "p95": 3613.425,
+        "min": 3256.161,
+        "max": 3613.425
+      }
+    },
+    {
+      "features": 100,
+      "incremental": false,
+      "initial": {
+        "label": "initial",
+        "rebuilt": true,
+        "cases": 267,
+        "runs": 801,
+        "totalMs": 7334.342,
+        "buildMs": 2915,
+        "validationMs": 4372,
+        "diskKiB": 72936
+      },
+      "warm": {
+        "label": "unchanged",
+        "rebuilt": false,
+        "cases": 267,
+        "runs": 801,
+        "totalMs": 3515.422,
+        "buildMs": 76,
+        "validationMs": 3391,
+        "diskKiB": 72936
+      },
+      "changes": [
+        {
+          "label": "units",
+          "rebuilt": true,
+          "cases": 267,
+          "runs": 801,
+          "totalMs": 6955.498,
+          "buildMs": 2723,
+          "validationMs": 4181,
+          "diskKiB": 72936
+        },
+        {
+          "label": "subtotal",
+          "rebuilt": true,
+          "cases": 267,
+          "runs": 801,
+          "totalMs": 7953.239,
+          "buildMs": 3297,
+          "validationMs": 4605,
+          "diskKiB": 72936
+        },
+        {
+          "label": "shortage",
+          "rebuilt": true,
+          "cases": 267,
+          "runs": 801,
+          "totalMs": 7126.746,
+          "buildMs": 2904,
+          "validationMs": 4173,
+          "diskKiB": 72936
+        }
+      ],
+      "build": {
+        "n": 3,
+        "p50": 2904,
+        "p95": 3297,
+        "min": 2723,
+        "max": 3297
+      },
+      "total": {
+        "n": 3,
+        "p50": 7126.746,
+        "p95": 7953.239,
+        "min": 6955.498,
+        "max": 7953.239
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Lost access during review clears the cart and never submits an order",
+  "scope": "review",
+  "steps": [
+    { "action": "market.read", "input": {} },
+    { "action": "market.adjust", "input": { "sku": "blue", "direction": "add" } },
+    { "action": "market.review", "input": {} },
+    { "action": "market.read", "input": {}, "faults": { "revoke": true } }
+  ],
+  "expect": {
+    "phases": ["blank", "marketLoading", "marketReady", "marketSaving", "marketReady", "marketReview", "marketLoading", "marketStale"],
+    "effects": ["market.read", "market.adjust", "market.read"],
+    "requests": [
+      { "action": "market.read", "input": {}, "afterMs": 0 },
+      { "action": "market.adjust", "input": { "reference": "m1", "cartRevision": 1, "sku": "blue", "quantity": 1 }, "afterMs": 0 },
+      { "action": "market.read", "input": {}, "afterMs": 0 }
+    ],
+    "code": "FORBIDDEN",
+    "marketOrders": 0
+  }
+}

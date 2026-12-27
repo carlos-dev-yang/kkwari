@@ -1,0 +1,12 @@
+{
+  "name":"Never display another item's availability",
+  "scope":"propose",
+  "steps":[
+    {"action":"supply.compare","input":{"itemId":"wrong","quantity":2},
+     "expect":{"phase":"offersUnavailable","code":"INVALID_RESPONSE","actions":["supply.compare"]}}
+  ],
+  "expect":{
+    "phases":["blank","fetchingOffers","offersUnavailable"],"effects":["supply.compare"],
+    "code":"INVALID_RESPONSE","actions":["supply.compare"]
+  }
+}

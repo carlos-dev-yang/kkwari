@@ -1,0 +1,134 @@
+[
+  {
+    "action": "pulse.read",
+    "input": {
+      "minutes": 1
+    },
+    "data": {
+      "revision": 4,
+      "minutes": 1,
+      "asOf": 201,
+      "samples": [
+        {
+          "at": 200,
+          "requests": 3,
+          "orders": 1,
+          "amountKrw": 31000,
+          "interactions": 0
+        },
+        {
+          "at": 201,
+          "requests": 4,
+          "orders": 0,
+          "amountKrw": 0,
+          "interactions": 2
+        }
+      ],
+      "sales": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "unitKrw": 28000,
+          "sold": 1,
+          "available": 9
+        }
+      ],
+      "recent": [
+        {
+          "eventNumber": 4,
+          "kind": "order",
+          "detail": "블루 가든 × 1",
+          "at": 200
+        }
+      ]
+    }
+  },
+  {
+    "action": "pulse.tick",
+    "input": {
+      "minutes": 1
+    },
+    "data": {
+      "revision": 4,
+      "minutes": 1,
+      "asOf": 201,
+      "samples": [
+        {
+          "at": 200,
+          "requests": 3,
+          "orders": 1,
+          "amountKrw": 31000,
+          "interactions": 0
+        },
+        {
+          "at": 201,
+          "requests": 4,
+          "orders": 0,
+          "amountKrw": 0,
+          "interactions": 2
+        }
+      ],
+      "sales": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "unitKrw": 28000,
+          "sold": 1,
+          "available": 9
+        }
+      ],
+      "recent": [
+        {
+          "eventNumber": 4,
+          "kind": "order",
+          "detail": "블루 가든 × 1",
+          "at": 200
+        }
+      ]
+    }
+  },
+  {
+    "action": "pulse.resume",
+    "input": {
+      "minutes": 1
+    },
+    "data": {
+      "revision": 4,
+      "minutes": 1,
+      "asOf": 201,
+      "samples": [
+        {
+          "at": 200,
+          "requests": 3,
+          "orders": 1,
+          "amountKrw": 31000,
+          "interactions": 0
+        },
+        {
+          "at": 201,
+          "requests": 4,
+          "orders": 0,
+          "amountKrw": 0,
+          "interactions": 2
+        }
+      ],
+      "sales": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "unitKrw": 28000,
+          "sold": 1,
+          "available": 9
+        }
+      ],
+      "recent": [
+        {
+          "eventNumber": 4,
+          "kind": "order",
+          "detail": "블루 가든 × 1",
+          "at": 200
+        }
+      ]
+    }
+  }
+]

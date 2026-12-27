@@ -1,0 +1,74 @@
+{
+  "name": "Report combines actual counts, paid total and item sales",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "pulse.read",
+      "input": {
+        "minutes": 1
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "pulseLoading",
+      "pulseReady"
+    ],
+    "effects": [
+      "pulse.read"
+    ],
+    "requests": [
+      {
+        "action": "pulse.read",
+        "input": {
+          "minutes": 1
+        },
+        "afterMs": 0
+      }
+    ],
+    "report": {
+      "sequence": 4,
+      "minutes": 1,
+      "asOf": 201,
+      "paused": false,
+      "requestCount": 7,
+      "orderCount": 1,
+      "revenueKrw": 31000,
+      "actionCount": 2,
+      "points": [
+        {
+          "at": 200,
+          "requests": 3,
+          "orders": 1,
+          "amountKrw": 31000,
+          "interactions": 0
+        },
+        {
+          "at": 201,
+          "requests": 4,
+          "orders": 0,
+          "amountKrw": 0,
+          "interactions": 2
+        }
+      ],
+      "sales": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "available": 9,
+          "sold": 1,
+          "salesKrw": 28000
+        }
+      ],
+      "recent": [
+        {
+          "eventNumber": 4,
+          "kind": "order",
+          "at": 200,
+          "detail": "블루 가든 × 1"
+        }
+      ]
+    }
+  }
+}

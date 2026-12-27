@@ -1,0 +1,111 @@
+# Run a public workflow from a process or an agent
+
+[한국어](headless.ko.md) · [Install kkwari](README.md) · [Browser host](../../packages/kkwari/HOST.md)
+
+`kkwari run meter` and `kkwari mcp meter` each start a fresh native Rust instance of the same feature used by the browser Worker. Keep the process open across calls. The first add can make `meter.clear` available. The next caller must read that change from the returned view. No UI, HTTP server or Wasm target is needed for either command.
+
+## Choose a workflow
+
+Start in an npm app that [installed kkwari](README.md). For a new app, run the first two commands once. For an existing counter, start with `check`.
+
+```sh
+./node_modules/.bin/kkwari init
+./node_modules/.bin/kkwari new meter
+./node_modules/.bin/kkwari check meter --brief
+```
+
+Both commands take just a feature name. They compile and check that feature, including its independently written view examples, before opening a fresh public session. The project lock is released before the session starts. Other checks can run while the session is open. Restart the client to load edited rules. Closing stdin ends the session and discards its state.
+
+- Startup checks `engine/host.json` first. A feature assigned to a host rejects startup with `HEADLESS_HOSTED`. Other features in the app may use a host.
+- In all other features you run this way, every command must be local. Any API read or write rejects startup with `HEADLESS_EXTERNAL`, even if its action is private. No service fixture is imported for the rejected feature.
+- The selected feature needs a public entry and an anonymous view example. The caller cannot supply a role, grants, initial state, endpoint or fixture.
+- Only run trusted projects. Starting either command builds and executes application code and may download Cargo dependencies on the first build. Review projects and their build scripts before enabling an agent. Give the agent access only to the configured command and feature. Other development commands such as `context` and `check` expose source and diagnostics.
+
+## Use JSON lines
+
+Run `./node_modules/.bin/kkwari run meter`. Read one initial view, then send one JSON object per line. Send `{}` to read the current view. To add three, take the exact `revision` and one `action` from that view's `actions`. Supply an `input` object matching its `inputSchema`, including `{}` for a command with no input.
+
+```json
+{"revision":"<copy from this process>","action":"meter.add","input":{"amount":3}}
+```
+
+Save this example as `count.mjs` in the app and run `node count.mjs`. It prints `3`.
+
+```js
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { createInterface } from 'node:readline'
+
+const child = spawn('./node_modules/.bin/kkwari', ['run', 'meter'], {
+  stdio: ['pipe', 'pipe', 'inherit'],
+})
+const closed = once(child, 'close')
+const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]()
+async function read() {
+  const { done, value } = await lines.next()
+  if (done) throw Error('The counter stopped')
+  const view = JSON.parse(value)
+  if (view.error || view.code) throw Error(view.error?.code ?? view.code)
+  return view
+}
+try {
+  const view = await read()
+  const { action } = view.actions.find(item => item.action === 'meter.add')
+  child.stdin.write(JSON.stringify({ revision: view.revision, action, input: { amount: 3 } }) + '\n')
+  console.log((await read()).rows[0].meterCount)
+} finally {
+  child.stdin.end()
+}
+const [status] = await closed
+if (status !== 0) throw Error('Counter failed')
+```
+
+The process returns one view or `{"error":{"code":"…","path":"…"}}` per line. A diagnostic path is optional and limited to public field names. If any line was rejected or a view carries a business error code, `run` exits with status 1 at EOF. You can still read and correct the state during the session.
+
+## Configure an MCP client
+
+Use the installed executable's absolute path, the app root as the working directory and `["mcp","meter"]` as the arguments. For a client that accepts process settings with `cwd`, the settings for one server look like this.
+
+```json
+{
+  "command": "/path/to/app/node_modules/.bin/kkwari",
+  "args": ["mcp", "meter"],
+  "cwd": "/path/to/app"
+}
+```
+
+The server uses [MCP 2025-11-25 over stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). The client sends `initialize` with its protocol version, capabilities and client name and version, then `notifications/initialized`. Use a [fresh integer or string ID](https://modelcontextprotocol.io/specification/2025-11-25/basic#requests) for every request. Reusing an ID rejects the request even with a valid view revision. The server supports `ping` and the two [tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) returned by `tools/list`. See the [initialization sequence](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle).
+
+To try the protocol by hand, start `./node_modules/.bin/kkwari mcp meter` and paste these four lines. Expect three replies. Only the notification has no response.
+
+```jsonl
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"example","version":"1"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"view_get","arguments":{}}}
+```
+
+| `tools/call` name | `arguments` | Result |
+| --- | --- | --- |
+| `view_get` | `{}` or omitted | Current public view |
+| `view_send` | `revision`, `action` and `input` as above | View after a local change, or a rejection |
+
+Read `result.structuredContent`. The text item contains the same JSON. A rejected submission or a business error sets `isError`. A malformed RPC request or unknown tool produces a protocol error. Up to 256 tool calls are accepted per one-second window per process. A further call returns `RATE_LIMITED` without executing the action. Tool errors do not set the MCP process exit status.
+
+For long sessions, count up from 1. The server tracks this sequence in constant space and can store up to 65,536 other IDs with a combined string length of 1,048,576 UTF-16 code units. On `-32003`, start a fresh session.
+
+## Read the result
+
+`rows`, `columns` and `actions` come from the same controller as the browser. The visible fields and actions can change after each accepted submission. Treat `revision` as opaque and specific to one instance. If you receive `STALE_VIEW`, read again and reconsider the action. Never replay an earlier intent automatically. `NOT_ALLOWED` means the current view does not offer the action. A counter at 10,000 refuses one more with `INVALID_INPUT` and keeps the previous view. An error inside a returned view (`code`) may describe an actual transition. Read its new revision and actions.
+
+Both protocols use UTF-8, one JSON value per line, at most 65,536 input bytes per line and 32 levels of nesting. Rust rejects duplicate keys, decimal or exponent notation, negative zero and integers outside the safe JSON range. It checks field types without form conversion. A rejected numeric field such as an amount of 1.5 still gets a tool error with the same request ID. Invalid bytes, oversized lines or ambiguous IDs produce a protocol error without an ID. On startup failure the process exits with status 1, leaves stdout empty and writes only an error code as JSON to stderr. Run `./node_modules/.bin/kkwari check meter --brief` locally for details.
+
+## Verify from the development checkout
+
+```sh
+npm run pack:framework
+node --test packages/kkwari/test/headless.test.mjs
+node packages/kkwari/test/headless-browser.mjs
+```
+
+The browser test also needs [the web test prerequisites](README.md). It installs the archive in an external npm app, builds the browser module, and compares Chromium, JSON lines and MCP with independent expected rows, columns and actions. The counter goes from empty to 3 to 10,000, stays there after a refusal, then clears to 0. Session revisions differ. A privileged command, a restricted column and an omitted value must all remain absent.

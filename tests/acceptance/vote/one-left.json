@@ -1,0 +1,21 @@
+{
+  "name":"independent remaining quota","scope":"review","initial":{"member":true,"votesUsed":1},
+  "steps":[
+    {"action":"vote.select","input":{"pollId":"club","candidateId":"sand"}},
+    {"action":"vote.submit","faults":{"drop":true},"expect":{
+      "phase":"voteRecorded","actions":["vote.select","vote.status"],
+      "ballot":{"pollId":"club","candidateId":"sand","limit":3,"used":2,"remaining":1}
+    }},
+    {"action":"vote.status"},
+    {"action":"vote.submit","reject":"NOT_ALLOWED"},
+    {"action":"vote.select","input":{"pollId":"club","candidateId":"sand"}},
+    {"action":"vote.submit"},
+    {"action":"vote.select","input":{"pollId":"club","candidateId":"green"},"reject":"NOT_ALLOWED"}
+  ],
+  "expect":{
+    "phases":["blank","voteLoading","voteSelected","voteSending","voteUnknown","voteRecorded","voteChecking","voteRecorded","voteRecorded","voteLoading","voteSelected","voteSending","voteRecorded","voteRecorded"],
+    "effects":["vote.select","vote.submit","vote.status","vote.status","vote.select","vote.submit"],
+    "actions":["vote.status"],"votesWritten":2,
+    "ballot":{"pollId":"club","candidateId":"sand","limit":3,"used":3,"remaining":0}
+  }
+}

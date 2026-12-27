@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "packages": {
+    "market": {
+      "version": 4,
+      "cases": 8,
+      "runs": 48,
+      "wasm": {
+        "bytes": 216489,
+        "gzip9": 78592
+      }
+    },
+    "pulse": {
+      "version": 2,
+      "cases": 5,
+      "runs": 30,
+      "wasm": {
+        "bytes": 206005,
+        "gzip9": 75208
+      }
+    },
+    "social": {
+      "version": 2,
+      "cases": 5,
+      "runs": 30,
+      "wasm": {
+        "bytes": 232087,
+        "gzip9": 83172
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "chromium",
+      "version": "151.0.7922.34",
+      "loaded": [
+        "/market/engine.wasm",
+        "/pulse/engine.wasm",
+        "/social/engine.wasm"
+      ],
+      "trace": [
+        "market.read",
+        "market.adjust",
+        "market.adjust",
+        "market.order",
+        "social.read",
+        "social.publish",
+        "social.read",
+        "pulse.read",
+        "market.cancel",
+        "pulse.tick"
+      ],
+      "orderKrw": 52000,
+      "afterCancelKrw": 0,
+      "likes": 1,
+      "problems": []
+    },
+    {
+      "name": "webkit",
+      "version": "26.0",
+      "loaded": [
+        "/market/engine.wasm",
+        "/pulse/engine.wasm",
+        "/social/engine.wasm"
+      ],
+      "trace": [
+        "market.read",
+        "market.adjust",
+        "market.adjust",
+        "market.order",
+        "social.read",
+        "social.publish",
+        "social.read",
+        "pulse.read",
+        "market.cancel",
+        "pulse.tick"
+      ],
+      "orderKrw": 52000,
+      "afterCancelKrw": 0,
+      "likes": 1,
+      "problems": []
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "name": "Commit each command once, verify by exact reference and reset votes",
+  "scope": "review",
+  "steps": [
+    {
+      "action": "gallery.read",
+      "input": {}
+    },
+    {
+      "action": "gallery.cast",
+      "input": {
+        "sku": "blue"
+      },
+      "faults": {
+        "drop": true
+      }
+    },
+    {
+      "action": "gallery.timer",
+      "input": {
+        "seconds": 15
+      },
+      "faults": {
+        "drop": true
+      }
+    },
+    {
+      "action": "gallery.finish",
+      "input": {},
+      "faults": {
+        "drop": true
+      }
+    },
+    {
+      "action": "gallery.next",
+      "input": {},
+      "faults": {
+        "drop": true
+      }
+    }
+  ],
+  "expect": {
+    "phases": [
+      "blank",
+      "galleryLoading",
+      "galleryReady",
+      "gallerySaving",
+      "galleryUnknown",
+      "galleryReady",
+      "gallerySaving",
+      "galleryUnknown",
+      "galleryReady",
+      "gallerySaving",
+      "galleryUnknown",
+      "galleryReady",
+      "gallerySaving",
+      "galleryUnknown",
+      "galleryReady"
+    ],
+    "effects": [
+      "gallery.read",
+      "gallery.cast",
+      "gallery.status",
+      "gallery.timer",
+      "gallery.audit",
+      "gallery.finish",
+      "gallery.audit",
+      "gallery.next",
+      "gallery.audit"
+    ],
+    "requests": [
+      {
+        "action": "gallery.read",
+        "input": {},
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.cast",
+        "input": {
+          "sku": "blue",
+          "reference": "g1",
+          "round": 1,
+          "turn": 1
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.status",
+        "input": {
+          "reference": "g1"
+        },
+        "afterMs": 100
+      },
+      {
+        "action": "gallery.timer",
+        "input": {
+          "reference": "g2",
+          "seconds": 15,
+          "round": 1,
+          "turn": 2
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.audit",
+        "input": {
+          "reference": "g2"
+        },
+        "afterMs": 100
+      },
+      {
+        "action": "gallery.finish",
+        "input": {
+          "reference": "g3",
+          "round": 1,
+          "turn": 3
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.audit",
+        "input": {
+          "reference": "g3"
+        },
+        "afterMs": 100
+      },
+      {
+        "action": "gallery.next",
+        "input": {
+          "reference": "g4",
+          "round": 1,
+          "turn": 4
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.audit",
+        "input": {
+          "reference": "g4"
+        },
+        "afterMs": 100
+      }
+    ],
+    "poll": {
+      "sequence": 5,
+      "turn": 5,
+      "round": 2,
+      "open": true,
+      "timed": false,
+      "remaining": 0,
+      "choice": "none",
+      "total": 0,
+      "leaders": 0,
+      "works": [
+        {
+          "sku": "blue",
+          "title": "블루 가든",
+          "votes": 0,
+          "percent": 0,
+          "leader": false,
+          "canCast": true
+        },
+        {
+          "sku": "coast",
+          "title": "여름의 해안",
+          "votes": 0,
+          "percent": 0,
+          "leader": false,
+          "canCast": true
+        },
+        {
+          "sku": "sun",
+          "title": "오후의 온도",
+          "votes": 0,
+          "percent": 0,
+          "leader": false,
+          "canCast": true
+        }
+      ]
+    },
+    "galleryWrites": 4
+  }
+}

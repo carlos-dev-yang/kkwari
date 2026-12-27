@@ -1,0 +1,7 @@
+{
+ "name":"A read only task cannot reprice", "scope":"review",
+ "profile":{"protocol":1,"schema":1,"api":1,"state":1,"writes":false},
+ "steps":[{"action":"rates.read","input":{"vendorId":"b"}},{"action":"rates.change","input":{"unitKrw":1100},"reject":"NOT_ALLOWED"}],
+ "expect":{"phases":["blank","rateLoading","rateReady","rateReady"],"effects":["rates.read"],
+ "rate":{"vendorId":"b","unitKrw":1000},"actions":["rates.read"],"priceChanges":0}
+}

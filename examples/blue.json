@@ -1,0 +1,12 @@
+{
+  "kind": "fact",
+  "api": 1,
+  "data": {
+    "itemId": "blue",
+    "offers": [
+      {"vendorId":"on", "inventory":10, "unitKrw":9500, "deliveryKrw":3000},
+      {"vendorId":"yeon", "inventory":4, "unitKrw":8900, "deliveryKrw":3300},
+      {"vendorId":"seoul", "inventory":20, "unitKrw":10000, "deliveryKrw":0}
+    ]
+  }
+}

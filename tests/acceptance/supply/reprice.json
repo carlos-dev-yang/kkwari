@@ -1,0 +1,20 @@
+{
+  "name":"One shipment per order and exact inventory boundary with no second API read",
+  "scope":"review",
+  "steps":[
+    {"action":"supply.compare","input":{"itemId":"blue","quantity":1},
+     "expect":{"phase":"compared","actions":["supply.compare","supply.resize"],
+       "supply":{"itemId":"blue","quantity":1,"choices":[
+         {"vendorId":"c","totalKrw":1200},{"vendorId":"a","totalKrw":1900},{"vendorId":"b","totalKrw":2300}
+       ]}}},
+    {"action":"supply.resize","input":{"quantity":5}}
+  ],
+  "expect":{
+    "phases":["blank","fetchingOffers","compared","compared"],
+    "effects":["supply.compare"],
+    "requests":[{"action":"supply.compare","input":{"itemId":"blue"},"afterMs":0}],
+    "supply":{"itemId":"blue","quantity":5,"choices":[
+      {"vendorId":"b","totalKrw":6300},{"vendorId":"a","totalKrw":7500}
+    ]}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "edges": { "blank": ["planned"], "planned": ["planned"] },
+  "types": { "Layout": { "sheets": [1, 16], "blanks": [0, 3] } },
+  "required": { "planned": ["layout"] },
+  "output": { "layout": "Layout" },
+  "view": {
+    "grants": [],
+    "columns": [
+      { "path": "layout.sheets", "grant": "public", "unit": "sheet", "ko": "용지", "en": "Sheets" },
+      { "path": "layout.blanks", "grant": "public", "unit": "count", "ko": "빈 쪽", "en": "Blank pages" }
+    ],
+    "omit": []
+  },
+  "commands": [
+    {
+      "id": "Plan", "action": "booklet.plan", "access": "local",
+      "scopes": ["public", "propose", "review"], "from": ["blank", "planned"],
+      "input": { "pages": [1, 64] },
+      "description": "Plan a folded booklet if the binder can handle the page count."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "print-bench",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

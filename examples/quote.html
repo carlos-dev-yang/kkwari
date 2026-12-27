@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인쇄 견적 · 독립 실행 예제</title>
+<style>
+  body{font:1rem/1.65 system-ui;max-width:30rem;margin:10vh auto;padding:1.5rem;color:#12352b}
+  form,label{display:grid;gap:.45rem}form{gap:1.2rem}input,button{font:inherit;padding:.7rem;border:1px solid #ccc;border-radius:.4rem}
+  button{background:#145c47;color:white;border:0;cursor:pointer}button:disabled{opacity:.5}
+  output{display:block;margin:1rem 0;font-size:1.75rem;font-weight:bold}
+</style>
+<main>
+  <a href="index.html" style="color:inherit">← 잉크 가격 비교</a>
+  <h1>인쇄 견적</h1>
+  <form>
+    <label>부수<input name="copies" inputmode="numeric" value="101" required></label>
+    <label>잉크 색 수<input name="inks" inputmode="numeric" value="2" required></label>
+    <button disabled>계산하기</button>
+  </form>
+  <output aria-live="polite"></output>
+</main>
+<script type="module">
+  import { openView } from './edition/index.mjs'
+  const {controller: quote, close} = await openView()
+  const form = document.querySelector('form')
+  const output = document.querySelector('output')
+  function paint() {
+    const {rows,actions} = quote.getSnapshot()
+    const offer = actions.find(o => o.action === 'edition.quote')
+    form.querySelector('button').disabled = !offer
+    if (rows.length) output.value = rows[0].totalKrw.toLocaleString('ko-KR') + '원'
+    form.onsubmit = async event => {
+      event.preventDefault()
+      try { await quote.send(offer, new FormData(form)) }
+      catch { output.value = '입력값을 확인해 주세요.' }
+    }
+  }
+  quote.subscribe(paint)
+  paint()
+  addEventListener('pagehide', () => close())
+  addEventListener('pageshow', event => { if (event.persisted) location.reload() })
+</script>
+</html>

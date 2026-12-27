@@ -1,0 +1,12 @@
+{
+  "name": "Quoted stock excludes held sheets",
+  "scope": "public",
+  "steps": [{"action":"inventory.lookup","input":{"title":"한지 + A&B / ?#%"}}],
+  "expect": {
+    "phases":["blank","reading","ready"],
+    "effects":["inventory.lookup"],
+    "requests":[{"action":"inventory.lookup","input":{"term":"한지 + A&B / ?#%","includeHeld":true,"limit":1},"afterMs":0}],
+    "stockItem":{"title":"한지 + A&B / ?#%","available":42},
+    "actions":["inventory.lookup"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "paper-inventory",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "kkwari check stock --brief",
+    "build": "kkwari build --brief",
+    "start": "node server.mjs"
+  }
+}

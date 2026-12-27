@@ -2,7 +2,6 @@ import binding from './binding.mjs'
 import { KkwariError } from './runtime/host.mjs'
 
 const { external } = binding
-const allowEndpoint = external || (!binding.host && !binding.reads)
 export const sessionName = (value) => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(value)
 
 // WebKit may send Origin: null when the Worker inherits no-referrer. Limit
@@ -32,14 +31,14 @@ export function readOptions(input = {}) {
     for (const key of Reflect.ownKeys(input)) {
       checking = key
       const field = Object.getOwnPropertyDescriptor(input, key)
-      if (key !== 'lang' && !(allowEndpoint && key === 'endpoint')) throw new Error()
+      if (key !== 'lang' && !(external && key === 'endpoint')) throw new Error()
       if (!Object.hasOwn(field, 'value')) throw new Error()
       options[key] = field.value
     }
     const { endpoint, lang = 'en' } = options
     checking = 'lang'
     if (lang !== 'en' && lang !== 'ko') throw new Error()
-    if (endpoint === undefined && !external) return { lang }
+    if (!external) return { lang }
     checking = 'endpoint'
     // Use the document/Worker origin, never an HTML base or a business value.
     if (

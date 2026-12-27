@@ -7,7 +7,7 @@ import { runInNewContext } from 'node:vm'
 import { attr, contents, document, examples, flatten, read, root, tags } from './document.mjs'
 
 const local = './node_modules/.bin/kkwari '
-const install = 'npm install --save-dev ./kkwari-0.4.0.tgz'
+const install = 'npm install --save-dev ./kkwari-0.1.0.tgz'
 const pages = ['index.html', 'guide.html', 'reference.html', 'print-club.html', 'architecture.html']
 const routes = pages.flatMap(file => [file, 'ko/' + file])
 const assets = ['assets/site.css', 'assets/site.js', 'assets/physalis.webp']
@@ -34,10 +34,15 @@ function verifyLinks(file, nodes) {
 
 function guide(nodes) {
   const blocks = examples(nodes)
+  assert.equal(blocks.clone, 'git clone https://github.com/carlos-dev-yang/kkwari.git\ncd kkwari\nnpm run pack:framework')
   assert.equal(blocks.install, install + '\n' + local + 'init')
   assert.equal(blocks.create, local + 'new meter\n' + local + 'context meter --case add')
   assert.equal(blocks.check, local + 'check meter --brief')
   assert.equal(blocks.build, 'rustup target add wasm32-unknown-unknown\n' + local + 'build')
+  for (const [id, runs, views] of [['check', 2, 1], ['show', 4, 2]]) {
+    const section = contents(nodes.find(n => attr(n, 'id') === id).parentNode)
+    for (const field of ['"cases":2', '"runs":' + runs, '"viewChecks":' + views]) assert(section.includes(field), field)
+  }
   assert.equal(blocks.serve, 'python3 -m http.server 4173 --bind 127.0.0.1 --directory dist')
   for (const part of [
     "from './kkwari/index.mjs'", 'const app = await startKkwari()', 'const screen = app.flows.meter.attach()',
@@ -49,8 +54,8 @@ function guide(nodes) {
   assert.doesNotMatch(blocks.counter, /fetch\(|\bWorker\b|10000|\.close\(|pagehide/)
   assert.doesNotMatch(blocks.counter, /controller|\.rows\b|\.find\(|\.send\(/)
   assert.equal(blocks.counter.match(/startKkwari\(/g)?.length, 1)
-  for (const term of ['engine/features/', 'Cargo', 'dist/index.html', 'views.json', 'INVALID_INPUT',
-    'engine/host.json', 'npm run pack:framework', 'dist/framework/kkwari-0.4.0.tgz', 'npm init -y',
+  for (const term of ['engine/features/', 'Cargo', 'dist/index.html', 'views.json', 'INVALID_INPUT', 'NOT_ALLOWED',
+    'engine/host.json', 'npm run pack:framework', 'dist/framework/kkwari-0.1.0.tgz', 'npm init -y',
     'screen.detach()', 'app.close()', 'STALE_VIEW']) assert(contents(nodes[0]).includes(term), term)
   for (const section of ['tools', 'controller'])
     assert(tags(nodes, 'a').some(a => attr(a, 'href') === 'reference.html#' + section), section)
@@ -105,10 +110,15 @@ for (const file of ['guide.html', 'ko/guide.html']) test('counter display and ac
   assert.equal(output.value, 0)
   assert.equal(button.disabled, true)
   assert.equal(button.onclick, null)
-  const refusal = new Error('INVALID_INPUT')
-  render({ row: { meterCount: 10000 }, actions: { add: async () => { throw refusal } } })
+  const refusal = new Error('STALE_VIEW')
+  render({ row: { meterCount: 9999 }, actions: { add: async () => { throw refusal }, clear } })
   await button.onclick()
   assert.deepEqual(errors, [refusal])
+  assert.equal(output.value, 9999)
+  render({ row: { meterCount: 10000 }, actions: { clear } })
+  assert.equal(button.disabled, true)
+  assert.equal(button.onclick, null)
+  assert.equal(reset.hidden, false)
   assert.equal(output.value, 10000)
   assert.equal(disconnect.disabled, false)
   render({ row: { meterCount: 1 }, actions: { add, clear } })
@@ -152,7 +162,9 @@ function tools(nodes) {
   const text = contents(tags(nodes, 'article')[0])
   assert.doesNotMatch(text, /planned|예정/i)
   for (const term of ['HEADLESS_EXTERNAL', 'HEADLESS_HOSTED', 'meter.clear', 'STALE_VIEW',
-    'view_get', 'view_send', 'result.structuredContent', '9997', 'INVALID_INPUT']) assert(text.includes(term), term)
+    'view_get', 'view_send', 'result.structuredContent']) assert(text.includes(term), term)
+  const terminal = contents(nodes.find(n => attr(n, 'id') === 'terminal').parentNode)
+  assert.match(terminal, /9996.*9,999.*INVALID_INPUT.*10,000.*meter\.clear.*NOT_ALLOWED/s)
   const { input, mcp, bot } = examples(nodes)
   assert.match(bot, /const \{ revision, actions \} = await read\(\)/)
   assert.match(bot, /actions\.find\(a => a\.action === 'meter.add'\)/)
@@ -183,7 +195,7 @@ function reads(nodes) {
 
 function detach(nodes) {
   const text = contents(nodes.find(n => attr(n, 'id') === 'detach').parentNode)
-  assert.match(text, /test order button|시험용 주문 버튼/i)
+  assert.match(text, /other views|다른 화면/i)
   for (const term of ['STALE_VIEW', 'screen.detach()', 'app.flows.meter.attach()']) assert(text.includes(term), term)
   const { probe } = examples(nodes)
   assert(probe.includes('const saved = screen.getSnapshot().actions.add'))
@@ -202,9 +214,8 @@ function labels(nodes) {
   for (const table of tags(nodes, 'table')) {
     const columns = tags(flatten(table), 'th').filter(n => attr(n, 'scope') === 'col').map(contents)
     const cells = flatten(table).filter(n => n.tagName === 'td' || attr(n, 'scope') === 'row')
-    const inStudy = attr(table.parentNode, 'class') === 'measurements'
     const initialActions = attr(table.parentNode, 'aria-labelledby') === 'outcomes'
-    assert.equal(columns.length, inStudy || initialActions ? 3 : 4)
+    assert.equal(columns.length, initialActions ? 3 : 4)
     cells.forEach((cell, i) => assert.equal(attr(cell, 'data-column'), columns[i % columns.length]))
   }
 }
@@ -212,8 +223,7 @@ function labels(nodes) {
 function club(nodes) {
   const blocks = examples(nodes)
   assert.deepEqual(blocks.club.split('\n'), [
-    'npm ci --ignore-scripts --offline', 'rustup target add wasm32-unknown-unknown',
-    'npm run build', 'npm run server', 'npm start',
+    'rustup target add wasm32-unknown-unknown', 'npm run pack:framework', 'node scripts/club/isolated.mjs',
   ])
   const { version, session, effects, socket, events, modules } = JSON.parse(blocks.manifest)
   assert.deepEqual([version, session, effects, socket, events],
@@ -226,7 +236,8 @@ function club(nodes) {
   assert.deepEqual(modules.pulse.input, { minutes: 1 })
   assert.deepEqual(rows(nodes), [['1', '28,000', '3,000', '31,000'], ['2', '56,000', '0', '56,000']])
   assert(tags(nodes, 'a').some(a => attr(a, 'href') === 'reference.html#connection'))
-  for (const word of ['app.actor', 'WebSocket', 'SSE', 'market.status', 'vendor/kkwari-0.4.0.tgz'])
+  for (const word of ['app.actor', 'WebSocket', 'SSE', 'market.status', 'NOT_FOUND', 'STALE_RESOURCE',
+    'examples/club', 'location', 'npm start', 'club.json'])
     assert(contents(nodes[0]).includes(word), word)
 }
 
@@ -267,93 +278,25 @@ function connection(nodes) {
   }
 }
 
-// Independent expectations from the 28 graded submissions, in display order.
-function study(nodes) {
-  const ko = attr(tags(nodes, 'html')[0], 'lang') === 'ko'
-  const section = flatten(nodes.find(n => attr(n, 'id') === 'measurement').parentNode)
-  const text = contents(section[0])
-  const tables = tags(section, 'table')
-  assert.equal(tables.length, 2)
-  const [tasks, views] = tables.map(table => flatten(table))
-  const columns = group => tags(group, 'th').filter(n => attr(n, 'scope') === 'col').map(contents)
-  assert.deepEqual(columns(tasks), ko ? ['과제', '공용 JS', '꽈리'] : ['Task', 'Shared JS', 'kkwari'])
-  assert.deepEqual(columns(views), ko ? ['연결 방법', '초', '작성량(바이트)'] : ['Interface', 'Seconds', 'Bytes written'])
-  assert.deepEqual(rows(tasks), [
-    [ko ? '제본 규칙 변경' : 'Change the binding rule', '28.4', '23.8'],
-    [ko ? '포장 업무 추가' : 'Add a packing workflow', '24.5', '32.4'],
-  ])
-  assert.deepEqual(rows(views), [
-    [ko ? '컨트롤러 직접 사용' : 'Direct controller', '14.1', '824'],
-    [ko ? '공용 리더' : 'Shared reader', '14.4', '795'],
-    ['attach()', '13.0', '635.5'],
-  ])
-  for (const group of [tasks, views]) {
-    assert.equal(tags(group, 'caption').length, 1)
-    assert.match(contents(tags(group, 'caption')[0]), ko ? /중앙값/ : /median/i)
-    for (const tr of tags(group, 'tr').slice(1)) assert.equal(attr(tags(flatten(tr), 'th')[0], 'scope'), 'row')
-  }
-  assert.match(contents(tags(tasks, 'caption')[0]), ko ? /초/ : /seconds/)
-  // Per-run setup + elapsed (ms), then median. The original table excludes setup.
-  const setup = tags(section, 'p').map(contents).find(p => p.includes('31.0'))
-  assert(setup, 'Report the binding result including setup')
-  assert.match(setup, ko
-    ? /제본.*매번.*준비 시간.*중앙값.*공용 JS 28\.4초.*꽈리 31\.0초/
-    : /setup in each run.*binding rule.*median.*28\.4 seconds for shared JS.*31\.0 seconds for kkwari/i)
-  assert.match(text, ko ? /독립 채점 시간은 모든 비교에서 뺐습니다/ : /All times exclude independent grading/)
-  const words = ko
-    ? ['7가지 조건', '4회', '28건', '첫 자체 검사', '재수정 없이', '더 걸렸습니다', '형식 오류',
-      '계약', '화면', '준비', '독립 채점', '제출', '표본', '지시문', '검사 범위', '모델 비용', '생산성']
-    : ['seven conditions', 'four independent', '28 submissions', 'first self-check', 'without revisions',
-      'took longer', 'malformed', 'contract', 'view', 'setup', 'independent grading', 'submission',
-      'sample', 'prompts', 'test coverage', 'model costs', 'productivity']
-  for (const word of [...words, '28.86', '30.44', '0.4.0', 'JavaScript', 'Chromium']) assert(text.includes(word), word)
-  assert.doesNotMatch(text, /\d\s*(?:%|배|×)|in progress|비교하고 있습니다/)
-  const codes = tags(section, 'code').map(contents)
-  assert(codes.includes('evidence/authoring/README' + (ko ? '.ko' : '') + '.md'))
-  assert(codes.includes('node experiments/authoring/report.mjs --check'))
-  assert(tags(section, 'a').some(a => attr(a, 'href') === '#detach'))
-  assert(tags(section, 'a').every(a => attr(a, 'href').startsWith('#')))
-}
-
 function motivation(nodes) {
   const ko = attr(tags(nodes, 'html')[0], 'lang') === 'ko'
   const heading = contents(tags(nodes, 'h1')[0])
-  assert.match(heading, ko ? /AI.*봇.*웹/ : /bots.*AI agents.*web/i)
+  assert.match(heading, ko ? /여러 화면.*같은 규칙/ : /one set of rules.*every view/i)
   const pitch = contents(nodes.find(n => attr(n, 'class') === 'pitch'))
-  for (const term of ['Rust', 'CLI', 'MCP', ko ? '봇' : 'script', ko ? 'AI' : 'AI agent'])
+  for (const term of ['Rust', 'CLI', 'MCP', 'npm run pack:framework', ko ? '봇' : 'bot', ko ? 'AI' : 'AI agent'])
     assert.ok(pitch.includes(term), term)
+  assert.match(pitch, ko ? /현재 값.*동작/ : /current values.*actions/)
   assert.doesNotMatch(contents(tags(nodes, 'main')[0]), /주문|checkout|\border\b/i)
   const main = flatten(tags(nodes, 'main')[0])
   for (const url of ['guide.html', 'reference.html#bot', 'reference.html#tools', 'architecture.html',
-    'guide.html#compare', 'reference.html#mcp'])
+    'guide.html#compare', 'reference.html#mcp', 'architecture.html#detach'])
     assert(tags(main, 'a').some(a => attr(a, 'href') === url), url)
-  const scope = contents(nodes.find(n => attr(n, 'aria-labelledby') === 'research'))
+  const scope = contents(nodes.find(n => attr(n, 'aria-labelledby') === 'automation'))
   assert.match(scope, ko ? /CLI.*MCP.*외부 통신이 없는 공개/ : /CLI.*MCP.*public.*no network/i)
   assert.match(scope, /view_get.*view_send/)
   assert.match(scope, ko ? /별도 세션/ : /own session/)
   assert.match(scope, ko ? /로그인한 탭/ : /signed-in browser/i)
-  assert.doesNotMatch(pitch, /주문|checkout|order|28건|28 submissions|31,000|%|Chromium/i)
-}
-
-function approval(nodes) {
-  const ko = attr(tags(nodes, 'html')[0], 'lang') === 'ko'
-  const heading = nodes.find(node => attr(node, 'id') === 'approval')
-  assert(heading && heading.tagName === 'h3', 'Real order trial')
-  const section = flatten(heading.parentNode)
-  assert(section.some(node => attr(node, 'id') === 'detach'))
-  const siblings = heading.parentNode.childNodes
-  const text = siblings.slice(siblings.indexOf(heading) + 1).map(contents).join('')
-  const facts = ko
-    ? ['28건과 별도', '8개', '4개씩', '9개', '19개', '실험용', '같은 금액', '두 방식 모두', 'AI의 실수', '일부러',
-      '다른 화면에서는', '31,000원', '1건', '전송은 0건', '이미 접수된 주문', '완료']
-    : ['separate from the 28', 'eight', 'four', 'nine', '19 checks', 'experimental', 'same amount', 'Both', 'AI mistakes', 'deliberately',
-      'The other view', 'one ₩31,000 order', 'zero requests', 'already accepted', 'completed']
-  for (const word of [...facts, 'Print Club', 'Chromium', 'SDK', 'attach()', 'detach()',
-    'evidence/approval/README' + (ko ? '.ko' : '') + '.md']) assert(text.includes(word), word)
-  assert.match(text, ko ? /AI의 실수.*볼 수 없습니다/ : /does not show.*AI mistakes/i)
-  assert.equal(tags(section, 'table').length, 0)
-  assert(tags(section, 'a').some(a => attr(a, 'href') === '#measurement'))
-  assert(!tags(section, 'a').some(a => attr(a, 'href').includes('evidence/')))
+  assert.doesNotMatch(pitch, /주문|checkout|order|31,000|%|Chromium/i)
 }
 
 function architecture(nodes) {
@@ -365,12 +308,10 @@ function architecture(nodes) {
   assert.match(origin, ko ? /자동화|봇/ : /automation|bot/i)
   assert.doesNotMatch(origin, /order.*two screens|두 화면.*다르게/)
   assert.deepEqual(tags(nodes, 'h2').map(node => attr(node, 'id')),
-    ['origin', 'decisions', 'detach', 'reproduce', 'measurement', 'license'])
-  assert.match(text, ko ? /병렬/ : /in parallel/)
+    ['origin', 'decisions', 'detach', 'reproduce', 'license'])
   for (const word of ['React', 'CLI', 'HTML', 'market.status', 'app.flows', 'views.json'])
     assert(text.includes(word), word)
   detach(nodes)
-  approval(nodes)
   const { fault, trace, repair } = examples(nodes)
   assert(examples(document(read(ko ? 'ko/guide.html' : 'guide.html'))).counter.includes(repair))
   for (const [source, expected] of [[fault, 2], [repair, 1]]) {
@@ -384,7 +325,6 @@ function architecture(nodes) {
   assert.deepEqual(comparison.map(row => row.slice(1, 3)), [['1', '1'], ['1', '2']])
   assert(text.includes(local + 'build'))
   assert(tags(nodes, 'a').some(a => attr(a, 'href') === 'guide.html#show'))
-  study(nodes)
   const license = contents(nodes.find(n => attr(n, 'id') === 'license').parentNode)
   for (const word of ko ? ['MIT', '코드', '문서', '예제', '제3자', '이미지', 'npm']
     : ['MIT', 'code', 'documentation', 'examples', 'Third-party', 'images', 'npm']) assert(license.includes(word), word)
@@ -392,7 +332,9 @@ function architecture(nodes) {
 
 function outcomes(nodes) {
   const items = rows(nodes)
-  assert.deepEqual(items.map(row => row.slice(1)), [['—', 'meter.add'], ['1', 'meter.add, meter.clear']])
+  assert.deepEqual(items.map(row => row.slice(1)), [
+    ['—', 'meter.add'], ['1', 'meter.add, meter.clear'], ['10,000', 'meter.clear'],
+  ])
 }
 
 for (const file of routes) test('independent page · ' + file, () => {
@@ -405,7 +347,7 @@ for (const file of routes) test('independent page · ' + file, () => {
   assert.equal(attr(tags(nodes, 'html')[0], 'lang'), lang)
   for (const name of ['main', 'h1', 'title', 'footer']) assert.equal(tags(nodes, name).length, 1, name)
   const footer = contents(tags(nodes, 'footer')[0])
-  assert(footer.includes('kkwari 0.4.0'))
+  assert(footer.includes('kkwari 0.1.0'))
   assert.match(footer, ko ? /공개 소스/ : /Public source/)
   assert.match(footer, ko ? /npm에 배포하지 않았습니다/ : /Not published on npm/)
   assert.doesNotMatch(text, /비공개 검토용|외부 공개는 승인 전|private review build|public release is pending/i)
@@ -413,8 +355,9 @@ for (const file of routes) test('independent page · ' + file, () => {
   assert.doesNotMatch(text, /licensing (?:is|are) pending|라이선스는 승인 전|UNLICENSED/)
   assert(tags(nodes, 'a').some(a => attr(a, 'href') === 'architecture.html'))
   assert(tags(nodes, 'a').some(a => attr(a, 'href') === 'architecture.html#license'))
-  assert.doesNotMatch(text, /\bnpx\s+kkwari|npm (?:i|install) (?:--save-dev )?kkwari\b|\.\/relay\b|0\.3\.\d+/)
+  assert.doesNotMatch(text, /\bnpx\s+kkwari|npm (?:i|install) (?:--save-dev )?kkwari\b/)
   assert.equal(tags(nodes, 'script').length, 1)
+  assert(!tags(nodes, 'a').some(n => attr(n, 'download') !== undefined))
   assert.equal(tags(nodes, 'a').filter(a => attr(a, 'aria-current') === 'page').length, 1)
   const alternate = tags(nodes, 'a').find(a => attr(a, 'hreflang') === (ko ? 'en' : 'ko'))
   assert.equal(attr(alternate, 'href'), (ko ? '../' : 'ko/') + route)
@@ -438,7 +381,8 @@ for (const file of routes) test('independent page · ' + file, () => {
     assert.equal(code.stock, local + 'new stock --api')
     assert.equal(code.endpoint, "const app = await startKkwari({ endpoint: '/api/effect' })")
     assert.equal(JSON.parse(code.response).data.available, 42)
-    for (const key of ['INVALID_RESPONSE', 'INVALID_INPUT', 'startKkwari', 'watch', 'send', 'app.close()', 'app.actor', 'receipt.code', 'error.code',
+    for (const key of ['INVALID_RESPONSE', 'INVALID_INPUT', 'INVALID_TYPE', 'MISSING_FIELD', 'OUT_OF_RANGE', '$.input.amount',
+      'startKkwari', 'watch', 'send', 'app.close()', 'app.actor', 'receipt.code', 'error.code',
       'engine/host.json', 'WebSocket', 'SSE']) assert(text.includes(key), key)
   }
   if (route === 'print-club.html') club(nodes)
@@ -463,15 +407,14 @@ test('both languages use the same commands, features and fragment identifiers', 
 test('both site guides point to local pages and agree on package and license scope', () => {
   for (const file of ['README.md', 'README.ko.md']) {
     const text = read(file)
-    for (const term of ['npm run pack:framework', 'dist/framework/kkwari-0.4.0.tgz', 'MIT',
+    for (const term of ['npm run pack:framework', 'dist/framework/kkwari-0.1.0.tgz', 'MIT',
       'app.flows.meter.attach()', 'architecture.html#reproduce', 'reference.html#controller',
       'architecture.html#detach', 'reference.html#reads', 'run meter', 'mcp meter', 'engine/reads.json'])
       assert(text.includes(term), file + ' · ' + term)
     assert.match(text, file === 'README.ko.md' ? /공개 저장소/ : /public repository/)
     assert.match(text, file === 'README.ko.md' ? /npm에 배포하지 않았습니다/ : /not published on npm/i)
-    assert.doesNotMatch(text, /0\.3\.\d|licensing (?:is|are) pending|라이선스는 승인 전/)
+    assert.doesNotMatch(text, /licensing (?:is|are) pending|라이선스는 승인 전/)
     for (const [, href] of text.matchAll(/\]\(([^)]+)\)/g)) {
-      if (href.startsWith('https://')) continue // Maintainer reading list.
       const [target, id] = href.split('#')
       assert(new URL(target, root).href.startsWith(root.href), href)
       const source = read(target)
@@ -492,7 +435,9 @@ test('site assets are local, present and portable', () => {
 })
 
 for (const [reason, file, before, after, check] of [
-  ['registry install', 'guide.html', './kkwari-0.4.0.tgz', 'kkwari', guide],
+  ['wrong clone path', 'ko/guide.html', 'carlos-dev-yang/kkwari.git', 'unknown/repo.git', guide],
+  ['missing local setup', 'print-club.html', 'node scripts/club/isolated.mjs', 'npm start', club],
+  ['registry install', 'guide.html', './kkwari-0.1.0.tgz', 'kkwari', guide],
   ['repository launcher', 'guide.html', local + 'init', './kkwari init', guide],
   ['serving private sources', 'guide.html', ' --directory dist', '', guide],
   ['using a stale value', 'guide.html', "?? '—'", '?? output.value', guide],
@@ -501,7 +446,9 @@ for (const [reason, file, before, after, check] of [
   ['incorrect stock query', 'reference.html', '"sku"', '"itemId"', reads],
   ['using the wrong stock field', 'ko/reference.html', 'paper.qty', 'paper.price', reads],
   ['hiding lookup errors', 'ko/reference.html', 'console.log(receipt.code)', 'console.log("OK")', reads],
-  ['using the wrong amount to reach the limit', 'reference.html', '9997', '9998', tools],
+  ['using the wrong amount to reach 9999', 'reference.html', '9996', '9997', tools],
+  ['misreporting the disabled command', 'ko/reference.html', 'NOT_ALLOWED', 'INVALID_INPUT', tools],
+  ['treating a missing receipt as a failure', 'print-club.html', 'NOT_FOUND', 'FAILED', club],
   ['hardcoded stock count', 'reference.html', "?.row?.available ?? '—'", ' ? 42 : 0', reads],
   ['submitting before detach', 'architecture.html', 'await saved({ amount: 1 })', 'await Promise.resolve()', detach],
   ['invented stale result', 'ko/architecture.html', 'console.log(error.code)', "console.log('STALE_VIEW')", detach],
@@ -511,27 +458,13 @@ for (const [reason, file, before, after, check] of [
   ['second app for a second view', 'reference.html', 'const stopSummary =', 'startKkwari()\nconst stopSummary =', secondView],
   ['script invoked as MCP', 'reference.html', 'run meter', 'mcp meter', tools],
   ['HTTP transport for MCP', 'ko/reference.html', 'stdio', 'http', tools],
-  ['missing automation question', 'ko/index.html', '봇', '개발자', motivation],
+  ['omitting shared rules', 'ko/index.html', '같은 규칙', '다른 규칙', motivation],
+  ['missing automation topic', 'ko/index.html', '봇의 CLI', '개발자의 CLI', motivation],
   ['skipping the automation limits', 'index.html', 'no network', 'any network', motivation],
   ['pretending the CLI shares an open tab', 'ko/index.html', '별도 세션', '같은 세션', motivation],
   ['wrong MCP command name', 'index.html', 'view_send', 'meter_send', motivation],
   ['broken link to MCP instructions', 'index.html', 'reference.html#mcp', 'architecture.html', motivation],
-  ['combining the two studies', 'ko/architecture.html', '28건과 별도', '28건 중', approval],
-  ['attributing AI error reduction to the SDK', 'architecture.html', 'does not show', 'shows', approval],
-  ['incorrect stored order amount', 'architecture.html', 'one ₩31,000 order', 'one ₩56,000 order', approval],
-  ['sending a detached order', 'ko/architecture.html', '전송은 0건', '전송은 1건', approval],
-  ['skipping the still valid view', 'ko/architecture.html', '다른 화면에서는', '이후에는', approval],
   ['missing stale-action protection', 'architecture.html', 'STALE_VIEW', 'OK', architecture],
-  ['reversing the slower result', 'architecture.html', '>32.4<', '>22.4<', study],
-  ['using the submission median after setup', 'ko/architecture.html', '꽈리 31.0초', '꽈리 23.8초', study],
-  ['switching the setup comparison', 'architecture.html', '28.4 seconds for shared JS', '28.4 seconds for kkwari', study],
-  ['wrong byte median', 'ko/architecture.html', '>635.5<', '>635<', study],
-  ['mixing up the UI conditions', 'architecture.html', '>Shared reader<', '>Direct controller<', study],
-  ['presenting means as medians', 'ko/architecture.html', '중앙값', '평균', study],
-  ['missing excluded time', 'architecture.html', 'independent grading', 'review', study],
-  ['using the wrong total', 'ko/architecture.html', '28건', '24건', study],
-  ['generalized performance claim', 'ko/architecture.html', '생산성', '생산성 10배', study],
-  ['missing verification mode', 'architecture.html', 'report.mjs --check', 'report.mjs', study],
   ['display error in the proposed fix', 'ko/architecture.html', "meter?.row?.meterCount ?? '—'", 'meter.row.meterCount + 1', architecture],
   ['wrong browser result', 'architecture.html', 'data-column="Observed">2', 'data-column="Observed">1', architecture],
   ['lost action after increment', 'index.html', 'meter.clear', 'meter.delete', outcomes],

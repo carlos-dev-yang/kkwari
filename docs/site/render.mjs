@@ -21,17 +21,16 @@ function inline(text) {
   })
 }
 
-function table({ columns, rows, label, caption }) {
-  const title = caption ? `<caption>${esc(caption)}</caption>` : ''
+function table({ columns, rows, label }) {
   const row = values => {
-    if (values.length !== columns.length) throw Error('Missing table cell in ' + (label ?? caption))
+    if (values.length !== columns.length) throw Error('Missing table cell in ' + label)
     const cells = values.map((value, i) => {
       const tag = i === 0 ? 'th' : 'td'
       return `<${tag}${i ? '' : ' scope="row"'} data-column="${esc(columns[i])}">${inline(value)}</${tag}>`
     })
     return `<tr>${cells.join('')}</tr>`
   }
-  return `<table${label ? ` aria-label="${esc(label)}"` : ''}>${title}
+  return `<table aria-label="${esc(label)}">
     <thead><tr>${columns.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
     <tbody>${join(rows.map(row))}</tbody>
   </table>`
@@ -59,8 +58,6 @@ function renderer(lang, common) {
         `<li>${typeof item === 'string' ? inline(item) : inline(item.text) + example(item.example)}</li>`))}</${list}>`
     }
     if (b.columns) return table(b)
-    if (b.tables) return `<div class="measurements">${join(b.tables.map(table))}</div>`
-    if (b.bundle && ['package','club'].includes(b.bundle)) return `<!-- optional:${b.bundle} -->`
     if (b.snippet) return `<div class="snippet">
       <div class="snippet-bar"><span>${esc(b.label)}</span>${copyButton(b)}</div>
       <pre>${example(b.snippet)}</pre>
@@ -86,7 +83,6 @@ function renderer(lang, common) {
           <a class="primary" href="guide.html">${esc(p.start)}${icons.arrow}</a>
           <span><a href="reference.html#tools">${esc(p.tools)}</a></span>
         </div>
-        <!-- optional:package -->
       </div>
       <figure class="specimen">
         <div class="plate">
@@ -104,19 +100,19 @@ function renderer(lang, common) {
     <section class="comparison" aria-labelledby="outcomes">
       <div>
         <h2 id="outcomes">${esc(p.limit)}</h2>
-        <p>${inline(p.trial)}</p>
+        <p>${inline(p.counter)}</p>
         <a class="text-link" href="guide.html#compare">${esc(p.check)}${icons.arrow}</a>
       </div>
       ${table(p.cases)}
     </section>
-    <section class="comparison" aria-labelledby="research">
+    <section class="comparison" aria-labelledby="automation">
       <div>
-        <h2 id="research">${esc(p.research)}</h2>
+        <h2 id="automation">${esc(p.automation)}</h2>
         <p>${inline(p.why)}</p>
         <a class="text-link" href="reference.html#mcp">${esc(p.mcp)}${icons.arrow}</a>
       </div>
       <div>
-        <p>${inline(p.finding)}</p>
+        <p>${inline(p.scope)}</p>
         <a class="text-link" href="architecture.html">${esc(p.background)}${icons.arrow}</a>
       </div>
     </section>
@@ -169,7 +165,7 @@ export function renderAll(data = copy) {
     const { ko, en } = data[path]
     sameKeys(ko, en, path)
     if (path === 'common') {
-      for (const name of ['nav', 'downloads', 'sample'])
+      for (const name of ['nav', 'sample'])
         sameKeys(ko[name], en[name], path + '.' + name)
     } else if (path !== 'index') {
       sameKeys(ko.sections, en.sections, path + '.sections')
@@ -180,8 +176,6 @@ export function renderAll(data = copy) {
     const ko = lang === 'ko'
     const other = ko ? 'en' : 'ko'
     const common = data.common[lang]
-    if (common.downloads.link.split('{file}').length !== 2)
-      throw Error('Expected {file} once at common.' + lang + '.downloads.link')
     if (!Array.isArray(data.index[lang].heading)) throw Error('Expected lines at index.' + lang + '.heading')
     const { home, manual } = renderer(lang, common)
     const assets = ko ? '../assets/' : 'assets/'
@@ -199,7 +193,6 @@ export function renderAll(data = copy) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="${esc(p.description)}">
   <title>${esc(p.title)}</title>
   <link rel="alternate" hreflang="${other}" href="${alternate}">
@@ -231,15 +224,6 @@ export function renderAll(data = copy) {
     }
   }
   return result
-}
-
-export function downloadHelp(lang, key, file) {
-  const words = copy.common[lang].downloads
-  return {
-    text: esc(words.link.replace('{file}', file)),
-    action: esc(words[key]),
-    web: esc(words.web),
-  }
 }
 
 function changedPages() {

@@ -12,6 +12,7 @@ export type CheckOptions = Omit<BuildOptions, 'against'> &
   )
 interface Summary {
   readonly cases: number
+  /** Completed scenario comparisons, one per case and engine target. */
   readonly runs: number
   readonly effects: number
   readonly elapsedMs: number

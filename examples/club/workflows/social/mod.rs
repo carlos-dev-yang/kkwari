@@ -255,23 +255,15 @@ impl Handler for State {
             Err(code) => code,
             _ => Problem::InvalidResponse,
         };
-        if matches!(
-            code,
-            Problem::Transport
-                | Problem::InvalidResponse
-                | Problem::Unavailable
-                | Problem::RateLimited
-        ) {
-            if ctx.phase == Phase::SocialSaving {
-                return Ok(self
-                    .status()?
-                    .send(Phase::SocialUnknown)
-                    .after(150)
-                    .error(code));
-            }
-            if ctx.phase == Phase::SocialUnknown {
-                return Ok(Change::to(Phase::SocialUnknown).error(code));
-            }
+        if ctx.phase == Phase::SocialSaving && code.write_uncertain() {
+            return Ok(self
+                .status()?
+                .send(Phase::SocialUnknown)
+                .after(150)
+                .error(code));
+        }
+        if ctx.phase == Phase::SocialUnknown && code.receipt_pending() {
+            return Ok(Change::to(Phase::SocialUnknown).error(code));
         }
         self.pending = None;
         if code == Problem::Forbidden {

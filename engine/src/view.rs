@@ -10,11 +10,21 @@ pub(crate) struct Group {
 }
 
 pub(crate) struct Column {
-    pub path: &'static str,
+    pub name: &'static str,
+    pub list: Option<&'static str>,
+    // Each key and whether it is required by its immediate parent.
+    pub path: &'static [(&'static str, bool)],
     pub grant: &'static str,
     pub unit: &'static str,
     pub ko: &'static str,
     pub en: &'static str,
+}
+
+impl Column {
+    fn describe(&self, english: bool) -> Value {
+        let label = if english { self.en } else { self.ko };
+        json!({"name":self.name,"unit":self.unit,"label":label})
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -30,6 +40,20 @@ fn get<'a>(mut value: &'a Value, path: &str) -> Option<&'a Value> {
         value = value.get(key)?;
     }
     Some(value)
+}
+
+// Only the missing segment may be optional. An absent optional parent
+// omits its leaf, but a present parent must still contain required children.
+fn cell<'a>(mut value: &'a Value, path: &[(&str, bool)]) -> Result<Option<&'a Value>, Rejection> {
+    for &(key, required) in path {
+        let object = value.as_object().ok_or(Rejection::InvalidOutput)?;
+        match object.get(key) {
+            Some(next) if !next.is_null() => value = next,
+            None if !required => return Ok(None),
+            _ => return Err(Rejection::InvalidOutput),
+        }
+    }
+    Ok(Some(value))
 }
 
 impl Binding {
@@ -97,8 +121,8 @@ impl Binding {
             .iter()
             .filter(|c| !revoked && self.has(c.grant))
         {
-            let key = col.path.rsplit('.').next().unwrap();
-            if let Some((list, leaf)) = col.path.split_once("[].") {
+            let key = col.name;
+            if let Some(list) = col.list {
                 if !self.owner.groups().is_empty() {
                     continue;
                 }
@@ -110,18 +134,17 @@ impl Binding {
                 }
                 items.resize_with(values.len(), Map::new);
                 for (item, value) in items.iter_mut().zip(values) {
-                    let cell = get(value, leaf).ok_or(Rejection::InvalidOutput)?;
-                    item.insert(key.to_owned(), cell.clone());
+                    if let Some(v) = cell(value, col.path)? {
+                        item.insert(key.to_owned(), v.clone());
+                    }
                 }
             } else {
-                let Some(cell) = get(data, col.path) else {
+                let Some(cell) = cell(data, col.path)? else {
                     continue;
                 };
                 shared.insert(key.to_owned(), cell.clone());
             }
-            columns.push(
-                json!({"name":key,"unit":col.unit,"label":if self.english {col.en} else {col.ko}}),
-            );
+            columns.push(col.describe(self.english));
         }
         // A projection may contain several unrelated lists. Keep each in its
         // own named cell of the same immutable row, with independent grants.
@@ -132,10 +155,7 @@ impl Binding {
                 .columns()
                 .iter()
                 .filter(|col| !revoked && self.has(col.grant))
-                .filter_map(|col| {
-                    let (path, leaf) = col.path.split_once("[].")?;
-                    (path == group.path).then_some((col, leaf, leaf.rsplit('.').next().unwrap()))
-                })
+                .filter(|col| col.list == Some(group.path))
                 .collect();
             if visible.is_empty() {
                 continue;
@@ -147,13 +167,14 @@ impl Binding {
             let mut rows = Vec::with_capacity(values.len());
             for value in values {
                 let mut cells = Map::new();
-                for &(_, leaf, key) in &visible {
-                    let cell = get(value, leaf).ok_or(Rejection::InvalidOutput)?;
-                    cells.insert(key.to_owned(), cell.clone());
+                for col in &visible {
+                    if let Some(v) = cell(value, col.path)? {
+                        cells.insert(col.name.to_owned(), v.clone());
+                    }
                 }
                 rows.push(Value::Object(cells));
             }
-            let members: Vec<_>=visible.iter().map(|(c,_,key)|json!({"name":key,"label":if self.english{c.en}else{c.ko},"unit":c.unit})).collect();
+            let members: Vec<_> = visible.iter().map(|c| c.describe(self.english)).collect();
             shared.insert(name.to_owned(), Value::Array(rows));
             columns.push(json!({"name":name,"label":if self.english{group.en}else{group.ko},"unit":"rows","columns":members}));
         }
@@ -166,6 +187,31 @@ impl Binding {
                 item.extend(shared.clone())
             }
         }
-        Ok(json!({"protocol":"relay.view/1","columns":columns,"rows":items,"busy":pending}))
+        Ok(json!({"protocol":crate::wire::VIEW,"columns":columns,"rows":items,"busy":pending}))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_absent_parent_only_excuses_required_cells_when_the_parent_is_optional() {
+        let path = &[("note", false), ("title", true)];
+        assert_eq!(cell(&json!({}), path), Ok(None));
+        assert_eq!(
+            cell(&json!({"note":{"title":"one"}}), path),
+            Ok(Some(&json!("one")))
+        );
+        for invalid in [
+            json!({"note":{}}),
+            json!({"note":null}),
+            json!({"note":{"title":null}}),
+        ] {
+            assert_eq!(cell(&invalid, path), Err(Rejection::InvalidOutput));
+        }
+        let path = &[("entry", true), ("note", false)];
+        assert_eq!(cell(&json!({"entry":{}}), path), Ok(None));
+        assert_eq!(cell(&json!({}), path), Err(Rejection::InvalidOutput));
     }
 }

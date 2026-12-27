@@ -1,9 +1,7 @@
-//! Development-only ingress. Both the CLI and the HTTP lab validate
-//! untrusted UTF-8 BEFORE any JS parser sees it. Excluded from client.wasm.
+//! Validate CLI inputs as strict UTF-8 before JavaScript parses them.
 mod records;
 mod scenario;
 pub mod shape;
-mod transport;
 use crate::strict::{Checked, Diagnostic, parse};
 use serde_json::{Value, json};
 use shape::*;
@@ -55,6 +53,53 @@ fn scope() -> Value {
     choice(&["public", "propose", "review"])
 }
 
+fn unique(item: Value, min: usize, max: usize) -> Value {
+    let mut schema = list(item, min, max);
+    schema["uniqueItems"] = json!(true);
+    schema
+}
+
+// These are assertions about a future view, not a copy of the catalogue.
+// Check references only against the author's own expected field names.
+fn view_fields(row: &Value, path: &str) -> Checked<()> {
+    let fields = row["fields"].as_array().unwrap();
+    let optional = row["optional"].as_array().map_or(&[][..], Vec::as_slice);
+    for (i, key) in optional.iter().enumerate() {
+        if !fields.contains(key) {
+            return Err(Diagnostic::new(
+                "INVALID_FIELD",
+                &format!("{path}.optional[{i}]"),
+                "name in fields",
+                "string",
+            ));
+        }
+    }
+    if let Some(groups) = row["groups"].as_array() {
+        for (i, group) in groups.iter().enumerate() {
+            let name = &group["name"];
+            let at = format!("{path}.groups[{i}]");
+            if !fields.contains(name) || optional.contains(name) {
+                return Err(Diagnostic::new(
+                    "INVALID_FIELD",
+                    &format!("{at}.name"),
+                    "required name in fields",
+                    "string",
+                ));
+            }
+            if groups[..i].iter().any(|g| g["name"] == *name) {
+                return Err(Diagnostic::new(
+                    "DUPLICATE_ITEM",
+                    &format!("{at}.name"),
+                    "unique group name",
+                    "string",
+                ));
+            }
+            view_fields(group, &at)?;
+        }
+    }
+    Ok(())
+}
+
 fn command_spec<'a>(catalog: &'a Value, name: &Value, at: &str) -> Checked<&'a Value> {
     check(name, &string(80), at)?;
     catalog["commands"]
@@ -63,6 +108,24 @@ fn command_spec<'a>(catalog: &'a Value, name: &Value, at: &str) -> Checked<&'a V
         .iter()
         .find(|c| c["action"] == *name)
         .ok_or_else(|| Diagnostic::new("UNKNOWN_ACTION", at, "registered command", "string"))
+}
+
+fn effect(value: &Value, at: &str) -> Checked<()> {
+    let action = &value["action"];
+    let spec = command_spec(catalog(), action, &format!("{at}.action"))?;
+    if !spec["requestSchema"].is_object() {
+        return Err(Diagnostic::new(
+            "UNKNOWN_EFFECT",
+            &format!("{at}.action"),
+            "service action",
+            kind(action),
+        ));
+    }
+    check(
+        &value["input"],
+        &spec["requestSchema"],
+        &format!("{at}.input"),
+    )
 }
 
 fn input(cmd: &Value, catalog: &Value, path: &str) -> Checked<()> {
@@ -77,7 +140,6 @@ fn input(cmd: &Value, catalog: &Value, path: &str) -> Checked<()> {
 // A strict JSON rejection can still be a well-formed MCP tool request.
 // Read only the reply address. Serde rejects repeated (even escaped) IDs.
 // No tool name, arguments or other caller data can be recovered this way.
-#[cfg(not(target_arch = "wasm32"))]
 fn rejected_call_id(raw: &[u8]) -> Checked<Value> {
     #[derive(serde::Deserialize)]
     #[serde(deny_unknown_fields)]
@@ -110,15 +172,12 @@ fn rejected_call_id(raw: &[u8]) -> Checked<Value> {
 }
 
 pub fn validate(mode: &str, raw: &[u8]) -> Checked<Value> {
-    #[cfg(not(target_arch = "wasm32"))]
     if mode == "mcp.rejected_id" {
         return rejected_call_id(raw);
     }
-    let mut data = parse(raw)?;
+    let data = parse(raw)?;
     match mode {
-        "document" if data.get("format").is_some() => transport::trace(&data)?,
-        "document" | "scenario" => scenario::validate(&data)?,
-        "trace" | "/lab/compare" => transport::trace(&data)?,
+        "scenario" => scenario::validate(&data)?,
         mode if mode.starts_with("records/") => records::validate(&mode[8..], &data)?,
         "faults" => check(&data, &scenario::faults(), "$")?,
         "initial" => check(&data, &scenario::initial(), "$")?,
@@ -137,7 +196,7 @@ pub fn validate(mode: &str, raw: &[u8]) -> Checked<Value> {
         "scope" => check(&data, &scope(), "$")?,
         "effect" => {
             split(&data, &["action", "input"], &[], "$")?;
-            transport::effect(&data, "$")?;
+            effect(&data, "$")?;
         }
         "command" => {
             split(&data, &["action"], &["input"], "$")?;
@@ -147,25 +206,31 @@ pub fn validate(mode: &str, raw: &[u8]) -> Checked<Value> {
             let module = crate::Module::named(&mode["view.cases/".len()..]).ok_or_else(|| {
                 Diagnostic::new("UNKNOWN_MODULE", "$", "registered module", "string")
             })?;
-            let mut example = object(
+            let group = object(
+                &[("name", id()), ("fields", unique(id(), 1, 512))],
+                &[("optional", unique(id(), 0, 512))],
+            );
+            let example = object(
                 &[
                     ("case", id()),
                     ("step", uint(1, 50)),
                     ("scope", scope()),
-                    ("grants", list(id(), 0, 48)),
-                    ("fields", list(id(), 0, 512)),
-                    ("actions", list(string(80), 0, 256)),
+                    ("grants", unique(id(), 0, 48)),
+                    ("fields", unique(id(), 0, 512)),
+                    ("actions", unique(string(80), 0, 256)),
                 ],
-                &[("readOnly", boolean())],
+                &[
+                    ("readOnly", boolean()),
+                    ("optional", unique(id(), 0, 512)),
+                    ("groups", list(group, 0, 512)),
+                ],
             );
-            for field in ["grants", "fields", "actions"] {
-                example["properties"][field]["uniqueItems"] = json!(true);
-            }
             check(&data, &list(example, 1, 256), "$")?;
             // The permissions are inputs. Check them before any workflow
             // runs. Expected fields and actions remain independent of the
             // implementation, including tests for a not-yet-added field.
             for (i, row) in data.as_array().unwrap().iter().enumerate() {
+                view_fields(row, &format!("$[{i}]"))?;
                 for (j, grant) in row["grants"].as_array().unwrap().iter().enumerate() {
                     let path = format!("$[{i}].grants[{j}]");
                     if row["scope"] == "public" {
@@ -190,21 +255,20 @@ pub fn validate(mode: &str, raw: &[u8]) -> Checked<Value> {
         "view.open" => split(&data, &[], &[], "$")?,
         "stream.send" => return crate::boundary::decode(mode, data),
         "view.send" => {
-            split(&data, &["revision", "action", "input"], &["form"], "$")?;
+            split(&data, &["revision", "action", "input"], &[], "$")?;
             check(&data["revision"], &string(80), "$.revision")?;
-            if let Some(form) = data.get("form") {
-                check(form, &boolean(), "$.form")?;
-            }
-            if data["form"] == true {
-                data["input"] = crate::boundary::form(&data["action"], &data["input"], "$")?;
-            } else {
-                input(&data, catalog(), "$")?;
-            }
-            data.as_object_mut().unwrap().remove("form");
+            check(&data["action"], &string(80), "$.action")?;
+            return crate::stream::command(data);
         }
-        "output" => check(&data, &catalog()["outputSchema"], "$")?,
-        "json" | "form" | "settings" => return crate::boundary::decode(mode, data),
-        _ => transport::request(mode, &data)?,
+        "json" | "form" => return crate::boundary::decode(mode, data),
+        _ => {
+            return Err(Diagnostic::new(
+                "NOT_FOUND",
+                "$",
+                "known boundary",
+                "unknown",
+            ));
+        }
     }
     Ok(data)
 }

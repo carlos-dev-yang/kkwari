@@ -1,27 +1,10 @@
-name: Workflow or API proposal
-description: Discuss a change to behavior, contracts, examples or adapters.
-title: "[Proposal] "
+name: Suggestion / 제안
+description: Suggest an improvement to the framework, examples or guides.
 body:
-  - type: markdown
-    attributes:
-      value: "Use a synthetic example. Keep security and conduct reports out of public issues. Check CONTRIBUTING.md before submitting code."
   - type: textarea
-    id: problem
+    id: idea
     attributes:
-      label: Who is affected and what is hard today?
-    validations:
-      required: true
-  - type: textarea
-    id: behavior
-    attributes:
-      label: Smallest example and proposed behavior
-      description: Describe one success, one refusal and an external failure where relevant.
-    validations:
-      required: true
-  - type: textarea
-    id: change
-    attributes:
-      label: Compatibility and scope
-      description: Which users, adapters, permissions or saved data change? Which checks would detect a regression?
+      label: What would you change? / 무엇을 바꾸면 좋을까요?
+      description: A sentence about what you were trying to do is enough. Leave out private information and security details.
     validations:
       required: true

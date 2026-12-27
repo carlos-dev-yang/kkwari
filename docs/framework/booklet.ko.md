@@ -1,29 +1,29 @@
 # 설치한 앱에서 제본 규칙 바꾸기
 
-[English](booklet.md) · [프레임워크 안내](README.ko.md) · [원본 업무](../../examples/quickstart/booklet/)
+[English](booklet.md) · [프레임워크 안내](README.ko.md) · [원본 업무](../../examples/booklet/)
 
 인쇄소가 제본기를 48쪽짜리에서 40쪽짜리로 바꿨습니다. 접수할 수 없는 작업은 거절하고 화면에는 마지막으로 유효했던 계획을 남겨야 합니다. 화면마다 새 기계의 한도를 따로 적지 않아도 되는지 확인합니다.
 
 ## 기존 업무를 앱으로 가져오기
 
-[도구를 준비](README.ko.md#한-번만-준비하기)하고 전체 개발 저장소 루트에서 시작합니다. 아래 명령은 새 임시 폴더에 npm 앱을 만듭니다. 제본 업무는 설치 패키지에 들어 있지 않습니다. 인쇄소가 소유한 업무 폴더를 한 번 복사하고 같은 터미널에서 진행합니다.
+[도구를 준비](README.ko.md#한-번만-준비하기)하고 저장소 루트에서 시작합니다. 아래 명령은 새 임시 폴더에 npm 앱을 만듭니다. 제본 업무는 설치 패키지에 들어 있지 않습니다. 인쇄소가 소유한 업무 폴더를 한 번 복사하고 같은 터미널에서 진행합니다.
 
 ```sh
 npm run pack:framework
-KIT="$PWD"
+REPO="$PWD"
 APP="$(mktemp -d)/print-shop"
 mkdir -p "$APP/vendor"
-cp "$KIT/dist/framework/kkwari-0.4.0.tgz" "$APP/vendor/"
+cp "$REPO/dist/framework/kkwari-0.1.0.tgz" "$APP/vendor/"
 cd "$APP"
 npm init -y
-npm install --save-dev --offline --ignore-scripts --no-audit ./vendor/kkwari-0.4.0.tgz
+npm install --save-dev --offline --ignore-scripts --no-audit ./vendor/kkwari-0.1.0.tgz
 ./node_modules/.bin/kkwari init
-cp -R "$KIT/examples/quickstart/booklet" engine/features/
+cp -R "$REPO/examples/booklet" engine/features/
 ./node_modules/.bin/kkwari context booklet --case reject
 ./node_modules/.bin/kkwari check booklet --brief
 ```
 
-사례 2개, 대조 6회, 화면 검사 1회를 확인합니다. 종이 한 장에 네 쪽을 인쇄하므로 14쪽은 용지 네 장에 빈 두 쪽이 남습니다. 다른 사례는 기존 48쪽 한도를 검사합니다. `views.json`은 `sheets`, `blanks`와 `booklet.plan`을 허용합니다.
+사례 2개, 대조 2회, 화면 검사 1회를 확인합니다. 종이 한 장에 네 쪽을 인쇄하므로 14쪽은 용지 네 장에 빈 두 쪽이 남습니다. 다른 사례는 기존 48쪽 한도를 검사합니다. `views.json`은 `sheets`, `blanks`와 `booklet.plan`을 허용합니다.
 
 ## 새 요구사항부터 명시하기
 
@@ -62,6 +62,6 @@ rustup target add wasm32-unknown-unknown
 ./node_modules/.bin/kkwari build --brief
 ```
 
-업무 하나만 있는 이 앱은 네이티브 대조 6회, 빌드 시 네이티브와 Wasm 대조 합계 12회, 화면 검사 2회가 나옵니다. 화면에서 사용하려면 `state.booklet.actions`에서 받은 `booklet.plan` 동작에 `{ pages: 14 }`를 담아 제출합니다. 표시는 상태를 구독해 갱신합니다. 거절되더라도 직전 계획을 지우지 않습니다.
+업무 하나만 있는 이 앱은 네이티브 대조 2회, 빌드 시 네이티브와 Wasm 대조 합계 4회, 화면 검사 2회가 나옵니다. 화면에서 사용하려면 `state.booklet.actions`에서 받은 `booklet.plan` 동작에 `{ pages: 14 }`를 담아 제출합니다. 표시는 상태를 구독해 갱신합니다. 거절되더라도 직전 계획을 지우지 않습니다.
 
 [설치본 소비자 시험](../../packages/kkwari/test/consumer.mjs)은 다른 두 업무와 함께 같은 정책을 변경합니다. 실패한 빌드가 이전 산출물을 보존하는지, 수정 후 공개 타입과 통신 규격 식별자는 그대로이고 Wasm만 바뀌는지 확인합니다.

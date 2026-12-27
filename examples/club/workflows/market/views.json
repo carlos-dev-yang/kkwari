@@ -5,6 +5,10 @@
     "scope": "review",
     "grants": ["customer"],
     "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "groups": [
+      {"name": "products", "fields": ["sku", "title", "category", "unitKrw", "available", "quantity", "canDecrease", "canAdd", "lineKrw", "shortage"]},
+      {"name": "orders", "fields": ["orderNumber", "placedAt", "stage", "amountKrw", "items", "quantity", "canCancel"]}
+    ],
     "actions": ["market.read", "market.adjust", "market.clear", "market.review"]
   },
   {
@@ -13,6 +17,9 @@
     "scope": "review",
     "grants": ["customer"],
     "fields": ["remaining", "entries"],
+    "groups": [
+      {"name": "entries", "fields": ["orderNumber", "placedAt", "stage", "amountKrw", "items", "quantity"]}
+    ],
     "actions": []
   },
   {
@@ -21,6 +28,7 @@
     "scope": "review",
     "grants": ["customer"],
     "fields": [],
+    "groups": [],
     "actions": []
   },
   {
@@ -29,6 +37,10 @@
     "scope": "review",
     "grants": ["customer"],
     "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "groups": [
+      {"name": "products", "fields": ["sku", "title", "category", "unitKrw", "available", "quantity", "canDecrease", "canAdd", "lineKrw", "shortage"]},
+      {"name": "orders", "fields": ["orderNumber", "placedAt", "stage", "amountKrw", "items", "quantity", "canCancel"]}
+    ],
     "actions": ["market.read", "market.adjust"]
   },
   {
@@ -37,6 +49,10 @@
     "scope": "review",
     "grants": ["customer"],
     "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "groups": [
+      {"name": "products", "fields": ["sku", "title", "category", "unitKrw", "available", "quantity", "canDecrease", "canAdd", "lineKrw", "shortage"]},
+      {"name": "orders", "fields": ["orderNumber", "placedAt", "stage", "amountKrw", "items", "quantity", "canCancel"]}
+    ],
     "actions": ["market.read", "market.back", "market.order"]
   },
   {
@@ -45,6 +61,10 @@
     "scope": "review",
     "grants": ["customer"],
     "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "groups": [
+      {"name": "products", "fields": ["sku", "title", "category", "unitKrw", "available", "quantity", "canDecrease", "canAdd", "lineKrw", "shortage"]},
+      {"name": "orders", "fields": ["orderNumber", "placedAt", "stage", "amountKrw", "items", "quantity", "canCancel"]}
+    ],
     "actions": ["market.read", "market.adjust", "market.clear", "market.review"]
   },
   {
@@ -53,6 +73,10 @@
     "scope": "review",
     "grants": ["customer"],
     "fields": ["sequence", "reviewing", "reviewInvalidatedAt", "units", "subtotalKrw", "freeShippingFromKrw", "baseShippingKrw", "shippingKrw", "totalKrw", "shortage", "outcome", "subject", "products", "orders"],
+    "groups": [
+      {"name": "products", "fields": ["sku", "title", "category", "unitKrw", "available", "quantity", "canDecrease", "canAdd", "lineKrw", "shortage"]},
+      {"name": "orders", "fields": ["orderNumber", "placedAt", "stage", "amountKrw", "items", "quantity", "canCancel"]}
+    ],
     "actions": ["market.status"]
   },
   {
@@ -61,6 +85,7 @@
     "scope": "review",
     "grants": ["customer"],
     "fields": [],
+    "groups": [],
     "actions": []
   }
 ]

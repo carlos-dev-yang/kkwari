@@ -140,7 +140,7 @@ try {
     return failures
   }), [
     [true, 'UNKNOWN_FIELD', '$.input.amount'],
-    [true, 'INVALID_TYPE', '$.input.itemId'],
+    [true, 'INVALID_FORMAT', '$.input.itemId'],
     [true, 'DUPLICATE_KEY', '$.input.itemId'],
   ])
   assert.equal(requests.length, 0)
@@ -156,13 +156,17 @@ try {
   const local = await page.evaluate(async () => {
     const same = await c.send(previous, { itemId: 'ink' }).catch((e) => [code(e), e.path])
     const add = offer('meter')
-    const receipt = await c.send(add, { amount: 10000 })
+    const receipt = await c.send(add, { amount: 9999 })
     const stale = await c.send(add, { amount: 1 }).catch(code)
     const historical = await c.send(receipt.actions[0], { amount: 1 }).catch(code)
-    const over = await c.send(offer('meter'), { amount: 1 }).catch(code)
-    return [same, receipt.rows, c.getSnapshot().stock.busy, stale, historical, over]
+    const last = offer('meter')
+    const over = await c.send(last, { amount: 2 }).catch(code)
+    await c.send(last, { amount: 1 })
+    return [same, receipt.rows, c.getSnapshot().stock.busy, stale, historical, over,
+      c.getSnapshot().meter.actions.map(a => a.action)]
   })
-  assert.deepEqual(local, [['BUSY', undefined], [{ meterCount: 10000 }], true, 'STALE_VIEW', 'STALE_VIEW', 'INVALID_INPUT'])
+  assert.deepEqual(local, [['BUSY', undefined], [{ meterCount: 9999 }], true,
+    'STALE_VIEW', 'STALE_VIEW', 'INVALID_INPUT', ['meter.clear']])
   assert.equal(requests.length, 1)
   delayed.end(good)
   assert.deepEqual(await page.evaluate(async () => {

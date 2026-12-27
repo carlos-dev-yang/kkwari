@@ -1,5 +1,4 @@
-// Exercise an actual npm installation, outside the lab. Only the driver
-// uses the lab's browser, peer packages, bundler and TypeScript checker.
+// Install the CLI outside this checkout. Only the test driver needs the UI peers and build tools.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -15,14 +14,12 @@ const tar = resolve(process.argv[2] ?? join(repo, 'dist/framework', archiveName)
 const sdk = join(project, 'dist/kkwari')
 const meter = join(work, 'meter only')
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: project, encoding: 'utf8', timeout: 240000 })
-const drive = (env, name, ...args) =>
+const test = (name, ...args) =>
   execFileSync(process.execPath, [join(repo, name), ...args], {
-    env,
     cwd: repo,
     stdio: 'inherit',
     timeout: 240000,
   })
-const test = (...args) => drive(process.env, ...args)
 const cli = (...args) => {
   const report = JSON.parse(run(join(project, 'node_modules/.bin/kkwari'), args))
   assert.equal(report.ok, true)
@@ -57,7 +54,7 @@ try {
   cli('new', 'stock', '--api')
   const second = cli('build', '--brief')
   assert.deepEqual(second.modules, ['meter', 'stock'])
-  assert.equal(second.runs, 24)
+  assert.equal(second.runs, 8)
   assert.notEqual(first.wireId, second.wireId)
   assert.notEqual(first.wasmSha256, second.wasmSha256)
   const automation = block(join(repo, 'docs/framework/README.md'), 'js', 'import { check, build }')
@@ -88,24 +85,13 @@ try {
     join(project, 'application.mts'),
     join(project, 'flows.mts'),
   )
-  const names = (process.env.KKWARI_BROWSERS ?? 'chromium').split(',')
-  const separate = process.platform === 'darwin' && names.includes('firefox')
-  const direct = names.filter((name) => !separate || name !== 'firefox')
-  if (direct.length)
-    drive(
-      { ...process.env, KKWARI_BROWSERS: direct.join(',') },
-      'packages/kkwari/test/renderers.mjs',
-      project,
-      meter,
-    )
-  if (separate) test('scripts/client/mac-firefox.mjs', '--framework', project, meter)
+  test('packages/kkwari/test/renderers.mjs', project, meter)
   test('packages/kkwari/test/sdk-browser.mjs', sdk, meter)
   test('packages/kkwari/test/headless-browser.mjs')
-  const rest = direct.filter((name) => name !== 'installed-firefox')
-  if (rest.length || !separate) test('packages/kkwari/test/reads-browser.mjs', tar, rest.join(',') || 'chromium')
-  if (separate) test('scripts/client/mac-firefox.mjs', '--framework-rest', tar, 'firefox')
+  test('scripts/framework/booking.mjs', tar)
+  test('packages/kkwari/test/reads-browser.mjs', tar, process.env.KKWARI_BROWSERS ?? 'chromium')
   test('examples/standalone/test/browser.mjs', project)
-  test('examples/standalone/test/startup.mjs', meter)
+  test('examples/standalone/test/startup.mjs', meter, sdk)
   console.log(
     JSON.stringify({ ok: true, installed: 'kkwari', meter: first.wasmBytes, combined: second.wasmBytes }),
   )

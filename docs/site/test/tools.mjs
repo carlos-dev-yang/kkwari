@@ -31,7 +31,25 @@ function check(view, count) {
   assert.equal(typeof view.revision, 'string')
   assert(view.revision)
   assert.deepEqual(view.rows, count === undefined ? [] : [{ meterCount: count }])
-  assert.deepEqual(view.actions.map(a => a.action), count === undefined ? ['meter.add'] : ['meter.add', 'meter.clear'])
+  const actions = count === undefined ? ['meter.add']
+    : count === 10000 ? ['meter.clear'] : ['meter.add', 'meter.clear']
+  assert.deepEqual(view.actions.map(a => a.action), actions)
+}
+
+// The rule can reject an amount even while add is offered. At capacity
+// there is no positive amount left to offer. A new reset restores add.
+async function limitCheck(three, send, current) {
+  const add = (view, amount, failed = false) =>
+    send({ revision: view.revision, action: 'meter.add', input: { amount } }, failed)
+  const near = await add(three, 9996)
+  check(near, 9999)
+  assert.equal((await add(near, 2, true)).error.code, 'INVALID_INPUT')
+  assert.deepEqual(await current(), near)
+  const limit = await add(near, 1)
+  check(limit, 10000)
+  assert.equal((await add(limit, 1, true)).error.code, 'NOT_ALLOWED')
+  assert.deepEqual(await current(), limit)
+  check(await send({ revision: limit.revision, action: 'meter.clear', input: {} }), 0)
 }
 
 export async function localTools(code, options) {
@@ -51,13 +69,8 @@ export async function localTools(code, options) {
     assert.equal((await read()).error.code, 'STALE_VIEW')
     send({})
     assert.deepEqual(await read(), added)
-    send({ ...input, revision: added.revision, input: { amount: 9997 } })
-    const limit = await read()
-    check(limit, 10000)
-    send({ ...input, revision: limit.revision, input: { amount: 1 } })
-    assert.equal((await read()).error.code, 'INVALID_INPUT')
-    send({})
-    assert.deepEqual(await read(), limit)
+    const submit = command => { send(command); return read() }
+    await limitCheck(added, submit, () => submit({}))
   })
   const template = JSON.parse(code.mcp)
   const config = {
@@ -97,15 +110,11 @@ export async function localTools(code, options) {
     check(await call('view_send', { ...input, revision: clear.revision }), 3)
     const stale = await call('view_send', { ...input, revision }, true)
     assert.equal(stale.error.code, 'STALE_VIEW')
-    check(await call('view_get', {}), 3)
     const three = await call('view_get', {})
-    const limit = await call('view_send', { ...input, revision: three.revision, input: { amount: 9997 } })
-    check(limit, 10000)
-    const refused = await call('view_send', { ...input, revision: limit.revision, input: { amount: 1 } }, true)
-    assert.equal(refused.error.code, 'INVALID_INPUT')
-    assert.deepEqual(await call('view_get', {}), limit)
+    check(three, 3)
+    await limitCheck(three, (command, failed) => call('view_send', command, failed), () => call('view_get', {}))
   })
-  console.log('run + MCP · fresh sessions, add 3, clear offered, stale submissions refused · both preserve 10000')
+  console.log('run + MCP · fresh sessions, stale submissions refused · 9999 + 2 refused, 10000 offers only clear')
 }
 
 export function rejectNonLocal(options, workflow, expected) {

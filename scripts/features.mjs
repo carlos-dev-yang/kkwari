@@ -1,14 +1,10 @@
-// The installed CLI and the lab scaffold the same modules. Templates come
-// from the tool installation. All application inputs stay in the project.
+// Templates come from the installed CLI. All application inputs stay in the project.
 import {
   existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync,
 } from 'node:fs'
 import { root as installation } from '../node/locations.mjs'
 
-function executable(root) {
-  return root === installation ? './kkwari' : './node_modules/.bin/kkwari'
-}
-
+const command = './node_modules/.bin/kkwari'
 const base = 'engine/features/'
 export const failure = (code, detail = {}) => {
   throw Object.assign(new Error(code), { diagnostic: { code, ...detail } })
@@ -27,7 +23,7 @@ export const moduleId = (id) => {
   return base + id + '/'
 }
 
-export function create(id, api, root = installation) {
+export function create(id, api, root) {
   const dir = moduleId(id)
   if (lstatSync(root + dir.slice(0, -1), { throwIfNoEntry: false })) failure('MODULE_EXISTS', { path: dir })
   const from = api ? 'scripts/template-api' : 'scripts/template'
@@ -38,7 +34,10 @@ export function create(id, api, root = installation) {
     ...(api ? ['fixture.json', 'cases/read.json'] : ['cases/add.json']),
     'cases/reject.json',
   ]
-  const contents = paths.map((path) => readFileSync(installation + from + '/' + path, 'utf8').replaceAll('__feature__', id))
+  // Rust action variants use the module's capitalized name followed by the command ID.
+  const variant = id[0].toUpperCase() + id.slice(1)
+  const contents = paths.map((path) => readFileSync(installation + from + '/' + path, 'utf8')
+    .replaceAll('__feature__', id).replaceAll('__Feature__', variant))
   const staging = mkdtempSync(root + base + '.feature-')
   try {
     mkdirSync(staging + '/cases')
@@ -47,19 +46,16 @@ export function create(id, api, root = installation) {
   } finally {
     rmSync(staging, { recursive: true, force: true })
   }
-  return { ok: true, module: id, created: paths.map((p) => dir + p), next: executable(root) + ' check ' + id }
+  return { ok: true, module: id, created: paths.map((p) => dir + p), next: command + ' check ' + id }
 }
 
-export function context(id, example, view, root = installation) {
-  const lab = root === installation
-  const command = executable(root)
+export function context(id, example, view, root) {
   const dir = moduleId(id)
   // Context is explicitly available while sources are broken. Check the
   // directory chain and selected files without invoking Cargo or following
   // links to an unrelated project, case directory or device.
   const inspect = (path) => lstatSync(root + path, { throwIfNoEntry: false })
   const directories = ['engine', 'engine/features', dir.slice(0, -1), dir + 'cases']
-  if (lab && view) directories.push('tests', 'tests/controller')
   for (const path of directories) {
     const source = inspect(path)
     if (source && !source.isDirectory()) failure('INVALID_SOURCE_PATH', { file: path })
@@ -93,7 +89,6 @@ export function context(id, example, view, root = installation) {
       dir + 'contract.json',
       ...selected.map((x) => dir + 'cases/' + x),
       dir + 'views.json',
-      ...(lab ? ['tests/controller/' + id + '.json'] : []),
     ]
     const sources = Object.fromEntries(
       paths.filter((file) => existsSync(root + file)).map((file) => [file, fileText(file)]),
@@ -104,7 +99,6 @@ export function context(id, example, view, root = installation) {
       validated: false,
       sources,
       check: command + ' check ' + id + ' --brief',
-      ...(lab ? { compare: './kkwari view ' + id + ' --check' } : {}),
     }
   }
   const materials = [
@@ -129,7 +123,7 @@ export function context(id, example, view, root = installation) {
       'At least two. Cover every command, each output value and each service request with input and afterMs. Include refusal or failure, plus a lost reply and automatic lookup per write.',
     check: command + ' check ' + id + ' --json',
     one: command + ' check ' + id + ' --case <name> --json',
-    release: lab ? 'npm run verify' : command + ' build',
+    release: command + ' build',
     sourceBytes: Object.values(sources).reduce((n, s) => n + Buffer.byteLength(s), 0),
     sources,
   }

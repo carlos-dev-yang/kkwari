@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
@@ -612,4 +613,120 @@ func TestDomainCorruptDataRejectedWithoutRepair(t *testing.T) {
 		}
 	}
 	testDomain(t, path)
+}
+
+// A missing receipt is provisional. Only a lookup that fences the still
+// unused ticket may release the client to start a new logical submission.
+func TestRecoveryBeforeWrite(t *testing.T) {
+	for _, tt := range []struct {
+		actor, module, write, lookup string
+		input                        testRow
+	}{
+		{"mina", "market", "order", "status", testRow{"dueKrw": 31000}},
+		{"mina", "social", "publish", "status", testRow{"body": "one post", "sku": "blue"}},
+		{"mina", "gallery", "cast", "status", testRow{"sku": "sun"}},
+		{"curator", "gallery", "finish", "audit", testRow{}},
+	} {
+		for _, winner := range []string{"write", "close"} {
+			t.Run(tt.write+"/"+winner, func(t *testing.T) {
+				d := newTestDomain(t)
+				now := testClock(d)
+				read := func() testRow { return testEffect(t, d, tt.actor, tt.module+".read", "{}", 200) }
+				before := read()
+				wantOperations := 1
+				if tt.module == "market" {
+					wantOperations++
+					before = testWrite(t, d, tt.actor, "market.adjust", before, testRow{"sku": "blue", "quantity": 1}, 200)
+				}
+				if tt.write == "cast" {
+					wantOperations++
+					before = testWrite(t, d, tt.actor, "gallery.cast", before, testRow{"sku": "blue"}, 200)
+				}
+				ref := before["nextReference"]
+				lookup := func(want int) testRow {
+					return testEffect(t, d, tt.actor, tt.module+"."+tt.lookup, testRow{"reference": ref}, want)
+				}
+				submit := func(view testRow, want int) testRow {
+					return testWrite(t, d, tt.actor, tt.module+"."+tt.write, view, maps.Clone(tt.input), want)
+				}
+				original := diskBytes(t, d.file)
+				if lookup(404)["code"] != "NOT_FOUND" {
+					t.Fatal("missing receipt was treated as definitive")
+				}
+				*now += 4
+				lookup(404)
+				if !bytes.Equal(original, diskBytes(t, d.file)) {
+					t.Fatal("a provisional lookup mutated the ledger")
+				}
+				*now += 1
+				if winner == "write" {
+					submit(before, 200)
+					if lookup(200)["reference"] != ref {
+						t.Fatal("lookup did not settle original write")
+					}
+					submit(before, 200)
+				} else {
+					file := d.file
+					d.file = filepath.Join(t.TempDir(), "absent", "file")
+					lookup(503)
+					d.file = file
+					if !bytes.Equal(original, diskBytes(t, d.file)) {
+						t.Fatal("failed closure modified the ledger")
+					}
+					if lookup(409)["code"] != "STALE_RESOURCE" {
+						t.Fatal("expected final closure")
+					}
+					submit(before, 409)
+					d.close()
+					d = testDomain(t, file)
+					testClock(d)
+					lookup(409)
+					submit(before, 409)
+					fresh := read()
+					if fresh["nextReference"] == ref || (tt.module == "gallery" &&
+						(fresh["turn"].(float64) <= before["turn"].(float64) || fresh["choice"] != before["choice"])) {
+						t.Fatal("closure did not renew the correct ticket")
+					}
+					submit(fresh, 200)
+					submit(before, 409)
+				}
+				if got := len(diskState(t, d)["Operations"].(testRow)); got != wantOperations {
+					t.Fatal("unexpected count of committed writes", got)
+				}
+			})
+		}
+	}
+}
+
+func TestWriteAndClosureSerialize(t *testing.T) {
+	d := newTestDomain(t)
+	now := testClock(d)
+	initial := testEffect(t, d, "mina", "social.read", "{}", 200)
+	ref := initial["nextReference"]
+	check, _ := json.Marshal(testRow{"reference": ref})
+	request, _ := json.Marshal(testRow{"reference": ref, "body": "one post", "sku": "none"})
+	testEffect(t, d, "mina", "social.status", string(check), 404)
+	*now += 5
+	release := make(chan struct{})
+	results := make(chan int, 2)
+	for action, input := range map[string][]byte{"social.status": check, "social.publish": request} {
+		go func() {
+			<-release
+			status, _ := d.execute("mina", action, input)
+			results <- status
+		}()
+	}
+	close(release)
+	first, second := <-results, <-results
+	if first != second || first != 200 && first != 409 {
+		t.Fatalf("competing commit and closure disagree: %d %d", first, second)
+	}
+	d.close()
+	d = testDomain(t, d.file)
+	testEffect(t, d, "mina", "social.status", string(check), first)
+	testEffect(t, d, "mina", "social.publish", string(request), first)
+	writes := len(diskState(t, d)["Operations"].(testRow))
+	if first == 200 && writes != 1 || first == 409 && writes != 0 {
+		t.Fatalf("unexpected write count %d after %d", writes, first)
+	}
 }

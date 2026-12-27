@@ -4,6 +4,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, s
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { strict as assert } from 'node:assert'
+import { archiveName } from '../framework/release.mjs'
 
 const repo = resolve(import.meta.dirname, '../..')
 const source = join(repo, 'examples/club')
@@ -18,7 +19,7 @@ function fresh(t) {
     assert.equal(result.status, expected, result.stdout + result.stderr)
     return result
   }
-  cpSync(join(repo, 'dist/framework/kkwari-0.4.0.tgz'), join(dir, 'vendor/kkwari-0.4.0.tgz'))
+  cpSync(join(repo, 'dist/framework', archiveName), join(dir, 'vendor', archiveName))
   run('npm', ['install', '--ignore-scripts', '--no-fund', '--no-audit', '--offline'])
   return { file: (name) => join(dir, name), setup: (expected) => run(process.execPath, ['setup.mjs'], expected) }
 }
@@ -31,12 +32,12 @@ test('the club copies its own inputs once, then preserves changes even without t
   for (const name of ['gallery','market','social','pulse'])
     assert.deepEqual(readFileSync(file('engine/features/' + name + '/mod.rs')), readFileSync(file('workflows/' + name + '/mod.rs')))
   const rule = file('engine/features/market/mod.rs')
-  writeFileSync(rule, '// a local policy experiment')
+  writeFileSync(rule, '// a custom local policy')
   writeFileSync(host, '{}')
   rmSync(file('workflows'), { recursive: true })
   setup()
   assert.equal(readFileSync(host, 'utf8'), '{}')
-  assert.equal(readFileSync(rule, 'utf8'), '// a local policy experiment')
+  assert.equal(readFileSync(rule, 'utf8'), '// a custom local policy')
 })
 
 test('setup refuses a linked template before creating a partial application', (t) => {

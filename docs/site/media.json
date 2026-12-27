@@ -2,7 +2,6 @@
   "docs/site/assets/physalis.webp": {
     "sha256": "6d52715484acb5858c7225eb126f181e193033023f95139228cd2508111907cd",
     "kind": "generated-image",
-    "commit": "64a6d627bab5b6f5c575682abc141a882cd79aee",
     "sourcePngSha256": "b6bcd7460da14cbf72fb40df02b0e70d4bf8533689450475df9f4370b36099b5",
     "cwebp": "-q 86 -m 5 -alpha_q 60 -metadata none"
   }

@@ -5,33 +5,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="How kkwari exposes actions to bots and AI agents, why saved actions expire and what the browser tests and AI coding trials found.">
+  <meta name="description" content="Learn how browsers and bots share workflow rules, when saved actions expire and how to check the page against the engine.">
   <title>Designing web apps for automation · kkwari</title>
   <link rel="alternate" hreflang="ko" href="ko/architecture.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2080%22%20width%3D%2272%22%20height%3D%2280%22%20color%3D%22%23bc3c1c%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M36%2017C36%2010%2041%205%2048%205M36%2017C17%2014%204%2025%207%2040C10%2055%2027%2062%2036%2074C45%2062%2062%2055%2065%2040C68%2025%2055%2014%2036%2017Z%22%2F%3E%20%3Cpath%20d%3D%22M36%2017C11%2029%2020%2054%2036%2074C52%2054%2061%2029%2036%2017Z%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20fill%3D%22currentColor%22%20cx%3D%2236%22%20cy%3D%2241.5%22%20r%3D%229.5%22%2F%3E%20%3C%2Fsvg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22250%209%2060%2060%22%20width%3D%2260%22%20height%3D%2260%22%20color%3D%22%23202d27%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cstyle%3E%20.dot%20%7B%20fill%3A%20%23d63532%20%7D%20%40media%20(prefers-color-scheme%3A%20dark)%20%7B%20svg%20%7B%20color%3A%20%23f7f5ec%20%7D%20.dot%20%7B%20fill%3A%20%23ff7270%20%7D%20%7D%20%3C%2Fstyle%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M280%2032V61%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20class%3D%22dot%22%20cx%3D%22280%22%20cy%3D%2218%22%20r%3D%225%22%2F%3E%20%3C%2Fsvg%3E">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
   <header class="masthead">
-    <a class="brand" href="index.html" aria-label="kkwari home"><svg viewBox="0 0 292 80" width="146" height="40" fill="currentColor" aria-hidden="true">
-        <g class="berry">
-          <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M36 17C36 10 41 5 48 5M36 17C17 14 4 25 7 40C10 55 27 62 36 74C45 62 62 55 65 40C68 25 55 14 36 17Z"/>
-            <path d="M36 17C11 29 20 54 36 74C52 54 61 29 36 17Z"/>
-          </g>
-          <circle fill="currentColor" cx="36" cy="41.5" r="9.5"/>
-        </g>
+    <a class="brand" href="index.html" aria-label="kkwari home"><svg viewBox="80 9 210 60" width="119" height="34" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M89 18V61M110 32L89 49M98 42L112 61"/>
           <path d="M125 18V61M146 32L125 49M134 42L148 61"/>
           <path d="M158 32L167 61L178 34L189 61L198 32"/>
           <path d="M236 32V61M236 46.5a14.5 14.5 0 1 1-29 0a14.5 14.5 0 1 1 29 0Z"/>
-          <path d="M251 32V61M251 46C251 38 257 31 267 31M280 32V61"/>
+          <path d="M251 32V61M251 46C251 38 257 31 267 31"/>
+          <path d="M280 32V61"/>
         </g>
-        <circle class="berry" cx="280" cy="18" r="5"/>
+        <circle class="dot" cx="280" cy="18" r="5"/>
       </svg></a>
     <nav aria-label="Main menu">
       <a href="index.html">Home</a>
@@ -55,7 +48,6 @@
 <li><a href="#decisions">Where the rules live</a></li>
 <li><a href="#detach">When saved actions expire</a></li>
 <li><a href="#reproduce">The engine returned 1. The page showed 2.</a></li>
-<li><a href="#measurement">Time spent on AI coding tasks</a></li>
 <li><a href="#license">License and availability</a></li></ul>
           <a class="next-link" href="guide.html">Build a counter<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
         </div>
@@ -69,19 +61,20 @@
         <p>The counter allows a reset only after you’ve added a number. A person can look for a Reset button. A bot needs to know when it can reset the count and which command to send.</p>
 <p>In kkwari, one read returns both the current values and the available actions. An empty counter offers only <code>meter.add</code>. Add one and <code>meter.clear</code> appears. A React component can bind it to a button. <a href="reference.html#bot">A script</a> can find it in the reply.</p>
 <p>An AI agent can use <a href="reference.html#mcp">MCP tools</a> to read the state with <code>view_get</code> and send a command with <code>view_send</code>. If the state changes between those calls, a command with the old <code>revision</code> returns <code>STALE_VIEW</code>. The agent can read the state again before deciding how to proceed.</p>
-<p>Each client starts a separate session. In 0.4, the CLI and MCP tools only run public workflows with no external calls. They can’t control a signed-in tab or place an order. We haven’t measured the long-term cost of maintaining bots that use this interface.</p>
+<p>Each client starts a separate session. In 0.1.0, the CLI and MCP tools only run public workflows with no external calls. They can’t control a signed-in tab or place an order.</p>
       </section>
 <section>
         <h2 id="decisions" tabindex="-1">Where the rules live</h2>
         <p>An HTML view handles input, focus, layout and display. The Rust workflow validates the input, decides which actions to offer next and determines when to contact a service.</p>
 <dl><dt><strong>One rule, three clients</strong></dt><dd><p>A Web Worker runs the Rust module as Wasm in the browser. Views read values and actions through <code>app.flows</code>. Each CLI or MCP process runs the rule natively in its own session. <a href="guide.html#compare">Compare the three clients</a> with the same input.</p></dd>
-<dt><strong>Tests a coding agent can run</strong></dt><dd><p>Put expected results in <code>cases/</code>. In <code>views.json</code>, specify the columns and actions available in each state and at each permission level. The <code>check</code> command compares the workflow with those expectations. You still need to review the requirements and <a href="#reproduce">verify what the page shows</a>.</p></dd>
+<dt><strong>Checking rules and display</strong></dt><dd><p>Put expected results in <code>cases/</code>. In <code>views.json</code>, specify the columns and actions available in each state and at each permission level. The <code>check</code> command compares the workflow with those expectations. You still need to review the requirements and <a href="#reproduce">verify what the page shows</a>.</p></dd>
 <dt><strong>A record of each order</strong></dt><dd><p>In <a href="print-club.html#order">Print Club</a>, the server checks access, saves the order and keeps the result. If the reply gets lost, the engine calls <code>market.status</code> with the original request key to find out what the server saved.</p></dd></dl>
       </section>
 <section>
         <h2 id="detach" tabindex="-1">When saved actions expire</h2>
-        <p>In a checkout test, a saved click handler could still place an order after the test order button was removed and its subscription stopped. Closing the whole app would have interrupted another view that was still in use.</p>
-<p>An attached view now owns its actions. For the counter, call <code>app.flows.meter.attach()</code> and use the actions from <code>screen.watch()</code>. Call <code>screen.detach()</code> when you remove the view. Removing the HTML alone leaves the view attached.</p>
+        <p>Suppose a page shows a counter and a separate summary. Closing the counter should disable its buttons while leaving other views free to read the total.</p>
+<p>Each attached view owns its actions. For the counter, call <code>app.flows.meter.attach()</code> and use the actions from <code>screen.watch()</code>. Call <code>screen.detach()</code> when you remove the view. Removing the HTML alone leaves the view attached.</p>
+<p>Even with every view detached, the app in the same document continues processing requests it already received. Closing the tab or calling <code>app.close()</code> clears the workflow state in the browser. Check the server for results it has already saved.</p>
 <h3>Try a saved action</h3>
 <p>Start with the <a href="reference.html#controller">counter with two outputs</a>. Replace the <code>disconnect.onclick</code> line with the code below. It saves the action just before disconnecting, then tries to use it afterward.</p>
 <div class="snippet">
@@ -98,11 +91,6 @@
 }</code></pre>
     </div>
 <p>Reload the page and click <strong>+1</strong>. When both outputs show 1, click <strong>Disconnect view</strong>. Look for <code>STALE_VIEW</code> in the console. The first count clears and the second stays at 1. Restore the original line after the test.</p>
-<h3 id="approval" tabindex="-1">Approval after a panel closes</h3>
-<p>Two experimental panels showed the same order using the Print Club Worker and Go server. One panel closed while it waited for approval. The other view could still submit the order.</p>
-<p>A control test deliberately removed the check for a closed panel from the UI that used the controller directly. A late approval then saved one ₩31,000 order. With <code>attach()</code>, the same call after <code>detach()</code> sent zero requests. An order already accepted for processing still completed after its panel closed.</p>
-<p>In a trial separate from the 28 <a href="#measurement">timed tasks</a>, AI agents built eight panels, four with each approach. One agent revised a passing submission. All nine versions passed 19 checks in Chromium, including a test that replaced the order with another for the same amount.</p>
-<p>Both groups added their own checks for closed panels. The trial does not show that the SDK reduced AI mistakes. See <code>evidence/approval/README.md</code> in the development repository for the tasks and control tests.</p>
       </section>
 <section>
         <h2 id="reproduce" tabindex="-1">The engine returned 1. The page showed 2.</h2>
@@ -120,36 +108,15 @@
 <p>The rule test checks the engine’s result against the expected count. To catch a display error, compare that count with the number the page actually shows.</p>
       </section>
 <section>
-        <h2 id="measurement" tabindex="-1">Time spent on AI coding tasks</h2>
-        <p>AI agents worked in parallel to build and test kkwari. A separate trial measured the time agents took and the amount of code they wrote when using it. There were seven conditions with four independent runs each. All 28 submissions passed the first self-check and an independent Chromium test without revisions.</p>
-<p>With the apps already set up, agents changed a booklet binding rule faster with kkwari 0.4.0 than with a shared JavaScript module. Adding a packing workflow took longer with kkwari. The tables show elapsed time from opening the task through the self-check and submission. All times exclude independent grading.</p>
-<div class="measurements"><table><caption>Changing business rules · median seconds</caption>
-    <thead><tr><th scope="col">Task</th><th scope="col">Shared JS</th><th scope="col">kkwari</th></tr></thead>
-    <tbody><tr><th scope="row" data-column="Task">Change the binding rule</th><td data-column="Shared JS">28.4</td><td data-column="kkwari">23.8</td></tr>
-<tr><th scope="row" data-column="Task">Add a packing workflow</th><td data-column="Shared JS">24.5</td><td data-column="kkwari">32.4</td></tr></tbody>
-  </table>
-<table><caption>Adding a second view · medians</caption>
-    <thead><tr><th scope="col">Interface</th><th scope="col">Seconds</th><th scope="col">Bytes written</th></tr></thead>
-    <tbody><tr><th scope="row" data-column="Interface">Direct controller</th><td data-column="Seconds">14.1</td><td data-column="Bytes written">824</td></tr>
-<tr><th scope="row" data-column="Interface">Shared reader</th><td data-column="Seconds">14.4</td><td data-column="Bytes written">795</td></tr>
-<tr><th scope="row" data-column="Interface"><code>attach()</code></th><td data-column="Seconds">13.0</td><td data-column="Bytes written">635.5</td></tr></tbody>
-  </table></div>
-<p>Including setup in each run reversed the result for the binding rule. The median was 28.4 seconds for shared JS and 31.0 seconds for kkwari. The JavaScript submissions tested more malformed inputs. For the new workflow, kkwari required a contract and a file listing the expected fields and actions for each view.</p>
-<p>The second view task checked whether <a href="#detach">a saved action still worked after the view closed</a>. The <code>attach()</code> condition ran last in every group, and its prompt explained how to disconnect. Including setup, the median was 28.86 seconds for the direct controller and 30.44 seconds for <code>attach()</code>.</p>
-<p>The sample was small, and the prompts and test coverage varied. These results don’t establish a long-term productivity gain or lower model costs.</p>
-<p>See <code>evidence/authoring/README.md</code> for the trial design and data. Run the following command at the root of the development repository to check the totals against the recorded runs.</p>
-<p><code data-example="report">node experiments/authoring/report.mjs --check</code></p>
-      </section>
-<section>
         <h2 id="license" tabindex="-1">License and availability</h2>
         <p>The MIT license applies to the project’s own code, documentation and examples where kkwari has distribution rights. Third-party materials and images, including the plant illustration, require separate review.</p>
-<p>The source for kkwari 0.4.0 is public on GitHub. The package is not published on npm. <a href="guide.html">Build a local package from source</a>.</p>
+<p>kkwari 0.1.0 is not published on npm. <a href="guide.html#requirements">Clone the Git repository and build the local package</a>.</p>
       </section>
       <div class="continue"><a class="text-link" href="guide.html">Build a counter<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a></div>
     </article>
   </main>
   <footer>
-    <span>kkwari 0.4.0 · Public source</span>
+    <span>kkwari 0.1.0 · Public source</span>
     <span>Not published on npm. <a href="architecture.html#license">What the MIT license covers</a></span>
   </footer>
   <div class="feedback" role="status" aria-atomic="true" data-selected="Couldn’t copy automatically. Use your device’s Copy command on the selected code." data-unavailable="Couldn’t copy the code. Select the lines you need and copy them manually."></div>

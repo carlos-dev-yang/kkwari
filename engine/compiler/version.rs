@@ -1,7 +1,38 @@
 //! Accepted API boundaries are checked independently of the feature tree.
 //! A deliberate incompatible change must carry a higher feature version.
+use crate::wire;
 use serde_json::Value;
-use std::{fs, path::Path};
+use std::{collections::BTreeSet, fs, path::Path};
+
+// A full build can detect a removed workflow only by starting with the
+// independent approvals. Explicitly selected builds check just their IDs.
+pub fn check_modules(engine: &Path, ids: &[String]) -> Result<(), String> {
+    let entries = match fs::read_dir(engine.join("published")) {
+        Ok(entries) => entries,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(_) => return Err("INVALID_BASELINE engine/published".into()),
+    };
+    let mut approved = BTreeSet::new();
+    for entry in entries {
+        let name = entry
+            .map_err(|_| "INVALID_BASELINE engine/published")?
+            .file_name();
+        if let Some(id) = name.to_str().and_then(|n| n.strip_suffix(".json"))
+            && super::module_name(id)
+        {
+            approved.insert(id.to_owned());
+        }
+    }
+    for id in ids {
+        approved.remove(id);
+    }
+    if let Some(id) = approved.first() {
+        return Err(format!(
+            "features/{id}/contract.json MISSING_PUBLISHED_MODULE restore the workflow or review its removal together with engine/published/{id}.json"
+        ));
+    }
+    Ok(())
+}
 
 fn surface(mut contract: Value) -> Value {
     if let Some(root) = contract.as_object_mut() {
@@ -44,14 +75,14 @@ fn difference(a: &Value, b: &Value, path: &str) -> Option<String> {
     Some(path.to_owned())
 }
 
-pub fn check(engine: &Path, id: &str, data: Value, track: fn(&Path)) -> Result<(), String> {
+pub fn check(engine: &Path, id: &str, data: Value) -> Result<(), String> {
     let file = engine.join(format!("published/{id}.json"));
     let bytes = match fs::read(&file) {
         Ok(bytes) => bytes,
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(()),
         Err(_) => return Err("MISSING_BASELINE".into()),
     };
-    track(&file);
+    super::watch(&file);
     let prior = crate::strict::parse(&bytes).map_err(|_| "INVALID_BASELINE")?;
     let version = prior["version"].as_u64().ok_or("INVALID_BASELINE")?;
     let current = data["version"].as_u64().ok_or("INVALID_VERSION")?;
@@ -71,7 +102,10 @@ pub fn check(engine: &Path, id: &str, data: Value, track: fn(&Path)) -> Result<(
 // Deterministic change detector for this build, never an authorization token.
 pub fn identity(catalog: &Value) -> String {
     let mut n = 0xcbf29ce484222325u64;
-    for byte in catalog.to_string().bytes() {
+    // The catalogue already includes the two engine profiles. Add the
+    // envelopes that transport its views and commands across the Worker.
+    let bytes = serde_json::to_vec(&(wire::VIEW, wire::STREAM, catalog)).unwrap();
+    for byte in bytes {
         n = (n ^ u64::from(byte)).wrapping_mul(0x100000001b3);
     }
     format!("{n:016x}")

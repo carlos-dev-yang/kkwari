@@ -20,7 +20,7 @@ function object(value, path, required, optional) {
 
 function decode(mode, bytes, path = '$') {
   try {
-    return validate(mode, bytes, 'native')
+    return validate(mode, bytes)
   } catch (e) {
     if (e.diagnostic) e.diagnostic = { ...e.diagnostic, file, path: path + e.diagnostic.path.slice(1) }
     throw e
@@ -186,7 +186,7 @@ async function demonstratesOpen(pool, id, route, rows) {
     )
       continue
     const opening = { scope: route.scope, initial, steps: [first] }
-    const result = await drive(pool, id, opening, 'native', 'web', row.grants)
+    const result = await drive(pool, id, opening, 'native', row.grants)
     const frame = result.views?.at(-1)
     if (!frame?.revision || frame.busy || frame.code) continue
     if (!route.follow) return true

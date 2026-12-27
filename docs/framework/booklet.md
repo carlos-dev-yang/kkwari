@@ -1,29 +1,29 @@
 # Change a rule in an installed app
 
-[한국어](booklet.ko.md) · [Framework guide](README.md) · [Original feature](../../examples/quickstart/booklet/)
+[한국어](booklet.ko.md) · [Framework guide](README.md) · [Original feature](../../examples/booklet/)
 
 A print shop replaces its 48-page binder with a 40-page model. A rejected job must leave the last valid plan on screen. No view should need to know what the new machine can do.
 
 ## Bring your own workflow
 
-Start in the full development checkout with the [setup tools](README.md#install-once). This creates a disposable npm app in a new directory. The package supplies no booklet code. Copy the shop’s complete workflow into the app once. Keep using the same terminal.
+Start at the repository root with the [setup tools](README.md#install-once). This creates a disposable npm app in a new directory. The package supplies no booklet code. Copy the shop’s complete workflow into the app once. Keep using the same terminal.
 
 ```sh
 npm run pack:framework
-KIT="$PWD"
+REPO="$PWD"
 APP="$(mktemp -d)/print-shop"
 mkdir -p "$APP/vendor"
-cp "$KIT/dist/framework/kkwari-0.4.0.tgz" "$APP/vendor/"
+cp "$REPO/dist/framework/kkwari-0.1.0.tgz" "$APP/vendor/"
 cd "$APP"
 npm init -y
-npm install --save-dev --offline --ignore-scripts --no-audit ./vendor/kkwari-0.4.0.tgz
+npm install --save-dev --offline --ignore-scripts --no-audit ./vendor/kkwari-0.1.0.tgz
 ./node_modules/.bin/kkwari init
-cp -R "$KIT/examples/quickstart/booklet" engine/features/
+cp -R "$REPO/examples/booklet" engine/features/
 ./node_modules/.bin/kkwari context booklet --case reject
 ./node_modules/.bin/kkwari check booklet --brief
 ```
 
-Look for two cases, six comparisons and one view check. One sheet has four page faces, so 14 pages take four sheets with two blank faces. The other case checks the old 48-page limit. `views.json` permits `sheets`, `blanks` and `booklet.plan`.
+Look for two cases, two comparisons and one view check. One sheet has four page faces, so 14 pages take four sheets with two blank faces. The other case checks the old 48-page limit. `views.json` permits `sheets`, `blanks` and `booklet.plan`.
 
 ## Specify the new result first
 
@@ -62,6 +62,6 @@ rustup target add wasm32-unknown-unknown
 ./node_modules/.bin/kkwari build --brief
 ```
 
-For the single-feature app expect six native comparisons, then twelve native and Wasm comparisons and two view checks in the build. For a screen, take the `booklet.plan` offer from `state.booklet.actions` and send it with `{ pages: 14 }`. Render the returned state through a subscription. A rejection must not erase the most recent valid plan.
+For the single-feature app expect two native comparisons, then four native and Wasm comparisons and two view checks in the build. For a screen, take the `booklet.plan` offer from `state.booklet.actions` and send it with `{ pages: 14 }`. Render the returned state through a subscription. A rejection must not erase the most recent valid plan.
 
 The [installed consumer test](../../packages/kkwari/test/consumer.mjs) applies the same rule change alongside two other features. It verifies that a failed build leaves the previous output in place, and a corrected build changes the Wasm while keeping the public type declarations and wire identity stable.

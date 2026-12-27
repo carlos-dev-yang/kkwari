@@ -4,4 +4,3 @@ import { useSyncExternalStore } from 'react'
 export function useKkwari(store) {
   return useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot)
 }
-export { useKkwari as useRelay }

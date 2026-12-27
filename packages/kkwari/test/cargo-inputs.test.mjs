@@ -23,7 +23,7 @@ test('installed CLI checks the exact Cargo and workflow inputs it used', async (
     const result = spawnSync(cli, ['check', 'stock', '--brief'], {
       cwd: app,
       encoding: 'utf8',
-      env: { ...process.env, EDIT_DURING_CHECK: edit, KKWARI_RELEASE: 'lab-only' },
+      env: { ...process.env, EDIT_DURING_CHECK: edit, KKWARI_RELEASE: 'ambient' },
     })
     assert.ifError(result.error)
     const report = JSON.parse(result.stdout)
@@ -33,7 +33,7 @@ test('installed CLI checks the exact Cargo and workflow inputs it used', async (
   const pass = () => {
     const report = check()
     assert.equal(report.ok, true, JSON.stringify(report))
-    assert.equal(report.runs, 6)
+    assert.equal(report.runs, 2)
     return report
   }
 
@@ -44,7 +44,7 @@ test('installed CLI checks the exact Cargo and workflow inputs it used', async (
   }
   write('host/src/main.rs', 'fn main() {}')
   write('package.json', '{"name":"outside","private":true}')
-  const archive = resolve(import.meta.dirname, '../../../dist/framework/kkwari-0.4.0.tgz')
+  const archive = resolve(import.meta.dirname, '../../../dist/framework/kkwari-0.1.0.tgz')
   run('npm', 'install', '--save-dev', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', archive)
   run(cli, 'init')
   run(cli, 'new', 'stock', '--api')
@@ -56,7 +56,7 @@ test('installed CLI checks the exact Cargo and workflow inputs it used', async (
   const dependency = 'prices/src/lib.rs'
   const transitive = 'units/src/lib.rs'
   const config = '.cargo/config.toml'
-  write(config, '[env]\nKKWARI_RELEASE={value="lab-config",force=true}\n# revision + 0\n')
+  write(config, '[env]\nKKWARI_RELEASE={value="forced-version",force=true}\n# revision + 0\n')
   const contract = 'engine/features/stock/contract.json'
   write(contract, JSON.stringify({ ...JSON.parse(read(contract)), imports: ['meter'] }))
   for (const path of [rules, transitive, unrelated]) write(path, 'pub fn amount(n: u32) -> u32 { n + 0 }')
@@ -86,6 +86,24 @@ test('installed CLI checks the exact Cargo and workflow inputs it used', async (
   run('cargo', 'generate-lockfile', '--offline', '--manifest-path', 'engine/Cargo.toml')
   const lock = read('engine/Cargo.lock')
 
+  await t.test('a stale app manifest cannot silently mislabel the installed engine', () => {
+    for (const path of ['engine/Cargo.toml', 'engine/compiler/Cargo.toml']) {
+      const original = read(path)
+      try {
+        write(path, original.replace('version = "0.1.0"', 'version = "0.0.1"'))
+        run('cargo', 'generate-lockfile', '--offline', '--manifest-path', 'engine/Cargo.toml')
+        const { error } = check()
+        assert.equal(error?.code, 'ENGINE_VERSION_MISMATCH', path)
+        assert.equal(error.file, path)
+        assert.equal(error.expected, '0.1.0')
+        assert.equal(error.actual, '0.0.1')
+      } finally {
+        write(path, original)
+        write('engine/Cargo.lock', lock)
+      }
+    }
+  })
+
   // A real fixture is loaded after Cargo has returned and before verdict.
   // Deterministic edits avoid timing assumptions and process polling.
   rmSync(file('engine/features/stock/fixture.json'))
@@ -99,7 +117,7 @@ test('installed CLI checks the exact Cargo and workflow inputs it used', async (
       writeFileSync(file, readFileSync(file, 'utf8').replace('+ 0', '+ 1'))
       utimesSync(file, mtime, mtime)
     }
-    if (process.env.KKWARI_RELEASE) throw new Error('lab version leaked to fixture')
+    if (process.env.KKWARI_RELEASE) throw new Error('ambient version leaked to fixture')
     export function createService() {
       return {
         revoke() {}, stats: () => ({}),
@@ -113,11 +131,12 @@ test('installed CLI checks the exact Cargo and workflow inputs it used', async (
   const inputs = [handler, rules, dependency, transitive]
   for (const path of [...inputs, config, unrelated]) utimesSync(file(path), stamp, stamp)
   pass()
-  await t.test('warm cache and engine version are independent of the lab shell', () => {
+  await t.test('warm cache and engine version are independent of shell settings', () => {
     assert.equal(pass().rebuilt, false)
     const host = run('rustc', '-vV').match(/^host: (.*)$/m)[1]
     const binary = file('.kkwari/target/' + host + '/debug/kkwari-native')
-    assert.equal(JSON.parse(run(binary, '--describe')).engineVersion, '0.2.0')
+    assert.equal(run(cli, '--version').trim(), '0.1.0')
+    assert.equal(JSON.parse(run(binary, '--describe')).engineVersion, '0.1.0')
   })
   for (const path of inputs) {
     await t.test('same mtime and size, new bytes in ' + path, () => {

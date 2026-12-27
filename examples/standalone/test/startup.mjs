@@ -1,4 +1,5 @@
-// Use a real build without one of Print bench's opening actions, e.g. meter alone.
+// A local-only meter rejects the endpoint before it needs a Worker. Exercise
+// missing assets separately with a build that accepts stock requests.
 // The checkout owns Playwright. Never edit the supplied build or the app.
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
@@ -9,21 +10,28 @@ import { after, test } from 'node:test'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 
-if (process.argv.length !== 3) throw Error('Pass a dist/kkwari directory built without meter.add or stock.read')
-const sdk = resolve(process.argv[2])
-for (const name of ['index.mjs', 'binding.mjs', 'engine.wasm'])
-  assert.ok(statSync(join(sdk, name), { throwIfNoEntry: false })?.isFile(), 'Pass a complete build including ' + name)
+if (process.argv.length !== 4) throw Error('Pass two dist/kkwari directories, meter alone then meter with stock --api')
+const meter = resolve(process.argv[2])
+const sdk = resolve(process.argv[3])
+for (const build of [meter, sdk]) {
+  for (const name of ['index.mjs', 'binding.mjs', 'engine.wasm'])
+    assert.ok(statSync(join(build, name), { throwIfNoEntry: false })?.isFile(), 'Missing ' + join(build, name))
+}
 const browser = await chromium.launch()
 after(() => browser.close())
 
-for (const missing of [null, 'binding.mjs', 'engine.wasm']) {
-  test(missing ? 'incomplete build without ' + missing : 'wrong features', async t => {
+for (const { build, missing, workers } of [
+  { build: meter, workers: 0 },
+  { build: sdk, missing: 'binding.mjs', workers: 0 },
+  { build: sdk, missing: 'engine.wasm', workers: 1 },
+]) {
+  test(missing ? 'incomplete build without ' + missing : 'meter alone cannot read stock', async t => {
     const root = mkdtempSync(join(tmpdir(), 'print bench startup '))
     t.after(() => rmSync(root, { recursive: true, force: true }))
     for (const name of ['index.html', 'style.css', 'app.mjs', 'server.mjs'])
       copyFileSync(new URL('../' + name, import.meta.url), join(root, name))
-    cpSync(sdk, join(root, 'dist/kkwari'), {
-      recursive: true, filter: path => !missing || path !== join(sdk, missing),
+    cpSync(build, join(root, 'dist/kkwari'), {
+      recursive: true, filter: path => !missing || path !== join(build, missing),
     })
     const { serve } = await import(pathToFileURL(join(root, 'server.mjs')))
     const server = await serve()
@@ -57,7 +65,7 @@ for (const missing of [null, 'binding.mjs', 'engine.wasm']) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert.deepEqual(absent, missing ? ['/dist/kkwari/' + missing] : [])
     assert.deepEqual(errors, [])
-    assert.equal(stopped.length, missing === 'binding.mjs' ? 0 : 1)
+    assert.equal(stopped.length, workers)
     await Promise.all(stopped)
   })
 }

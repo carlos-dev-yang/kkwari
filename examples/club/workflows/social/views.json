@@ -5,6 +5,11 @@
     "scope": "review",
     "grants": ["member"],
     "fields": ["sequence", "popular", "outcome", "subject", "posts", "comments", "works"],
+    "groups": [
+      {"name": "posts", "fields": ["postId", "author", "avatar", "postedAt", "body", "sku", "photo", "canDelete", "likes", "liked", "replyCount"]},
+      {"name": "comments", "fields": ["commentId", "postId", "author", "body", "postedAt"]},
+      {"name": "works", "fields": ["sku", "title", "unitKrw"]}
+    ],
     "actions": ["social.read", "social.sort", "social.publish", "social.like", "social.comment", "social.delete"]
   },
   {
@@ -13,6 +18,11 @@
     "scope": "review",
     "grants": ["member"],
     "fields": ["sequence", "popular", "outcome", "subject", "posts", "comments", "works"],
+    "groups": [
+      {"name": "posts", "fields": ["postId", "author", "avatar", "postedAt", "body", "sku", "photo", "canDelete", "likes", "liked", "replyCount"]},
+      {"name": "comments", "fields": ["commentId", "postId", "author", "body", "postedAt"]},
+      {"name": "works", "fields": ["sku", "title", "unitKrw"]}
+    ],
     "actions": ["social.read", "social.sort", "social.publish"]
   },
   {
@@ -21,6 +31,11 @@
     "scope": "review",
     "grants": ["member"],
     "fields": ["sequence", "popular", "outcome", "subject", "posts", "comments", "works"],
+    "groups": [
+      {"name": "posts", "fields": ["postId", "author", "avatar", "postedAt", "body", "sku", "photo", "canDelete", "likes", "liked", "replyCount"]},
+      {"name": "comments", "fields": ["commentId", "postId", "author", "body", "postedAt"]},
+      {"name": "works", "fields": ["sku", "title", "unitKrw"]}
+    ],
     "actions": ["social.read", "social.sort", "social.publish", "social.like", "social.comment", "social.delete"]
   },
   {
@@ -29,6 +44,11 @@
     "scope": "review",
     "grants": ["member"],
     "fields": ["sequence", "popular", "outcome", "subject", "posts", "comments", "works"],
+    "groups": [
+      {"name": "posts", "fields": ["postId", "author", "avatar", "postedAt", "body", "sku", "photo", "canDelete", "likes", "liked", "replyCount"]},
+      {"name": "comments", "fields": ["commentId", "postId", "author", "body", "postedAt"]},
+      {"name": "works", "fields": ["sku", "title", "unitKrw"]}
+    ],
     "actions": ["social.status"]
   }
 ]

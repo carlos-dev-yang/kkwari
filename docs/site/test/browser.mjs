@@ -1,13 +1,12 @@
 // Real rendering tests. Keep the clipboard in memory and block non-local requests.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium, firefox, webkit } from 'playwright'
-import { archives } from './archives.mjs'
 import { root } from './document.mjs'
 import { serve } from './local.mjs'
 
@@ -49,17 +48,6 @@ async function inspect(page, label, zoom, javaScriptEnabled = true) {
     if (zoom === 100 && menu.at(-1).offsetTop !== menu.at(-2).offsetTop) issues.push('isolated last menu link')
     if (box('h1').height < 22 || !document.querySelector('main').textContent.trim()) issues.push('empty content')
     for (const img of document.images) if (!img.complete || !img.naturalWidth) issues.push('missing image')
-    for (const table of document.querySelectorAll('.measurements table')) {
-      if (table.caption.clientWidth < table.clientWidth * .9) issues.push('collapsed table caption')
-      const inline = getComputedStyle(table).display === 'table'
-      const selectors = inline ? 'thead th, td' : 'td'
-      for (const cell of table.querySelectorAll(selectors)) {
-        const range = document.createRange()
-        range.selectNodeContents(cell)
-        if (range.getClientRects().length > 1 && !/\s/.test(cell.textContent))
-          issues.push('split table label or value ' + cell.textContent)
-      }
-    }
     for (const el of document.querySelectorAll('header a, button, .label, .primary, table, pre')) {
       if (!el.getClientRects().length) continue
       const b = el.getBoundingClientRect()
@@ -131,7 +119,7 @@ async function interactions(browser, url) {
   await page.locator('.copy-button').press('Enter')
   await page.locator('.feedback:not(:empty)').waitFor()
   assert.match(await page.getByRole('status').textContent(), /install/i)
-  assert.equal(await page.evaluate(() => window.exampleCopy), 'npm install --save-dev ./kkwari-0.4.0.tgz')
+  assert.equal(await page.evaluate(() => window.exampleCopy), 'npm install --save-dev ./kkwari-0.1.0.tgz')
   await page.locator('.theme').press('Space')
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
   for (const prefix of ['', 'ko/']) {
@@ -217,63 +205,9 @@ async function interactions(browser, url) {
   await page.locator('#reproduce').waitFor()
   const observed = await page.locator('#reproduce ~ table tbody tr:last-child td').allTextContents()
   assert.deepEqual(observed.slice(0, 2), ['1', '2'])
-  await page.locator('.contents a[href="#measurement"]').press('Enter')
-  await page.waitForURL(url + 'ko/architecture.html#measurement')
-  for (const ko of [true, false]) {
-    const tasks = page.getByRole('table', { name: ko ? /업무 변경/ : /Changing business rules/ })
-    const views = page.getByRole('table', { name: ko ? /두 번째 화면/ : /second view/ })
-    await tasks.waitFor()
-    assert.deepEqual(await tasks.getByRole('cell').allTextContents(), ['28.4', '23.8', '24.5', '32.4'])
-    assert.deepEqual(await views.getByRole('cell').allTextContents(), ['14.1', '824', '14.4', '795', '13.0', '635.5'])
-    await page.locator('.language').press('Enter')
-    await page.waitForURL(url + (ko ? '' : 'ko/') + 'architecture.html#measurement')
-  }
   await page.locator('footer a').press('Enter')
   await page.waitForURL(url + 'ko/architecture.html#license')
   await page.close()
-}
-
-// WebKit may navigate into a local archive even when an anchor has download.
-// Check the exported files with and without JavaScript, including a nested web root.
-async function downloads(browser, url) {
-  const local = pathToFileURL(dir + '/').href
-  for (const base of [local, url]) for (const javaScriptEnabled of [false, true]) {
-    const active = base === url && javaScriptEnabled
-    const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 720 } })
-    await observe(page, base)
-    if (!active) page.on('download', d => errors.push('Unexpected download ' + d.url()))
-    for (const file of routes) {
-      const target = base + file
-      await page.goto(target)
-      const link = page.locator('a[download], a[href*="downloads/"]')
-      const path = page.locator('.bundle-file code')
-      const supplied = /(?:index|guide|print-club)\.html$/.test(file)
-      assert.equal(await link.count(), Number(supplied && active), target)
-      assert.equal(await path.count(), Number(supplied && !active), target)
-      if (!supplied) continue
-
-      const name = file.endsWith('print-club.html') ? 'print-club.zip' : 'kkwari-0.4.0.tgz'
-      const relative = 'downloads/' + name
-      if (active) {
-        assert.equal(await link.innerText(), file.startsWith('ko/') ? name + ' 받기' : 'Download ' + name)
-        const [download] = await Promise.all([page.waitForEvent('download'), link.press('Enter')])
-        assert.equal(download.url(), url + relative)
-        assert.equal(download.suggestedFilename(), name)
-        assert.deepEqual(readFileSync(await download.path()), readFileSync(join(dir, relative)))
-      } else {
-        assert.equal(await path.innerText(), relative)
-        assert.equal(await path.isVisible(), true)
-        const guidance = await page.locator('.bundle-file').innerText()
-        assert.equal(guidance.includes(file.startsWith('ko/') ? '기본 주소' : 'base URL'), !javaScriptEnabled)
-        await path.click()
-        assert.equal(await page.evaluate(() => window.getSelection().toString()), relative)
-        await inspect(page, target, 100, javaScriptEnabled)
-        await inspect(page, target, 200, javaScriptEnabled)
-      }
-      assert.equal(page.url(), target)
-    }
-    await page.close()
-  }
 }
 
 async function fallback(browser, url) {
@@ -289,15 +223,16 @@ async function fallback(browser, url) {
   await denied.locator('.copy-button').click()
   await denied.locator('.feedback:not(:empty)').waitFor()
   assert.match(await denied.locator('.feedback').innerText(), /선택/)
-  assert.equal(await denied.evaluate(() => window.getSelection().toString()), 'npm install --save-dev ./kkwari-0.4.0.tgz')
+  assert.equal(await denied.evaluate(() => window.getSelection().toString()), 'npm install --save-dev ./kkwari-0.1.0.tgz')
   await denied.close()
 
   // WebKit offline emulation blocks file: itself. The request guard below still
   // aborts every network request and fails the test if any was attempted.
   const local = await browser.newPage({ offline: browser.browserType() !== webkit, viewport: { width: 390, height: 844 } })
-  await observe(local, root.href)
+  const exported = pathToFileURL(dir + '/').href
+  await observe(local, exported)
   for (const file of routes) {
-    await local.goto(new URL(file, root).href)
+    await local.goto(exported + file)
     await inspect(local, 'offline ' + file, 100)
     assert.equal(await local.locator('.theme:visible').count(), 1)
   }
@@ -307,6 +242,8 @@ async function fallback(browser, url) {
   await observe(plain, url)
   for (const file of routes) {
     await plain.goto(url + file)
+    await inspect(plain, file + ' no script', 100, false)
+    await inspect(plain, file + ' no script', 200, false)
     assert.equal(await plain.locator('button:visible').count(), 0)
     assert.equal(await plain.locator('main:visible').count(), 1)
     if (!file.endsWith('index.html')) assert(await plain.locator('.contents a:visible').count() > 1)
@@ -326,19 +263,13 @@ async function fallback(browser, url) {
 
 let server
 try {
-  const { pack, zip } = archives(temp)
-  execFileSync(process.execPath, [fileURLToPath(new URL('export.mjs', root)), dir, '--package', pack(), '--club', zip()])
+  execFileSync(process.execPath, [fileURLToPath(new URL('export.mjs', root)), dir])
   const files = readdirSync(dir, { recursive: true }).filter(name => name.includes('.'))
-  server = await serve(dir, files, { prefix: '/review/kkwari/' })
+  server = await serve(dir, files, { prefix: '/docs/kkwari/' })
   for (const engine of engines) {
-    const adapter = process.env.KKWARI_PLAYWRIGHT_FIREFOX
-    const launcher = engine === firefox && adapter ? createRequire(import.meta.url)(adapter).firefox : engine
-    const browser = await launcher.launch({ timeout: 30000 })
+    const browser = await engine.launch({ timeout: 30000 })
     console.log(engine.name(), browser.version())
     try {
-      await downloads(browser, server.url)
-      assert.deepEqual(errors, [])
-      console.log('  6 HTTP downloads · local file paths · no JS on disk and over HTTP')
       await layouts(browser, server.url)
       assert.deepEqual(errors, [])
       console.log('  ' + routes.length + ' pages · 6 widths · 100% and 200%' +

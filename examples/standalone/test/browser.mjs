@@ -5,19 +5,13 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 
-const prebuilt = process.argv[3] === '--prebuilt'
-if (process.argv.length !== (prebuilt ? 4 : 3)) throw Error('Pass the Print bench directory and optional --prebuilt')
+if (process.argv.length !== 3) throw Error('Pass the installed Print bench directory')
 const root = resolve(process.argv[2])
 const read = file => JSON.parse(readFileSync(join(root, file)))
 assert.ok(existsSync(join(root, 'dist/kkwari/index.mjs')), 'Run kkwari build in the copied app first')
 assert.ok(existsSync(join(root, 'dist/kkwari/engine.wasm')))
 assert.ok(read('package.json').devDependencies?.kkwari)
-if (prebuilt) {
-  assert.equal(existsSync(join(root, 'node_modules')), false)
-  assert.equal(existsSync(join(root, '.kkwari')), false)
-} else {
-  assert.equal(read('node_modules/kkwari/package.json').version, '0.4.0')
-}
+assert.equal(read('node_modules/kkwari/package.json').version, '0.1.0')
 const { serve } = await import(pathToFileURL(join(root, 'server.mjs')))
 const server = await serve()
 const base = 'http://127.0.0.1:' + server.address().port

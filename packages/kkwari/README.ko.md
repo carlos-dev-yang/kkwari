@@ -6,13 +6,13 @@
 
 기본 Worker에서 로컬 상태를 바꾸고 공개 데이터를 HTTP로 조회할 수 있습니다. `engine/host.json`에 인증 업무를 선언하면 같은 Worker에서 서버 쓰기, WebSocket 명령과 SSE 알림을 처리합니다. 앱은 [호스트 규격](HOST.ko.md)에 맞는 API와 로그인, 저장소를 제공합니다.
 
-0.4.0은 MIT 라이선스를 적용한 미게시 후보입니다. 조건은 `LICENSE`에 있습니다. 설치 스크립트와 필수 npm 의존성이 없습니다. 전달받은 로컬 tarball로 설치하세요. 0.2 실습과 시연 앱 Folio는 따로 제공합니다.
+저장소 루트에서 `npm run pack:framework`로 로컬 npm 패키지를 만드세요. 설치 스크립트와 필수 npm 의존성이 없습니다. MIT 라이선스 조건은 `LICENSE`에 있습니다.
 
 ## 첫 업무 만들기
 
-기존 npm 프로젝트에서 `npm install --save-dev /path/to/kkwari-0.4.0.tgz`를 실행합니다. Node.js 24 이상, npm, 최신 안정 Rust와 Cargo, 네이티브 링커가 필요합니다. 브라우저 빌드를 할 때 `rustup target add wasm32-unknown-unknown`을 실행하세요. 처음 빌드할 때는 Cargo에서 잠금 파일의 의존성을 가져올 수 있어야 합니다.
+기존 npm 프로젝트에서 `npm install --save-dev /path/to/kkwari-0.1.0.tgz`를 실행합니다. Node.js 24 이상, npm, 최신 안정 Rust와 Cargo, 네이티브 링커가 필요합니다. 브라우저 빌드를 할 때 `rustup target add wasm32-unknown-unknown`을 실행하세요. 처음 빌드할 때는 Cargo에서 잠금 파일의 의존성을 가져올 수 있어야 합니다.
 
-앱을 옮긴 뒤에도 설치하려면 검토용 패키지 파일을 앱의 `vendor/` 아래에 보관하고 `npm install --save-dev ./vendor/kkwari-0.4.0.tgz`로 설치하세요. `npm ci`는 잠금 파일에 기록된 경로와 지문을 사용합니다.
+앱을 옮긴 뒤에도 설치하려면 패키지 파일을 앱의 `vendor/` 아래에 보관하고 `npm install --save-dev ./vendor/kkwari-0.1.0.tgz`로 설치하세요. `npm ci`는 잠금 파일에 기록된 경로와 지문을 사용합니다.
 
 ```sh
 ./node_modules/.bin/kkwari init
@@ -24,7 +24,7 @@
 
 `init`은 앱에서 직접 관리할 Cargo 프로젝트와 빈 업무 폴더 `engine/features/`를 만듭니다. `engine/`이 이미 있으면 중단합니다. `new meter`로 첫 업무를 추가합니다.
 
-`engine/features/meter/` 안의 `contract.json`, `mod.rs`, `cases/`, `views.json`을 함께 관리합니다. 원하는 결과를 먼저 작성해 차이를 찾으세요. 단일 업무 검사는 기본 두 사례를 세 가지 경로로 확인하고, 빌드는 실제 배포할 Wasm도 확인합니다. 종료 코드가 1이면 실패입니다. 이전 빌드를 사용하기 전에 JSON 진단을 확인하세요.
+`engine/features/meter/` 안의 `contract.json`, `mod.rs`, `cases/`, `views.json`을 함께 관리합니다. 원하는 결과를 먼저 작성해 차이를 찾으세요. 기본 두 사례를 네이티브 Rust에서 한 번씩 대조합니다. 빌드의 최종 검사에서는 네이티브와 Wasm에서 각각 대조해 총 4회가 됩니다. 종료 코드가 1이면 실패입니다. 이전 빌드를 사용하기 전에 JSON 진단을 확인하세요.
 
 ## 기존 페이지에 연결하기
 

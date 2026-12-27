@@ -122,7 +122,7 @@ async function followTask(owner, route, io, subscribe, report) {
       return result
     }
   }
-  const task = await synchronize(owner, route, { follow, prepare, clock: false })
+  const task = await synchronize(owner, route, { follow, prepare })
   // Only a frame accepted and published by the live workflow can recover
   // the link. An HTTP response may still be rejected or superseded.
   published = task.controller
@@ -200,6 +200,12 @@ export async function openSession({ binding, tasks, bind, signal, stop, onConnec
         return failure('TRANSPORT')
       }
       const reply = checked(await readObservation(response))
+      // A recovery read can release a pending write. Only a completed
+      // response or an explicit 409 closure can establish its outcome.
+      if (recoveries?.includes(effect.action)) {
+        if (response.ok && response.status !== 200) return failure('INVALID_RESPONSE')
+        if (reply?.code === 'STALE_RESOURCE' && response.status !== 409) return failure('INVALID_RESPONSE')
+      }
       return response.ok || reply?.kind === 'failure' ? reply : failure('INVALID_RESPONSE')
     } finally {
       deadline.dispose()
@@ -264,7 +270,7 @@ export async function openSession({ binding, tasks, bind, signal, stop, onConnec
       continue
     }
     if (!route.follow) {
-      activate.push(() => synchronize(owner, route, { clock: false }))
+      activate.push(() => synchronize(owner, route))
       continue
     }
     const subscribe = (hint, end, online) => streams.follow(module, hint, (code) => {

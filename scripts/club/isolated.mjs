@@ -1,4 +1,4 @@
-// Assemble a trusted local review package and Print Club source outside the
+// Install a local npm package with the Print Club sources outside the
 // checkout. No imports from the development project or its node_modules.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -14,7 +14,7 @@ import { Worker, parentPort, workerData } from 'node:worker_threads'
 import vm from 'node:vm'
 
 const repo = resolve(import.meta.dirname, '../..')
-const version = '0.4.0'
+const version = '0.1.0'
 const vendor = 'vendor/kkwari-' + version + '.tgz'
 const bin = 'packages/kkwari/bin.mjs'
 const sdkRoot = 'packages/kkwari/sdk/'
@@ -210,7 +210,7 @@ async function source(app) {
   return files
 }
 
-// The npm review pack contains only short, regular package/<path> entries.
+// The npm package contains only short, regular package/<path> entries.
 // Inspect it before npm can resolve any dependencies. Compare each installed
 // file with these bytes, independently of npm's lock verification.
 function packageFiles(data) {
@@ -224,7 +224,7 @@ function packageFiles(data) {
       const size = parseInt(h.toString('ascii', 124, 136), 8)
       const name = path.slice(8)
       requireThat(h[156] === 48 && !h[345] && /^package\/(?:[\w-]+\/)*[\w-]+(?:\.[\w-]+)*$/.test(path) &&
-        !/(^|\/)(node_modules|target|dist|examples|test|tests|features|published|vendor|evidence)\//i.test(name) &&
+        !/(^|\/)(node_modules|target|dist|examples|test|tests|features|vendor)\//i.test(name) &&
         !/\.(?:go|wasm|tgz)$/.test(name) && !files.has(name) && size >= 0, 'INVALID_ARCHIVE', path)
       cursor += 512
       files.set(name, raw.subarray(cursor, cursor + size))
@@ -320,7 +320,7 @@ function compareReport(files, modules, name, report) {
   requireThat(cases > 0 && views >= modules.length, 'RESULT_MISMATCH', 'workflow examples')
   expect(name + '.modules', report.modules, modules)
   expect(name + '.cases', report.cases, cases)
-  expect(name + '.runs', report.runs, cases * 3 * targets)
+  expect(name + '.runs', report.runs, cases * targets)
   expect(name + '.viewChecks', report.viewChecks, views * targets)
 }
 

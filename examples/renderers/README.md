@@ -6,17 +6,17 @@ Try three UIs on the **same controller**. This optional example installs React, 
 
 ## Run it
 
-Start in the development checkout or the full development ZIP. Use macOS or Linux, Node.js 24+, npm, stable Rust, Cargo, a native linker, rustup and Python 3 for a local static server. The optional libraries may need registry access. The framework comes from the local review archive. These commands use a fresh folder. The build writes `dist/index.html`, `dist/style.css` and `dist/app.mjs` next to the generated `dist/kkwari/`.
+Start at the repository root. Use macOS or Linux, Node.js 24+, npm, stable Rust, Cargo, a native linker, rustup and Python 3 for a local static server. The optional libraries may need registry access. These commands use a fresh folder. The build writes `dist/index.html`, `dist/style.css` and `dist/app.mjs` next to the generated `dist/kkwari/`.
 
 ```sh
 npm run pack:framework
-TARBALL="$PWD/dist/framework/kkwari-0.4.0.tgz"
+TARBALL="$PWD/dist/framework/kkwari-0.1.0.tgz"
 APP="$(mktemp -d)"
 cp -R examples/renderers/. "$APP/"
 cd "$APP"
 mkdir vendor
 cp "$TARBALL" vendor/
-npm install --save-dev ./vendor/kkwari-0.4.0.tgz
+npm install --save-dev ./vendor/kkwari-0.1.0.tgz
 npm install react@19.3.1 react-dom@19.3.1 vue@3.5.48
 npm install --save-dev esbuild@0.28.2
 rustup target add wasm32-unknown-unknown
@@ -38,12 +38,12 @@ Open [the example](http://127.0.0.1:4173/). Stop the server with Ctrl+C. Keep th
 
 ## Move one existing feature
 
-If the app already owns `engine/`, skip `init` and create only missing features. For an earlier 0.3.1 review build without `app.flows`, save the new archive under a distinct name, install it with `npm install --save-dev ./vendor/kkwari-0.4.0.tgz`, review the lockfile and rebuild. The example's HTML, CSS, build script and Rust feature can stay in place.
+If the app already owns `engine/`, skip `init` and create only missing features.
 
 1. Keep your page, router and component tree. Pick a value and a command such as the count and **Add one**. Record the initial value, result, refusal and allowed actions in the feature's cases and `views.json` before moving the rule into Rust. Run the focused check. Retire the old reducer and its duplicate validation for this feature.
 2. Open the app once in the browser entry point, as in [app.mjs](app.mjs). Create `const reader = app.flows.meter.attach()` for each independently mounted screen. The three renderers and Clear share a reader here because they always mount and unmount together. The standalone button gets its own reader. Other routes can keep their existing state. [build.mjs](build.mjs) bundles only the UI and keeps `./kkwari/index.mjs` external. Serve the complete generated directory beside the bundle, and make sure your UI build preserves it.
 3. Keep drafts, focus and formatting in the component. Render `view?.row?.meterCount` and bind the button to the **same view's** `view?.actions.add`. Disable it when that function is absent. Call `add({ amount: 1 })` on click. Read the next count from the subscription. If an old click fails with `STALE_VIEW`, show the latest view and let the user decide whether to try again.
-4. When leaving a screen, clean up its subscriptions and call `reader.detach()`. Saved actions from that reader now reject with `STALE_VIEW` even if the count stayed the same. Work already accepted by the engine can finish. Keep the app open for the other screens and call `attach()` again when returning. For an HTTP read and a retry, see [Print bench](../standalone/README.md).
+4. When leaving a screen, clean up its subscriptions and call `reader.detach()`. Saved actions from that reader now reject with `STALE_VIEW` even if the count stayed the same. Work already accepted by the engine can finish. Keep the app open for the other screens and call `attach()` again when returning. Try a delayed approval with [Meeting seats](../booking/README.md).
 
 | Existing UI | Subscribe in [views.mjs](views.mjs) | Detach |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ If the app already owns `engine/`, skip `init` and create only missing features.
 node examples/renderers/test/browser.mjs http://127.0.0.1:4173/
 ```
 
-In the example copy you can also run `npm install --save-dev playwright`, `./node_modules/.bin/playwright install chromium` and `node test/browser.mjs`. The check opens a fresh page and exercises both the detached button and a direct call while detached, so it reaches **5** before clearing. It also replays an expired DOM click and checks the first numbers after reattachment.
+In the example copy you can also run `npm install --save-dev playwright`, `./node_modules/.bin/playwright install chromium` and `node test/browser.mjs`. The check opens a fresh page and exercises both the detached button and a direct call while detached, so it reaches **5** before clearing. It also replays an expired DOM click and checks the first numbers after reattachment. Then it detaches the views before the Worker replies to an addition. Once the submission settles, the standalone button must pick up the new action without a subscription. At 10,000 all three renderers and the standalone button must disable Add. Clearing the counter must restore it.
 
 To adapt `expectView(step, read, expected)`, have `read` capture the controller rows and allowed actions together with each screen's text and button state in one browser evaluation. Supply the expected values separately. Different screens can expect different formatting. The check waits up to three seconds for rendering and reports the first differing layer.
 

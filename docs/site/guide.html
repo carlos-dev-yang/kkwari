@@ -5,33 +5,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Install kkwari in an empty npm app, test a counter in the terminal, then use it from a script, an MCP client or a browser.">
   <title>Build a counter · Get started with kkwari</title>
   <link rel="alternate" hreflang="ko" href="ko/guide.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2080%22%20width%3D%2272%22%20height%3D%2280%22%20color%3D%22%23bc3c1c%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M36%2017C36%2010%2041%205%2048%205M36%2017C17%2014%204%2025%207%2040C10%2055%2027%2062%2036%2074C45%2062%2062%2055%2065%2040C68%2025%2055%2014%2036%2017Z%22%2F%3E%20%3Cpath%20d%3D%22M36%2017C11%2029%2020%2054%2036%2074C52%2054%2061%2029%2036%2017Z%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20fill%3D%22currentColor%22%20cx%3D%2236%22%20cy%3D%2241.5%22%20r%3D%229.5%22%2F%3E%20%3C%2Fsvg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22250%209%2060%2060%22%20width%3D%2260%22%20height%3D%2260%22%20color%3D%22%23202d27%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cstyle%3E%20.dot%20%7B%20fill%3A%20%23d63532%20%7D%20%40media%20(prefers-color-scheme%3A%20dark)%20%7B%20svg%20%7B%20color%3A%20%23f7f5ec%20%7D%20.dot%20%7B%20fill%3A%20%23ff7270%20%7D%20%7D%20%3C%2Fstyle%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M280%2032V61%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20class%3D%22dot%22%20cx%3D%22280%22%20cy%3D%2218%22%20r%3D%225%22%2F%3E%20%3C%2Fsvg%3E">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
   <header class="masthead">
-    <a class="brand" href="index.html" aria-label="kkwari home"><svg viewBox="0 0 292 80" width="146" height="40" fill="currentColor" aria-hidden="true">
-        <g class="berry">
-          <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M36 17C36 10 41 5 48 5M36 17C17 14 4 25 7 40C10 55 27 62 36 74C45 62 62 55 65 40C68 25 55 14 36 17Z"/>
-            <path d="M36 17C11 29 20 54 36 74C52 54 61 29 36 17Z"/>
-          </g>
-          <circle fill="currentColor" cx="36" cy="41.5" r="9.5"/>
-        </g>
+    <a class="brand" href="index.html" aria-label="kkwari home"><svg viewBox="80 9 210 60" width="119" height="34" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M89 18V61M110 32L89 49M98 42L112 61"/>
           <path d="M125 18V61M146 32L125 49M134 42L148 61"/>
           <path d="M158 32L167 61L178 34L189 61L198 32"/>
           <path d="M236 32V61M236 46.5a14.5 14.5 0 1 1-29 0a14.5 14.5 0 1 1 29 0Z"/>
-          <path d="M251 32V61M251 46C251 38 257 31 267 31M280 32V61"/>
+          <path d="M251 32V61M251 46C251 38 257 31 267 31"/>
+          <path d="M280 32V61"/>
         </g>
-        <circle class="berry" cx="280" cy="18" r="5"/>
+        <circle class="dot" cx="280" cy="18" r="5"/>
       </svg></a>
     <nav aria-label="Main menu">
       <a href="index.html">Home</a>
@@ -69,8 +62,14 @@
       <section>
         <h2 id="requirements" tabindex="-1">What you need</h2>
         <p>Use macOS or Linux with Node.js 24 or later, npm, stable Rust, Cargo, rustup and a native linker. Check your Node.js and Cargo versions with <code>node -v</code> and <code>cargo -V</code>.</p>
-<p>You’ll need the local package file <code>kkwari-0.4.0.tgz</code>. To build it from source, run <code>npm run pack:framework</code> at the repository root. You’ll find the file at <code>dist/framework/kkwari-0.4.0.tgz</code>.</p>
-<!-- optional:package -->
+<p>Clone the Git repository and build the package. If you already have a clone, run just the last command at its root.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>Terminal</span><button type="button" class="copy-button" aria-label="Copy the clone and package commands" data-copied="Clone and package commands copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="clone">git clone https://github.com/carlos-dev-yang/kkwari.git
+cd kkwari
+npm run pack:framework</code></pre>
+    </div>
+<p>Look for <code>dist/framework/kkwari-0.1.0.tgz</code>.</p>
 <p>In a separate, empty directory, run <code>npm init -y</code>. Copy the package file next to the new <code>package.json</code> and leave it there for future installs.</p>
       </section>
 <section>
@@ -78,7 +77,7 @@
         <p>In your app directory, install the local package as a development dependency and initialize the Rust project.</p>
 <div class="snippet">
       <div class="snippet-bar"><span>Terminal</span><button type="button" class="copy-button" aria-label="Copy the install and setup commands" data-copied="Setup commands copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
-      <pre><code data-example="install">npm install --save-dev ./kkwari-0.4.0.tgz
+      <pre><code data-example="install">npm install --save-dev ./kkwari-0.1.0.tgz
 ./node_modules/.bin/kkwari init</code></pre>
     </div>
 <p>Check that <code>engine/features/</code> exists and is empty. If your app already has an <code>engine/</code> directory, <code>init</code> stops without changing it. Use a fresh directory for this guide.</p>
@@ -101,10 +100,11 @@
       <div class="snippet-bar"><span>Terminal</span><button type="button" class="copy-button" aria-label="Copy the counter test command" data-copied="Counter test command copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
       <pre><code data-example="check">./node_modules/.bin/kkwari check meter --brief</code></pre>
     </div>
-<p>Look for <code>&quot;ok&quot;:true</code>, <code>&quot;cases&quot;:2</code> and <code>&quot;viewChecks&quot;:1</code> in the summary. Compare the results with the two cases in <code>cases/</code>.</p>
+<p><code>check</code> runs each case once in native Rust. Look for <code>&quot;ok&quot;:true</code>, <code>&quot;cases&quot;:2</code>, <code>&quot;runs&quot;:2</code> and <code>&quot;viewChecks&quot;:1</code> in the summary. Compare the results with the two cases in <code>cases/</code>.</p>
 <ul><li><strong>Add and reset.</strong> Add 1, reset the count to 0, then add 9. The final count should be 9.</li>
-<li><strong>Exceed the limit.</strong> Add 1 to 10,000. The counter should return <code>INVALID_INPUT</code> and stay at 10,000.</li></ul>
+<li><strong>Reach the limit.</strong> At 10,000 only reset is available. An attempt to add 1 should return <code>NOT_ALLOWED</code> and leave the count unchanged.</li></ul>
 <p>If the limit check fails, run <code>./node_modules/.bin/kkwari check meter --case reject</code> to rerun that case alone. Start with the first difference between the expected and actual values.</p>
+<p>Try 9,999 <a href="reference.html#terminal">in the terminal</a>. Add is available. Adding 2 exceeds the limit and returns <code>INVALID_INPUT</code>. Adding 1 succeeds.</p>
       </section>
 <section>
         <h2 id="automation" tabindex="-1">Run the counter without a browser</h2>
@@ -113,7 +113,7 @@
       </section>
 <section>
         <h2 id="show" tabindex="-1">Display the count in a browser</h2>
-        <p>Add the WebAssembly target once, then build the app. The build runs the same test cases against native Rust and the WebAssembly (Wasm) module the browser will load.</p>
+        <p>Add the WebAssembly target once, then build the app. In its final check, <code>build</code> runs each case once in native Rust and once in the WebAssembly (Wasm) module the browser will load. Look for <code>&quot;cases&quot;:2</code>, <code>&quot;runs&quot;:4</code> and <code>&quot;viewChecks&quot;:2</code>.</p>
 <div class="snippet">
       <div class="snippet-bar"><span>Terminal</span><button type="button" class="copy-button" aria-label="Copy the Wasm build commands" data-copied="Wasm build commands copied." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
       <pre><code data-example="build">rustup target add wasm32-unknown-unknown
@@ -188,7 +188,7 @@
     </article>
   </main>
   <footer>
-    <span>kkwari 0.4.0 · Public source</span>
+    <span>kkwari 0.1.0 · Public source</span>
     <span>Not published on npm. <a href="architecture.html#license">What the MIT license covers</a></span>
   </footer>
   <div class="feedback" role="status" aria-atomic="true" data-selected="Couldn’t copy automatically. Use your device’s Copy command on the selected code." data-unavailable="Couldn’t copy the code. Select the lines you need and copy them manually."></div>

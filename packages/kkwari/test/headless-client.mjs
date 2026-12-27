@@ -13,31 +13,7 @@ import { block } from '../../../scripts/framework/guides.mjs'
 const archive = resolve(import.meta.dirname, '../../../dist/framework', archiveName)
 const forbidden = /auditScore|counterNote|auditOnly|meter\.audit|513424|ignitionText|Operator score|internal recount/
 
-export function install(t) {
-  const cwd = mkdtempSync(join(tmpdir(), 'kkwari local app '))
-  const file = (name) => join(cwd, name)
-  const binary = file('node_modules/.bin/kkwari')
-  const write = (name, data) => writeFileSync(file(name), typeof data === 'string' ? data : JSON.stringify(data))
-  const read = (name) => readFileSync(file(name), 'utf8')
-  const env = { ...process.env, KKWARI_DEV_DIR: '/unrelated', KKWARI_ONLY: 'stock', RELAY_ONLY: 'other' }
-  const children = new Set()
-  t.after(async () => {
-    for (const child of children) child.kill()
-    await Promise.all([...children].map((child) => once(child, 'close')))
-    rmSync(cwd, { recursive: true, force: true })
-  })
-  function run(command, args, code = 0) {
-    const result = spawnSync(command, args, { cwd, env, encoding: 'utf8', timeout: 180000 })
-    assert.ifError(result.error)
-    assert.equal(result.status, code, [args.join(' '), result.stdout, result.stderr].join('\n').slice(0, 1500))
-    return result
-  }
-  const cli = (...args) => JSON.parse(run(binary, args).stdout)
-  write('package.json', { name: 'local-app', private: true })
-  run('npm', ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--save-dev', archive])
-  cli('init')
-  cli('new', 'meter')
-
+function addAuditFields({ read, write }) {
   // A third action and one column require a grant. A second value is
   // omitted even from that role. Both are present in the raw Rust output.
   const prefix = 'engine/features/meter/'
@@ -69,6 +45,34 @@ export function install(t) {
     { case: 'audit', step: 2, scope: 'review', grants: ['auditOnly'],
       fields: ['meterCount', 'auditScore'], actions: ['meter.add', 'meter.clear', 'meter.audit'] },
   ])
+}
+
+export function install(t, prepare = addAuditFields) {
+  const cwd = mkdtempSync(join(tmpdir(), 'kkwari local app '))
+  const file = (name) => join(cwd, name)
+  const binary = file('node_modules/.bin/kkwari')
+  const write = (name, data) => writeFileSync(file(name), typeof data === 'string' ? data : JSON.stringify(data))
+  const read = (name) => readFileSync(file(name), 'utf8')
+  const env = { ...process.env, KKWARI_APP_ONLY: 'stock' }
+  const children = new Set()
+  t.after(async () => {
+    for (const child of children) child.kill()
+    await Promise.all([...children].map((child) => once(child, 'close')))
+    rmSync(cwd, { recursive: true, force: true })
+  })
+  function run(command, args, code = 0) {
+    const result = spawnSync(command, args, { cwd, env, encoding: 'utf8', timeout: 180000 })
+    assert.ifError(result.error)
+    assert.equal(result.status, code, [args.join(' '), result.stdout, result.stderr].join('\n').slice(0, 1500))
+    return result
+  }
+  const cli = (...args) => JSON.parse(run(binary, args).stdout)
+  write('package.json', { name: 'local-app', private: true })
+  run('npm', ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--save-dev', archive])
+  cli('init')
+  cli('new', 'meter')
+
+  prepare({ read, write })
 
   function refuses(mode, feature, code, ...options) {
     const { stdout, stderr } = run(binary, [mode, feature, ...options], 1)
@@ -152,15 +156,16 @@ const object = (properties) => ({
 export function checkView(view, count) {
   const { revision, ...remaining } = view
   assert.ok(typeof revision === 'string' && revision)
-  const actions = [{
+  const actions = []
+  if (count !== 10000) actions.push({
     action: 'meter.add', access: 'local', description: 'Add an amount up to a total of 10000.',
     inputSchema: object({ amount: { type: 'integer', minimum: 1, maximum: 10000 } }),
-  }]
+  })
   if (count !== undefined) actions.push({
     action: 'meter.clear', access: 'local', description: 'Reset the current count.', inputSchema: object({}),
   })
   assert.deepEqual(remaining, {
-    protocol: 'relay.view/1', busy: false, lang: 'en',
+    protocol: 'kkwari.view/1', busy: false, lang: 'en',
     columns: count === undefined ? [] : [{ name: 'meterCount', label: 'Total', unit: 'count' }],
     rows: count === undefined ? [] : [{ meterCount: count }],
     actions,

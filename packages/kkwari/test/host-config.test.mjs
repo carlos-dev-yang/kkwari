@@ -220,7 +220,7 @@ test('the optional host is verified against the installed engine before publicat
   const read = (name) => readFileSync(file(name), 'utf8')
   const write = (name, data) =>
     writeFileSync(file(name), typeof data === 'string' ? data : JSON.stringify(data))
-  const archive = resolve(import.meta.dirname, '../../../dist/framework/kkwari-0.4.0.tgz')
+  const archive = resolve(import.meta.dirname, '../../../dist/framework/kkwari-0.1.0.tgz')
   write('package.json', { name: 'host-test', type: 'module', private: true })
   execFileSync(
     'npm',
@@ -259,12 +259,28 @@ test('the optional host is verified against the installed engine before publicat
   const local = cli('build --brief')
   assert.equal(local.requiresEndpoint, false)
   assert.equal(Object.hasOwn(local, 'hosted'), false)
-  assert.equal(Object.hasOwn(await binding('public'), 'host'), false)
-  assert.equal(Object.hasOwn(await binding('public'), 'buildId'), false)
-  assert.doesNotMatch(read(output + 'index.d.mts'), /\b(actor|connection)\b/)
+  const anonymous = await binding('public')
+  assert.equal(Object.hasOwn(anonymous, 'host'), false)
+  assert.match(anonymous.buildId, /^[0-9a-f]{64}$/)
+  assert.doesNotMatch(read(output + 'index.d.mts'), /\b(endpoint|actor|connection)\b/)
   for (const name of optional) assert.equal(existsSync(file(output + name)), false)
   assert.doesNotMatch(read(output + 'worker.mjs'), /['"]\.\/(?:session|reads)\.mjs['"]/)
   const publicTree = digest()
+  await t.test('a local Worker change updates the build ID without changing Wasm', async () => {
+    const worker = 'node_modules/kkwari/packages/kkwari/sdk/worker.mjs'
+    const original = read(worker)
+    try {
+      write(worker, original + '\n// separate distribution\n')
+      cli('build --brief')
+      const next = await binding('local-change')
+      assert.equal(next.wasmSha256, anonymous.wasmSha256)
+      assert.notEqual(next.buildId, anonymous.buildId)
+    } finally {
+      write(worker, original)
+    }
+    cli('build --brief')
+    assert.equal(digest(), publicTree)
+  })
   cli('new depot --api')
   author(read, write)
   cli('check depot --brief')

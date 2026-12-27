@@ -6,16 +6,16 @@ The paper catalog already answers a GET request. It reports 50 sheets on hand an
 
 ## Run the example outside the repository
 
-Use the [installation prerequisites](README.md#install-once). In a full development checkout, run `npm run pack:framework` to create the local archive. If you already have the archive, set `ARCHIVE` below to its absolute path. Run the following from the source directory that contains `examples/rest`. Only the disposable copy is changed.
+Check the [installation prerequisites](README.md#install-once), then run these commands at the repository root. This copies the example to a temporary directory and starts a local Node server.
 
 ```sh
-ARCHIVE="$PWD/dist/framework/kkwari-0.4.0.tgz"
+npm run pack:framework
 APP="$(mktemp -d)/paper-inventory"
 cp -R examples/rest "$APP"
 mkdir -p "$APP/vendor"
-cp "$ARCHIVE" "$APP/vendor/"
+cp dist/framework/kkwari-0.1.0.tgz "$APP/vendor/"
 cd "$APP"
-npm install --save-dev --offline --ignore-scripts --no-audit ./vendor/kkwari-0.4.0.tgz
+npm install --save-dev --offline --ignore-scripts --no-audit ./vendor/kkwari-0.1.0.tgz
 ./node_modules/.bin/kkwari init
 mv stock engine/features/
 mv reads.json engine/
@@ -28,7 +28,7 @@ npm start
 
 Open the printed localhost address. Check the first paper, Vellum and Kraft in turn. Expect **42 sheets**, **0 sheets** and a warning about inconsistent stock. Kraft has 5 sheets on hand and 6 on hold. Its previous quote must disappear. Examine the network requests to see the single encoded `q` value even when the title contains `+`, `&` or `#`.
 
-`npm run check` uses three cases and nine native comparisons without a browser or service. The build runs 18 native and Wasm comparisons. Both use the [workflow fixture](../../examples/rest/stock/fixture.json). Neither contacts the [actual catalog](../../examples/rest/catalog.mjs). The browser verifies the HTTP connection.
+`npm run check` uses three cases and three native comparisons without a browser or service. The build runs six native and Wasm comparisons. Both use the [workflow fixture](../../examples/rest/stock/fixture.json). Neither contacts the [actual catalog](../../examples/rest/catalog.mjs). The browser verifies the HTTP connection.
 
 ## Map the transport
 
@@ -72,4 +72,4 @@ Rust decodes the original UTF-8 JSON before the Worker selects fields. Duplicate
 
 The Worker accepts HTTP 200 JSON within 120 KiB and waits up to five seconds for the request. It refuses redirects. HTTP 401 or 403 closes all workflows. Other unsuccessful responses produce `TRANSPORT`. Invalid successful responses produce `INVALID_RESPONSE`. The workflow decides what to offer next. Ship the complete generated directory together after changing a route, even if the Wasm digest stays the same.
 
-In the full development checkout, `npm run test:framework` checks invalid maps and publication safety. After installing the browser prerequisites, `npm run test:framework:web` also checks the real page and a separate HTTP peer with GET, POST and a session running together. Use `KKWARI_BROWSERS=chromium,firefox,webkit npm run test:framework:web` to run the REST checks across all three Playwright engines.
+At the repository root, `npm run test:framework` checks invalid maps and publication safety. After installing the browser prerequisites, `npm run test:framework:web` also checks the real page and a separate HTTP peer with GET, POST and a session running together. Use `KKWARI_BROWSERS=chromium,firefox,webkit npm run test:framework:web` to run the REST checks across all three Playwright engines.

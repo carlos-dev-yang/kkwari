@@ -1,6 +1,0 @@
-{
- "name":"The reviewed price is out of date", "scope":"review",
- "steps":[{"action":"rates.read","input":{"vendorId":"b"}},{"action":"rates.change","input":{"unitKrw":1100},"faults":{"compete":true}}],
- "expect":{"phases":["blank","rateLoading","rateReady","rateSaving","rateUnavailable"],
- "effects":["rates.read","rates.change"],"code":"STALE_RESOURCE","actions":["rates.read"],"priceChanges":0}
-}

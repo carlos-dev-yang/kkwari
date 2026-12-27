@@ -3,13 +3,14 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { launch } from '../browser.mjs'
 import { archiveName } from '../framework/release.mjs'
 import { deployment } from './launch.mjs'
+import { publicFiles } from './link.mjs'
 import { journey } from './journey.mjs'
 import { continuous } from './continuous.mjs'
 import { race, resetBeforeHeaders } from './conflict.mjs'
@@ -18,16 +19,15 @@ import { faults } from './faults.mjs'
 import { stalled } from './stalled.mjs'
 import { logout } from './logout.mjs'
 import { panelLifetime, drafts, galleryRecovery } from './panels.mjs'
+import { earlyLookup } from './early-lookup.mjs'
+import { narrowScreen } from './ui.mjs'
 
 const start = performance.now()
 const { values } = parseArgs({
   options: {
     app: { type: 'string' }, together: { type: 'boolean' }, panels: { type: 'boolean' },
-    companion: { type: 'boolean' },
   },
 })
-assert(!values.companion || (values.app && !values.panels),
-  'Use --companion with --app <built photo-free directory> and optionally --together')
 assert(!values.panels || (values.app && !values.together), 'Use --panels with --app only')
 assert(!values.together || values.app, 'Use --together with --app <built Print Club directory>')
 const browsers = (process.env.KKWARI_BROWSERS ?? 'chromium').split(',')
@@ -39,40 +39,31 @@ assert(
 const root = resolve(import.meta.dirname, '../..')
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
-// Hash the bytes served by a fresh deployment. Bind an optional runtime ZIP
-// to this exact set of assets, without including credentials or test data.
+// Compare the public files with the build and check that private files stay local.
 async function assets(app) {
-  const files = readFileSync(join(import.meta.dirname, 'runtime-files.txt'), 'utf8')
-    .trim()
-    .split(/\s+/)
-  assert.equal(new Set(files).size, files.length)
+  assert(publicFiles.includes('web/prints.webp'))
+  assert.equal(new Set(publicFiles).size, publicFiles.length)
   const deployed = deployment(app)
   try {
     const { url } = await deployed.start()
-    if (values.companion) {
-      assert(files.includes('web/prints.webp'))
-      assert(!existsSync(join(app, 'web/prints.webp')), 'Expected the photo-free companion')
-      files.splice(files.indexOf('web/prints.webp'), 1)
-      for (const path of ['/prints.webp', '/club.json', '/host.json', '/vendor/' + archiveName]) {
-        const response = await fetch(url + path, { redirect: 'error', signal: AbortSignal.timeout(5000) })
-        assert.equal(response.status, 404, path)
-        await response.body.cancel()
-      }
+    const get = (path) => fetch(url + path, { redirect: 'error', signal: AbortSignal.timeout(5000) })
+    for (const path of ['/club.json', '/ledger.json', '/host.json', '/vendor/' + archiveName]) {
+      const response = await get(path)
+      assert.equal(response.status, 404, path)
+      await response.body.cancel()
     }
-    const rows = []
-    for (const file of files.sort()) {
-      const route = file.replace(/^(web|dist)/, '')
-      const response = await fetch(url + route, { redirect: 'error', signal: AbortSignal.timeout(5000) })
+    for (const file of publicFiles) {
+      const response = await get(file.replace(/^(web|dist)/, ''))
       assert.equal(response.status, 200, file)
-      const digest = hash(new Uint8Array(await response.arrayBuffer()))
-      assert.equal(digest, hash(readFileSync(join(app, file))), file)
-      rows.push([file, digest])
+      const bytes = Buffer.from(await response.arrayBuffer())
+      assert.ok(bytes.equals(readFileSync(join(app, file))), file)
     }
-    return { files: rows.length, sha256: hash(JSON.stringify(rows)) }
+    return publicFiles.length
   } finally {
     await deployed.close()
   }
 }
+
 function run(name, ...args) {
   const output = execFileSync(process.execPath, [join(import.meta.dirname, name + '.mjs'), ...args], {
     cwd: root,
@@ -107,11 +98,9 @@ async function exercise(app, name) {
   const browser = await launch(name)
   const result = { version: browser.version() }
   try {
-    const panels = [panelLifetime, drafts, galleryRecovery]
-    const tests = [journey, switchAccount, race, resetBeforeHeaders, continuous, faults, stalled, logout]
-    // The run-only archive consumes a fixed report schema. Focused runs
-    // are explicitly marked and cannot qualify an archive for distribution.
-    if (!values.app || values.companion) tests.push(...panels)
+    const panels = [panelLifetime, drafts, galleryRecovery, earlyLookup]
+    const tests = [journey, switchAccount, race, resetBeforeHeaders, continuous, faults, stalled, logout, ...panels]
+    if (name === 'chromium') tests.push(narrowScreen)
     for (const test of values.panels ? panels : tests) {
       const deployed = deployment(app)
       const since = performance.now()
@@ -159,13 +148,11 @@ async function together(app) {
   }
 }
 
-const tmp = values.app ? undefined : mkdtempSync(join(tmpdir(), 'kkwari · review '))
+const tmp = values.app ? undefined : mkdtempSync(join(tmpdir(), 'kkwari · test '))
 try {
   const app = tmp ? join(tmp, 'Print Club') : resolve(values.app)
   const result = { ok: true }
   if (values.panels) result.focus = 'panels'
-  // A different asset set must never be accepted as a run-only ZIP report.
-  if (values.companion) result.focus = 'companion'
   if (tmp) {
     const built = run('isolated', '--output', app)
     assert.equal(built.location, realpathSync.native(app))
@@ -175,8 +162,6 @@ try {
     result.install = { sourceFiles, check, build, archive, go }
     result.server = backend(app)
     result.guides = run('guide', app)
-    // The install-only suite supplies React and Vue for the adapters. A
-    // run-only --app directory never needs node_modules or a bundler.
     result.renderers = run('renderers', app)
     assert.deepEqual(Object.keys(result.renderers.browsers), browsers)
     result.alternate = run('alternate', join(app, 'vendor', archiveName))
@@ -187,14 +172,8 @@ try {
   const binding = JSON.parse(
     readFileSync(join(app, 'dist/kkwari/binding.mjs'), 'utf8').replace(/^export default /, ''),
   )
-  result.product = {
-    assets: await assets(app),
-    wasmBytes: binary.length,
-    wasmSha256: hash(binary),
-    buildId: binding.buildId,
-    goSha256: hash(readFileSync(join(app, 'club'))),
-  }
-  assert.equal(result.product.wasmSha256, binding.wasmSha256)
+  result.publicFiles = await assets(app)
+  assert.equal(hash(binary), binding.wasmSha256)
   assert.match(binding.buildId, /^[a-f0-9]{64}$/)
   if (values.together) result.together = await together(app)
   else {

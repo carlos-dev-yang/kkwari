@@ -10,10 +10,6 @@ const bad = () => {
   throw new KkwariError('INVALID_RESPONSE')
 }
 
-export function openRealtime(options) {
-  return timedRealtime(options, globalThis)
-}
-
 // The installed document owner can suspend its clock in the back-forward
 // cache. All deadlines, retries and cleanup still belong to this one link.
 export function timedRealtime({
@@ -26,7 +22,7 @@ export function timedRealtime({
   backoff = 180,
   timeout = 15000,
   idle = heartbeatMs * 3,
-} = {}, timers) {
+} = {}, timers = globalThis) {
   if (
     typeof connect !== 'function' ||
     ![retries, backoff, timeout, idle].every((n) => Number.isSafeInteger(n) && n >= 0) ||

@@ -1,4 +1,4 @@
-name: Workflow checks
+name: kkwari
 
 on: [push, pull_request]
 
@@ -6,10 +6,9 @@ permissions:
   contents: read
 
 jobs:
-  source:
-    name: Native examples, Wasm and source review ZIP
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -18,45 +17,15 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Check the tracked files and recount the published trials without running submissions
-        run: |
-          node scripts/open-source/hygiene.mjs
-          node --test scripts/open-source/hygiene.test.mjs
-          npm run test:evidence
-      - name: Install Rust components
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - name: Install compilers and browser
         run: |
           rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
           rustup default stable
-      - name: Install the packed framework in an independent app before installing lab dependencies
-        run: npm run test:framework
-      - name: Rebuild and verify the image-free source candidate offline
-        run: npm run review:candidate
-      - name: Check the optional source-only walkthrough
-        run: node examples/quickstart/verify.mjs
-      - name: Check the Rust workspace and the workflow contracts
-        run: |
-          cargo fmt --all --check
-          rustfmt --edition 2024 --check engine/features/*/*.rs
-          cargo clippy --workspace --all-targets --locked -- -D warnings
-          cargo test --workspace --locked
-          ./kkwari check --brief
-          ./kkwari view vote --check
-      - name: Import the generated packages and static examples
-        run: |
-          npm run examples
-          node scripts/open-source/check-static.mjs
-      - name: Validate the full development snapshot and its media
-        run: npm run review:checkout
-      - name: Reproduce the source kit beside the full snapshot and verify a fresh extraction
-        run: |
-          npm run review:source
-          (cd dist/open-source && sha256sum -c kkwari-development-review.zip.sha256 kkwari-source-review.zip.sha256)
-      # The browser job skips Markdown-only updates. Keep the dependency-free
-      # walkthrough above and validate the bilingual guides on every change.
-      - name: Check first-run commands, archive selection and offline guides
-        run: |
           npm ci --ignore-scripts
-          npm run test:brand
-          node --test docs/site/test/*.test.mjs
-          python3 scripts/club/archive_test.py
-          python3 scripts/club/runtime_test.py
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Check the workspace, installed CLI, browser SDK, guides and local examples
+        run: npm run verify

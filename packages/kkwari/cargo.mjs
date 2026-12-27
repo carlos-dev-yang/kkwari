@@ -36,7 +36,6 @@ export function cargoFiles() {
   for (const [from, to] of [
     ['[lib]', '[lib]\nname = "kkwari_engine"\npath = "' + engine + '/src/lib.rs"'],
     ['path = "src/main.rs"', 'path = "' + engine + '/src/main.rs"'],
-    ['[features]', '[features]\nkkwari-focus = []'],
   ]) {
     if (!manifest.includes(from)) fail('INVALID_ENGINE_MANIFEST', { detail: from })
     manifest = manifest.replace(from, to)
@@ -49,12 +48,11 @@ export function cargoFiles() {
     /^path = "(.+\.rs)"$/gm,
     'path = "../' + engine + '/compiler/$1"',
   )
-  const lock = read('Cargo.lock')
-    .split('[[package]]')
-    .filter((section) => !section.startsWith('\nname = "kkwari-publication"\n'))
-    .join('[[package]]')
   return {
     'Cargo.toml': manifest + `
+[features]
+kkwari-focus = []
+
 [workspace]
 resolver = "3"
 exclude = ["compiler"]
@@ -69,14 +67,13 @@ opt-level = "s"
 strip = "symbols"
 `,
     'compiler/Cargo.toml': compiler,
-    'Cargo.lock': lock,
+    'Cargo.lock': read('Cargo.lock'),
     // Track the first baseline without watching the engine's own target/.
     'published/.gitkeep': '',
     'build.rs': `use std::path::Path;
 
 fn main() {
     let engine = Path::new(env!("CARGO_MANIFEST_DIR"));
-    println!("cargo:rustc-env=KKWARI_RELEASE={}", env!("CARGO_PKG_VERSION"));
     println!("cargo:rerun-if-env-changed=KKWARI_APP_INPUTS");
     if let Ok(stamp) = std::env::var("KKWARI_APP_INPUTS") {
         if stamp.len() == 64 && stamp.bytes().all(|b| b.is_ascii_hexdigit()) {
@@ -135,7 +132,7 @@ function diagnostics(stderr, messages, app) {
 
 function environment(id) {
   const env = { ...process.env }
-  for (const key of ['KKWARI_APP_ONLY', 'KKWARI_APP_INPUTS', 'KKWARI_RELEASE', 'RELAY_RELEASE'])
+  for (const key of ['KKWARI_APP_ONLY', 'KKWARI_APP_INPUTS', 'KKWARI_RELEASE'])
     delete env[key]
   if (id) env.KKWARI_APP_ONLY = id
   return env
@@ -148,33 +145,31 @@ function messages(output) {
     .map((line) => JSON.parse(line))
 }
 
-function cargo(engine, env, args, version) {
-  const run = (...flags) =>
-    spawnSync('cargo', [...args, ...flags], {
-      cwd: engine,
-      env,
-      encoding: 'utf8',
-      maxBuffer: 24 * 1024 * 1024,
-    })
-  // Cargo compares option_env! with its own [env] setting before applying
-  // rustc-env from build.rs. Keep both on the app's version or a forced lab
-  // setting would mark a clean build dirty forever. Cargo accepts [env]
-  // entries as strings or tables, and refuses to merge the two shapes.
-  const value = JSON.stringify(version)
-  let result = version ? run('--config', 'env.KKWARI_RELEASE=' + value) : run()
-  if (version && result.status && result.stderr.includes('failed to merge key `KKWARI_RELEASE`'))
-    result = run(
-      '--config',
-      'env.KKWARI_RELEASE.value=' + value,
-      '--config',
-      'env.KKWARI_RELEASE.relative=false',
-    )
+function cargo(engine, env, args) {
+  const result = spawnSync('cargo', args, {
+    cwd: engine,
+    env,
+    encoding: 'utf8',
+    maxBuffer: 24 * 1024 * 1024,
+  })
   if (result.error) fail('CARGO_UNAVAILABLE', { detail: result.error.message })
   if (result.status !== 0) diagnostics(result.stderr, messages(result.stdout), dirname(engine))
   return result.stdout
 }
 
 const stat = (path) => lstatSync(path, { throwIfNoEntry: false })
+
+// A full build's input set includes approvals for missing workflows too.
+// Focused checks must never open another workflow's baseline.
+export function publishedFiles(engine, id) {
+  const path = join(engine, 'published')
+  const info = stat(path)
+  if (!info) return []
+  if (!info.isDirectory()) fail('INVALID_SOURCE_PATH', { file: 'engine/published' })
+  const names = id ? [id + '.json'] : readdirSync(path).filter((n) => /^[a-z][a-z0-9]{0,31}\.json$/.test(n))
+  return names.map((name) => join(path, name))
+}
+
 function digest(base, files) {
   const h = createHash('sha256')
   for (const file of [...files].sort()) {
@@ -203,13 +198,12 @@ function workflowDigest(engine, id) {
     }
   }
   const ids = id ? [id] : readdirSync(root).filter((name) => !name.startsWith('.'))
-  const published = join(engine, 'published')
-  source(published)
+  for (const baseline of publishedFiles(engine, id)) {
+    if (source(baseline)?.isFile()) files.add(baseline)
+  }
   for (const name of ids) {
     const dir = join(root, name)
     rust(dir)
-    const baseline = join(published, name + '.json')
-    if (source(baseline)?.isFile()) files.add(baseline)
     const contract = join(dir, 'contract.json')
     if (!source(contract)?.isFile()) continue
     files.add(contract)
@@ -260,7 +254,7 @@ function packageDigest(pkg, engine) {
     files.add(target.src_path)
     if (!target.kind.includes('custom-build')) roots.add(dirname(target.src_path))
     if (base === join(engine, 'compiler') && target.kind.includes('lib'))
-      files.add(resolve(dirname(target.src_path), '../src/strict.rs'))
+      for (const name of ['strict.rs', 'wire.rs']) files.add(resolve(dirname(target.src_path), '../src', name))
   }
   if (base === engine) files.add(join(base, 'Cargo.lock'))
   function visit(dir, data) {
@@ -287,6 +281,17 @@ function packageDigest(pkg, engine) {
 export function cargoInputs(project, { id, wasm = false } = {}) {
   const engine = join(realpathSync.native(project), 'engine')
   const packages = localPackages(engine, id, wasm)
+  // Both Cargo manifests copied by init must match the installed CLI.
+  const expected = JSON.parse(read('package.json')).version
+  for (const pkg of packages) {
+    const file = relative(dirname(engine), pkg.manifest_path).split(sep).join('/')
+    if (file !== 'engine/Cargo.toml' && file !== 'engine/compiler/Cargo.toml') continue
+    if (pkg.version !== expected)
+      fail('ENGINE_VERSION_MISMATCH', {
+        file, expected, actual: pkg.version,
+        detail: 'Match both engine manifests to the installed CLI, refresh engine/Cargo.lock and rebuild.',
+      })
+  }
   const settings = [engine, dirname(engine)].flatMap((dir) =>
     ['config', 'config.toml'].map((name) => join(dir, '.cargo', name)),
   )
@@ -303,7 +308,6 @@ export function cargoInputs(project, { id, wasm = false } = {}) {
   const inputs = snapshot()
   return {
     ...inputs,
-    version: packages.find((p) => dirname(p.manifest_path) === engine).version,
     ensureCurrent() {
       try {
         if (snapshot().hash === inputs.hash) return
@@ -315,24 +319,19 @@ export function cargoInputs(project, { id, wasm = false } = {}) {
   }
 }
 
-// Cargo only marks a cache that it creates itself. Older releases of the CLI
-// created target too early. Leave unmarked directories alone on upgrade.
+// Let Cargo initialize the cache. Never clean or write into an unmarked directory.
 function cargoTarget(app) {
   const cache = join(app, '.kkwari')
   const parent = stat(cache)
   if (parent && !parent.isDirectory()) fail('CACHE_CONFLICT', { path: '.kkwari' })
-  for (const name of ['target', 'target-v2']) {
-    const target = join(cache, name)
-    const entry = stat(target)
-    if (!entry) return target
-    if (!entry.isDirectory()) fail('CACHE_CONFLICT', { path: '.kkwari/' + name })
-    const marker = join(target, 'CACHEDIR.TAG')
-    const tag = stat(marker)
-    if (!tag && name === 'target') continue
-    if (!tag?.isFile() || !readFileSync(marker, 'utf8').startsWith('Signature: 8a477f597d28d172789f06886806bc55'))
-      fail('CACHE_CONFLICT', { path: '.kkwari/' + name, detail: 'Move the unrecognized cache aside and retry.' })
-    return target
-  }
+  const target = join(cache, 'target')
+  const entry = stat(target)
+  if (!entry) return target
+  const marker = join(target, 'CACHEDIR.TAG')
+  if (!entry.isDirectory() || !stat(marker)?.isFile() ||
+      !readFileSync(marker, 'utf8').startsWith('Signature: 8a477f597d28d172789f06886806bc55'))
+    fail('CACHE_CONFLICT', { path: '.kkwari/target', detail: 'Move the unrecognized cache aside and retry.' })
+  return target
 }
 
 // Cargo normally compares modification times. Before reusing a local path
@@ -508,7 +507,7 @@ export function compile(project, { id, wasm = false, inputs } = {}) {
   function run() {
     let result
     try {
-      result = cargo(engine, env, args, inputs.version)
+      result = cargo(engine, env, args)
     } finally {
       try {
         inputs.ensureCurrent()

@@ -1,14 +1,9 @@
-# Third-party review for kkwari
+# Dependencies and artwork
 
-The [MIT license](LICENSE) covers original kkwari code, guides and examples for which the project holds distribution rights. It does not relicense dependencies, logos, illustrations, photographs or other separately owned assets. Review their notices and distribution rights per artifact. The history-free 0.4 source candidate omits media and compiled outputs.
+The [MIT license](LICENSE) covers the original kkwari code. Dependencies retain their own licenses.
 
-| Material | Source to inspect | Review boundary |
-| --- | --- | --- |
-| Rust dependencies | [Cargo.lock](Cargo.lock) and the manifests for the [engine](engine/Cargo.toml), [compiler](engine/compiler/Cargo.toml) and [publication compiler](publication/compiler/Cargo.toml) | The kit includes dependency declarations. Cargo separately obtains crates. Check the actual source, applicable notices and any code in native and Wasm outputs before distributing them. |
-| Optional UI bindings | [React](adapters/react.mjs) and [Vue](adapters/vue.mjs) | The adapter source is included. Consumers supply the corresponding framework if they use it. The kit does not bundle either framework. |
-| Optional apps in the full development checkout | `examples/standalone/`, `examples/rest/` and `examples/renderers/` | The 0.4 framework tarball excludes all three apps. Print bench uses Node built-ins. Shared counter bundles React, React DOM, Vue and their runtime dependencies using esbuild. Review its own install lockfile, bundled code and notices separately from the Folio inventory before sharing any compiled app. |
-| Full browser app | Separate development checkout | Review npm and Go inputs, compiled assets, fonts, icons, photographs and other media for that specific build. The project has traced how the web photographs were created and converted. Rights and redistribution still need separate approval. The app, binaries and photographs are excluded from the source kit. |
-| Print Club | Its own `server/go.mod`, `server/go.sum`, the installed package and the generated application's Cargo lock | The separate `kkwari-0.4.0-club-source.zip` uses CSS artwork and excludes images, binaries and installed dependencies. The private `print-club.zip` includes the local npm tarball. The private run-only ZIP includes build-input notices. Check image provenance for both private archives and assess the Club Go executable separately from Folio. |
-| Guide site | `docs/site/media.json` and `docs/open-source/media.json` | Inspect the illustration, text and inline artwork. Download links in an exported private copy can include complete review archives. Keep the copy private. |
+- [Cargo.lock](Cargo.lock) lists Rust dependencies used by the engine and compiler.
+- [package-lock.json](package-lock.json) records development and browser test dependencies. Apps using the optional React or Vue adapters install their own UI libraries.
+- [Print Club](examples/club/server/go.mod) uses Gorilla WebSocket in its local Go service.
 
-For a candidate, keep the source revision, file list, dependency versions and their upstream copyright and license notices together. Check modifications, generated outputs and media permissions separately. A license identifier in package metadata alone cannot establish the contents or permissions of a shipped artifact.
+The [wordmark and tab icon](docs/brand/README.md) are original SVG paths. The [site illustration](docs/site/assets/physalis.webp) and [Print Club poster](examples/club/web/prints.webp) were generated for the project and converted to WebP. They stay in the site and the example respectively. The npm package contains neither image.

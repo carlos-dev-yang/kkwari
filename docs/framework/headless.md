@@ -96,11 +96,22 @@ For long sessions, count up from 1. The server tracks this sequence in constant 
 
 ## Read the result
 
-`rows`, `columns` and `actions` come from the same controller as the browser. The visible fields and actions can change after each accepted submission. Treat `revision` as opaque and specific to one instance. If you receive `STALE_VIEW`, read again and reconsider the action. Never replay an earlier intent automatically. `NOT_ALLOWED` means the current view does not offer the action. A counter at 10,000 refuses one more with `INVALID_INPUT` and keeps the previous view. An error inside a returned view (`code`) may describe an actual transition. Read its new revision and actions.
+`rows`, `columns` and `actions` come from the same controller as the browser. The visible fields and actions can change after each accepted submission. Treat `revision` as opaque and specific to one instance. If you receive `STALE_VIEW`, read again and reconsider the action. Never replay an earlier intent automatically. An error inside a returned view (`code`) may describe an actual transition. Read its new revision and actions.
+
+The counter offers Add only while the total is below 10,000.
+
+| Current total | What you can try | Expected result |
+| --- | --- | --- |
+| 9,999 | Add 2 | `INVALID_INPUT`. The action is available but this amount exceeds the limit. The total and revision stay the same. |
+| 9,999 | Add 1 | The total reaches 10,000. Only `meter.clear` remains. |
+| 10,000 | Send `meter.add` by name with the current revision | `NOT_ALLOWED`. Add is absent from the current view. |
+| 10,000 | Clear | The total returns to 0 and Add is available again. |
 
 Both protocols use UTF-8, one JSON value per line, at most 65,536 input bytes per line and 32 levels of nesting. Rust rejects duplicate keys, decimal or exponent notation, negative zero and integers outside the safe JSON range. It checks field types without form conversion. A rejected numeric field such as an amount of 1.5 still gets a tool error with the same request ID. Invalid bytes, oversized lines or ambiguous IDs produce a protocol error without an ID. On startup failure the process exits with status 1, leaves stdout empty and writes only an error code as JSON to stderr. Run `./node_modules/.bin/kkwari check meter --brief` locally for details.
 
-## Verify from the development checkout
+For an action offered by the current view, the browser, CLI and MCP identify a rejected JSON field with the same `code` and `path`. For example, omitting `amount` yields `MISSING_FIELD`, sending `1.5` yields `INVALID_TYPE`, and sending `0` or `10001` yields `OUT_OF_RANGE`. Each points to `$.input.amount`. The action does not run and the revision stays valid. CLI and MCP redact paths containing unadvertised names.
+
+## Verify from the repository root
 
 ```sh
 npm run pack:framework
@@ -108,4 +119,4 @@ node --test packages/kkwari/test/headless.test.mjs
 node packages/kkwari/test/headless-browser.mjs
 ```
 
-The browser test also needs [the web test prerequisites](README.md). It installs the archive in an external npm app, builds the browser module, and compares Chromium, JSON lines and MCP with independent expected rows, columns and actions. The counter goes from empty to 3 to 10,000, stays there after a refusal, then clears to 0. Session revisions differ. A privileged command, a restricted column and an omitted value must all remain absent.
+The browser test also needs [the web test prerequisites](README.md#maintain-the-framework). It installs the package in an external npm app, builds the browser module, and compares Chromium, JSON lines and MCP with independent expected rows, columns and actions. The test adds 3, then 9,996, and checks the boundary cases above. Only the native clients submit Add by name at the limit. Session revisions differ. A privileged command, a restricted column and an omitted value must all remain absent.

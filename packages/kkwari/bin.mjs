@@ -17,7 +17,7 @@ import {
   sourceState,
 } from './project.mjs'
 
-// The verifier only uses local fixtures. Do not pass the lab's deployment
+// The verifier only uses local fixtures. Do not pass deployment
 // credentials to Cargo, a build script, a native process or a module fixture.
 for (const prefix of ['KKWARI_', 'RELAY_']) {
   delete process.env[prefix + 'RELEASE']
@@ -158,17 +158,6 @@ function result(report, cmd, brief) {
       if (failed.repro) report.repro = failed.repro
     }
     if (!report.error?.code) report.error = { ...report.error, code: 'VERIFICATION_FAILED' }
-    if (report.error.code === 'VIEW_MISMATCH') {
-      const match = /^engine\/features\/([a-z][a-z0-9]{0,31})\/views\.json$/.exec(report.error.file)
-      const name = report.error.case
-      if (match && /^[a-zA-Z0-9_-]{1,64}$/.test(name))
-        report.error.repro =
-          './node_modules/.bin/kkwari context ' +
-          match[1] +
-          ' --view --case' +
-          (name.startsWith('-') ? '=' : ' ') +
-          name
-    }
     process.exitCode = 1
   }
   if (brief) delete report.reports

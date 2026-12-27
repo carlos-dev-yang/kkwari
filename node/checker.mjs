@@ -1,33 +1,12 @@
-import { application } from './locations.mjs'
 import { viewCases, verifyViews } from './view-cases.mjs'
-import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { engines, manifest, root } from './cores.mjs'
+import { engines, manifest } from './cores.mjs'
 import { prepare, validate } from './guard.mjs'
 import { names, source, verify } from './scenarios.mjs'
+import { checkProjection } from './views.mjs'
 
-// Review inputs are independent of the implementation. Pin their Rust-
-// normalized content, not formatting or a digest of the engine's answers.
-const approved = root + 'tests/fixtures/reviewed.json'
-const reviewed = !application && existsSync(approved) ? JSON.parse(readFileSync(approved, 'utf8')) : {}
-export function requireCases(module, documents) {
-  if (Object.hasOwn(reviewed, module)) {
-    for (const [name, expected] of Object.entries(reviewed[module])) {
-      const file = 'acceptance/' + module + '/' + name
-      const input = documents.find(([key]) => key === file)?.[1]
-      const fingerprint = input && createHash('sha256').update(JSON.stringify(input)).digest('hex')
-      if (fingerprint !== expected)
-        throw Object.assign(new Error('ORACLE_CHANGED'), {
-          diagnostic: {
-            code: 'ORACLE_CHANGED',
-            path: 'tests/' + file + '.json',
-            expected: 'reviewed case',
-            actual: input ? 'changed' : 'missing',
-          },
-        })
-    }
-  }
+function requireCases(module, documents) {
   const cases = documents.filter(([k]) => k.startsWith(module + '/')).map(([, v]) => v)
   const steps = cases.flatMap((s) => s.steps)
   const spec = manifest.commands.filter((c) => c.module === module)
@@ -80,7 +59,7 @@ function outside(dir) {
   return files.map((name) => ['external/' + name, readFileSync(resolve(dir, name))])
 }
 export async function check(id, one, wasmModule, against) {
-  const exe = application ? './node_modules/.bin/kkwari' : './kkwari'
+  const exe = './node_modules/.bin/kkwari'
   const modules = Object.keys(manifest.modules)
   if (id && (modules.length !== 1 || modules[0] !== id))
     throw new Error('Build changed. Retry the same check.')
@@ -92,7 +71,7 @@ export async function check(id, one, wasmModule, against) {
   prepare(raw.map(([, bytes]) => ['scenario', bytes]))
   for (const [file, bytes] of raw) {
     try {
-      documents.push([file, validate('scenario', bytes, 'native')])
+      documents.push([file, validate('scenario', bytes)])
     } catch (e) {
       if (e.diagnostic) e.diagnostic = { ...e.diagnostic, file }
       throw e
@@ -107,7 +86,6 @@ export async function check(id, one, wasmModule, against) {
       ['scope', JSON.stringify(s.scope)],
       ...(s.expect.requests ?? []).map(({ action, input }) => ['effect', JSON.stringify({ action, input })]),
       ...s.steps.flatMap((step) => [
-        ['command', JSON.stringify({ action: step.action, input: step.input ?? {} })],
         ['faults', JSON.stringify(step.faults ?? {})],
         ...(step.faults?.elapseMs !== undefined
           ? [['faults', JSON.stringify({ elapseMs: step.faults.elapseMs })]]
@@ -116,6 +94,7 @@ export async function check(id, one, wasmModule, against) {
     ]),
   )
   const pool = engines({ wasmModule })
+  const targets = wasmModule ? ['native', 'wasm'] : ['native']
   const reports = []
   let viewChecks = 0,
     viewError
@@ -123,18 +102,19 @@ export async function check(id, one, wasmModule, against) {
     for (const [file, scenario] of documents) {
       const [module, name] = file.split('/')
       const trusted = /^[a-z][a-z0-9]*\/[a-z0-9-]+$/.test(file)
-      const short = id ? ' ' + id : ' all'
       const repro = file.startsWith('external/')
         ? undefined
-        : file.startsWith('acceptance/') && /^acceptance\/[a-z0-9]+\/[a-z0-9-]+$/.test(file)
-          ? './kkwari local' + short + ' verify ' + file + ' --json'
-          : trusted
-            ? exe + ' check ' + module + ' --case ' + name + ' --json'
-            : exe + ' check --json'
+        : trusted
+          ? exe + ' check ' + module + ' --case ' + name + ' --json'
+          : exe + ' check --json'
       let report
       try {
-        const result = await verify(pool, scenario, wasmModule ? ['native', 'wasm'] : ['native'])
+        const result = await verify(pool, scenario, targets)
         report = result.report
+        if (report.ok) {
+          const diff = await checkProjection(pool, scenario, result.trace, targets)
+          if (diff) report = { ...report, ok: false, diff }
+        }
       } catch (e) {
         report = {
           ok: false,
@@ -160,7 +140,7 @@ export async function check(id, one, wasmModule, against) {
     }
     if (reports.every((r) => r.ok)) {
       try {
-        viewChecks = await verifyViews(pool, exposures, wasmModule ? ['native', 'wasm'] : ['native'])
+        viewChecks = await verifyViews(pool, exposures, targets)
       } catch (e) {
         if (!e.diagnostic) throw e
         viewError = e.diagnostic

@@ -2,7 +2,7 @@
 
 [한국어](HOST.ko.md) · [First workflow](README.md)
 
-This is the Worker host protocol for kkwari 0.4.0. The host runs in the browser. An existing service can implement these routes alongside its own API. A login page and a database remain application code. The package includes the compiler and the browser implementation. Print Club is a separate example with the matching Go handlers and four workflows.
+The kkwari 0.1.0 host runs in a browser Worker. Local workflows such as the counter need no API. If your app needs sign-in or shared data, add the following routes to your own service. Your app controls login and storage. The separate Print Club example includes a Go server you can run locally to try four workflows.
 
 ## Choose which features to connect
 
@@ -128,6 +128,14 @@ Send monotonic revisions in the range 1 through 4,294,967,295. A change prompts 
 ```
 
 **Ambiguous writes.** Use a separate, stable operation reference for every logical change. Atomically store it with the result. Repeated matching requests return the original outcome. Reject reuse with another payload. A connection reset can produce more than one HTTP attempt for one browser call. The workflow decides whether to issue a separate receipt lookup on a lost reply. Permit a declared recovery read on the HTTP route when the socket is unavailable. Do not generate a second write to discover whether the first succeeded.
+
+### When a lookup overtakes the write
+
+In Print Club, a `404 NOT_FOUND` on `status` or `audit` means **no record at the time of the lookup**. The original request may still arrive. On a miss or malformed reply, keep the original reference and draft. Offer only the recovery action, even after reattaching a panel.
+
+- If the write commits first, return its receipt on lookup. Stored receipts survive a restart.
+- The example server starts a grace period on the first miss. On a subsequent lookup at least five seconds later, if still absent, it closes the reference under the same lock as the write. Only when the write can no longer commit may a lookup return `409 STALE_RESOURCE`. Reject a late original write too. The user may submit again after refreshing the data. A browser timeout alone cannot establish failure.
+- Workflows using this protocol use `Problem::write_uncertain()` for direct write errors and `Problem::receipt_pending()` for lookup errors. Adapt a backend that uses 409 for a different purpose before applying the convention. Revocation ends access without confirming a save.
 
 These routes define the signed-in application protocol. Adapt different payloads for these modules at the service boundary. For a separate public GET, declare `engine/reads.json` as shown in the [package guide](README.md). The Worker omits cookies and the session header for that request. It accepts no arbitrary scripts, plug-in URLs or runtime role overrides. Run your own service and browser integration tests alongside `kkwari check`.
 

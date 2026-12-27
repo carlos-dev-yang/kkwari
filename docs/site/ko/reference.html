@@ -5,40 +5,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="꽈리 카운터를 Node.js 스크립트와 MCP 도구로 실행하고 브라우저에서 상태를 읽습니다. 공개 API 조회와 로그인, 실시간 연결도 설정할 수 있습니다.">
   <title>CLI, MCP, 브라우저 API · 꽈리</title>
   <link rel="alternate" hreflang="en" href="../reference.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2080%22%20width%3D%2272%22%20height%3D%2280%22%20color%3D%22%23bc3c1c%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M36%2017C36%2010%2041%205%2048%205M36%2017C17%2014%204%2025%207%2040C10%2055%2027%2062%2036%2074C45%2062%2062%2055%2065%2040C68%2025%2055%2014%2036%2017Z%22%2F%3E%20%3Cpath%20d%3D%22M36%2017C11%2029%2020%2054%2036%2074C52%2054%2061%2029%2036%2017Z%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20fill%3D%22currentColor%22%20cx%3D%2236%22%20cy%3D%2241.5%22%20r%3D%229.5%22%2F%3E%20%3C%2Fsvg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22250%209%2060%2060%22%20width%3D%2260%22%20height%3D%2260%22%20color%3D%22%23202d27%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cstyle%3E%20.dot%20%7B%20fill%3A%20%23d63532%20%7D%20%40media%20(prefers-color-scheme%3A%20dark)%20%7B%20svg%20%7B%20color%3A%20%23f7f5ec%20%7D%20.dot%20%7B%20fill%3A%20%23ff7270%20%7D%20%7D%20%3C%2Fstyle%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M280%2032V61%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20class%3D%22dot%22%20cx%3D%22280%22%20cy%3D%2218%22%20r%3D%225%22%2F%3E%20%3C%2Fsvg%3E">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="masthead">
-    <a class="brand" href="index.html" aria-label="꽈리 홈"><svg viewBox="0 0 292 80" width="146" height="40" fill="currentColor" aria-hidden="true">
-        <g class="berry">
-          <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M36 17C36 10 41 5 48 5M36 17C17 14 4 25 7 40C10 55 27 62 36 74C45 62 62 55 65 40C68 25 55 14 36 17Z"/>
-            <path d="M36 17C11 29 20 54 36 74C52 54 61 29 36 17Z"/>
-          </g>
-          <circle fill="currentColor" cx="36" cy="41.5" r="9.5"/>
-        </g>
+    <a class="brand" href="index.html" aria-label="꽈리 홈"><svg viewBox="80 9 210 60" width="119" height="34" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M89 18V61M110 32L89 49M98 42L112 61"/>
           <path d="M125 18V61M146 32L125 49M134 42L148 61"/>
           <path d="M158 32L167 61L178 34L189 61L198 32"/>
           <path d="M236 32V61M236 46.5a14.5 14.5 0 1 1-29 0a14.5 14.5 0 1 1 29 0Z"/>
-          <path d="M251 32V61M251 46C251 38 257 31 267 31M280 32V61"/>
+          <path d="M251 32V61M251 46C251 38 257 31 267 31"/>
+          <path d="M280 32V61"/>
         </g>
-        <circle class="berry" cx="280" cy="18" r="5"/>
+        <circle class="dot" cx="280" cy="18" r="5"/>
       </svg></a>
     <nav aria-label="주요 메뉴">
       <a href="index.html">소개</a>
 <a href="guide.html">시작하기</a>
 <a href="reference.html" aria-current="page">API</a>
 <a href="print-club.html">Print Club</a>
-<a href="architecture.html">설계 기록</a>
+<a href="architecture.html">설계</a>
     </nav>
     <div class="tools">
       <a class="language" href="../reference.html" hreflang="en" lang="en"><svg class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>English</a>
@@ -71,7 +64,7 @@
       <section>
         <h2 id="tools" tabindex="-1">봇과 AI가 읽는 값과 동작</h2>
         <p>카운터를 열면 현재 값(<code>rows</code>), 허용된 동작 목록(<code>actions</code>), 현재 상태를 식별하는 값(<code>revision</code>)을 받습니다. 목록에서 동작을 골라 같은 응답의 <code>revision</code>과 함께 보내세요.</p>
-<p><strong>지원 범위</strong> 꽈리 0.4의 CLI와 MCP는 외부 통신이 없는 공개 업무만 실행합니다. 프로세스마다 새 세션을 열기 때문에 브라우저 탭의 값과 로그인한 사용자의 권한은 이어받지 않습니다.</p>
+<p><strong>지원 범위</strong> 꽈리 0.1.0의 CLI와 MCP는 외부 통신이 없는 공개 업무만 실행합니다. 프로세스마다 새 세션을 열기 때문에 브라우저 탭의 값과 로그인한 사용자의 권한은 이어받지 않습니다.</p>
 <dl><dt><code data-example="run">./node_modules/.bin/kkwari run meter</code></dt><dd><p>봇은 표준 입출력으로 한 줄에 JSON 객체 하나씩 주고받습니다(JSON Lines). <a href="#terminal">터미널에서 직접 입력</a>하거나 <a href="#bot">스크립트를 실행</a>해 보세요.</p></dd>
 <dt><code>./node_modules/.bin/kkwari mcp meter</code></dt><dd><p>AI 에이전트는 MCP(Model Context Protocol) 클라이언트를 통해 <code>view_get</code>과 <code>view_send</code>를 호출합니다. <a href="#mcp">MCP 클라이언트를 연결</a>할 때는 표준 입출력(stdio)을 사용합니다.</p></dd></dl>
 <p><code>engine/host.json</code>에 등록한 업무는 시작할 때 <code>HEADLESS_HOSTED</code>로 거부됩니다. 그 밖의 업무는 화면에 보이지 않는 동작까지 검사합니다. 외부 조회나 쓰기가 하나라도 있으면 <code>HEADLESS_EXTERNAL</code>로 거부됩니다.</p>
@@ -118,7 +111,8 @@ console.log(next.actions.map(a =&gt; a.action).join(' '))</code></pre>
       <pre><code data-example="input">{"revision":"REVISION","action":"meter.add","input":{"amount":3}}</code></pre>
     </div>
 <p><code>rows[0].meterCount</code>가 3이 되고 <code>meter.clear</code>가 동작 목록에 추가됩니다. 이전 줄을 그대로 보내면 <code>STALE_VIEW</code>가 나옵니다. <code>{}</code>를 입력해 현재 값과 허용된 동작을 다시 확인하세요.</p>
-<p>이번에는 <code>amount</code>를 <code>9997</code>로 바꿔 합계를 10,000으로 만든 뒤 1을 더해 보세요. 두 번 모두 최신 <code>revision</code>을 사용하세요. 마지막 덧셈은 <code>INVALID_INPUT</code>으로 거부됩니다. <code>{}</code>를 입력하면 합계가 여전히 10,000인지 확인할 수 있습니다.</p>
+<p>매번 최신 <code>revision</code>을 사용하세요. <code>amount</code>를 <code>9996</code>으로 바꿔 합계를 9,999로 만드세요. 2를 더하면 <code>INVALID_INPUT</code>이 나옵니다. <code>{}</code>를 보내 합계가 그대로이고 <code>meter.add</code>가 남아 있는지 확인하세요.</p>
+<p>1을 더해 10,000에 도달하면 <code>meter.clear</code>만 남습니다. 이때 다시 1을 더하면 <code>NOT_ALLOWED</code>가 나옵니다. <code>action</code>을 <code>meter.clear</code>로, <code>input</code>을 <code>{}</code>로 바꿔 초기화하면 합계는 0이 되고 더하기가 다시 나타납니다.</p>
 <p><code>Ctrl+D</code>로 입력을 마치세요. 이 예제처럼 거부된 명령이 하나라도 있으면 <code>run</code>의 종료 코드는 1입니다.</p>
       </section>
 <section>
@@ -272,7 +266,9 @@ const stop = app.connection.watch(status =&gt; {
 <section>
         <h2 id="failures" tabindex="-1">오류별 해결 방법</h2>
         <dl><dt><code>CASE_MISMATCH</code></dt><dd><p>결과가 기대값과 처음 달라진 단계를 찾으세요. 코드와 사례가 각각 요구사항에 맞는지 확인하세요.</p></dd>
-<dt><code>INVALID_INPUT</code></dt><dd><p>입력의 타입과 범위를 살펴보세요. 앱을 열 때 오류가 발생했다면 <code>requiresEndpoint</code>에 맞게 <code>endpoint</code>를 지정했는지 확인하세요.</p></dd>
+<dt><code>MISSING_FIELD</code>, <code>INVALID_TYPE</code>, <code>OUT_OF_RANGE</code></dt><dd><p>브라우저, CLI, MCP에서 <code>meter.add</code>의 <code>amount</code>를 빼거나 1.5 또는 0을 보내면 각각 이 오류가 발생합니다. <code>$.input.amount</code>를 1부터 10,000 사이의 정수로 고치세요.</p></dd>
+<dt><code>INVALID_INPUT</code></dt><dd><p>9,999에 2를 더할 때처럼 업무 규칙에 어긋나는지 살펴보세요. 앱을 열 때 오류가 발생했다면 <code>requiresEndpoint</code>에 맞게 <code>endpoint</code>를 지정했는지 확인하세요.</p></dd>
+<dt><code>NOT_ALLOWED</code></dt><dd><p>현재 상태의 <code>actions</code>에서 동작을 다시 선택하세요. 카운터가 한도에 이르면 초기화만 할 수 있습니다.</p></dd>
 <dt><code>INVALID_RESPONSE</code></dt><dd><p>응답의 형식과 버전, 값을 계약과 비교하세요. 행이 사라졌다면 화면에서도 이전 값을 지우세요.</p></dd>
 <dt><code>STALE_VIEW</code></dt><dd><p>현재 상태를 다시 읽고 다음 입력에는 새로 받은 동작을 사용하세요.</p></dd>
 <dt><code>DUPLICATE_OWNER</code></dt><dd><p>앱을 처음 열 때 받은 컨트롤러를 사용하세요. 앱 전체를 종료했다면 새 문서에서 다시 시작하세요.</p></dd>
@@ -282,7 +278,7 @@ const stop = app.connection.watch(status =&gt; {
     </article>
   </main>
   <footer>
-    <span>kkwari 0.4.0 · 공개 소스</span>
+    <span>kkwari 0.1.0 · 공개 소스</span>
     <span>npm에 배포하지 않았습니다. <a href="architecture.html#license">MIT 라이선스 적용 범위</a></span>
   </footer>
   <div class="feedback" role="status" aria-atomic="true" data-selected="자동 복사에 실패해 코드를 선택했습니다. 기기의 복사 기능을 사용하세요." data-unavailable="코드를 복사하지 못했습니다. 필요한 부분을 직접 선택해 복사하세요."></div>

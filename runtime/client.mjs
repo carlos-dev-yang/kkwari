@@ -30,12 +30,6 @@ export async function bindView(
   })
 }
 
-// The server has already opened a live engine and sent a projection for SSR.
-// No client-provided permission or snapshot is ever assigned to the engine.
-export function attach(transport, initial) {
-  return channel(transport, initial.stamp.generation, (accept) => accept(initial))
-}
-
 async function channel(transport, generation, initialize) {
   const listeners = new Set()
   let current

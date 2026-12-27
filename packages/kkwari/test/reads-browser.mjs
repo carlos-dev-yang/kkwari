@@ -13,7 +13,7 @@ import { launch } from '../../../scripts/browser.mjs'
 import { block } from '../../../scripts/framework/guides.mjs'
 
 const repo = resolve(import.meta.dirname, '../../..')
-const tar = resolve(process.argv[2] ?? join(repo, 'dist/framework/kkwari-0.4.0.tgz'))
+const tar = resolve(process.argv[2] ?? join(repo, 'dist/framework/kkwari-0.1.0.tgz'))
 const work = mkdtempSync(join(tmpdir(), 'kkwari rest browser '))
 const app = join(work, 'inventory')
 const file = (name) => join(app, name)
@@ -58,9 +58,9 @@ function install() {
   cli('check stock --brief', 'MISSING_FIELD')
   write('engine/reads.json', source)
   const verified = cli('check stock --brief')
-  assert.deepEqual([verified.cases, verified.runs, verified.viewChecks], [3, 9, 2])
+  assert.deepEqual([verified.cases, verified.runs, verified.viewChecks], [3, 3, 2])
   const built = cli('build --brief')
-  assert.deepEqual([built.runs, built.viewChecks, built.requiresEndpoint], [18, 4, false])
+  assert.deepEqual([built.runs, built.viewChecks, built.requiresEndpoint], [6, 4, false])
   write('check.mts', `
     import { startKkwari } from './dist/kkwari/index.mjs'
     const { controller } = await startKkwari()

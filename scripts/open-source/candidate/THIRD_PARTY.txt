@@ -1,9 +1,0 @@
-# Third-party review scope
-
-This source candidate contains dependency declarations and adapter code. Review the applicable terms and notices for each dependency and build separately.
-
-- Review the [Cargo lockfile](Cargo.lock), [engine](engine/Cargo.toml) and [compiler](engine/compiler/Cargo.toml). The installed CLI derives the app lock from the shared source lock. Inspect the app lock, crates, Rust toolchain notices and actual native and Wasm outputs before distributing a build.
-- The [npm manifest](packages/kkwari/manifest.json) leaves UI dependencies to the application. The [React](adapters/react.mjs) and [Vue](adapters/vue.mjs) adapters import the application's own installations when selected.
-- [Print bench](examples/standalone/README.md) uses Node built-ins. The [shared counter](examples/renderers/README.md) installs React, React DOM, Vue and esbuild separately. Check the app's lockfile, bundle and notices for the versions actually used.
-
-Keep the source revision, package versions, applicable notices and modification records together. This review excludes compiled binaries, installed dependencies and media. No third-party approval is implied.

@@ -4,16 +4,13 @@
 
 Run this optional example in its **own npm project**. The installed framework starts with no features or screens. This directory supplies a print counter, a second view of the same counter and a small stock service. The two Rust workflows come from the installed CLI.
 
-**Already have a built copy?** Keep `index.html`, `style.css`, `app.mjs`, `server.mjs`, `package.json` and the entire `dist/kkwari/` directory together. Run `node server.mjs` with Node.js 24+ and open the printed local URL. You can try the app without installing npm packages or Rust.
+## Start from the repository root
 
-## Start from an empty directory
-
-Use macOS or Linux, Node.js 24+, npm, rustup, stable Rust with Cargo and a native linker. Cargo may download dependencies on the first build. You need a local, private review copy of `kkwari-0.4.0.tgz`. From the development checkout root, `npm run pack:framework` creates it in `dist/framework/`. The sample is separate from the tarball.
-
-From the development checkout, set the absolute path to the tarball and copy **only** this directory to a new location. If someone has already copied it for you, set `TARBALL` and start the next block from the copy beside [package.json](package.json).
+Use macOS or Linux, Node.js 24+, npm, rustup, stable Rust with Cargo and a native linker. Cargo may download dependencies on the first build. Build the local npm package and copy the sample to a new folder.
 
 ```sh
-TARBALL="/absolute/path/to/kkwari-0.4.0.tgz"
+npm run pack:framework
+TARBALL="$PWD/dist/framework/kkwari-0.1.0.tgz"
 APP="$(mktemp -d)"
 cp -R examples/standalone/. "$APP/"
 cd "$APP"
@@ -73,10 +70,14 @@ Use `frame.busy` for the progress indicator and the presence of `frame.actions.r
 
 In the copy, `node --test test/server.mjs` checks the HTTP boundary with Node alone. Use the original sample data for this check.
 
-For the browser test, return to the **development checkout** with its Playwright Chromium installed. If you started with a copy, set `APP` to its absolute path. The test starts its own loopback server.
+For the browser test, return to the **development checkout** with its Playwright Chromium installed. The test starts its own loopback server.
 
 ```sh
 node examples/standalone/test/browser.mjs "$APP"
 ```
 
-Append `--prebuilt` for a built copy with the installed app's `package.json` and no `node_modules/` or `.kkwari/`. To check startup errors, run `node examples/standalone/test/startup.mjs /path/to/meter-only/dist/kkwari` with the output of a separate build containing only `meter`. The test uses temporary copies to check the wrong feature set and missing files.
+Run `npm run test:framework:web` to build and test both startup configurations. To check just the startup errors with existing builds, pass a separate `meter`-only build first and the complete Print bench build second. The test removes files only from temporary copies.
+
+```sh
+node examples/standalone/test/startup.mjs /path/to/meter-only/dist/kkwari "$APP/dist/kkwari"
+```

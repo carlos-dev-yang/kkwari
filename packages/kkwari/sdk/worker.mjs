@@ -19,8 +19,9 @@ function stop(code, module) {
   self.close()
 }
 
-async function compile(expected) {
-  if (!expected || expected !== binding.wasmSha256) throw new KkwariError('INCOMPATIBLE')
+async function compile() {
+  const expected = binding.wasmSha256
+  if (typeof expected !== 'string' || !/^[0-9a-f]{64}$/.test(expected)) throw new KkwariError('INCOMPATIBLE')
   const response = await fetch(new URL('./engine.wasm', import.meta.url), {
     mode: 'same-origin',
     redirect: 'error',
@@ -65,13 +66,12 @@ async function request(module, core, endpoint, effect, signal, loaders) {
 async function start(data, loaders) {
   if (!!binding.host !== !!loaders.session || !!binding.reads !== !!loaders.reads)
     throw new KkwariError('INCOMPATIBLE')
-  // Confirm the complete build before using any configured service route.
-  // The separate byte check below still covers the actual Wasm response.
-  const configured = binding.host || binding.reads
-  if (configured && (
+  // Pair the page and Worker before fetching anything. The Wasm response
+  // is independently checked against the Worker's own binding.
+  if (
     typeof binding.buildId !== 'string' || !/^[0-9a-f]{64}$/.test(binding.buildId) ||
-    data?.buildId !== binding.buildId || Object.hasOwn(data, 'wasmSha256')
-  )) throw new KkwariError('INCOMPATIBLE')
+    data?.buildId !== binding.buildId || !Object.hasOwn(data, 'options') || Object.keys(data).length !== 2
+  ) throw new KkwariError('INCOMPATIBLE')
   if (
     !globalThis.crypto?.subtle ||
     !globalThis.crypto.randomUUID ||
@@ -80,7 +80,7 @@ async function start(data, loaders) {
   )
     throw new KkwariError('UNSUPPORTED_WORKER')
   const { endpoint, lang } = readOptions(data?.options)
-  const compiled = await compile(configured ? binding.wasmSha256 : data?.wasmSha256)
+  const compiled = await compile()
   if (!ready()) return
   // Each task has its own mailbox, memory and outstanding ticket.
   const tasks = binding.modules.map((module) => ({ module, core: wasmCore(compiled) }))

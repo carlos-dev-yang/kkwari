@@ -1,6 +1,5 @@
-// Opt-in synthetic lab evidence, never a checkpoint. A trace is a closed
-// test vector: replay has no network, no credentials and no wall-clock wait.
-export const FORMAT = 'relay.trace/1'
+// Scenario replay uses in-memory frames, with no network, credentials or clock.
+export const FORMAT = 'kkwari.trace/1'
 export const MAX_FRAMES = 128
 
 export function record(event, { view, effect }) {

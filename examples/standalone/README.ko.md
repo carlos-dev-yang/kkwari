@@ -4,16 +4,13 @@
 
 이 예제는 **별도 npm 프로젝트**에서 실행합니다. 프레임워크를 처음 설치하면 업무와 화면이 비어 있습니다. 이 폴더에는 인쇄 수량을 보는 두 화면과 작은 재고 서버가 들어 있습니다. 두 Rust 업무는 설치한 CLI로 직접 만듭니다.
 
-**이미 빌드한 복사본이 있다면** `index.html`, `style.css`, `app.mjs`, `server.mjs`, `package.json`, `dist/kkwari/` 폴더 전체를 함께 둡니다. Node.js 24 이상에서 `node server.mjs`를 실행하고 표시된 로컬 주소를 엽니다. 예제를 체험할 때 npm 패키지와 Rust를 설치할 필요가 없습니다.
+## 저장소 루트에서 시작하기
 
-## 빈 폴더에서 시작하기
-
-macOS 또는 Linux에서 Node.js 24 이상, npm, rustup, stable Rust와 Cargo, 네이티브 링커를 준비합니다. 첫 빌드 때 Cargo가 의존성을 내려받을 수 있습니다. 비공개 검토용 로컬 파일 `kkwari-0.4.0.tgz`가 필요합니다. 개발 저장소 루트에서 `npm run pack:framework`를 실행하면 `dist/framework/`에 생성됩니다. 예제 폴더는 압축 파일과 별도로 준비합니다.
-
-개발 저장소 루트에서 압축 파일의 절대 경로를 지정하고 **이 예제 폴더만** 새 위치로 복사합니다. 이미 복사본을 받았다면 `TARBALL`을 지정하고 복사본의 [package.json](package.json)이 있는 위치에서 두 번째 명령 묶음부터 실행합니다.
+macOS 또는 Linux에서 Node.js 24 이상, npm, rustup, stable Rust와 Cargo, 네이티브 링커를 준비합니다. 첫 빌드 때 Cargo가 의존성을 내려받을 수 있습니다. 로컬 npm 패키지를 만들고 예제만 새 폴더에 복사합니다.
 
 ```sh
-TARBALL="/absolute/path/to/kkwari-0.4.0.tgz"
+npm run pack:framework
+TARBALL="$PWD/dist/framework/kkwari-0.1.0.tgz"
 APP="$(mktemp -d)"
 cp -R examples/standalone/. "$APP/"
 cd "$APP"
@@ -73,10 +70,14 @@ Tab으로 이동하고 Enter나 Space로 버튼을 누릅니다. 서버는 `127.
 
 복사본에서 `node --test test/server.mjs`를 실행하면 Node만으로 HTTP 경계를 검사합니다. 검사는 원래 예제 데이터로 실행합니다.
 
-브라우저 검사는 Playwright Chromium을 설치한 **개발 저장소 루트**로 돌아가 실행합니다. 복사본을 직접 받았다면 `APP`에 빌드된 복사본의 절대 경로를 지정합니다. 검사용 로컬 서버는 자동으로 시작합니다.
+브라우저 검사는 Playwright Chromium을 설치한 **개발 저장소 루트**로 돌아가 실행합니다. 검사용 로컬 서버는 자동으로 시작합니다.
 
 ```sh
 node examples/standalone/test/browser.mjs "$APP"
 ```
 
-설치 후의 `package.json`과 빌드 결과가 있고 `node_modules/`와 `.kkwari/`가 없는 복사본이라면 명령 끝에 `--prebuilt`를 붙입니다. 시작 오류를 검사하려면 `meter`만 있는 별도 빌드로 `node examples/standalone/test/startup.mjs /path/to/meter-only/dist/kkwari`를 실행합니다. 시험은 임시 복사본을 사용해 업무 구성 오류와 빌드 파일 누락을 확인합니다.
+저장소 루트에서 `npm run test:framework:web`을 실행하면 두 구성을 빌드해 시작 오류까지 확인합니다. 이미 빌드한 앱으로 시작 오류만 검사하려면 `meter`만 있는 별도 빌드와 인쇄 작업대 전체 빌드를 차례로 전달하세요. 검사는 임시 복사본에서만 파일을 제거합니다.
+
+```sh
+node examples/standalone/test/startup.mjs /path/to/meter-only/dist/kkwari "$APP/dist/kkwari"
+```

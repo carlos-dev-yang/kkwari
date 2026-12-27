@@ -6,7 +6,7 @@ import { KkwariError } from './host.mjs'
 
 const validSequence = (seq) => Number.isSafeInteger(seq) && seq >= 0 && seq <= 4294967295
 
-export async function synchronize(owner, binding, { follow, prepare, clock = true } = {}) {
+export async function synchronize(owner, binding, { follow, prepare } = {}) {
   const source = owner.controller
   const read = () => source.getSnapshot()
   const revision = () => read().rows[0]?.sequence ?? 0
@@ -25,15 +25,13 @@ export async function synchronize(owner, binding, { follow, prepare, clock = tru
     manual = false,
     queued = false,
     scheduled = false,
-    timer,
     unsubscribe,
     detach,
     retry
-  function hint(seq, immediate = false) {
+  function hint(seq) {
     if (closed) return
-    if (!validSequence(seq) || typeof immediate !== 'boolean') throw new KkwariError('INVALID_RESPONSE')
+    if (!validSequence(seq)) throw new KkwariError('INVALID_RESPONSE')
     wanted = Math.max(wanted, seq)
-    force ||= immediate && !!getRead(binding.refresh)
     // A paused task may have no automatic refresh. Hide any writes as
     // soon as a newer revision is known, even if the next read is manual.
     if (
@@ -161,29 +159,6 @@ export async function synchronize(owner, binding, { follow, prepare, clock = tru
       if (plan || result.code) break
     }
   }
-  // Controls may survive observations in two narrowly defined cases:
-  // a fixed group of read-only controls or an unchanged control version
-  // from the bound workflow. Every explicit operation consumes its offer.
-  function sameControls(prev, next) {
-    return (
-      (binding.streamControls ||
-        (binding.stableBy &&
-          prev.rows[0]?.[binding.stableBy] !== undefined &&
-          prev.rows[0][binding.stableBy] === next.rows[0]?.[binding.stableBy])) &&
-      !prev.busy &&
-      !next.busy &&
-      !prev.code &&
-      !next.code &&
-      prev.actions.length === next.actions.length &&
-      next.actions.length > 0 &&
-      next.actions.every(
-        ({ action, access }, i) =>
-          (!binding.streamControls || (binding.streamControls.includes(action) && access !== 'write')) &&
-          prev.actions[i].action === action &&
-          prev.actions[i].access === access,
-      )
-    )
-  }
   const { controller, update, commit, observe, end } = channel(read(), async (msg) => {
     if (msg.form) throw new KkwariError('INVALID_INPUT')
     queued = true
@@ -196,12 +171,7 @@ export async function synchronize(owner, binding, { follow, prepare, clock = tru
       const limited = prepare && (offline || behind())
       if (limited && !permittedDuringRefresh(accepted, latest)) throw new KkwariError('STALE_VIEW')
       const restrictedOffer = limited && msg.revision === restricted(latest)
-      if (
-        msg.revision !== issued(latest) &&
-        !restrictedOffer &&
-        !sameControls(controller.getSnapshot(), latest)
-      )
-        throw new KkwariError('STALE_VIEW')
+      if (msg.revision !== issued(latest) && !restrictedOffer) throw new KkwariError('STALE_VIEW')
       const offer = offerFor(source, { revision: latest.revision, action: accepted.action })
       if (prepare && accepted.access !== 'local') invalidate()
       return await run(() => source.send(offer, msg.input))
@@ -238,7 +208,7 @@ export async function synchronize(owner, binding, { follow, prepare, clock = tru
     const offers = limited ? raw.actions.filter((a) => permittedDuringRefresh(a, raw)) : raw.actions
     return { ...raw, revision, actions: offers.map((a) => ({ ...a })) }
   }
-  function emit(automatic = false, submitted) {
+  function emit(submitted) {
     const raw = read()
     const view = visible(raw)
     if (!view.revision) {
@@ -250,10 +220,7 @@ export async function synchronize(owner, binding, { follow, prepare, clock = tru
       commit(view)
       return view
     }
-    const previous = controller.getSnapshot()
-    if (automatic && sameControls(previous, view)) {
-      update({ ...view, revision: previous.revision, actions: previous.actions })
-    } else update(view)
+    update(view)
   }
   function run(work, opening = false, plan) {
     const before = read().rows[0]?.sequence
@@ -282,7 +249,7 @@ export async function synchronize(owner, binding, { follow, prepare, clock = tru
       } finally {
         manual = false
         if (!closed) {
-          const committed = emit(!work, opening ? undefined : submitted)
+          const committed = emit(opening ? undefined : submitted)
           if (committed) submitted = committed
           const current = !plan || (!plan.discarded && plan.generation === generation)
           if (current && pending() && (read().code || (!work && (before ?? 0) === revision()))) {
@@ -304,7 +271,6 @@ export async function synchronize(owner, binding, { follow, prepare, clock = tru
     if (closed) return
     closed = true
     staged = undefined
-    clearInterval(timer)
     clearTimeout(retry)
     unsubscribe?.()
     detach?.()
@@ -333,10 +299,6 @@ export async function synchronize(owner, binding, { follow, prepare, clock = tru
     if (!first) throw new KkwariError('NOT_ALLOWED')
     await run(() => source.send(first, binding.input ?? {}), true)
     if (closed) throw new KkwariError('DISCONNECTED')
-    if (clock && binding.interval) {
-      timer = setInterval(() => hint(0, true), binding.interval)
-      timer.unref?.()
-    }
     return { controller, observe, close: () => close(), hint }
   } catch (e) {
     await close()

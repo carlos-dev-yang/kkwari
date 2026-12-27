@@ -2,16 +2,12 @@
 //! borrows the memory only between calls and never owns a Rust allocation.
 //! No imported host functions, manual free, raw pointer reads or globals
 //! shared between workers.
-#[cfg(not(feature = "lab"))]
 use crate::{Engine, MAX_FRAME};
-#[cfg(feature = "lab")]
-const MAX_FRAME: usize = 524288 + 128;
 use std::cell::RefCell;
 
 #[derive(Default)]
 struct Mailbox {
     bytes: Vec<u8>,
-    #[cfg(not(feature = "lab"))]
     engine: Engine,
 }
 
@@ -31,21 +27,11 @@ pub extern "C" fn reserve(len: usize) -> *mut u8 {
 #[unsafe(no_mangle)]
 pub extern "C" fn exchange() -> *const u8 {
     MAIL.with_borrow_mut(|m| {
-        #[cfg(not(feature = "lab"))]
-        {
-            m.bytes = m.engine.exchange(&m.bytes);
-        }
-        #[cfg(feature = "lab")]
-        {
-            let mut input = m.bytes.splitn(2, |b| *b == b'\n');
-            let mode = std::str::from_utf8(input.next().unwrap_or_default()).unwrap_or_default();
-            m.bytes = crate::guard::answer(mode, input.next().unwrap_or_default());
-        }
+        m.bytes = m.engine.exchange(&m.bytes);
         m.bytes.as_ptr()
     })
 }
 
-#[cfg(not(feature = "lab"))]
 #[unsafe(no_mangle)]
 pub extern "C" fn decode() -> *const u8 {
     MAIL.with_borrow_mut(|m| {
@@ -62,23 +48,9 @@ pub extern "C" fn decode() -> *const u8 {
     })
 }
 
-#[cfg(not(feature = "lab"))]
-#[unsafe(no_mangle)]
-pub extern "C" fn query() -> *const u8 {
-    MAIL.with_borrow_mut(|m| {
-        let result = m
-            .engine
-            .query(&m.bytes)
-            .unwrap_or_else(|error| serde_json::json!({"error":error}));
-        m.bytes = serde_json::to_vec(&result).expect("query result");
-        m.bytes.as_ptr()
-    })
-}
-
 // Plan an authorized read on a disposable copy. Neither the busy phase nor
 // the ticket escapes. The caller must dispatch again and compare the actual
 // request before applying any observation to the live workflow.
-#[cfg(not(feature = "lab"))]
 impl Mailbox {
     fn planned_read(&self) -> Option<crate::Effect> {
         // Wire rejects externally tagged objects for unit variants too.
@@ -96,23 +68,8 @@ impl Mailbox {
     }
 }
 
-// Legacy transports can only prepare reads whose request is empty.
-#[cfg(not(feature = "lab"))]
-#[unsafe(no_mangle)]
-pub extern "C" fn plan_read() -> *const u8 {
-    MAIL.with_borrow_mut(|m| {
-        let plan = m
-            .planned_read()
-            .filter(|e| e.input.as_object().is_some_and(|map| map.is_empty()))
-            .map(|e| e.action);
-        m.bytes = serde_json::to_vec(&plan).expect("action or null");
-        m.bytes.as_ptr()
-    })
-}
-
 // An empty command can issue a request derived from Rust state, e.g. the
 // currently selected chart interval. Expose only that request to the host.
-#[cfg(not(feature = "lab"))]
 #[unsafe(no_mangle)]
 pub extern "C" fn plan_effect() -> *const u8 {
     #[derive(serde::Serialize)]

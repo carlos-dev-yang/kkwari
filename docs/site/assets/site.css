@@ -1,4 +1,4 @@
-/* kkwari · shared by the offline pages and the optional review bundle */
+/* kkwari · offline documentation */
 :root {
   color-scheme: light dark;
   --paper: light-dark(#faf8f3, #18221e);
@@ -7,7 +7,6 @@
   --line: light-dark(#a9a597, #68746c);
   --faint: light-dark(#d3cebf, #435147);
   --accent: light-dark(#b43616, #ff8962);
-  --berry: light-dark(#bc3c1c, #ff8962);
   --surface: light-dark(#efeade, #303e35);
   --primary: light-dark(#b43616, #ff9a78);
   --on-primary: light-dark(#fff, #18221e);
@@ -72,8 +71,8 @@ svg, img { display: block; max-width: 100% }
 }
 .masthead a { color: inherit; text-decoration: none }
 .brand { margin-right: auto; flex: none }
-.brand svg { width: clamp(8.2rem, 11.3vw, 11rem); height: auto }
-.brand .berry { color: var(--berry) }
+.brand svg { width: clamp(7rem, 9vw, 8.5rem); height: auto }
+.brand .dot { fill: light-dark(#d63532, #ff7270) }
 .masthead nav { gap: clamp(1.3rem, 2.35vw, 2.5rem) }
 .masthead nav a {
   display: flex;
@@ -120,14 +119,14 @@ h2 { font-size: clamp(1.95rem, 3.3vw, 3.125rem) }
 h1:lang(ko), h2:lang(ko), .label b:lang(ko) { line-height: 1.24; letter-spacing: -.055em }
 code, pre, table, .label span, figcaption { font-family: var(--mono) }
 .lead { font-size: clamp(1.12rem, 1.58vw, 1.4rem); line-height: 1.47 }
-.text-link, .primary, .next-link, .download {
+.text-link, .primary, .next-link {
   display: inline-flex;
   align-items: center;
   gap: .45em;
   font-weight: 550;
   min-height: 2.75rem;
 }
-.text-link .icon, .primary .icon, .next-link .icon, .download .icon { width: 1.1em; height: 1.1em }
+.text-link .icon, .primary .icon, .next-link .icon { width: 1.1em; height: 1.1em }
 .primary {
   text-decoration: none;
   background: var(--primary);
@@ -138,27 +137,6 @@ code, pre, table, .label span, figcaption { font-family: var(--mono) }
   font-size: clamp(1rem, 1.4vw, 1.25rem);
 }
 .primary:hover { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: .07em }
-.download { display: flex; width: fit-content; margin-top: .65rem }
-.bundle-file {
-  margin-top: 1rem;
-  border-inline-start: 2px solid var(--line);
-  padding-inline-start: .85rem;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.bundle-file code {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  color: var(--ink);
-  font-size: .95em;
-  -webkit-user-select: all;
-  user-select: all;
-}
-.bundle-file noscript { display: block }
-.bundle-file + p { margin-top: 1em }
-
 /* The same two column grid holds the example diagram and the case table. */
 .hero, .comparison {
   display: grid;
@@ -350,20 +328,6 @@ article li code[data-example] {
   line-height: 1.45;
 }
 article table { margin-block: 1.15em 1.25em }
-.measurements {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21em), 1fr));
-  gap: 1.3em 2em;
-  align-items: start;
-  margin-block: 1.25em;
-}
-.measurements table { margin: 0; font-family: inherit; font-size: .92em }
-.measurements caption { text-align: left; font-weight: 650; margin-bottom: .4em }
-.measurements thead { color: var(--muted) }
-.measurements thead th { font-weight: 500; white-space: nowrap }
-.measurements :is(th, td) { padding-block: .49em }
-.measurements :is(th, td):not(:first-child) { text-align: right }
-.measurements th:first-child { padding-left: 0 }
 article dl { margin-top: .8em }
 article dt { font-weight: 650; margin-block: 1.25em .25em }
 .snippet {
@@ -406,7 +370,6 @@ article dt { font-weight: 650; margin-block: 1.25em .25em }
   .masthead { gap: 1.3rem }
   .masthead nav, .tools { gap: .95rem }
   .masthead nav a { font-size: .955rem }
-  .brand svg { width: 7rem }
   .hero, .comparison { grid-template-columns: minmax(0,1fr); gap: 2rem }
   .hero, .manual, .comparison { max-width: 42rem; margin-inline: auto }
   .pitch h1, .pitch h1:lang(ko) { font-size: clamp(1.86rem, 10.2vw, 4.5rem); line-height: 1.05 }
@@ -443,7 +406,7 @@ article dt { font-weight: 650; margin-block: 1.25em .25em }
   .masthead nav a { font-size: clamp(.84rem, 3.7vw, 1rem); white-space: normal; text-wrap: balance }
   .masthead nav a[aria-current]::after { bottom: -1px }
   .tools { font-size: .95rem }
-  .brand svg { width: 6.75rem }
+  .brand svg { width: 6rem }
   .hero { padding-block: 2rem; gap: 1.9rem }
   .pitch .lead { font-size: 1.04rem }
   .install-command { gap: 0; padding: .25rem .2rem .25rem .8rem }
@@ -498,8 +461,7 @@ article dt { font-weight: 650; margin-block: 1.25em .25em }
 /* At enlarged text sizes, keep each number and diagnostic on one line. */
 @container page (width < 18rem) {
   table, tbody, tbody tr { display: block }
-  .measurements caption { display: block }
-  .measurements tbody :is(th, td) { padding-block: .18em }
+
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   tbody tr { border-block: 1px solid var(--line); padding-block: .4em }
   tbody tr + tr { border-top: none }
@@ -536,12 +498,12 @@ article dt { font-weight: 650; margin-block: 1.25em .25em }
 @media print {
   :root, :root[data-theme] { color-scheme: light }
   body { padding: 0; font-size: 11pt }
-  .masthead nav, .tools, .skip, .contents, .copy-button, .feedback, .actions, .continue, .download { display: none }
+  .masthead nav, .tools, .skip, .contents, .copy-button, .feedback, .actions, .continue { display: none }
   .manual { display: block; max-width: none; padding-block: 1rem }
   .hero, .comparison { grid-template-columns: 1fr 1fr; max-width: none; gap: 2rem }
   .pitch h1, .pitch h1:lang(ko) { font-size: 25pt }
   .pitch .lead, .pitch .install-note, .install-command code, figcaption, .label b, .label span { font-size: 10pt }
   h1, h2, h3 { break-after: avoid }
   .snippet, .snippet-bar, .snippet pre span { color: var(--ink); background: none; border-color: var(--line) }
-  .snippet, table, .specimen, .measurements { break-inside: avoid }
+  .snippet, table, .specimen { break-inside: avoid }
 }

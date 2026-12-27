@@ -5,6 +5,11 @@
     "scope": "review",
     "grants": ["observer"],
     "fields": ["sequence", "minutes", "asOf", "paused", "requestCount", "orderCount", "revenueKrw", "actionCount", "points", "sales", "recent"],
+    "groups": [
+      {"name": "points", "fields": ["at", "requests", "orders", "amountKrw", "interactions"]},
+      {"name": "sales", "fields": ["sku", "title", "available", "sold", "salesKrw"]},
+      {"name": "recent", "fields": ["eventNumber", "kind", "at", "detail"]}
+    ],
     "actions": ["pulse.read", "pulse.tick", "pulse.pause"]
   },
   {
@@ -13,6 +18,11 @@
     "scope": "review",
     "grants": ["observer"],
     "fields": ["sequence", "minutes", "asOf", "paused", "requestCount", "orderCount", "revenueKrw", "actionCount", "points", "sales", "recent"],
+    "groups": [
+      {"name": "points", "fields": ["at", "requests", "orders", "amountKrw", "interactions"]},
+      {"name": "sales", "fields": ["sku", "title", "available", "sold", "salesKrw"]},
+      {"name": "recent", "fields": ["eventNumber", "kind", "at", "detail"]}
+    ],
     "actions": ["pulse.read", "pulse.resume"]
   },
   {
@@ -21,6 +31,11 @@
     "scope": "review",
     "grants": ["observer"],
     "fields": ["sequence", "minutes", "asOf", "paused", "requestCount", "orderCount", "revenueKrw", "actionCount", "points", "sales", "recent"],
+    "groups": [
+      {"name": "points", "fields": ["at", "requests", "orders", "amountKrw", "interactions"]},
+      {"name": "sales", "fields": ["sku", "title", "available", "sold", "salesKrw"]},
+      {"name": "recent", "fields": ["eventNumber", "kind", "at", "detail"]}
+    ],
     "actions": ["pulse.read", "pulse.tick", "pulse.pause"]
   },
   {
@@ -29,6 +44,11 @@
     "scope": "review",
     "grants": ["observer"],
     "fields": ["sequence", "minutes", "asOf", "paused", "requestCount", "orderCount", "revenueKrw", "actionCount", "points", "sales", "recent"],
+    "groups": [
+      {"name": "points", "fields": ["at", "requests", "orders", "amountKrw", "interactions"]},
+      {"name": "sales", "fields": ["sku", "title", "available", "sold", "salesKrw"]},
+      {"name": "recent", "fields": ["eventNumber", "kind", "at", "detail"]}
+    ],
     "actions": ["pulse.read", "pulse.tick"]
   }
 ]

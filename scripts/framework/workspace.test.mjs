@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
@@ -27,9 +27,9 @@ test('the development root cannot be mistaken for the framework or leak samples 
   const fallback = pack('--ignore-scripts', '--json')
   assert.equal(fallback.status, 0, fallback.stderr)
   const [manifest] = JSON.parse(fallback.stdout)
-  assert.equal(manifest.name, 'kkwari-engine-lab')
+  assert.equal(manifest.name, 'kkwari-workspace')
   for (const file of manifest.files)
-    assert.match(file.path, /^(?:package\.json|README(?:\.en|\.ko)?\.md|LICENSE(?:\.md)?)$/)
+    assert.match(file.path, /^(?:package\.json|README(?:\.ko)?\.md|LICENSE(?:\.md)?)$/)
 })
 
 test('English and Korean framework guides execute the same installation, renderer and automation', () => {
@@ -37,9 +37,12 @@ test('English and Korean framework guides execute the same installation, rendere
   const commands = guide('README.md')
   assert.deepEqual(
     commands.map((item) => item.language),
-    ['sh', 'sh', 'js', 'js'],
+    ['sh', 'sh', 'json', 'js', 'js'],
   )
   assert.deepEqual(guide('README.ko.md'), commands)
+  const roles = JSON.parse(readFileSync(join(repo, 'examples/club/workflows/gallery/views.json'), 'utf8'))
+  const voter = roles.find((role) => role.case === 'read' && role.grants.join(',') === 'audience,voter')
+  assert.deepEqual(JSON.parse(commands[2].source), voter)
 })
 
 test('the installed booklet exercise has the same commands and decision in both languages', () => {

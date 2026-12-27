@@ -1,5 +1,4 @@
-// Produce one private, local review archive from the working tree, including
-// when the input is the history-free development ZIP. No npm ci or Git.
+// Build a local npm package from the source checkout without installing dependencies.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -187,6 +186,6 @@ try {
 const { archive, inventory } = result
 const file = writeArchive(archive)
 console.log(JSON.stringify({
-  ok: true, file, bytes: archive.length, sha256: hash(archive), reviewOnly: true, release: 'blocked',
+  ok: true, file, bytes: archive.length, sha256: hash(archive),
   files: inventory.length, ...(brief ? {} : { inventory }),
 }))

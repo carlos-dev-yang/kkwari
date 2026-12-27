@@ -9,14 +9,13 @@ export class KkwariError extends Error {
     this.code = code
   }
 }
-export { KkwariError as RelayError }
 
 // Reserve room for the settlement envelope inside the engine's 128 KiB frame.
 const MAX_OBSERVATION = 120 * 1024
 
 // JSON.stringify drops functions, undefined, symbols and accessors. Avoid
 // silently changing an in-memory message before Rust sees the JSON.
-export function assertWire(value, depth = 0) {
+export function assertWire(value, depth = 0, inputFields, member) {
   const fail = () => {
     throw new KkwariError('INVALID_INPUT')
   }
@@ -27,7 +26,16 @@ export function assertWire(value, depth = 0) {
     return
   }
   if (typeof value === 'number') {
-    if (!Number.isSafeInteger(value) || Object.is(value, -0)) fail()
+    if (!Number.isFinite(value) || Object.is(value, -0)) fail()
+    if (!Number.isSafeInteger(value)) {
+      // The Worker cannot receive these numbers without breaking the wire
+      // contract. Match Rust's strict JSON errors for advertised input fields.
+      if (!inputFields) fail()
+      const code = Number.isInteger(value) ? 'OUT_OF_RANGE' : 'INVALID_TYPE'
+      const path = depth === 0 ? '$.input'
+        : depth === 1 && Object.hasOwn(inputFields, member) ? '$.input.' + member : '$'
+      throw Object.assign(new KkwariError(code), { path })
+    }
     return
   }
   if (typeof value !== 'object') fail()
@@ -42,11 +50,11 @@ export function assertWire(value, depth = 0) {
     if (typeof key !== 'string' || !key.isWellFormed() || (array && !/^(0|[1-9][0-9]*)$/.test(key))) fail()
     const d = Object.getOwnPropertyDescriptor(value, key)
     if (!d.enumerable || !Object.hasOwn(d, 'value')) fail()
-    assertWire(d.value, depth + 1)
+    assertWire(d.value, depth + 1, inputFields, key)
   }
 }
 
-export function pause(ms, signal) {
+function pause(ms, signal) {
   if (signal.aborted) return Promise.reject(new KkwariError('CLOSED'))
   return new Promise((resolve, reject) => {
     const cancel = () => {
@@ -149,27 +157,6 @@ export function createHost({ core, perform, wait = pause, observe, strictEffects
   }
 }
 
-// A failed request is an observation, not permission to start a second write.
-// A host must supply a concrete allowlisted endpoint. Nothing in the model's
-// arguments, an API result or an engine effect is interpreted as a URL.
-async function request(url, body, signal, timeoutMs = 5000, headers = {}) {
-  assertWire(body)
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { ...headers, 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]),
-    redirect: 'error',
-    cache: 'no-store',
-  })
-  if (!res.ok) throw new KkwariError(res.status === 403 ? 'FORBIDDEN' : 'TRANSPORT')
-  return res
-}
-
-export async function postJSON(url, body, signal, timeoutMs) {
-  return (await request(url, body, signal, timeoutMs)).json()
-}
-
 // Preserve bytes across the transport. Only the active Rust codec may
 // decode a service observation. Retain enough room for the settle envelope.
 export async function readObservation(response) {
@@ -194,32 +181,4 @@ export async function readObservation(response) {
     offset += bytes.length
   }
   return data
-}
-
-export function httpEffects(url, context, settings) {
-  return async (effect, signal) => {
-    try {
-      const response = await request(
-        url,
-        {
-          ...context,
-          request: { action: effect.action, input: effect.input },
-          ...(settings ? { settings: settings() } : {}),
-        },
-        signal,
-      )
-      return await readObservation(response)
-    } catch (error) {
-      return { kind: 'failure', code: error.code === 'FORBIDDEN' ? 'FORBIDDEN' : 'TRANSPORT' }
-    }
-  }
-}
-
-// A production adapter can bind a server-side credential once. Effect data
-// cannot override the URL, headers or the AbortSignal.
-export function serviceEffects(url, headers = {}, timeoutMs = 5000) {
-  return async ({ action, input }, signal) => {
-    const response = await request(url, { action, input }, signal, timeoutMs, headers)
-    return readObservation(response)
-  }
 }

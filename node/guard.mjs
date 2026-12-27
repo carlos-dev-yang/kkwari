@@ -1,11 +1,8 @@
 // Raw bytes in, Rust-authorized JSON out. Never parse untrusted text here.
 import { assertWire } from '../runtime/host.mjs'
 import { execFileSync } from 'node:child_process'
-import { root, local, nativeBinary } from './locations.mjs'
-import { readFileSync } from 'node:fs'
+import { nativeBinary } from './locations.mjs'
 
-const dir = root
-let port
 export class InvalidDocument extends Error {
   constructor(diagnostic) {
     super(diagnostic.code + ' at ' + diagnostic.path)
@@ -49,37 +46,19 @@ export function prepare(items) {
   flush()
 }
 
-export function validate(mode, raw, target = local() ? 'native' : 'wasm') {
+export function validate(mode, raw) {
   const bytes = typeof raw === 'string' ? Buffer.from(raw) : raw
   if (!(bytes instanceof Uint8Array)) throw new TypeError('Raw JSON bytes required')
-  let result
-  if (target === 'native') {
-    const cached = prepared.size ? prepared.get(keyFor(mode, bytes.subarray(0, 524289))) : undefined
-    const line =
-      cached ??
-      execFileSync(nativeBinary(), ['--guard', mode], {
-        input: bytes.subarray(0, 524289),
-        maxBuffer: 2 ** 22,
-        encoding: 'utf8',
-      })
-    if (
-      local() &&
-      !cached &&
-      ['stats', 'scope', 'effect'].includes(mode) &&
-      bytes.length <= 4096 &&
-      prepared.size < 8192
-    )
-      prepared.set(keyFor(mode, bytes), line)
-    result = JSON.parse(line)
-  } else {
-    port ??= new WebAssembly.Instance(new WebAssembly.Module(readFileSync(dir + 'dist/guard.wasm'))).exports
-    const input = Buffer.concat([Buffer.from(mode + '\n'), bytes.subarray(0, 524289)])
-    const address = port.reserve(input.length)
-    if (!address) throw new RangeError('Validation limit')
-    new Uint8Array(port.memory.buffer, address, input.length).set(input)
-    const ptr = port.exchange()
-    result = JSON.parse(Buffer.from(port.memory.buffer, ptr, port.length()).toString('utf8'))
-  }
+  const input = bytes.subarray(0, 524289)
+  const cached = prepared.size ? prepared.get(keyFor(mode, input)) : undefined
+  const line = cached ?? execFileSync(nativeBinary(), ['--guard', mode], {
+    input,
+    maxBuffer: 2 ** 22,
+    encoding: 'utf8',
+  })
+  if (!cached && ['stats', 'scope', 'effect'].includes(mode) && bytes.length <= 4096 && prepared.size < 8192)
+    prepared.set(keyFor(mode, bytes), line)
+  const result = JSON.parse(line)
   if (result.error) throw new InvalidDocument(result.error)
   return result.value
 }

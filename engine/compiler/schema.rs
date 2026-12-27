@@ -122,7 +122,6 @@ const ENVELOPE: &[&str] = &[
     "code",
     "actions",
     "stamp",
-    "userGuidance",
     "effect",
     "effects",
     "phases",

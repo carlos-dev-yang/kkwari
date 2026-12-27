@@ -1,17 +1,17 @@
 # 내 앱에서 kkwari 사용하기
 
-[English](README.md) · [첫 카운터](../../README.ko.md) · [인쇄 작업대](../../examples/standalone/README.ko.md) · [설계와 Crux 비교](design.ko.md) · [React · Vue · DOM](../../examples/renderers/README.ko.md)
+[English](README.md) · [첫 카운터](../../README.ko.md) · [예제](../../examples/README.ko.md) · [설계와 코드 구조](../architecture.ko.md)
 
-0.4.0 설치본에는 CLI, 계약 컴파일러, Rust 엔진과 브라우저 Worker가 들어 있습니다. 업무 규칙, UI와 서버는 앱이 제공합니다. 로컬 규칙부터 시작해 공개 HTTP 조회를 추가하거나 [호스트 규격](../../packages/kkwari/HOST.ko.md)에 따라 로그인 세션, 쓰기와 실시간 갱신을 연결하세요. [Print Club](../../examples/club/README.ko.md)은 이 설치본과 자체 Go 서버로 만든 앱입니다. [Folio](../kkwari/folio.ko.md)는 이전 실험 프로젝트입니다.
+0.1.0 설치본에는 CLI, 계약 컴파일러, Rust 엔진과 브라우저 Worker가 들어 있습니다. 업무 규칙과 UI는 앱에 작성합니다. 카운터 같은 로컬 업무는 브라우저에서 정적 파일만으로 실행됩니다. 앱의 API가 필요하면 공개 HTTP 조회를 추가하거나 [호스트 규격](../../packages/kkwari/HOST.ko.md)에 따라 로그인, 저장과 실시간 갱신을 연결하세요. [Print Club](../../examples/club/README.ko.md)에는 직접 실행해 볼 수 있는 로컬 Go 서버가 들어 있습니다.
 
 ## 한 번만 준비하기
 
-macOS 또는 Linux에서 Node.js 24 이상, npm, 최신 stable Rust와 Cargo, 네이티브 링커, rustup을 준비하세요. 패키지는 로컬 `node_modules/kkwari`에 설치합니다. 공개 레지스트리에는 발행하지 않았습니다. 전체 개발 저장소에서 `npm run pack:framework`를 실행하면 `npm ci` 없이 `dist/framework/kkwari-0.4.0.tgz`가 생깁니다. [개별 파일 목록과 지문](../open-source/README.md#기본-npm-패키지-만들기와-설치)도 확인할 수 있습니다.
+macOS 또는 Linux에서 Node.js 24 이상, npm, 최신 안정판 Rust와 Cargo, 네이티브 링커, rustup을 준비하세요. [복제한 저장소](../../README.ko.md#소스에서-카운터-실행하기) 루트에서 `npm run pack:framework`를 실행하면 `npm ci` 없이 `dist/framework/kkwari-0.1.0.tgz`가 생깁니다. [패키지 파일 목록](../../scripts/framework/files.txt)에서 어떤 파일이 포함되는지 확인할 수 있습니다.
 
-다음 명령은 `package.json`이 있는 별도 앱에서 실행하세요. 이후 `npm ci`를 쓰려면 패키지 파일을 유지해야 합니다. 앱을 옮길 때는 설치 파일을 `vendor/` 아래에 두고 상대 경로로 설치하면 됩니다.
+아래 명령은 `package.json`이 있는 별도 앱에서 실행합니다. 첫 줄은 실제 설치 파일 경로로 바꾸세요. 앱을 옮겨도 `npm ci`가 동작하려면 설치 파일을 앱의 `vendor/`에 두고 상대 경로로 설치하세요.
 
 ```sh
-npm install --save-dev /path/to/kkwari-0.4.0.tgz
+npm install --save-dev /path/to/kkwari-0.1.0.tgz
 ./node_modules/.bin/kkwari init
 ./node_modules/.bin/kkwari new meter
 ./node_modules/.bin/kkwari context meter --case add
@@ -20,7 +20,7 @@ rustup target add wasm32-unknown-unknown
 ./node_modules/.bin/kkwari build --brief
 ```
 
-첫 업무 검사는 2개 사례를 6회 대조하고 화면 계약을 1회 확인합니다. 브라우저 빌드의 최종 검사는 12회 대조, 화면 계약 2회입니다. 첫 Rust 컴파일 때는 의존성을 내려받을 수 있습니다. 이후에는 `.kkwari/target`에 있는 빌드 결과를 재사용합니다. 이전 CLI가 만든 폴더에 Cargo의 `CACHEDIR.TAG`가 없으면 기존 파일을 보존하고 `.kkwari/target-v2`에서 빌드합니다. Wasm 대상은 `build`에 필요합니다. `dist/kkwari/`에 생성된 파일을 사용하는 완전한 HTML 예제는 [첫 카운터](../../README.ko.md)에서 확인하세요.
+`runs`는 사례 하나를 엔진 하나에서 재생해 대조할 때마다 1씩 셉니다. 첫 검사는 2개 사례를 네이티브에서 총 2회 대조하고 화면 계약을 1회 확인합니다. 빌드의 최종 검사는 네이티브와 Wasm을 합해 총 4회 대조하고 화면 계약을 2회 확인합니다. 첫 Rust 컴파일 때는 의존성을 내려받을 수 있습니다. 이후에는 `.kkwari/target`에 있는 빌드 결과를 재사용합니다. Wasm 대상은 `build`에 필요합니다. `dist/kkwari/`에 생성된 파일을 사용하는 완전한 HTML 예제는 [첫 카운터](../../README.ko.md#합계를-화면에-표시하기)에서 확인하세요.
 
 ## 누가 무엇을 관리하는가
 
@@ -63,7 +63,26 @@ CLI는 선택한 업무, 공유 규칙, Cargo가 해석한 로컬 의존성의 �
 ./node_modules/.bin/kkwari build --brief
 ```
 
-독립 인수 시험은 JSON 시나리오가 들어 있는 폴더를 `check --against ./acceptance` 또는 `build --against ./acceptance`에 지정합니다. 기본 검사에 추가로 실행하며 기대값을 자동으로 갱신하지 않습니다. 공개할 때 승인한 `engine/features/meter/contract.json`을 `engine/published/meter.json`에 보관하면 검사 대상 인터페이스가 달라질 때 버전을 올려야 합니다. 명령 설명과 모의 설정은 이 비교에서 제외합니다. 기준을 변경할 때는 별도로 검토하세요.
+독립 인수 시험은 JSON 시나리오가 들어 있는 폴더를 `check --against ./acceptance` 또는 `build --against ./acceptance`에 지정합니다. 기본 검사에 추가로 실행하며 기대값을 자동으로 갱신하지 않습니다.
+
+`new meter`로 만든 카운터는 계약 버전 1로 시작합니다. 예제를 실행할 때는 버전을 관리할 필요가 없습니다. 앱에서 공개한 계약의 변경을 추적하려면 검토한 `engine/features/meter/contract.json`을 `engine/published/meter.json`에 보관하세요. 이후 검사 대상 인터페이스가 달라질 때는 버전을 올려야 합니다. 명령 설명과 모의 설정은 비교에서 제외합니다. 기준을 변경할 때는 별도로 검토하세요.
+
+전체 검사와 빌드에서 승인한 업무 폴더가 사라지면 `MISSING_PUBLISHED_MODULE`로 중단합니다. 업무를 의도적으로 삭제할 때는 해당 승인 파일의 삭제도 함께 검토하세요. 업무 하나만 지정한 검사는 다른 업무를 빌드하지 않습니다.
+
+### 업무 결과와 화면 검사
+
+`cases/*.json`에 `scope`와 입력, 기대값을 적습니다. 검사기는 첫 수락 단계부터 끝까지 실제 컨트롤러를 통해 같은 명령을 실행하고 상태 전이와 외부 요청을 대조합니다. 일반 업무 결과는 맞아도 화면에 연결할 수 없으면 `PROJECTION_MISMATCH`에서 해당 단계를 확인하세요. 공개 사례는 추가 권한 없이 실행하며 다른 범위의 구조 검사에는 해당 업무의 모든 권한을 사용합니다.
+
+권한별 검사는 `views.json`에 별도로 작성합니다. 예를 들어 투표자의 목록에 어떤 열이 있어야 하는지 아래처럼 적습니다.
+
+```json
+{"case":"read","step":1,"scope":"review","grants":["audience","voter"],
+ "fields":["sequence","turn","round","open","timed","remaining","total","leaders","choice","works"],
+ "groups":[{"name":"works","fields":["sku","title","votes","percent","leader","canCast"]}],
+ "actions":["gallery.read","gallery.cast"]}
+```
+
+[Print Club 투표 사례](../../examples/club/workflows/gallery/views.json)에서 관람자는 `choice`와 `works[].canCast`를 볼 수 없습니다. `groups`를 지정하면 빈 목록에서도 그룹과 열 순서를 대조하며 각 원소의 키도 검사합니다. `groups: []`는 그룹이 없어야 한다는 뜻입니다. `groups`를 생략하면 최상위 열과 동작만 비교합니다. 일부 행에 값이 없어도 되는 열은 같은 수준의 `fields`에 포함하고 `"optional":["tag"]`처럼 명시하세요. 허용한 열 설명은 남고 값이 없는 행에서는 해당 속성만 생략됩니다.
 
 ## 컨트롤러 연결하기
 
@@ -107,18 +126,18 @@ screen.watch(stock => {
 
 HTTPS 또는 localhost에서 생성 폴더 전체를 같은 버전으로 제공합니다. `.mjs`에는 JavaScript 모듈 MIME 타입, Wasm에는 `application/wasm`을 사용하세요. Worker와 파일은 페이지와 같은 출처에서 제공합니다. 콘텐츠 보안 정책을 사용한다면 Worker, Wasm과 필요한 서버 연결을 허용해야 합니다. 브라우저에 전달하는 코드는 누구나 읽을 수 있으므로 비밀값을 넣지 마세요. [로컬 예제 서버](../../examples/standalone/server.mjs)는 공개할 경로와 MIME 타입을 제한합니다.
 
-같은 패키지 버전을 써도 앱 빌드 결과는 달라질 수 있습니다. 한 번에 만든 `dist/kkwari/` 전체를 `binding.mjs`와 `engine.wasm`까지 한 경로에 보관하세요. Worker 시작 중 `INCOMPATIBLE`이 나오면 배포 경로나 캐시에 다른 빌드가 섞였는지 확인하세요. 한 벌로 복구한 뒤 문서를 새로 여세요. [Linux와 macOS 교차 검사](../../evidence/framework/v0.4/README.ko.md)에 재현 과정을 담았습니다.
+같은 패키지 버전을 써도 앱 빌드 결과는 달라질 수 있습니다. 한 번에 만든 `dist/kkwari/` 전체를 `binding.mjs`와 `engine.wasm`까지 한 경로에 보관하세요. Worker 시작 중 `INCOMPATIBLE`이 나오면 배포 경로나 캐시에 다른 빌드가 섞였는지 확인하세요. 한 벌로 복구한 뒤 문서를 새로 여세요.
 
 ## 로그인 업무 연결하기
 
 1. 앱의 로그인 폼에서 서비스에 인증을 요청합니다. 서비스가 같은 출처의 세션 쿠키를 발급합니다. `startKkwari`에 역할이나 인증 정보를 넘기지 마세요.
 2. `engine/host.json`을 추가하고 다시 빌드합니다. [호스트 규격](../../packages/kkwari/HOST.ko.md)에서 설정 파일, 세션, 외부 요청과 실시간 메시지, 실패 처리를 확인하세요. [Print Club의 Go 코드](../../examples/club/server)에서 서버 구현도 볼 수 있습니다.
-3. `build --brief`의 `requiresEndpoint`를 확인합니다. 공개 API를 쓸 때만 `endpoint`를 지정합니다. 설정한 로그인 업무만 있으면 `startKkwari()`로 시작합니다. 두 종류를 섞어도 같은 컨트롤러를 씁니다.
+3. `build --brief`의 `requiresEndpoint`를 확인합니다. `requiresEndpoint`가 참일 때만 `endpoint`를 지정하세요. 로컬 업무, 경로를 지정한 GET 조회, 호스트에 등록한 업무만 있으면 `startKkwari()`로 시작합니다. 불필요한 주소를 전달하면 `INVALID_INPUT`으로 거절됩니다. 두 종류를 섞어도 같은 컨트롤러를 씁니다.
 4. `follow`를 선언했다면 `app.connection`을 구독해 연결 상태를 표시합니다. 실행 가능한 동작은 현재 화면에서, 한 번의 제출 결과는 해당 회신에서 확인합니다. 재연결 중이거나 갱신에 실패해 `delayed`가 되면 마지막으로 받은 값임을 표시하세요. 권한이 사라지면 따로 보관한 초안도 지우고 새 문서에서 다시 로그인하세요.
 
 ## 화면 없는 실행과 에이전트
 
-`./node_modules/.bin/kkwari run meter`는 JSON 줄 입력을 받고 `./node_modules/.bin/kkwari mcp meter`는 MCP 표준 입출력으로 엽니다. 두 명령 모두 로컬 동작만 있는 공개 업무에 한정합니다. [실행 예제](headless.ko.md)에서 응답의 리비전으로 다음 호출을 만들고, [비교 연구](../research/README.ko.md)에서 실행 일치와 개발 생산성을 구분합니다.
+`./node_modules/.bin/kkwari run meter`는 JSON 줄 입력을 받고 `./node_modules/.bin/kkwari mcp meter`는 MCP 표준 입출력으로 엽니다. 두 명령 모두 로컬 동작만 있는 공개 업무에 한정합니다. [실행 예제](headless.ko.md)에서 응답의 리비전으로 다음 호출을 만드는 방법을 확인하세요.
 
 ## 빌드 자동화
 
@@ -140,6 +159,8 @@ Node API의 `project`에 앱 경로를 지정할 수 있습니다. 같은 CLI �
 | `PROJECT_EXISTS`, `OUTPUT_CONFLICT` | 기존 파일을 보존합니다. 직접 작성한 파일은 생성 폴더 밖으로 옮깁니다. |
 | `PROJECT_BUSY` | 진행 중인 작업을 확인합니다. 오래된 잠금이라면 `.kkwari/run.lock`에 적힌 PID를 확인하고 정리합니다. |
 | `SOURCE_CHANGED` | 변경한 파일을 모두 저장한 뒤 같은 검사를 다시 실행합니다. |
+| `CACHE_CONFLICT` | `.kkwari/target`에 Cargo가 남긴 `CACHEDIR.TAG`가 없거나 경로가 다른 파일과 겹칩니다. 표시된 경로의 내용을 확인한 뒤 다른 위치에 옮기고 다시 실행하세요. |
+| `ENGINE_VERSION_MISMATCH` | `engine/Cargo.toml`과 `engine/compiler/Cargo.toml`의 패키지 버전을 설치한 CLI와 맞추세요. 앱 루트에서 `cargo update --manifest-path engine/Cargo.toml -p kkwari-engine -p kkwari-compiler`를 실행하고 다시 빌드하세요. |
 | `INPUT_TRACKING_REQUIRED` | 같은 패키지로 임시 앱에서 `init`을 실행해 `engine/build.rs`를 비교합니다. 직접 추가한 단계는 유지하고 `KKWARI_APP_INPUTS` 지시문을 복원합니다. Cargo 설정이 이 변수를 덮어쓰는지도 확인합니다. |
 | `AMBIENT_INPUT`, `RULE_BOUNDARY` | I/O를 호스트로 옮기고 공유 규칙을 명시합니다. 이 검사는 신뢰할 수 없는 Rust를 격리하는 장치가 아닙니다. |
 | `CASE_MISMATCH`, `VIEW_MISMATCH` | 첫 차이와 독립 사례, 계약을 확인합니다. 실제 출력으로 기대값을 덮어쓰지 않습니다. |
@@ -148,14 +169,15 @@ Node API의 `project`에 앱 경로를 지정할 수 있습니다. 같은 CLI �
 
 ## 프레임워크 개발 시 검증
 
-[0.4.0의 검증 자료](../../evidence/framework/v0.4/README.ko.md)에는 화면을 닫는 시점, WebSocket과 SSE 재연결, 저장 결과, 빌드 비용을 대조한 기록이 있습니다. 한 버전의 여러 실험본이 있으니 설치 파일의 지문을 확인하세요. 이전 검토본에서 바꿀 때는 새 경로에 보관하고 앱의 잠금 파일을 갱신하세요.
+저장소 루트에서 `rustup target add wasm32-unknown-unknown`을 한 번 실행해 두세요. `npm run check`는 소스와 Rust 작업공간, 설치본을 검사합니다. Rust 검사에는 rustfmt과 Clippy가 필요합니다. 설치본과 Rust 연동만 확인하려면 `npm run test:framework`를 사용하세요.
 
-선택 검사인 `npm run test:framework:existing`은 실제 React·Vue 앱에 설치본을 추가해 기존 잠금 항목을 대조하고 Chromium에서 세 화면을 확인합니다. [공유 카운터](../../examples/renderers/README.ko.md)의 React·Vue·esbuild를 설치한 npm 캐시가 필요합니다.
+전체 검사는 Go를 설치하고 `npm ci`와 `./node_modules/.bin/playwright install chromium`으로 브라우저 도구를 준비한 뒤 `npm run verify`로 실행합니다. `check`에 웹, 안내 사이트와 Print Club 검사를 추가합니다. 각 항목은 아래 명령으로 따로 확인할 수 있습니다.
 
-[0.3.1 호스트 검증](host-validation.ko.md)에 로그인 앱과 브라우저 검사, 업무 규칙을 변경한 뒤의 비용을 정리했습니다. [0.3.0의 기록](validation.ko.md)은 공개 업무의 시작 조건을 다룹니다. 배포 시에는 검증한 한 빌드의 브라우저 폴더를 그대로 옮기세요.
+| 명령 | 검증 범위 |
+| --- | --- |
+| `npm run test:framework:web` | TypeScript, 문서의 코드, React·Vue·DOM, Worker 및 로컬 API |
+| `npm run test:site` | 정적 안내 사이트와 실행 예제 |
+| `npm run test:framework:existing` (선택, `verify`와 별도) | 기존 앱의 잠금 파일과 세 화면. [공유 카운터](../../examples/renderers/README.ko.md)의 React·Vue·esbuild를 설치한 npm 캐시 필요 |
+| `npm run test:club` | 로컬 Go 서버의 세션 변경, 주문 저장, WebSocket·SSE 재연결 |
 
-전체 개발 저장소에서 `npm run test:framework`로 패키지와 Rust 소비자를 검사합니다. `npm ci` 후 `./node_modules/.bin/playwright install chromium`으로 Chromium 전체를 설치합니다. 헤드리스 셸만 있으면 페이지 수명 검사가 시작되지 않습니다. 새 Linux CI 환경에서는 `./node_modules/.bin/playwright install --with-deps chromium`으로 시스템 의존성도 설치할 수 있습니다.
-
-`npm run test:framework:web`으로 TypeScript, 문서 예제, 선택 프레임워크, Worker와 API, 실제 화면을 확인합니다. 공개 조회 장애 처리와 인쇄 작업대 시나리오는 Chromium에서 검사합니다.
-
-Go를 설치하고 `npm run test:club`을 실행하면 독립 설치부터 세션 변경, 서버 저장과 실제 WebSocket·SSE 연결까지 확인합니다. 세 브라우저를 준비한 뒤 두 명령에 `KKWARI_BROWSERS=chromium,firefox,webkit`을 지정하면 렌더러와 안내 예제, Print Club 검사를 확장합니다. 이전 프로젝트는 [Folio 검사](../client/validation.ko.md)에서 따로 다룹니다.
+Firefox와 WebKit을 설치한 뒤 `KKWARI_BROWSERS=chromium,firefox,webkit`을 지정하면 웹 및 Print Club 검사의 일부를 세 브라우저에서 실행할 수 있습니다.

@@ -20,11 +20,13 @@ function mountViews(reader, send) {
     clear.onclick = action ? () => send(action, {}) : null
     if (!view) closed()
   })
-  return () => {
-    stop()
-    unmount()
-    clear.disabled = true
-    clear.onclick = null
+  return {
+    unmount() {
+      stop()
+      unmount()
+      clear.disabled = true
+      clear.onclick = null
+    },
   }
 }
 
@@ -37,17 +39,17 @@ function mountButton(reader, send) {
     async function submit() {
       if (reader.getSnapshot()) toggle.disabled = once.disabled = true
       const code = await send(add, { amount: 1 })
-      if (reader.getSnapshot()) {
-        toggle.disabled = false
-        bind()
-      }
+      if (reader.getSnapshot()) toggle.disabled = false
       return code
     }
   }
   bind()
-  return () => {
-    once.disabled = true
-    once.onclick = null
+  return {
+    refresh: bind,
+    unmount() {
+      once.disabled = true
+      once.onclick = null
+    },
   }
 }
 
@@ -60,6 +62,7 @@ async function start() {
     throw Error('Build the meter example first.')
   }
 
+  let current
   function show(views) {
     const reader = flow.attach()
     if (!reader.getSnapshot()) return closed()
@@ -72,13 +75,17 @@ async function start() {
       } catch (error) {
         if (reader.getSnapshot()) notice.textContent = 'Could not apply the command. ' + error.code
         return error.code
+      } finally {
+        // This submission may have started on a screen that has since
+        // detached. The current button has no subscription to update it.
+        current.refresh?.()
       }
     }
 
-    const unmount = views ? mountViews(reader, send) : mountButton(reader, send)
+    current = views ? mountViews(reader, send) : mountButton(reader, send)
     toggle.onclick = () => {
       if (!reader.getSnapshot()) return
-      unmount()
+      current.unmount()
       reader.detach()
       show(!views)
     }

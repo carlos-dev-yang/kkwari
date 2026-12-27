@@ -60,6 +60,7 @@ type clubState struct {
 	Events                  []activity
 	Gallery                 galleryState
 	Operations              map[string]operation
+	Closed                  map[string]bool `json:",omitempty"`
 }
 
 // Only the local server owns the file. Request counts are process-local,
@@ -73,6 +74,9 @@ type domain struct {
 	now     func() int64
 	asOf    int64
 	traffic [900]sample
+	// Non-durable grace only. Losing a probe can delay a final decision,
+	// but can never make a durably closed reference usable again.
+	probes map[string]int64
 }
 
 func seed(now int64) *clubState {
@@ -107,7 +111,7 @@ func openDomain(filename string) (*domain, error) {
 		lock.Close()
 		return nil, errors.New("Print Club data file already in use")
 	}
-	d := &domain{file: filename, lock: lock, now: func() int64 { return time.Now().Unix() }}
+	d := &domain{file: filename, lock: lock, now: func() int64 { return time.Now().Unix() }, probes: make(map[string]int64)}
 	randomBytes(d.key[:])
 	d.asOf = d.now()
 	if err = d.load(); err != nil {
@@ -222,6 +226,26 @@ func (s *clubState) valid() bool {
 // A persisted order must have exactly one matching write receipt, and a
 // cancelled order also needs a cancellation receipt for the same owner.
 func (s *clubState) validReceipts() bool {
+	for key, closed := range s.Closed {
+		actor, tail, _ := strings.Cut(key, "/")
+		module, ref, _ := strings.Cut(tail, "/")
+		_, committed := s.Operations[key]
+		if !closed || committed || profiles[actor] == "" || !domainID.MatchString(ref) {
+			return false
+		}
+		switch module {
+		case "market", "social":
+			if len(ref) != 64 {
+				return false
+			}
+		case "gallery":
+			if ref == s.Gallery.Turns[actor].Next {
+				return false
+			}
+		default:
+			return false
+		}
+	}
 	orders := make(map[string]bool, len(s.Orders))
 	for _, o := range s.Orders {
 		orders[o.Account+"/market.order/"+o.Number] = true

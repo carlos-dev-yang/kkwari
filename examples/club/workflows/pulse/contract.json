@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 1,
   "edges": {"blank":["pulseLoading"],"pulseLoading":["pulseReady","pulseStale"],"pulseReady":["pulseLoading","pulsePaused"],"pulsePaused":["pulseLoading"],"pulseStale":["pulseLoading"]},
   "types": {
     "Sample": {"at":[1,9999999999],"requests":[0,1000000],"orders":[0,1000000],"amountKrw":[0,1000000000000],"interactions":[0,1000000]},

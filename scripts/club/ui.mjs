@@ -1,12 +1,4 @@
-// Run from the development checkout. Only the supplied built app is served.
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
-import { once } from 'node:events'
-import { accessSync, constants, mkdtempSync, readFileSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
-import { createInterface } from 'node:readline'
-import { chromium } from 'playwright'
 
 const by = (page, id) => page.getByTestId(id)
 const click = (page, id) => by(page, id).click()
@@ -122,15 +114,15 @@ async function delayed(page) {
 
 // Suspend only this test's child. The real Worker detects transport loss
 // and reconnects after Go resumes. No business responses are synthesized.
-async function outage(page) {
+async function outage(page, { pauseServer, resumeServer }) {
   const keys = ['market', 'social', 'pulse', 'gallery']
-  assert.ok(await by(page, 'market').getAttribute('data-connection'), '--disconnect requires app.connection')
+  assert.ok(await by(page, 'market').getAttribute('data-connection'), 'Print Club must provide app.connection')
   const channels = state => Promise.all(keys.map(key =>
     by(page, key).and(page.locator('[data-connection=' + state + ']')).waitFor({ timeout: 24000 })))
   await channels('online')
   const first = await by(page, 'market-connection').elementHandle()
   try {
-    assert.ok(server.kill('SIGSTOP'))
+    pauseServer()
     await channels('reconnecting')
     for (const key of keys) await shown(page, key + '-connection', /다시 연결/)
     await shown(page, 'market-connection', /마지막/)
@@ -150,14 +142,15 @@ async function outage(page) {
     await click(page, 'nav-home')
     await channels('reconnecting')
   } finally {
-    server.kill('SIGCONT')
+    resumeServer()
   }
   await channels('online')
   for (const key of keys) assert.equal(await by(page, key + '-connection').textContent(), '')
   await shown(page, 'cart-total', /^56,000원$/)
 }
 
-async function exercise(browser, { url, codes }, ledger) {
+async function exercise(service, newContext) {
+  const { url, codes, ledger } = service
   const errors = []
   async function open(actor, context) {
     const page = await context.newPage()
@@ -175,9 +168,6 @@ async function exercise(browser, { url, codes }, ledger) {
     if (actor) assert.equal(await by(page, 'actor').innerText(), actor)
     return page
   }
-  function newContext() {
-    return browser.newContext({ viewport: { width: 320, height: 750 } })
-  }
   const context = await newContext()
   const offline = route => route.request().postDataJSON().action.startsWith('pulse.') ? route.abort() : route.continue()
   await context.route('**/api/effects', offline)
@@ -187,11 +177,11 @@ async function exercise(browser, { url, codes }, ledger) {
   await context.unroute('**/api/effects', offline)
   await click(page, 'pulse-retry')
   await by(page, 'chart').getByRole('img').waitFor()
-  if (disconnect) await delayed(page)
+  await delayed(page)
   const sibling = await open(null, context)
   await keyboard(page, sibling)
   await sibling.close()
-  if (disconnect) await outage(page)
+  await outage(page, service)
   await lostReplies(page, ledger, '회신을 잃은 글', '')
   await lostReplies(page, ledger, '결과를 확인할 글', '편집 중인 다음 글')
   const curator = await open('curator', await newContext())
@@ -222,28 +212,17 @@ async function exercise(browser, { url, codes }, ledger) {
   assert.deepEqual(errors, [])
 }
 
-const disconnect = process.argv[3] === '--disconnect'
-if (process.argv.length !== (disconnect ? 4 : 3))
-  throw Error('Usage: node scripts/club/ui.mjs <built-app-directory> [--disconnect]')
-const cwd = resolve(process.argv[2])
-const program = join(cwd, 'club')
-accessSync(program, constants.X_OK)
-const folder = mkdtempSync(join(tmpdir(), 'club-ui-'))
-const file = join(folder, 'data.json')
-const server = spawn(program, ['-addr', '127.0.0.1:0', '-data', file], { cwd, stdio: ['ignore', 'pipe', 'inherit'] })
-const exited = once(server, 'exit')
-let browser
-try {
-  const lines = createInterface({ input: server.stdout })
-  const [header] = await once(lines, 'line', { signal: AbortSignal.timeout(6000) })
-  const hello = JSON.parse(header)
-  assert.match(hello.url, /^http:\/\/127\.0\.0\.1:\d+\/?$/)
-  browser = await chromium.launch()
-  await exercise(browser, hello, () => JSON.parse(readFileSync(file, 'utf8')))
-  console.log('Print Club UI passed on Chromium' + (disconnect ? ' with a real interruption' : ''))
-} finally {
-  await browser?.close()
-  server.kill()
-  await exited
-  rmSync(folder, { recursive: true, force: true })
+export async function narrowScreen(service) {
+  const contexts = []
+  async function newContext() {
+    const context = await service.browser.newContext({ viewport: { width: 320, height: 750 } })
+    contexts.push(context)
+    return context
+  }
+  try {
+    await exercise(service, newContext)
+    return { width: 320, keyboard: true, reconnected: true }
+  } finally {
+    await Promise.all(contexts.map(context => context.close()))
+  }
 }

@@ -1,5 +1,0 @@
-[
-  {"case":"single","step":1,"scope":"propose","grants":["owner"],"fields":["pollId","candidateId","used","remaining","limit"],"actions":["vote.select"]},
-  {"case":"single","step":1,"scope":"review","grants":["owner"],"fields":["pollId","candidateId","used","remaining","limit"],"actions":["vote.select","vote.submit"]},
-  {"case":"single","step":2,"scope":"review","grants":["owner"],"fields":["pollId","candidateId","used","remaining","limit"],"actions":["vote.status"]}
-]

@@ -1,0 +1,13 @@
+{
+  "name": "A request for five seats leaves the previous four under review",
+  "scope": "public",
+  "steps": [
+    { "action": "seats.review", "input": { "quantity": 4 } },
+    { "action": "seats.review", "input": { "quantity": 5 }, "reject": "INVALID_INPUT" }
+  ],
+  "expect": {
+    "phases": ["blank", "seatReview", "seatReview"],
+    "seatCount": 4, "confirmed": false,
+    "actions": ["seats.review", "seats.confirm"], "effects": []
+  }
+}

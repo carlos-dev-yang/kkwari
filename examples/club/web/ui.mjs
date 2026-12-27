@@ -110,12 +110,13 @@ export function swap(root, ...nodes) {
 }
 
 const issues = {
-  STALE_RESOURCE: '다른 곳에서 변경했습니다. 최신 내용을 다시 확인하세요.',
+  STALE_RESOURCE: '이 요청으로는 저장할 수 없습니다. 최신 내용을 다시 확인하세요.',
   STALE_VIEW: '표시된 내용이 바뀌었습니다. 다시 확인해 주세요.',
   INVALID_INPUT: '입력한 내용을 확인해 주세요.',
+  INVALID_ENUM: '목록에서 값을 선택해 주세요.',
   INVALID_FORMAT: '입력 형식을 확인해 주세요.',
-  INVALID_TYPE: '입력 형식과 글자 수를 확인해 주세요.',
-  OUT_OF_RANGE: '입력한 값이 허용 범위를 벗어났습니다.',
+  INVALID_TYPE: '입력 형식을 확인해 주세요.',
+  OUT_OF_RANGE: '입력한 값이나 글자 수가 허용 범위를 벗어났습니다.',
   NOT_ALLOWED: '지금은 이 동작을 할 수 없습니다.',
   NOT_FOUND: '이 항목을 찾을 수 없습니다.',
   TRANSPORT: '응답을 받지 못했습니다.',
@@ -152,7 +153,7 @@ export function mount(root, app, key, setup, options) {
     if (text && root.hasAttribute('data-sequence')) text += ' 마지막으로 받은 값을 표시합니다.'
     if (link.textContent !== text) link.textContent = text
   }
-  const stopLink = app.connection?.watch(status => {
+  const stopLink = app.connection.watch(status => {
     if (disposed || root.dataset.connection === status?.[key]) return
     if (status?.[key]) root.dataset.connection = status[key]
     else delete root.dataset.connection
@@ -220,7 +221,7 @@ export function mount(root, app, key, setup, options) {
     if (recovery) {
       tell('저장 여부를 확인하지 못했습니다.', button(recovery.action.replace('.', '-'), 'text', '결과 확인', run(recovery)))
     } else if (frame.code) {
-      const text = frame.code === 'RECONNECTING' && app.connection ? '' : problem(frame.code)
+      const text = frame.code === 'RECONNECTING' ? '' : problem(frame.code)
       tell(text, refresh && button(key + '-retry', 'text', '다시 불러오기', run(refresh)))
     } else tell()
     if (!row) {
@@ -237,7 +238,7 @@ export function mount(root, app, key, setup, options) {
     if (disposed) return
     disposed = true
     reader.detach()
-    stopLink?.()
+    stopLink()
     dismiss()
     draw = undefined
     clear(root)

@@ -1,6 +1,6 @@
 {
   "name": "kkwari",
-  "version": "0.4.0",
+  "version": "0.1.0",
   "description": "Run Rust client workflows in a browser Worker. Expose local actions to scripts and AI agents through the CLI and MCP.",
   "private": true,
   "license": "MIT",

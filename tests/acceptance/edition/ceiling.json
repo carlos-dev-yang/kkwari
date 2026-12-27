@@ -1,8 +1,0 @@
-{
-  "name":"Maximum run uses 5,000 sheets plus five setup sheets per ink",
-  "scope":"propose","steps":[{"action":"edition.quote","input":{"copies":10000,"inks":4}}],
-  "expect":{
-    "phases":["blank","quoted"],"effects":[],"actions":["edition.quote"],
-    "quote":{"copies":10000,"inks":4,"sheets":5020,"impressions":20080,"totalKrw":1216800}
-  }
-}

@@ -1,14 +1,6 @@
-// Reading the site and locating bundled files need no JavaScript or server.
+// All pages are readable offline without JavaScript.
 (() => {
   const root = document.documentElement
-  // A file: link can open the contents of an archive in WebKit. Keep the
-  // path as plain text unless the page has a web origin.
-  if (/^https?:$/.test(location.protocol)) {
-    for (const file of document.querySelectorAll('.bundle-file')) {
-      file.replaceWith(file.querySelector('template').content)
-    }
-  }
-
   const language = document.querySelector('.language')
   const translation = language.getAttribute('href')
   function keepSection() {

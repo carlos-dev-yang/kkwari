@@ -6,31 +6,6 @@ use serde_json::{Map, Value};
 
 pub use crate::strict::kind;
 
-pub fn settings(value: &Value, path: &str) -> Checked<()> {
-    let map = value
-        .as_object()
-        .ok_or_else(|| Diagnostic::new("INVALID_TYPE", path, "object", kind(value)))?;
-    for (k, v) in map {
-        if !matches!(k.as_str(), "drop" | "compete") {
-            return Err(Diagnostic::new(
-                "UNKNOWN_FIELD",
-                &field(path, k),
-                "declared field",
-                kind(v),
-            ));
-        }
-        if !v.is_boolean() {
-            return Err(Diagnostic::new(
-                "INVALID_TYPE",
-                &field(path, k),
-                "boolean",
-                kind(v),
-            ));
-        }
-    }
-    Ok(())
-}
-
 pub fn form(action: &Value, pairs: &Value, path: &str) -> Checked<Value> {
     let action = Action::read(action.clone()).ok_or_else(|| {
         Diagnostic::new(
@@ -100,24 +75,6 @@ pub fn form(action: &Value, pairs: &Value, path: &str) -> Checked<Value> {
     Ok(Value::Object(result))
 }
 
-// Validate cursors even for messages that are coalesced and never become
-// application facts. The feature still validates the complete selected fact.
-fn cursor(value: &Value, key: &str, upper: u64) -> Checked<()> {
-    let p = field("$", key);
-    let v = value
-        .get(key)
-        .ok_or_else(|| Diagnostic::new("MISSING_FIELD", &p, "positive integer", "missing"))?;
-    if v.as_u64().is_some_and(|n| (1..=upper).contains(&n)) {
-        return Ok(());
-    }
-    Err(Diagnostic::new(
-        "INVALID_CURSOR",
-        &p,
-        format!("1..={upper}"),
-        kind(v),
-    ))
-}
-
 pub fn decode(mode: &str, value: Value) -> Checked<Value> {
     match mode {
         "form" => {
@@ -133,39 +90,6 @@ pub fn decode(mode: &str, value: Value) -> Checked<Value> {
             }
             form(&value["action"], &value["input"], "$")
         }
-        "settings" => {
-            settings(&value, "$")?;
-            Ok(value)
-        }
-        "changes" => {
-            let map = value
-                .as_object()
-                .filter(|f| (1..=32).contains(&f.len()))
-                .ok_or_else(|| {
-                    Diagnostic::new("INVALID_CURSOR", "$", "nonempty version map", kind(&value))
-                })?;
-            for key in map.keys() {
-                if !(1..=32).contains(&key.len())
-                    || !key
-                        .bytes()
-                        .all(|x| x.is_ascii_lowercase() || x.is_ascii_digit())
-                {
-                    return Err(Diagnostic::new(
-                        "INVALID_CURSOR",
-                        "$",
-                        "module name",
-                        "string",
-                    ));
-                }
-                cursor(&value, key, u64::from(u32::MAX))?;
-            }
-            Ok(value)
-        }
-        "samples" => {
-            cursor(&value, "revision", u64::from(u32::MAX))?;
-            cursor(&value, "asOf", crate::strict::SAFE)?;
-            Ok(value)
-        }
         "json" => Ok(value),
         "stream.send" => crate::stream::intent(value),
         _ => Err(Diagnostic::new(
@@ -174,33 +98,5 @@ pub fn decode(mode: &str, value: Value) -> Checked<Value> {
             "declared codec",
             "string",
         )),
-    }
-}
-
-#[cfg(test)]
-mod stream_tests {
-    use super::*;
-    use serde_json::json;
-    #[test]
-    fn cursors_must_be_integers_before_coalescing() {
-        for bad in [
-            json!("1"),
-            json!(true),
-            json!(-1),
-            json!(0),
-            json!(4294967296u64),
-            Value::Null,
-        ] {
-            let e = decode("changes", json!({"social":1,"market":bad})).unwrap_err();
-            assert_eq!(e.path, "$.market");
-            let e = decode("samples", json!({"revision":bad,"asOf":5})).unwrap_err();
-            assert_eq!(e.path, "$.revision");
-        }
-        for bad in [json!({}), json!([]), json!({"":1})] {
-            assert!(decode("changes", bad).is_err())
-        }
-        assert!(decode("changes", json!({"social":2,"market":7})).is_ok());
-        assert!(decode("samples", json!({"revision":8,"asOf":8})).is_ok());
-        assert!(decode("samples", json!({"revision":1,"asOf":"7"})).is_err());
     }
 }

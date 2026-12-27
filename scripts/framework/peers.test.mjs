@@ -59,7 +59,7 @@ test('installing the CLI preserves the app’s UI dependencies through npm ci', 
           assert.deepEqual(json(key + '/package.json'), spec)
         }
         assert.deepEqual(Object.keys(packages).sort(), ['', 'node_modules/kkwari', ...keys].sort())
-        if (dev) assert.equal(json('node_modules/kkwari/package.json').version, '0.4.0')
+        if (dev) assert.equal(json('node_modules/kkwari/package.json').version, '0.1.0')
         else assert.equal(existsSync(join(app, 'node_modules/kkwari')), false)
       }
       verify()

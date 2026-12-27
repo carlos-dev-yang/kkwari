@@ -1,4 +1,4 @@
-// The same immutable controller API backs the generated application and the reference app.
+// The generated application and renderer bindings share the immutable controller API.
 // This module is types only. No transport or browser implementation is loaded.
 export type Value = string | boolean | number | null | readonly Value[] | Fields
 export type Fields = { readonly [name: string]: Value }
@@ -18,7 +18,7 @@ export interface Offer {
   readonly inputSchema?: Fields
 }
 export interface View {
-  readonly protocol: 'relay.view/1'
+  readonly protocol: 'kkwari.view/1'
   readonly lang: 'ko' | 'en'
   readonly revision: string
   readonly busy: boolean

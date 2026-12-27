@@ -9,7 +9,5 @@ export function bindProject(project, binary, { quiet = false } = {}) {
   if (application || !isAbsolute(project) || !isAbsolute(binary)) throw Error('Invalid application binding')
   application = Object.freeze({ root: join(project, './'), binary, quiet })
 }
-export const inputs = () => application?.root ?? root
-export const local = () => Boolean(application || process.env.KKWARI_DEV_DIR)
-export const nativeBinary = () => application?.binary ?? binaries() + 'kkwari-native'
-export const binaries = () => process.env.KKWARI_DEV_DIR ?? root + 'target/release/'
+export const inputs = () => application.root
+export const nativeBinary = () => application.binary

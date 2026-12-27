@@ -1,6 +1,6 @@
 // Derive the browser surface from Rust's catalogue, never from fixture output.
 // Visibility still comes from the actual bound Rust instance on every frame.
-import { member, parameters, project, quote } from '../../scripts/client/projection.mjs'
+import { member, parameters, project, quote } from './projection.mjs'
 import { failure } from '../../scripts/features.mjs'
 import { permitted, provision, visibleColumns } from './host.mjs'
 
@@ -242,8 +242,7 @@ function declarations(catalog, binding) {
   if (followed.length)
     output.push('export interface Application {', ...application.map((line) => '  ' + line), '}')
   else output.push('export interface Application { ' + application.join('; ') + ' }')
-  const fixed = (binding.host || binding.reads) && !binding.external
-  if (fixed)
+  if (!binding.external)
     output.push(
       "export interface Options { readonly lang?:'en'|'ko' }",
       'type Extra<T> = T extends unknown ? Exclude<keyof T, keyof Options> : never',
@@ -251,16 +250,14 @@ function declarations(catalog, binding) {
     )
   else
     output.push(
-      "export interface Options { readonly lang?:'en'|'ko'; readonly endpoint" +
-        (binding.external ? '' : '?') +
-        ':string }',
+      "export interface Options { readonly lang?:'en'|'ko'; readonly endpoint:string }",
       '// A widened string still needs the same-origin path check at runtime.',
       'type Control = ' + controls.join(' | ') + ' | "\\x7f"',
       'type Endpoint<S> = string extends S ? S : S extends `/${string}`',
       '  ? S extends `//${string}` | `${string}${"?" | "#" | "\\\\" | " " | Control}${string}` ? never : S',
       '  : never',
       'type Extra<T> = T extends unknown ? Exclude<keyof T, keyof Options> : never',
-      "type Checked<T extends Options> = T & Record<Extra<T>, never> & { readonly endpoint?: Endpoint<T['endpoint']> }",
+      "type Checked<T extends Options> = T & Record<Extra<T>, never> & { readonly endpoint: Endpoint<T['endpoint']> }",
     )
   output.push(
     'export function startKkwari<const T extends Options>(options' +

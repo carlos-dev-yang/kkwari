@@ -1,15 +1,13 @@
 //! The versioned protocol. Feature types and command rules are built from
-//! the same local contract as the CLI, development guard and tool schemas.
+//! the same local contract as the CLI and the scenario validator.
+pub use crate::wire::{ACTIVE, ACTIVE_ID, Profile, READ_ONLY, READ_ONLY_ID};
 use crate::{Action, Module, Phase};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 pub const WIRE_ID: &str = env!("KKWARI_WIRE");
 
-pub const RELEASE: &str = match option_env!("KKWARI_RELEASE") {
-    Some(version) => version,
-    None => env!("CARGO_PKG_VERSION"),
-};
+pub const RELEASE: &str = env!("CARGO_PKG_VERSION");
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -18,30 +16,6 @@ pub enum Scope {
     Propose,
     Review,
 }
-
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct Profile {
-    pub protocol: u16,
-    pub schema: u16,
-    pub api: u16,
-    pub state: u16,
-    pub writes: bool,
-}
-
-pub const ACTIVE: Profile = Profile {
-    protocol: 1,
-    schema: 1,
-    api: 1,
-    state: 1,
-    writes: true,
-};
-pub const READ_ONLY: Profile = Profile {
-    writes: false,
-    ..ACTIVE
-};
-pub const ACTIVE_ID: &str = "relay/1.1.1.1/rw";
-pub const READ_ONLY_ID: &str = "relay/1.1.1.1/r";
 
 impl Profile {
     pub fn contract(self) -> Option<&'static str> {
@@ -137,11 +111,6 @@ pub struct Effect {
     pub action: Action,
     pub input: Value,
 }
-impl Effect {
-    pub fn is_write(&self) -> bool {
-        self.action.rule().access == crate::contract::Access::Write
-    }
-}
 
 #[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
@@ -158,22 +127,40 @@ pub enum Problem {
     RateLimited,
 }
 
-#[cfg(any(not(target_arch = "wasm32"), feature = "lab"))]
+impl Problem {
+    /// For a write with a server-issued reference, only a direct business
+    /// rejection or loss of authority ends the attempt without a lookup.
+    pub fn write_uncertain(self) -> bool {
+        !matches!(
+            self,
+            Self::Forbidden
+                | Self::InvalidInput
+                | Self::MismatchedInput
+                | Self::NotFound
+                | Self::StaleResource
+        )
+    }
+
+    /// Use when the service reserves STALE_RESOURCE on a receipt lookup for
+    /// an irrevocably closed reference. A failed lookup (including NOT_FOUND)
+    /// can overtake the write. Revocation ends access, never confirms a write.
+    pub fn receipt_pending(self) -> bool {
+        !matches!(self, Self::Forbidden | Self::StaleResource)
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
 pub fn describe() -> Value {
     use serde_json::json;
     let mut catalog: Value =
         serde_json::from_str(include_str!(concat!(env!("OUT_DIR"), "/catalog.json")))
             .expect("generated contract");
     catalog["engineVersion"] = json!(RELEASE);
-    catalog["profiles"] = json!([
-        {"id":ACTIVE_ID,"profile":ACTIVE},{"id":READ_ONLY_ID,"profile":READ_ONLY}
-    ]);
     let mut output = json!({
         "type":"object","additionalProperties":false,"required":["phase","actions"],
         "properties":{
             "phase":{"type":"string","enum":catalog["phases"]},
             "actions":{"type":"array","items":{"type":"string","enum":catalog["commands"].as_array().unwrap().iter().map(|c|&c["action"]).collect::<Vec<_>>()}, "uniqueItems":true},
-            "userGuidance":{"type":"string","minLength":1,"maxLength":80},
             "code":{"type":"string","minLength":1,"maxLength":80}
         }
     });
@@ -190,6 +177,30 @@ pub fn describe() -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn failed_lookup_must_not_be_confused_with_a_rejected_write() {
+        use Problem::*;
+        for code in [
+            Transport,
+            InvalidResponse,
+            Unavailable,
+            Incompatible,
+            RateLimited,
+        ] {
+            assert!(code.write_uncertain());
+            assert!(code.receipt_pending());
+        }
+        for code in [NotFound, MismatchedInput, InvalidInput] {
+            assert!(!code.write_uncertain());
+            assert!(code.receipt_pending());
+        }
+        for code in [StaleResource, Forbidden] {
+            assert!(!code.write_uncertain());
+            assert!(!code.receipt_pending());
+        }
+    }
+
     #[test]
     fn catalogue_has_no_unrecoverable_writes_or_implicit_grants() {
         for &a in crate::COMMANDS {

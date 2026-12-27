@@ -48,7 +48,12 @@ export function deployment(app) {
       const { url, codes } = JSON.parse(line)
       assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/?$/)
       assert.deepEqual(Object.keys(codes).sort(), ['curator', 'jun', 'mina'])
-      return { url: new URL(url).origin, codes, ledger: () => JSON.parse(readFileSync(db, 'utf8')) }
+      const server = child
+      return {
+        url: new URL(url).origin, codes, ledger: () => JSON.parse(readFileSync(db, 'utf8')),
+        pauseServer: () => assert(server.kill('SIGSTOP')),
+        resumeServer: () => assert(server.kill('SIGCONT')),
+      }
     },
     stop,
     async close() {

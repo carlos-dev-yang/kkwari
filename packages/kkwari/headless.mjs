@@ -1,6 +1,5 @@
 // One native owner per stdio process. Only the live Rust projection and
 // already advertised actions may leave it, including in diagnostics.
-import { MCP_PROTOCOL } from '../../adapters/mcp.mjs'
 import { lines } from '../../node/lines.mjs'
 import { openController } from '../../runtime/bind.mjs'
 import { offerFor } from '../../runtime/controller.mjs'
@@ -8,6 +7,7 @@ import { createHost, KkwariError } from '../../runtime/host.mjs'
 import { failure } from '../../scripts/features.mjs'
 import { permitted, provision } from './host.mjs'
 
+const MCP_PROTOCOL = '2025-11-25'
 export const headless = (cmd) => cmd === 'run' || cmd === 'mcp'
 
 export function requireLocal(catalog, host, id) {

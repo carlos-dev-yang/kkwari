@@ -1,6 +1,5 @@
 // Run separately from the static page tests. Never read or write the system clipboard.
 import assert from 'node:assert/strict'
-import { createRequire } from 'node:module'
 import { chromium, firefox, webkit } from 'playwright'
 import { root } from './document.mjs'
 
@@ -62,7 +61,7 @@ async function exercise(browser) {
   await button('install').evaluate((el, value) => { el.dataset.copied = value }, install)
   await button('install').press('Enter')
   await check('')
-  assert.equal(await page.evaluate(() => window.writes[0].text), 'npm install --save-dev ./kkwari-0.4.0.tgz')
+  assert.equal(await page.evaluate(() => window.writes[0].text), 'npm install --save-dev ./kkwari-0.1.0.tgz')
   await settle(0, 'ok')
   await check(install, 'install')
   assert(await button('install').evaluate(b => b === document.activeElement))
@@ -184,9 +183,7 @@ async function exercise(browser) {
 }
 
 for (const engine of engines) {
-  const adapter = process.env.KKWARI_PLAYWRIGHT_FIREFOX
-  const launcher = engine === firefox && adapter ? createRequire(import.meta.url)(adapter).firefox : engine
-  const browser = await launcher.launch({ timeout: 15000 })
+  const browser = await engine.launch({ timeout: 15000 })
   try {
     await exercise(browser)
     console.log(engine.name(), browser.version(), '· copy, ordering, selection, touch, language and page lifecycle passed')

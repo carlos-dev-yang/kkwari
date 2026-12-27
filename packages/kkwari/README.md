@@ -6,13 +6,13 @@ kkwari is a Rust framework for web apps. Each result includes the current state 
 
 Use the default Worker for local state and public HTTP reads. Declare `engine/host.json` to add signed-in workflows, server writes, WebSocket commands or SSE notifications. Supply a service that speaks the [host protocol](HOST.md). Login and data storage belong to your application.
 
-Version 0.4.0 is an unpublished candidate under the MIT license. See `LICENSE` for the terms. It has no install scripts or required npm dependencies. Use the supplied local tarball. The 0.2 lab and its Folio demo are separate.
+Build the local npm package with `npm run pack:framework` from the repository root. The package has no install scripts or required npm dependencies. See `LICENSE` for the MIT terms.
 
 ## First workflow
 
-In an existing npm project, run `npm install --save-dev /path/to/kkwari-0.4.0.tgz`. Use Node.js 24+, npm, stable Rust with Cargo, a native linker and `rustup target add wasm32-unknown-unknown`. Only the browser build requires the Wasm target. Cargo needs access to the dependencies in its lockfile on the first build.
+In an existing npm project, run `npm install --save-dev /path/to/kkwari-0.1.0.tgz`. Use Node.js 24+, npm, stable Rust with Cargo, a native linker and `rustup target add wasm32-unknown-unknown`. Only the browser build requires the Wasm target. Cargo needs access to the dependencies in its lockfile on the first build.
 
-To move the project, keep the reviewed archive under `vendor/` and install with `npm install --save-dev ./vendor/kkwari-0.4.0.tgz`. For a clean `npm ci`, preserve that path and the bytes pinned by the npm lockfile.
+To move the project, keep the package under `vendor/` and install with `npm install --save-dev ./vendor/kkwari-0.1.0.tgz`. For a clean `npm ci`, preserve that path and the bytes pinned by the npm lockfile.
 
 ```sh
 ./node_modules/.bin/kkwari init
@@ -24,7 +24,7 @@ To move the project, keep the reviewed archive under `vendor/` and install with 
 
 `init` creates an app-owned Cargo project in `engine/` with an empty `engine/features/` directory. It stops if `engine/` already exists. `new meter` adds the first feature.
 
-Edit `engine/features/meter/contract.json`, `mod.rs`, `cases/` and `views.json` together. Add a failing case first. The focused command checks the two initial cases three ways. The build checks the actual Wasm too. Exit status 1 means the command failed. Check the JSON diagnostic before using any earlier output.
+Edit `engine/features/meter/contract.json`, `mod.rs`, `cases/` and `views.json` together. Add a failing case first. The focused check compares both cases on native Rust. The final build compares each case on native Rust and Wasm, for four runs. Exit status 1 means the command failed. Check the JSON diagnostic before using any earlier output.
 
 ## Attach an existing page
 

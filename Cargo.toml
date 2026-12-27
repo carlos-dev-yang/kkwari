@@ -1,18 +1,3 @@
 [workspace]
-members = ["engine", "engine/compiler", "publication/compiler"]
-default-members = ["engine", "engine/compiler"]
+members = ["engine", "engine/compiler"]
 resolver = "3"
-
-[profile.release]
-opt-level = "s"
-lto = true
-codegen-units = 1
-panic = "abort"
-strip = "symbols"
-
-[profile.compact]
-inherits = "release"
-opt-level = "z"
-
-[profile.guard]
-inherits = "release"

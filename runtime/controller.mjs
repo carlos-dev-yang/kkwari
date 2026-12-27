@@ -2,7 +2,7 @@
 // starts, pauses or reconnects the upstream task.
 import { deferred } from './operation.mjs'
 import { assertWire, KkwariError } from './host.mjs'
-export const viewProtocol = 'relay.view/1'
+export const viewProtocol = 'kkwari.view/1'
 
 // Object.isFrozen says nothing about descendants. Only trust graphs this
 // module has already checked. Never traverse functions or host objects.
@@ -17,7 +17,7 @@ function data(field) {
   return field.value
 }
 // Handle native rejections without reading .then, even for a promise with
-// its own accessor. Only legacy observers await non-native thenables.
+// its own accessor. Only subscription callbacks await non-native thenables.
 function checkAsync(value, onRejected) {
   if (!value || (typeof value !== 'object' && typeof value !== 'function') || !('then' in value)) return false
   try {
@@ -46,7 +46,7 @@ function freeze(value) {
   for (const item of batch) {
     Object.freeze(item)
     // Include hidden fields. Most records have no symbols, so reuse the
-    // names array in the common case (see tests/client/readonly-cost.mjs).
+    // names array in the common case.
     const keys = Object.getOwnPropertyNames(item)
     for (const symbol of Object.getOwnPropertySymbols(item)) keys.push(symbol)
     for (const key of keys) {
@@ -386,9 +386,6 @@ const tasks = new WeakMap()
 export function taskLifetime(controller) {
   return tasks.get(controller.getSnapshot)?.life.signal
 }
-export function taskEndReason(controller) {
-  return tasks.get(controller?.getSnapshot)?.reason
-}
 const endsApp = (code) => code === 'FORBIDDEN' || code === 'EXPIRED' || code === 'CLOSED'
 
 // An opening stream can lose its grant before it has a controller to
@@ -530,7 +527,7 @@ function createChannel(first, invoke, { hold = false, onObservers, completed }) 
       if (!allowed) throw new KkwariError('STALE_VIEW')
       const form = typeof FormData !== 'undefined' && input instanceof FormData
       const data = form ? [...input.entries()] : input
-      assertWire(data)
+      assertWire(data, 0, form ? undefined : offer.inputSchema?.properties)
       if (ended()) throw new KkwariError(ended())
       if (signal.aborted || lifetime?.aborted) throw new KkwariError('STALE_VIEW')
       // Form iteration can synchronously publish a new offer or submit a
@@ -644,13 +641,6 @@ function createChannel(first, invoke, { hold = false, onObservers, completed }) 
   }
 }
 
-// The slot names outlive the last frame. Keep no views or capabilities in
-// this metadata, including when a new reader first binds after shutdown.
-const slots = new WeakMap()
-export function readerSlots(controller) {
-  return slots.get(controller.getSnapshot) ?? Object.keys(controller.getSnapshot())
-}
-
 // Combine independent tasks once in the composition root. One app read is
 // a vector of latest values, not an atomic commit spanning services.
 export function compose(controllers, onObservers, onDenied, signal) {
@@ -727,7 +717,6 @@ export function compose(controllers, onObservers, onDenied, signal) {
     throw error
   }
   const { reader, ended } = state
-  slots.set(reader.getSnapshot, Object.freeze(entries.map(([key]) => key)))
   const controller = Object.freeze({
     ...reader,
     isCurrent(receipt) {

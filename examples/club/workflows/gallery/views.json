@@ -5,6 +5,9 @@
     "scope": "review",
     "grants": ["audience"],
     "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "groups": [
+      {"name": "works", "fields": ["sku", "title", "votes", "percent", "leader"]}
+    ],
     "actions": ["gallery.read"]
   },
   {
@@ -13,6 +16,9 @@
     "scope": "review",
     "grants": ["audience", "voter"],
     "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "choice", "works"],
+    "groups": [
+      {"name": "works", "fields": ["sku", "title", "votes", "percent", "leader", "canCast"]}
+    ],
     "actions": ["gallery.read", "gallery.cast"]
   },
   {
@@ -21,6 +27,9 @@
     "scope": "review",
     "grants": ["audience", "curator"],
     "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "groups": [
+      {"name": "works", "fields": ["sku", "title", "votes", "percent", "leader"]}
+    ],
     "actions": ["gallery.read", "gallery.timer", "gallery.finish"]
   },
   {
@@ -29,6 +38,9 @@
     "scope": "review",
     "grants": ["audience", "curator", "voter"],
     "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "choice", "works"],
+    "groups": [
+      {"name": "works", "fields": ["sku", "title", "votes", "percent", "leader", "canCast"]}
+    ],
     "actions": ["gallery.read", "gallery.next"]
   },
   {
@@ -37,6 +49,9 @@
     "scope": "review",
     "grants": ["audience", "voter"],
     "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "choice", "works"],
+    "groups": [
+      {"name": "works", "fields": ["sku", "title", "votes", "percent", "leader", "canCast"]}
+    ],
     "actions": ["gallery.read", "gallery.cast"]
   },
   {
@@ -45,6 +60,9 @@
     "scope": "review",
     "grants": ["audience", "voter"],
     "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "choice", "works"],
+    "groups": [
+      {"name": "works", "fields": ["sku", "title", "votes", "percent", "leader", "canCast"]}
+    ],
     "actions": ["gallery.status"]
   },
   {
@@ -53,6 +71,9 @@
     "scope": "review",
     "grants": ["audience", "curator"],
     "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "groups": [
+      {"name": "works", "fields": ["sku", "title", "votes", "percent", "leader"]}
+    ],
     "actions": ["gallery.audit"]
   },
   {
@@ -61,6 +82,9 @@
     "scope": "review",
     "grants": ["audience", "curator"],
     "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "groups": [
+      {"name": "works", "fields": ["sku", "title", "votes", "percent", "leader"]}
+    ],
     "actions": ["gallery.read", "gallery.finish"]
   },
   {
@@ -69,6 +93,9 @@
     "scope": "review",
     "grants": ["audience", "curator"],
     "fields": ["sequence", "turn", "round", "open", "timed", "remaining", "total", "leaders", "works"],
+    "groups": [
+      {"name": "works", "fields": ["sku", "title", "votes", "percent", "leader"]}
+    ],
     "actions": ["gallery.read", "gallery.next"]
   }
 ]

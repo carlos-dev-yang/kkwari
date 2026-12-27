@@ -1,6 +1,0 @@
-{
- "name":"Explicit check after a failed automatic lookup never repeats the write", "scope":"review",
- "steps":[{"action":"rates.read","input":{"vendorId":"b"}},{"action":"rates.change","input":{"unitKrw":1100},"faults":{"offline":true}},{"action":"rates.status"}],
- "expect":{"phases":["blank","rateLoading","rateReady","rateSaving","rateUnknown","rateUnknown","rateUnknown","rateUnknown"],
- "effects":["rates.read","rates.change","rates.status","rates.status"],"code":"NOT_FOUND","actions":["rates.status"],"priceChanges":0}
-}

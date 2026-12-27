@@ -1,17 +1,17 @@
 # Print Club workflows
 
-Run `node setup.mjs` from the installed app directory. On first setup it copies these four starter directories to `engine/features/` and installs the app’s host settings. **Edit the copies in `engine/features/` from then on.** Setup keeps existing engine files.
+The [local installation](../README.md) copies these four workflows to `engine/features/` and installs the app’s host settings. **Edit the copies in `engine/features/` in the new app.** Setup keeps existing engine files.
 
-Each workflow owns its Rust rules, contract, scenarios, offline service and expected views. Each app versions its own contracts independently of the lab demos. No development checkout is needed. These contracts require a signed-in session with the `review` scope for browser use.
+Each workflow owns its Rust rules, contract, scenarios, offline service and expected views. These contracts require a signed-in session with the `review` scope for browser use.
 
-| Workflow | Contract | Focused examples |
+| Workflow contract | Grants | Focused examples |
 | --- | --- | --- |
-| `market` | 7 · `customer` | `review` changes allowed actions without a request. `revoked` clears the view. `lost` checks order and cancellation receipts. |
-| `social` | 2 · `member` | `sort` checks both post orders after a lost like receipt and one status lookup. |
-| `pulse` | 2 · `observer` | `window` switches from 5 to 15 minutes, blocks a tick during pause and resumes on the selected interval. |
-| `gallery` | 2 · `audience` with `voter` or `curator` | `change` moves one vote. `curator` closes an empty round and hides the personal choice and voting eligibility. |
+| [`market`](market/contract.json) | `customer` | `review` changes allowed actions without a request. `revoked` clears the view. `lost` checks order and cancellation receipts. |
+| [`social`](social/contract.json) | `member` | `sort` checks both post orders after a lost like receipt and one status lookup. |
+| [`pulse`](pulse/contract.json) | `observer` | `window` switches from 5 to 15 minutes, blocks a tick during pause and resumes on the selected interval. |
+| [`gallery`](gallery/contract.json) | `audience` with `voter` or `curator` | `change` moves one vote. `curator` closes an empty round and hides the personal choice and voting eligibility. |
 
-Gallery v2 adds `works[].canCast` to the voter view. Rust uses the same rule to reject a duplicate vote and to mark eligible works. Render a vote control only with the current cast action. The flag alone never authorizes a vote. The server still checks the round and voter.
+The voter view includes `works[].canCast` for each work. Rust uses the same rule to reject a duplicate vote and to mark eligible works. Render a vote control only with the current cast action. The flag alone never authorizes a vote. The server still checks the round and voter.
 
 ## Change one rule
 

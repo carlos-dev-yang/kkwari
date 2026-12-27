@@ -78,7 +78,7 @@ export async function exercise(assets, { manual = false, auditor = false, previo
       for (const [name, patch] of Object.entries({
         guest: {}, actorType: { actor: 7 }, actorValue: { actor: 'bad actor' }, id: { id: '' },
         duplicate: session.replace('"actor"', '"actor":"other","actor"'),
-        protocol: { protocol: 'kkwari.session/2' }, roleType: { permissions: { bins: 'clerk' } },
+        protocol: { protocol: 'kkwari.session/99' }, roleType: { permissions: { bins: 'clerk' } },
         missing: { permissions: {} }, noEntry: { permissions: { bins: [] } },
         repeat: { permissions: { bins: ['clerk', 'clerk'] } },
         extra: { permissions: { bins: ['clerk', 'auditor'] } },

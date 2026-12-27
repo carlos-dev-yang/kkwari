@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 1,
   "edges": {
     "blank":["marketLoading","marketHistoryLoading"],
     "marketLoading":["marketReady","marketReview","marketStale"],

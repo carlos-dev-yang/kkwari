@@ -80,13 +80,10 @@ macro_rules! register {
             pub(crate) fn expire(&mut self,ctx:Context,revision:u32)->Option<Change>{
                 match self{Self::Vacant=>None,$(Self::$variant(state)=>$id::Handler::expire(&mut **state,ctx,revision)),*}
             }
-            pub(crate) fn project(&self,ctx:Context)->Result<(Value,Option<&'static str>),Rejection>{
+            pub(crate) fn project(&self,ctx:Context)->Result<Value,Rejection>{
                 match self{
-                    Self::Vacant=>Ok((Value::Object(Default::default()),None)),
-                    $(Self::$variant(state)=>Ok((
-                        $id::Handler::view(&**state,ctx).publish(ctx)?,
-                        $id::Handler::guidance(&**state,ctx)
-                    ))),*
+                    Self::Vacant=>Ok(Value::Object(Default::default())),
+                    $(Self::$variant(state)=>$id::Handler::view(&**state,ctx).publish(ctx)),*
                 }
             }
         }

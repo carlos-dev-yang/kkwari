@@ -26,9 +26,9 @@ const cli = (...args) => {
   assert.equal(report.ok, true)
   return report
 }
-const { dependencies, devDependencies } = JSON.parse(readFileSync(join(repo, 'package.json')))
+const { devDependencies } = JSON.parse(readFileSync(join(repo, 'package.json')))
 const ui = ['react', 'react-dom', 'vue']
-const specs = ui.map(name => name + '@' + dependencies[name])
+const specs = ui.map(name => name + '@' + devDependencies[name])
 try {
   for (const name of ['index.html', 'app.mjs', 'views.mjs', 'style.css', 'package.json', 'build.mjs'])
     copyFileSync(join(repo, 'examples/renderers', name), join(app, name))
@@ -44,10 +44,10 @@ try {
   for (const key of known) assert.deepEqual(after[key], before[key], key + ' changed during CLI install')
   npm('ci')
   for (const name of ui)
-    assert.equal(JSON.parse(readFileSync(join(app, 'node_modules', name, 'package.json'))).version, dependencies[name])
+    assert.equal(JSON.parse(readFileSync(join(app, 'node_modules', name, 'package.json'))).version, devDependencies[name])
   cli('init')
   cli('new', 'meter')
-  assert.equal(cli('check', 'meter', '--brief').runs, 6)
+  assert.equal(cli('check', 'meter', '--brief').runs, 2)
   npm('run', 'build')
   const dist = join(app, 'dist')
   const files = readdirSync(dist, { recursive: true, withFileTypes: true })

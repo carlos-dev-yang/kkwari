@@ -2,7 +2,7 @@
   "name":"reject","scope":"propose",
   "steps":[
     {"action":"__feature__.add","input":{"amount":10000}},
-    {"action":"__feature__.add","input":{"amount":1},"reject":"INVALID_INPUT"}
+    {"action":"__feature__.add","input":{"amount":1},"reject":"NOT_ALLOWED"}
   ],
   "expect":{
     "phases":["blank","counted","counted"],"effects":[],"__feature__Count":10000

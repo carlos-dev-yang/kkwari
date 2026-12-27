@@ -229,57 +229,73 @@ pub fn validate(spec: &Spec) -> Result<()> {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    // Exercise view validation in isolation. No checkout fixtures or customer
+    // workflows are required to run the compiler tests.
+    fn policy() -> Value {
+        json!({
+            "version":1,"edges":{},"required":{},
+            "types":{
+                "List":{"items":{"items":"Item","max":5}},
+                "Item":{"code":"id","placedAt":[0,4_294_967_295_u64]}
+            },
+            "output":{"records":"List","note":"id"},
+            "view":{
+                "watch":"orders","grants":["detail","owner"],
+                "columns":[
+                    {"path":"records.items[].code","grant":"public","unit":"id","ko":"번호","en":"Code"},
+                    {"path":"records.items[].placedAt","grant":"detail","unit":"unixSeconds","ko":"시각","en":"Time"}
+                ],
+                "omit":["note"]
+            },
+            "commands":[
+                {"id":"Save","action":"items.save","grant":"owner","access":"write","scopes":["review"],"from":["ready"],"input":{},"recover":"Status","description":"Save"},
+                {"id":"Status","action":"items.status","grant":"owner","access":"read","scopes":["review"],"from":["unknown"],"input":{},"description":"Status"}
+            ]
+        })
+    }
+
+    fn check(doc: &Value) -> Result<()> {
+        validate(&crate::input::decode(doc).unwrap())
+    }
+
     #[test]
     fn independently_sized_tables_need_explicit_names_and_leaf_grants() {
-        let mut doc: Value =
-            serde_json::from_str(include_str!("../features/supply/contract.json")).unwrap();
-        doc["types"]["Comparison"]["second"] = json!({"items":"Choice","max":5});
-        for col in [
-            doc["view"]["columns"][2].clone(),
-            doc["view"]["columns"][3].clone(),
-        ] {
-            let mut named = col;
-            named["path"] = json!(named["path"].as_str().unwrap().replace("choices", "second"));
-            doc["view"]["columns"].as_array_mut().unwrap().push(named);
+        let mut doc = policy();
+        doc["types"]["List"]["second"] = json!({"items":"Item","max":5});
+        for mut column in doc["view"]["columns"].as_array().unwrap().clone() {
+            column["path"] = json!(column["path"].as_str().unwrap().replace("items", "second"));
+            doc["view"]["columns"].as_array_mut().unwrap().push(column);
         }
-        let check = |d: &Value| validate(&crate::input::decode(d).unwrap());
-        assert!(check(&doc).is_err());
-        doc["view"]["groups"] = json!([{"path":"supply.choices","ko":"단가","en":"Prices"},{"path":"supply.second","ko":"대안","en":"Alternatives"}]);
+        assert!(check(&doc).unwrap_err().starts_with("MULTIPLE_LISTS"));
+        doc["view"]["groups"] = json!([
+            {"path":"records.items","ko":"목록","en":"Items"},
+            {"path":"records.second","ko":"대안","en":"Alternatives"}
+        ]);
         check(&doc).unwrap();
         for path in [
-            "supply.choices",
-            "supply",
+            "records.items",
+            "records",
             "missing",
-            "supply.choices[].vendorId",
+            "records.items[].code",
         ] {
             let mut broken = doc.clone();
             broken["view"]["groups"][1]["path"] = json!(path);
             assert!(check(&broken).is_err());
         }
-        doc["view"]["columns"][5]["grant"] = json!("other");
+        doc["view"]["columns"][3]["grant"] = json!("other");
         assert!(check(&doc).unwrap_err().starts_with("INVALID_GRANT"));
     }
 
     #[test]
     fn epoch_seconds_must_be_bounded_integers() {
-        let mut doc: Value =
-            serde_json::from_str(include_str!("../features/market/contract.json")).unwrap();
-        let position = doc["view"]["columns"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .position(|c| c["path"] == "storefront.orders[].placedAt")
-            .unwrap();
-        doc["view"]["columns"][position]["unit"] = json!("unixSeconds");
-        let check = |d: &Value| validate(&crate::input::decode(d).unwrap());
+        let mut doc = policy();
         check(&doc).unwrap();
         for wrong in [json!("text:20"), json!([0, 253_402_300_800u64])] {
-            doc["types"]["Purchase"]["placedAt"] = wrong;
+            doc["types"]["Item"]["placedAt"] = wrong;
             let message = check(&doc).unwrap_err();
             assert!(
-                message.contains(&format!(
-                    "INVALID_VIEW_UNIT $.view.columns[{position}].unit"
-                )),
+                message.contains("INVALID_VIEW_UNIT $.view.columns[1].unit"),
                 "{message}"
             );
         }
@@ -287,32 +303,31 @@ mod tests {
 
     #[test]
     fn malformed_policies_do_not_reach_a_handler() {
-        let source: Value =
-            serde_json::from_str(include_str!("../features/press/contract.json")).unwrap();
+        let source = policy();
+        check(&source).unwrap();
         for (path, replace, code) in [
             (
                 "/view/columns/0/path",
-                json!("operation.proposalId"),
+                json!("unknown.id"),
                 "INVALID_VIEW_PATH",
             ),
             (
                 "/view/columns/1/path",
-                json!("estimate.copies"),
+                json!("records.items[].code"),
                 "INVALID_VIEW_PATH",
             ),
             ("/view/watch", json!("123"), "INVALID_RESOURCE"),
             ("/view/columns/1/grant", json!("ownre"), "INVALID_GRANT"),
-            ("/view/columns/2/unit", json!("id"), "INVALID_VIEW_UNIT"),
-            ("/view/columns/2/ko", json!(""), "INVALID_LABEL"),
+            ("/view/columns/1/unit", json!("id"), "INVALID_VIEW_UNIT"),
+            ("/view/columns/1/ko", json!(""), "INVALID_LABEL"),
             ("/view/omit", json!([]), "UNCLASSIFIED_FIELD"),
-            ("/commands/1/grant", json!("public"), "INVALID_GRANT"),
-            ("/commands/2/grant", json!("sourcing"), "INCOMPATIBLE_GRANT"),
+            ("/commands/0/grant", json!("public"), "INVALID_GRANT"),
+            ("/commands/1/grant", json!("detail"), "INCOMPATIBLE_GRANT"),
             ("/view/grants", json!(["owner", "owner"]), "INVALID_GRANT"),
         ] {
             let mut doc = source.clone();
             *doc.pointer_mut(path).unwrap() = replace;
-            let decl = crate::input::decode(&doc).unwrap();
-            let err = validate(&decl).unwrap_err();
+            let err = check(&doc).unwrap_err();
             assert!(err.starts_with(code) && err.contains("$."), "{path} {err}");
         }
     }

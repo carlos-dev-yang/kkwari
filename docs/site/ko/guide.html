@@ -5,40 +5,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="빈 npm 프로젝트에 꽈리를 설치하고 터미널에서 카운터의 수량 제한을 검사한 뒤 브라우저에 값을 표시합니다.">
   <title>카운터 만들기 · 꽈리 시작하기</title>
   <link rel="alternate" hreflang="en" href="../guide.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2080%22%20width%3D%2272%22%20height%3D%2280%22%20color%3D%22%23bc3c1c%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M36%2017C36%2010%2041%205%2048%205M36%2017C17%2014%204%2025%207%2040C10%2055%2027%2062%2036%2074C45%2062%2062%2055%2065%2040C68%2025%2055%2014%2036%2017Z%22%2F%3E%20%3Cpath%20d%3D%22M36%2017C11%2029%2020%2054%2036%2074C52%2054%2061%2029%2036%2017Z%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20fill%3D%22currentColor%22%20cx%3D%2236%22%20cy%3D%2241.5%22%20r%3D%229.5%22%2F%3E%20%3C%2Fsvg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22250%209%2060%2060%22%20width%3D%2260%22%20height%3D%2260%22%20color%3D%22%23202d27%22%20role%3D%22img%22%20aria-label%3D%22kkwari%22%3E%20%3Cstyle%3E%20.dot%20%7B%20fill%3A%20%23d63532%20%7D%20%40media%20(prefers-color-scheme%3A%20dark)%20%7B%20svg%20%7B%20color%3A%20%23f7f5ec%20%7D%20.dot%20%7B%20fill%3A%20%23ff7270%20%7D%20%7D%20%3C%2Fstyle%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M280%2032V61%22%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20class%3D%22dot%22%20cx%3D%22280%22%20cy%3D%2218%22%20r%3D%225%22%2F%3E%20%3C%2Fsvg%3E">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="masthead">
-    <a class="brand" href="index.html" aria-label="꽈리 홈"><svg viewBox="0 0 292 80" width="146" height="40" fill="currentColor" aria-hidden="true">
-        <g class="berry">
-          <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M36 17C36 10 41 5 48 5M36 17C17 14 4 25 7 40C10 55 27 62 36 74C45 62 62 55 65 40C68 25 55 14 36 17Z"/>
-            <path d="M36 17C11 29 20 54 36 74C52 54 61 29 36 17Z"/>
-          </g>
-          <circle fill="currentColor" cx="36" cy="41.5" r="9.5"/>
-        </g>
+    <a class="brand" href="index.html" aria-label="꽈리 홈"><svg viewBox="80 9 210 60" width="119" height="34" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M89 18V61M110 32L89 49M98 42L112 61"/>
           <path d="M125 18V61M146 32L125 49M134 42L148 61"/>
           <path d="M158 32L167 61L178 34L189 61L198 32"/>
           <path d="M236 32V61M236 46.5a14.5 14.5 0 1 1-29 0a14.5 14.5 0 1 1 29 0Z"/>
-          <path d="M251 32V61M251 46C251 38 257 31 267 31M280 32V61"/>
+          <path d="M251 32V61M251 46C251 38 257 31 267 31"/>
+          <path d="M280 32V61"/>
         </g>
-        <circle class="berry" cx="280" cy="18" r="5"/>
+        <circle class="dot" cx="280" cy="18" r="5"/>
       </svg></a>
     <nav aria-label="주요 메뉴">
       <a href="index.html">소개</a>
 <a href="guide.html" aria-current="page">시작하기</a>
 <a href="reference.html">API</a>
 <a href="print-club.html">Print Club</a>
-<a href="architecture.html">설계 기록</a>
+<a href="architecture.html">설계</a>
     </nav>
     <div class="tools">
       <a class="language" href="../guide.html" hreflang="en" lang="en"><svg class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>English</a>
@@ -69,8 +62,14 @@
       <section>
         <h2 id="requirements" tabindex="-1">준비물</h2>
         <p><strong>개발 환경</strong> macOS 또는 Linux에 Node.js 24 이상, npm, Rust 안정 버전, Cargo, rustup, 네이티브 링커를 설치하세요. 터미널에서 <code>node -v</code>와 <code>cargo -V</code>로 버전을 확인합니다.</p>
-<p><strong>설치 파일</strong> <code>kkwari-0.4.0.tgz</code>를 준비하세요. 파일이 없다면 저장소 최상위 폴더에서 <code>npm run pack:framework</code>를 실행하세요. <code>dist/framework/kkwari-0.4.0.tgz</code>가 생깁니다.</p>
-<!-- optional:package -->
+<p>Git으로 저장소를 복제하고 설치 파일을 만드세요. 이미 복제했다면 저장소 최상위 폴더에서 마지막 명령만 실행하세요.</p>
+<div class="snippet">
+      <div class="snippet-bar"><span>터미널</span><button type="button" class="copy-button" aria-label="저장소 복제와 패키지 생성 명령어 복사" data-copied="저장소 복제와 패키지 생성 명령어를 복사했습니다." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
+      <pre><code data-example="clone">git clone https://github.com/carlos-dev-yang/kkwari.git
+cd kkwari
+npm run pack:framework</code></pre>
+    </div>
+<p><code>dist/framework/kkwari-0.1.0.tgz</code>가 생겼는지 확인하세요.</p>
 <p>빈 폴더에서 <code>npm init -y</code>를 실행한 뒤 새로 만든 <code>package.json</code> 옆에 설치 파일을 복사하세요. 다시 설치할 때도 이 파일이 필요합니다.</p>
       </section>
 <section>
@@ -78,7 +77,7 @@
         <p>앱 폴더에서 두 명령을 차례로 실행하세요. 첫 번째 명령은 로컬 패키지를 개발 의존성으로 추가하고 두 번째 명령은 Rust 프로젝트를 만듭니다.</p>
 <div class="snippet">
       <div class="snippet-bar"><span>터미널</span><button type="button" class="copy-button" aria-label="설치 및 초기화 명령어 복사" data-copied="설치와 초기화 명령어를 복사했습니다." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
-      <pre><code data-example="install">npm install --save-dev ./kkwari-0.4.0.tgz
+      <pre><code data-example="install">npm install --save-dev ./kkwari-0.1.0.tgz
 ./node_modules/.bin/kkwari init</code></pre>
     </div>
 <p>빈 <code>engine/features/</code> 폴더가 생기면 준비가 끝납니다. <code>engine/</code> 폴더가 이미 있으면 <code>init</code>은 기존 파일을 그대로 두고 중단합니다. 이때는 새 폴더에서 시작하세요.</p>
@@ -101,10 +100,11 @@
       <div class="snippet-bar"><span>터미널</span><button type="button" class="copy-button" aria-label="카운터 검사 명령어 복사" data-copied="카운터 검사 명령어를 복사했습니다." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
       <pre><code data-example="check">./node_modules/.bin/kkwari check meter --brief</code></pre>
     </div>
-<p>결과에 <code>&quot;ok&quot;:true</code>, <code>&quot;cases&quot;:2</code>, <code>&quot;viewChecks&quot;:1</code>이 나오면 검사를 통과한 것입니다. <code>cases/</code>에서 두 사례의 입력과 기대값을 확인할 수 있습니다.</p>
+<p><code>check</code>는 두 사례를 네이티브 Rust에서 한 번씩 실행합니다. 결과에 <code>&quot;ok&quot;:true</code>, <code>&quot;cases&quot;:2</code>, <code>&quot;runs&quot;:2</code>, <code>&quot;viewChecks&quot;:1</code>이 나오는지 확인하세요. <code>cases/</code>에서 두 사례의 입력과 기대값을 볼 수 있습니다.</p>
 <ul><li><strong>더하기와 초기화</strong> 1을 더하고 0으로 초기화한 뒤 9를 더하면 합계는 9입니다.</li>
-<li><strong>한도 초과</strong> 10,000에 1을 더하면 <code>INVALID_INPUT</code>이 나오고 합계는 10,000으로 유지됩니다.</li></ul>
-<p>한도 초과 검사에 실패하면 <code>./node_modules/.bin/kkwari check meter --case reject</code>로 해당 사례만 다시 실행하세요. 결과가 처음 달라진 단계에서 실제 값과 기대값을 비교할 수 있습니다.</p>
+<li><strong>한도 도달</strong> 10,000에서는 초기화만 허용됩니다. 이 상태에서 더하기를 요청하면 <code>NOT_ALLOWED</code>로 거부되고 합계가 유지됩니다.</li></ul>
+<p>한도 검사에 실패하면 <code>./node_modules/.bin/kkwari check meter --case reject</code>로 해당 사례만 다시 실행하세요. 결과가 처음 달라진 단계에서 실제 값과 기대값을 비교할 수 있습니다.</p>
+<p><a href="reference.html#terminal">터미널에서</a> 합계가 9,999일 때도 확인해 보세요. 더하기가 허용돼도 2를 더하면 한도를 넘기 때문에 <code>INVALID_INPUT</code>으로 거부됩니다. 1은 더할 수 있습니다.</p>
       </section>
 <section>
         <h2 id="automation" tabindex="-1">봇과 AI로 1 더하기</h2>
@@ -113,7 +113,7 @@
       </section>
 <section>
         <h2 id="show" tabindex="-1">브라우저에 표시하기</h2>
-        <p>WebAssembly 빌드 대상은 처음 한 번만 추가하세요. <code>build</code>는 네이티브 Rust와 브라우저용 Wasm에서 같은 사례를 검사합니다.</p>
+        <p>WebAssembly 빌드 대상은 처음 한 번만 추가하세요. <code>build</code>의 최종 검사에서는 두 사례를 네이티브 Rust와 브라우저용 Wasm에서 한 번씩 실행하므로 결과에 <code>&quot;cases&quot;:2</code>, <code>&quot;runs&quot;:4</code>, <code>&quot;viewChecks&quot;:2</code>가 나옵니다.</p>
 <div class="snippet">
       <div class="snippet-bar"><span>터미널</span><button type="button" class="copy-button" aria-label="Wasm 빌드 명령어 복사" data-copied="Wasm 빌드 명령어를 복사했습니다." hidden><svg class="icon copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-9A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg><svg class="icon done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div>
       <pre><code data-example="build">rustup target add wasm32-unknown-unknown
@@ -188,7 +188,7 @@
     </article>
   </main>
   <footer>
-    <span>kkwari 0.4.0 · 공개 소스</span>
+    <span>kkwari 0.1.0 · 공개 소스</span>
     <span>npm에 배포하지 않았습니다. <a href="architecture.html#license">MIT 라이선스 적용 범위</a></span>
   </footer>
   <div class="feedback" role="status" aria-atomic="true" data-selected="자동 복사에 실패해 코드를 선택했습니다. 기기의 복사 기능을 사용하세요." data-unavailable="코드를 복사하지 못했습니다. 필요한 부분을 직접 선택해 복사하세요."></div>

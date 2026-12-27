@@ -27,6 +27,27 @@
     {
       "action": "market.status",
       "input": {}
+    },
+    {
+      "action": "market.read",
+      "input": {},
+      "reject": "NOT_ALLOWED"
+    },
+    {
+      "action": "market.status",
+      "input": {},
+      "faults": {
+        "malformed": true
+      }
+    },
+    {
+      "action": "market.order",
+      "input": {},
+      "reject": "NOT_ALLOWED"
+    },
+    {
+      "action": "market.status",
+      "input": {}
     }
   ],
   "expect": {
@@ -41,12 +62,20 @@
       "marketUnknown",
       "marketUnknown",
       "marketUnknown",
-      "marketStale"
+      "marketUnknown",
+      "marketUnknown",
+      "marketUnknown",
+      "marketUnknown",
+      "marketUnknown",
+      "marketUnknown",
+      "marketUnknown"
     ],
     "effects": [
       "market.read",
       "market.adjust",
       "market.order",
+      "market.status",
+      "market.status",
       "market.status",
       "market.status"
     ],
@@ -88,12 +117,26 @@
           "reference": "m2"
         },
         "afterMs": 0
+      },
+      {
+        "action": "market.status",
+        "input": {
+          "reference": "m2"
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "market.status",
+        "input": {
+          "reference": "m2"
+        },
+        "afterMs": 0
       }
     ],
     "code": "NOT_FOUND",
     "marketOrders": 0,
     "actions": [
-      "market.read"
+      "market.status"
     ]
   }
 }

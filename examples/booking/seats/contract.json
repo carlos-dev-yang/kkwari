@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "edges": {
+    "blank": ["seatReview"],
+    "seatReview": ["seatReview", "seatConfirmed"],
+    "seatConfirmed": []
+  },
+  "output": { "seatCount": [1, 8], "confirmed": "bool" },
+  "required": {
+    "seatReview": ["seatCount", "confirmed"],
+    "seatConfirmed": ["seatCount", "confirmed"]
+  },
+  "view": {
+    "grants": [],
+    "columns": [
+      { "path": "seatCount", "grant": "public", "unit": "count", "ko": "좌석 수", "en": "Seats" },
+      { "path": "confirmed", "grant": "public", "unit": "boolean", "ko": "확정 여부", "en": "Confirmed" }
+    ],
+    "omit": []
+  },
+  "commands": [
+    {
+      "id": "Review", "action": "seats.review", "access": "local",
+      "scopes": ["public"], "from": ["blank", "seatReview"],
+      "input": { "quantity": [1, 8] },
+      "description": "Review a seat request for this meeting."
+    },
+    {
+      "id": "Confirm", "action": "seats.confirm", "access": "local",
+      "scopes": ["public"], "from": ["seatReview"], "input": {},
+      "description": "Confirm the reviewed quantity in this document."
+    }
+  ]
+}

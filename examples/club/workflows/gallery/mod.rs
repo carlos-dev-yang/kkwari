@@ -1,8 +1,8 @@
 //! Push packets and write receipts use the same typed facts. Only a matching
-//! receipt may resolve an outstanding write. There is no renderer clock.
+//! receipt may confirm an outstanding write. There is no renderer clock.
 use super::*;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 enum Pending {
     Vote(String),
     Timer(u32),
@@ -70,6 +70,47 @@ impl Packet {
             works,
         }
     }
+    // Unlike a refresh, a stored receipt records the exact operation
+    // that advanced this actor's turn, even after a later round has opened.
+    fn receipt(&self, old: &Self) -> Option<Pending> {
+        if self.reference != old.next_reference
+            || self.turn != self.revision
+            || self.revision <= old.revision
+        {
+            return None;
+        }
+        if !old.open {
+            return (self.outcome == "next"
+                && self.open
+                && !self.timed
+                && self.total() == 0
+                && old.round.checked_add(1) == Some(self.round))
+            .then_some(Pending::Next);
+        }
+        if self.round != old.round {
+            return None;
+        }
+        match self.outcome.as_str() {
+            "cast"
+                if self.open
+                    && self.timed == old.timed
+                    && self.choice != "none"
+                    && self.choice != old.choice
+                    && (old.choice != "none" || self.total() > old.total()) =>
+            {
+                Some(Pending::Vote(self.choice.clone()))
+            }
+            "timer"
+                if self.open && !old.timed && self.remaining >= 5 && self.choice == old.choice =>
+            {
+                Some(Pending::Timer(self.remaining))
+            }
+            "finish" if !self.open && self.timed == old.timed && self.choice == old.choice => {
+                Some(Pending::Finish)
+            }
+            _ => None,
+        }
+    }
     fn follows(&self, old: &Self) -> bool {
         if self.revision < old.revision || self.turn < old.turn || self.round < old.round {
             return false;
@@ -111,35 +152,29 @@ impl State {
     fn fact(&self) -> Result<&Packet, Rejection> {
         self.current.as_ref().ok_or(Rejection::NotAllowed)
     }
-    fn matches(&self, p: &Packet) -> bool {
+    fn validate(&self, p: &Packet, lookup: bool) -> Result<(), Problem> {
+        let invalid = Problem::InvalidResponse;
         if !p.coherent() || self.current.as_ref().is_some_and(|old| !p.follows(old)) {
-            return false;
+            return Err(invalid);
         }
-        let Some(op) = &self.pending else {
-            return p.outcome == "read" && p.reference == "read";
+        let Some(expected) = &self.pending else {
+            return (p.outcome == "read" && p.reference == "read")
+                .then_some(())
+                .ok_or(invalid);
         };
-        let Some(old) = &self.current else {
-            return false;
-        };
-        if p.reference != old.next_reference || p.turn <= old.turn || p.revision <= old.revision {
-            return false;
+        let actual = p
+            .receipt(self.current.as_ref().ok_or(invalid)?)
+            .ok_or(invalid)?;
+        if *expected == actual {
+            return Ok(());
         }
-        match op {
-            Pending::Vote(sku) => {
-                p.outcome == "cast" && p.choice == *sku && p.open && p.round == old.round
-            }
-            Pending::Timer(seconds) => {
-                p.outcome == "timer" && p.open && p.remaining == *seconds && p.round == old.round
-            }
-            Pending::Finish => p.outcome == "finish" && !p.open && p.round == old.round,
-            Pending::Next => {
-                p.outcome == "next"
-                    && p.open
-                    && !p.timed
-                    && p.total() == 0
-                    && old.round.checked_add(1) == Some(p.round)
-            }
+        // Two tabs share the actor's turn. Only the receipt lookup can prove
+        // another eligible intent consumed it. Never confirm the losing tab.
+        let same_role = matches!(expected, Pending::Vote(_)) == matches!(actual, Pending::Vote(_));
+        if lookup && same_role {
+            return Err(Problem::StaleResource);
         }
+        Err(invalid)
     }
     fn lookup(&self) -> Result<Request, Rejection> {
         let reference = self.fact()?.next_reference.clone();
@@ -240,31 +275,25 @@ impl Handler for State {
                 | Reply::Next(p)
                 | Reply::Status(p)
                 | Reply::Audit(p),
-            ) if self.matches(&p) => {
-                self.pending = None;
-                self.current = Some(p);
-                return Ok(Change::to(Phase::GalleryReady));
-            }
+            ) => match self.validate(&p, ctx.phase == Phase::GalleryUnknown) {
+                Ok(()) => {
+                    self.pending = None;
+                    self.current = Some(p);
+                    return Ok(Change::to(Phase::GalleryReady));
+                }
+                Err(code) => code,
+            },
             Err(code) => code,
-            _ => Problem::InvalidResponse,
         };
-        if matches!(
-            code,
-            Problem::InvalidResponse
-                | Problem::Unavailable
-                | Problem::Transport
-                | Problem::RateLimited
-        ) {
-            if ctx.phase == Phase::GallerySaving {
-                return Ok(self
-                    .lookup()?
-                    .send(Phase::GalleryUnknown)
-                    .after(100)
-                    .error(code));
-            }
-            if ctx.phase == Phase::GalleryUnknown {
-                return Ok(Change::to(Phase::GalleryUnknown).error(code));
-            }
+        if ctx.phase == Phase::GallerySaving && code.write_uncertain() {
+            return Ok(self
+                .lookup()?
+                .send(Phase::GalleryUnknown)
+                .after(100)
+                .error(code));
+        }
+        if ctx.phase == Phase::GalleryUnknown && code.receipt_pending() {
+            return Ok(Change::to(Phase::GalleryUnknown).error(code));
         }
         self.pending = None;
         if code == Problem::Forbidden {

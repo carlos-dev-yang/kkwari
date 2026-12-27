@@ -2,11 +2,12 @@
 // Only source files and the vendored package go into the new project.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { isAbsolute, join } from 'node:path'
 import { launch } from '../browser.mjs'
+import { archiveName } from '../framework/release.mjs'
 import { deployment } from './launch.mjs'
 
 const source = process.argv[2]
@@ -48,15 +49,17 @@ function assemble() {
     cpSync(join(source, file), path(file), { recursive: true })
   const { packages } = JSON.parse(readFileSync(path('package-lock.json')))
   assert.deepEqual(Object.keys(packages).sort(), ['', 'node_modules/kkwari'])
-  assert.equal(packages['node_modules/kkwari'].resolved, 'file:vendor/kkwari-0.4.0.tgz')
+  assert.equal(packages['node_modules/kkwari'].resolved, 'file:vendor/' + archiveName)
   run('npm', ['ci', '--offline', '--ignore-scripts', '--no-audit', '--no-fund'])
   run(process.execPath, ['setup.mjs'])
   cli('new', 'stock', '--api')
   cli('context', 'stock', '--case', 'read', '--view')
   const check = cli('check', 'stock', '--brief')
-  assert.deepEqual([check.cases, check.runs, check.viewChecks], [2, 6, 1])
+  assert.deepEqual([check.cases, check.runs, check.viewChecks], [2, 2, 1])
+  const cases = globSync('engine/features/*/cases/*.json', { cwd: app }).length
   const build = cli('build', '--brief')
   assert.deepEqual(build.modules, modules)
+  assert.deepEqual([build.cases, build.runs], [cases, cases * 2])
   cpSync(new URL('./mixed/types.mts', import.meta.url), path('types.mts'))
   const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc')
   const strict = ['--noEmit', '--strict', '--noUncheckedIndexedAccess']

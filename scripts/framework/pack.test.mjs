@@ -1,4 +1,4 @@
-// Independent packaging fixture, with no Git checkout, npm ci or lab build.
+// Independent packaging fixture, with no Git checkout or installed dependencies.
 // Entry points throw if verification tries to execute the package.
 import assert from 'node:assert/strict'
 import { spawnSync, execFileSync } from 'node:child_process'
@@ -10,12 +10,13 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import test from 'node:test'
+import { blocks } from './guides.mjs'
 
 const project = resolve(import.meta.dirname, '../..')
-const archive = 'kkwari-0.4.0.tgz'
+const archive = 'kkwari-0.1.0.tgz'
 const owner = '.' + archive + '.owner'
 const manifest = {
-  name: 'kkwari', version: '0.4.0', type: 'module', private: true, license: 'MIT', author: 'kkwari contributors',
+  name: 'kkwari', version: '0.1.0', type: 'module', private: true, license: 'MIT', author: 'kkwari contributors',
   bin: { kkwari: 'packages/kkwari/bin.mjs' },
   exports: {
     '.': { types: './packages/kkwari/api.d.mts', node: './packages/kkwari/api.mjs' },
@@ -24,10 +25,10 @@ const manifest = {
   },
 }
 const extras = [
-  'engine/features/market/mod.rs', 'engine/published/booking.json', 'backend/folio/main.go',
+  'engine/features/market/mod.rs', 'engine/published/booking.json', 'examples/club/server/main.go',
   'packages/kkwari/test/run.mjs', 'packages/kkwari/unreviewed.mjs', 'packages/kkwari/sdk/extra.mjs',
   'engine/compiler/extra.rs', 'runtime/unlisted.mjs', 'scripts/template/surprise.json',
-  'examples/folio/example.mjs', 'tests/acceptance/private.json', 'evidence/result.json',
+  'examples/booking/app.mjs', 'tests/private.json', 'docs/site/index.html',
   'node_modules/not-a-dependency/index.mjs', 'web/index.html', 'packages/kkwari/.npmrc',
 ]
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -42,29 +43,31 @@ function fixture(t) {
   }
   for (const name of [
     'LICENSE', 'packages/kkwari/AGENTS.md', 'Cargo.lock', 'engine/Cargo.toml', 'engine/build.rs', 'engine/src', 'engine/compiler',
-    'node', 'runtime', 'adapters', 'backend/router.mjs', 'backend/common.mjs', 'backend/records.mjs',
-    'scripts/framework', 'scripts/template', 'scripts/template-api', 'scripts/wasm-build.mjs',
+    'node', 'runtime', 'adapters',
+    'scripts/framework', 'scripts/template', 'scripts/template-api',
   ]) cpSync(join(project, name), path(name), { recursive: true })
-  put('package.json', '{"name":"lab","scripts":{"prepare":"exit 44"}}')
-  put('README.md', 'lab only')
-  put('README.ko.md', '실험실 전용')
+  put('package.json', '{"name":"workspace","scripts":{"prepare":"exit 44"}}')
+  put('README.md', 'workspace only')
+  put('README.ko.md', '저장소 전용')
   for (const name of extras) put(name, 'not a public entry')
   put('scripts/features.mjs', 'export {}')
-  put('scripts/client/projection.mjs', 'export {}')
   put('adapters/controller.d.mts', 'export interface Reader {}')
   for (const ui of ['react', 'vue'])
     put('adapters/' + ui + '.d.mts', "import type { Reader } from './controller.mjs'")
   put('packages/kkwari/manifest.json', JSON.stringify(manifest))
-  put('packages/kkwari/README.md', 'Private review [한국어](README.ko.md)')
-  put('packages/kkwari/README.ko.md', '비공개 검토 [English](README.md)')
+  put('packages/kkwari/README.md', 'Package guide [한국어](README.ko.md)')
+  put('packages/kkwari/README.ko.md', '패키지 안내 [English](README.md)')
   put('packages/kkwari/HOST.md', '[한국어](HOST.ko.md)')
   put('packages/kkwari/HOST.ko.md', '[English](HOST.md)')
   put('packages/kkwari/api.d.mts', 'export {}')
-  for (const id of ['api', 'project', 'web', 'types', 'cargo', 'host', 'headless', 'reads', 'sdk/flows', 'sdk/options', 'sdk/page', 'sdk/session', 'sdk/streams', 'sdk/reads'])
-    put('packages/kkwari/' + id + '.mjs', "throw Error('do not evaluate')")
-  put('packages/kkwari/sdk/index.mjs', "import './binding.mjs'; import './options.mjs'; import './adapters/realtime.mjs'")
-  put('packages/kkwari/sdk/worker.mjs', "import './runtime/wasm.mjs'")
-  put('packages/kkwari/bin.mjs', "#!/usr/bin/env node\nthrow Error('do not execute')\n")
+  // Exercise the real module graph while forbidding evaluation during packing.
+  for (const folder of ['packages/kkwari', 'packages/kkwari/sdk']) {
+    for (const name of readdirSync(join(project, folder)).filter(n => n.endsWith('.mjs'))) {
+      const file = join(folder, name)
+      const source = readFileSync(join(project, file), 'utf8')
+      put(file, source.replace(/^(#![^\n]*\n)?/, "$1throw Error('do not evaluate')\n"))
+    }
+  }
   const run = (env = {}) => spawnSync(process.execPath, ['scripts/framework/pack.mjs'], {
     cwd: root, encoding: 'utf8', timeout: 30000,
     env: { ...process.env, npm_config_dry_run: 'true', ...env },
@@ -87,7 +90,7 @@ test('npm pack in the source subdirectory cannot create a partial kkwari tarball
   const output = mkdtempSync(join(tmpdir(), 'kkwari-direct-pack-'))
   t.after(() => rmSync(output, { recursive: true, force: true }))
   const source = join(project, 'packages/kkwari')
-  // Even with the lab root's lifecycle guards disabled, the sources alone
+  // Even with the workspace root's lifecycle guards disabled, the sources alone
   // cannot claim the framework's package name and version.
   const attempt = spawnSync('npm', [
     'pack', '--offline', '--ignore-scripts', '--json', '--pack-destination', output,
@@ -120,8 +123,6 @@ test('real npm archive contains only the reviewed inputs and is reproducible', t
   assert.equal(first.status, 0, first.stderr)
   const result = JSON.parse(first.stdout)
   assert.equal(result.ok, true)
-  assert.equal(result.reviewOnly, true)
-  assert.equal(result.release, 'blocked')
   assert.equal(resolve(root, result.file), file)
   const bytes = readFileSync(file)
   assert.equal(result.sha256, digest(bytes))
@@ -134,7 +135,8 @@ test('real npm archive contains only the reviewed inputs and is reproducible', t
   assert.equal(new Set(names).size, names.length)
   for (const name of [
     'package.json', 'LICENSE', 'AGENTS.md', 'README.md', 'README.ko.md', 'HOST.md', 'HOST.ko.md', 'engine/compiler/keywords.txt', 'Cargo.lock',
-    'engine/src/guard/shape.rs', 'node/lines.mjs', 'adapters/intents.mjs', 'adapters/vue.d.mts',
+    'node/replay.mjs', 'node/fixtures/router.mjs', 'packages/kkwari/projection.mjs',
+    'engine/src/guard/shape.rs', 'node/lines.mjs', 'adapters/vue.d.mts',
     'adapters/react.mjs', 'adapters/controller.d.mts', 'adapters/realtime.mjs',
     'adapters/stream-codec.mjs', 'packages/kkwari/bin.mjs',
     'packages/kkwari/sdk/options.mjs', 'packages/kkwari/sdk/page.mjs', 'packages/kkwari/sdk/worker.mjs',
@@ -144,8 +146,7 @@ test('real npm archive contains only the reviewed inputs and is reproducible', t
     'packages/kkwari/reads.mjs', 'packages/kkwari/sdk/reads.mjs',
     'scripts/template/cases/add.json', 'scripts/template-api/cases/reject.json',
   ]) assert.ok(names.includes('package/' + name), name)
-  for (const name of [...extras, 'adapters/kkwari-stream.mjs', 'adapters/kkwari-stream.d.mts',
-    'scripts/wasm-build.mjs', 'runtime/store.mjs', 'manifest.json', 'packages/kkwari/manifest.json',
+  for (const name of [...extras, 'engine/build.rs', 'manifest.json', 'packages/kkwari/manifest.json',
     'packages/kkwari/package.json',
     'packages/kkwari/README.md', 'scripts/framework/pack.mjs'])
     assert.ok(!names.includes('package/' + name), name)
@@ -172,6 +173,26 @@ test('real npm archive contains only the reviewed inputs and is reproducible', t
   assert.equal(run().status, 0)
   assert.deepEqual(readFileSync(file), bytes)
   assert.deepEqual(readdirSync(path('dist/framework')).sort(), [owner, archive])
+})
+
+test('a development driver, orphan or isolated cycle cannot be added to the package list', t => {
+  const { run, file, path, put } = fixture(t)
+  const list = 'scripts/framework/files.txt'
+  const original = readFileSync(path(list), 'utf8')
+  put('runtime/unlisted.mjs', 'export {}')
+  put('runtime/left.mjs', "import './right.mjs'")
+  put('runtime/right.mjs', "import './left.mjs'")
+  for (const [extra, reason] of [
+    ['engine build.rs', /Development driver/],
+    ['runtime unlisted.mjs', /Unused package module runtime\/unlisted/],
+    ['runtime left.mjs right.mjs', /Unused package module runtime\/(left|right)/],
+  ]) {
+    put(list, original + '\n' + extra + '\n')
+    const attempt = run()
+    assert.notEqual(attempt.status, 0)
+    assert.match(attempt.stderr, reason)
+    assert.equal(existsSync(file), false)
+  }
 })
 
 test('copied and moved tarballs stay untouched during regeneration, edits block replacement', t => {
@@ -213,6 +234,19 @@ test('copied and moved tarballs stay untouched during regeneration, edits block 
   conflict()
   assert.equal(existsSync(file), false)
   assert.deepEqual(readFileSync(path('moved.tgz')), second)
+})
+
+test('refuse an engine, compiler or lockfile out of step with the CLI', t => {
+  const { put, path, run, file } = fixture(t)
+  for (const name of ['engine/Cargo.toml', 'engine/compiler/Cargo.toml', 'Cargo.lock']) {
+    const original = readFileSync(path(name), 'utf8')
+    put(name, original.replace('version = "0.1.0"', 'version = "0.0.1"'))
+    const result = run()
+    assert.notEqual(result.status, 0, name)
+    assert.match(result.stderr, /Rust package version/)
+    assert.equal(existsSync(file), false)
+    put(name, original)
+  }
 })
 
 test('deny public, hooked, incomplete or dependency-bearing packages before installation', t => {
@@ -257,7 +291,7 @@ test('missing modules, path aliases, npm failures and an incomplete tar keep the
   put(required, original)
   put('packages/kkwari/README.md', '[Missing](../docs/unshipped.md)')
   fail(/unshipped/)
-  put('packages/kkwari/README.md', 'Private review')
+  put('packages/kkwari/README.md', 'Package guide')
   put('packages/kkwari/api.d.mts', "import type { Reader } from './missing.mjs'")
   fail(/missing\.mjs/)
   put('packages/kkwari/HOST.md', '[한국어](HOST.ko.md)')
@@ -266,11 +300,12 @@ test('missing modules, path aliases, npm failures and an incomplete tar keep the
   put('packages/kkwari/api.mjs', "import './absent.mjs'")
   fail(/absent\.mjs/)
   put('packages/kkwari/api.mjs', 'export {}')
+  const worker = readFileSync(path('packages/kkwari/sdk/worker.mjs'))
   put('packages/kkwari/sdk/worker.mjs', "import './runtime/absent.mjs'")
   fail(/runtime\/absent\.mjs/)
   put('packages/kkwari/sdk/worker.mjs', "import './adapters/not-present.mjs'")
   fail(/adapters\/not-present\.mjs/)
-  put('packages/kkwari/sdk/worker.mjs', "import './runtime/wasm.mjs'")
+  put('packages/kkwari/sdk/worker.mjs', worker)
   fail(/npm/, { PATH: path('missing-tools') })
   put('packages/kkwari/manifest.json', JSON.stringify({
     ...manifest, exports: { ...manifest.exports, './react': manifest.exports['./vue'] },
@@ -303,24 +338,20 @@ test('check installed bytes and the CLI before touching existing outputs', t => 
   const attempt = run()
   assert.notEqual(attempt.status, 0)
   assert.match(attempt.stderr, /ordinary output file/)
-  assert.equal(readFileSync(file, 'utf8'), 'lab only')
+  assert.equal(readFileSync(file, 'utf8'), 'workspace only')
 })
 
-test('the documented app uses a local file and only the installed CLI', () => {
-  const guide = readFileSync(join(project, 'docs/open-source/README.md'), 'utf8')
-    .split('## 기본 npm 패키지 만들기와 설치\n')[1].split('\n## ')[0]
-  function check(source) {
-    const commands = [...source.matchAll(/```sh\n([\s\S]+?)\n```/g)].map(match => match[1]).join('\n')
-    execFileSync('sh', ['-n'], { input: commands })
-    assert.ok(commands.includes('node scripts/framework/pack.mjs && archive="$PWD/dist/framework/kkwari-0.4.0.tgz"'))
-    assert.match(commands, /^\s*npm install --save-dev --offline --ignore-scripts --no-audit --no-fund "\$archive"$/m)
-    const cli = [...commands.matchAll(/^\s*\.\/node_modules\/\.bin\/kkwari (.+)$/gm)]
-    assert.deepEqual(cli.map(match => match[1]), [
-      'init', 'new meter', 'new stock --api', 'context meter --case add',
-      'check meter --brief', 'check --brief', 'build',
-    ])
-  }
-  check(guide)
-  assert.throws(() => check(guide.replace('"$archive"', 'kkwari')))
-  assert.throws(() => check(guide.replace('./node_modules/.bin/kkwari init', './kkwari init')))
+test('both quick starts build a local package and run only the installed CLI', () => {
+  const shell = name => blocks(join(project, name))
+    .filter(item => item.language === 'sh').map(item => item.source).join('\n')
+  const commands = shell('README.md')
+  assert.equal(shell('README.ko.md'), commands)
+  execFileSync('sh', ['-n'], { input: commands })
+  assert.match(commands, /^npm run pack:framework$/m)
+  assert.ok(commands.includes('cp dist/framework/' + archive + ' "$APP/vendor/"'))
+  assert.match(commands, /^npm install --save-dev .*\.\/vendor\/kkwari-0\.1\.0\.tgz$/m)
+  const cli = [...commands.matchAll(/^\.\/node_modules\/\.bin\/kkwari (.+)$/gm)]
+  assert.deepEqual(cli.map(match => match[1]), [
+    'init', 'new meter', 'context meter --case add', 'check meter --brief', 'build',
+  ])
 })

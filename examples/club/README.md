@@ -2,23 +2,25 @@
 
 [한국어](README.ko.md)
 
-One Worker runs the shop, feed, live chart and vote in this Korean-language demo. The local Go server checks permissions and saves changes. No money changes hands.
+One Worker runs the shop, feed, live chart and vote in this Korean-language demo. You run the Go server on your computer. It accepts only local connections, checks permissions and saves changes in `club.json`. The project maintainers receive no orders, posts or votes. No money changes hands.
 
-## Run the standalone ZIP
+## Start from the repository root
 
-Use macOS or Linux with Node.js 24+, npm, stable Rust, Cargo, rustup, a native linker and Go 1.23+. Install the Wasm target once with `rustup target add wasm32-unknown-unknown`.
-
-No checkout is required. Extract the ZIP and run these commands in the writable folder with `package.json`, `package-lock.json` and `vendor/kkwari-0.4.0.tgz`. The bundled npm package installs with an empty cache. The Rust target and first Cargo and Go builds may require network access.
+Use macOS or Linux with Node.js 24+, npm, stable Rust, Cargo, rustup, a native linker and Go 1.23+. The first build may download Rust and Go dependencies.
 
 ```sh
-npm ci --offline --ignore-scripts --no-audit --no-fund
-npm test
-npm run build
-npm run server
+rustup target add wasm32-unknown-unknown
+npm run pack:framework
+node scripts/club/isolated.mjs
+```
+
+This installs the local kkwari package into a new directory outside the checkout, checks the examples and builds the four Rust workflows and the Go server. **Change to the directory printed as `location`**, then start the app.
+
+```sh
 npm start
 ```
 
-`npm test` uses local scenarios. The build also checks Wasm.
+## Sign in
 
 Leave the server running. Open the printed `url`, select `mina`, enter the value of `codes.mina` in **입장 코드** and press **입장하기**. Use `jun` and `codes.jun` in a second browser or profile. Ordinary tabs share a login. Keep the codes private.
 
@@ -37,9 +39,14 @@ Change notices arrive over SSE for the feed and chart, and WebSocket for the car
 
 Stop with Ctrl+C. Run `npm start` again and use the new URL and codes. Keep `club.json` private. It retains carts, orders, posts and poll state. Sessions and request counters reset. The UI shows the latest 30 orders per account, 24 posts and four comments per post.
 
-- The ZIP omits `engine/`. The first `npm test` or `npm run build` copies `workflows/` to `engine/features/` and `host.json` to `engine/host.json`. Edit those copies. For the [cart example](workflows/README.md), set expectations in `engine/features/market/cases/review.json` before changing `mod.rs`. Check with `./node_modules/.bin/kkwari check market --case review --brief`, then run `npm test` and `npm run build`.
+The installer copies `workflows/` to `engine/features/` and `host.json` to `engine/host.json`. Edit those copies. Try this [cart review](workflows/market/cases/review.json) from the installed app, even with the Go server stopped.
+
+```sh
+./node_modules/.bin/kkwari context market --case review
+./node_modules/.bin/kkwari check market --case review --brief
+```
+
+Two Blue Garden prints cost **₩56,000** through review and back. Only review offers `market.order`. Neither step sends another request.
+
+- To [change a rule](workflows/README.md), write the expected result in the relevant case before editing `mod.rs`. Run `npm test` and `npm run build`.
 - Edit `web/` for UI changes. For [Go changes](server/acceptance.md), run `(cd server && go test ./...)` and `npm run server`. Restart after edits. Go loads web assets at startup.
-
-## From a full framework checkout
-
-The original checkout omits the app lockfile and tarball. Run `npm run pack:framework` then `node scripts/club/isolated.mjs` at the repository root. Run `npm start` in the built folder printed as `location`.

@@ -5,20 +5,10 @@ export function useKkwari(store) {
   const view = shallowRef(store.getSnapshot())
   let unsubscribe
   onMounted(() => {
-    if (store.watch) {
-      unsubscribe = store.watch((next) => {
-        view.value = next
-      })
-      return
-    }
-    // Static public documents also implement the external-store pair.
-    const refresh = () => {
-      view.value = store.getSnapshot()
-    }
-    unsubscribe = store.subscribe(refresh)
-    refresh()
+    unsubscribe = store.watch((next) => {
+      view.value = next
+    })
   })
   onScopeDispose(() => unsubscribe?.())
   return shallowReadonly(view)
 }
-export { useKkwari as useRelay }

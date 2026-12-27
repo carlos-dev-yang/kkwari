@@ -1,8 +1,8 @@
-// Exercise the installed page through the real Go service. Delay or truncate
-// only committed replies. No synthetic receipts or clocks.
+// Exercise the installed page through the real Go service. Control delivery
+// of requests and replies without inventing receipts or clocks.
 import assert from 'node:assert/strict'
 import { controlledLink } from './link.mjs'
-import { openProbe, until } from './probe.mjs'
+import { openProbe, pauseChart, until } from './probe.mjs'
 
 // Use the actual installed mount and market renderer. Retain a callable
 // directly from the frame, bypassing the DOM event and UI freshness guards.
@@ -11,7 +11,7 @@ export async function panelLifetime(service) {
   const { page, link } = client
   const by = (id) => page.getByTestId(id)
   try {
-    await client.ok('pulse.pause')
+    await pauseChart(client)
     const [worker] = page.workers()
     await page.evaluate(async () => {
       const { mount } = await import('/ui.mjs')
@@ -287,6 +287,7 @@ export async function galleryRecovery({ browser, url, codes, ledger }) {
     const link = await controlledLink(url)
     const context = await browser.newContext()
     context.setDefaultTimeout(9000)
+    let peer
     try {
       const page = await context.newPage()
       const by = (id) => page.getByTestId(id)
@@ -304,6 +305,15 @@ export async function galleryRecovery({ browser, url, codes, ledger }) {
         await by('timer-seconds').fill('91')
         timer = await by('timer-seconds').elementHandle()
       }
+      // A second tab of the same actor has the identical turn and reference.
+      // Submit a different intent and let Go see it only after the winner.
+      peer = await openProbe(browser, { url, codes }, actor)
+      const competing = actor === 'mina' ? 'gallery.cast' : 'gallery.timer'
+      const outgoing = peer.link.hold('out:' + competing)
+      const rejection = peer.link.hold(competing)
+      const rival = peer.submit(competing, actor === 'mina' ? { sku: 'coast' } : { seconds: 35 })
+      rival.catch(() => {})
+      assert.equal(await outgoing.reached(), 'ready')
       const submit = link.hold(write)
       const lookup = link.hold(read)
       await by(button).evaluate((node) => {
@@ -311,7 +321,10 @@ export async function galleryRecovery({ browser, url, codes, ledger }) {
         node.click()
       })
       assert.equal(await submit.reached(), 'fact')
+      outgoing.pass()
       submit.drop()
+      assert.equal(await rejection.reached(), 'failure')
+      rejection.drop()
       const response = await lookup.reached()
       if (response === 200) lookup.truncate()
       else {
@@ -330,11 +343,30 @@ export async function galleryRecovery({ browser, url, codes, ledger }) {
       assert.deepEqual(names, [write, read, read])
       assert.equal(sent[0].via, 'ws')
       assert(sent[0].reference && sent.every((m) => m.reference === sent[0].reference))
+      // The peer's lookup gets the winner's exact receipt. It must neither
+      // report success nor keep polling for a turn already consumed.
+      assert.equal((await rival).code, 'STALE_RESOURCE')
+      const attempts = peer.link.log.filter((m) => m.action === competing || m.action === read)
+      assert.deepEqual(attempts.map((m) => m.action), [competing, read])
+      assert(attempts.every((m) => m.reference === sent[0].reference))
+      // A receipt lookup can finish over HTTP while the peer's WebSocket
+      // reconnects. A regular read needs the authenticated channel again.
+      await until(
+        () => peer.link.ready() && peer.page.evaluate(() =>
+          owner.connection.getSnapshot()?.gallery === 'online' && !!window.offer('gallery', 'gallery.read'),
+        ),
+        'loser can refresh the ballot over the restored channel',
+      )
+      const latest = await peer.ok('gallery.read')
+      if (actor === 'mina') assert.equal(latest.choice, 'blue')
+      else assert.equal(latest.open, false)
+      assert.deepEqual(peer.errors, [])
       assert.equal(ledger().Gallery.Votes.mina, 'blue')
       assert.equal(ledger().Gallery.Open, actor === 'mina')
       assert.deepEqual(errors, [])
       traces.push(names)
     } finally {
+      await peer?.close()
       await context.close()
       await link.close()
     }

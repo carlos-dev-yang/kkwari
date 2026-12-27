@@ -1,0 +1,15 @@
+{
+  "name": "Only a reviewed request can be confirmed, and only once",
+  "scope": "public",
+  "steps": [
+    { "action": "seats.confirm", "reject": "NOT_ALLOWED" },
+    { "action": "seats.review", "input": { "quantity": 2 },
+      "expect": { "phase": "seatReview", "seatCount": 2, "confirmed": false, "actions": ["seats.review", "seats.confirm"] } },
+    { "action": "seats.confirm" },
+    { "action": "seats.confirm", "reject": "NOT_ALLOWED" }
+  ],
+  "expect": {
+    "phases": ["blank", "blank", "seatReview", "seatConfirmed", "seatConfirmed"],
+    "seatCount": 2, "confirmed": true, "actions": [], "effects": []
+  }
+}

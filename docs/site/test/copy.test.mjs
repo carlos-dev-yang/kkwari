@@ -16,6 +16,19 @@ test('all committed pages come from the two editable versions', () => {
     assert.equal(read(path), html, path + ' has drifted from copy.json. Run node docs/site/render.mjs.')
 })
 
+test('offline pages preserve the kkwari lettering and final i tab icon', () => {
+  const { brand, favicon } = JSON.parse(read('source/graphics.json'))
+  const shapes = svg => svg.match(/<(?:path|circle) [^>]+>/g)
+  const word = read('../brand/kkwari.svg')
+  assert.deepEqual(shapes(brand), shapes(word))
+  assert.equal(decodeURIComponent(favicon.slice('data:image/svg+xml,'.length)),
+    read('../brand/mark.svg').trim().replace(/\s+/g, ' '))
+  for (const html of Object.values(rendered)) {
+    assert(html.includes(brand))
+    assert(html.includes('rel="icon" href="' + favicon + '"'))
+  }
+})
+
 for (const lang of ['ko', 'en']) {
   const page = id => document(rendered[(lang === 'ko' ? 'ko/' : '') + id + '.html'])
   const ko = lang === 'ko'
@@ -25,9 +38,10 @@ for (const lang of ['ko', 'en']) {
     assert.equal(attr(first, 'class'), 'primary')
     assert.equal(attr(first, 'href'), 'guide.html')
     assert.match(contents(first), ko ? /설치|시작/ : /install|get started/i)
-    assert.match(contents(tags(nodes, 'h1')[0]), ko ? /AI.*봇.*웹|봇.*AI.*웹/ : /bots.*AI agents.*web/i)
+    assert.match(contents(tags(nodes, 'h1')[0]), ko ? /여러 화면.*같은 규칙/ : /one set of rules.*every view/i)
     const pitch = contents(nodes.find(n => attr(n, 'class') === 'pitch'))
     assert.match(pitch, /Rust/)
+    assert.match(pitch, ko ? /봇.*AI.*MCP/ : /bot.*AI agent.*MCP/i)
     assert.match(pitch, ko ? /파일/ : /file/)
     assert.ok(tags(nodes, 'a').some(node => attr(node, 'href') === 'reference.html#mcp'))
   })
@@ -52,11 +66,11 @@ for (const lang of ['ko', 'en']) {
       }
     }
   })
-  test(lang + ' · bundled example and service agree', () => {
+  test(lang + ' · example matches its local host configuration', () => {
     const nodes = page('print-club')
     assert.deepEqual(JSON.parse(examples(nodes).manifest), JSON.parse(read('../../examples/club/host.json')))
     const text = contents(tags(nodes, 'article')[0])
-    for (const phrase of ['package-lock.json', 'print-club.zip', 'codes.mina', 'codes.jun', 'market.status', '매출'])
+    for (const phrase of ['node scripts/club/isolated.mjs', 'location', 'codes.mina', 'codes.jun', 'market.status', '매출'])
       assert.ok(text.includes(phrase), phrase)
     assert.match(text, ko ? /같은 계정/ : /same account/i)
     assert.match(text, ko ? /블루 가든/ : /Blue Garden/)
@@ -91,8 +105,6 @@ test('untranslated or invalid blocks fail at the source', () => {
     [data => delete data.common.ko.selected, /selected/],
     [data => delete data.guide.en.sections.show.find(b => b.snippet === 'counter').copied, /counter/],
     [data => delete data.common.en.sample.reset, /sample.reset/],
-    [data => delete data.common.ko.downloads.package, /downloads.package/],
-    [data => { data.common.en.downloads.link = 'Download' }, /file/],
     [data => { data.guide.ko.nextPage = 'javascript:bad' }, /nextPage/],
     [data => { data.index.ko.heading = 'no lines' }, /heading/],
     [data => delete data.guide.en.sections.check, /check/],

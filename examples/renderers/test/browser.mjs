@@ -47,6 +47,9 @@ async function probe() {
       const stale = await add({ amount: 1 }).then(() => 'accepted', error => error.code)
       return [(await pending).rows, stale, screen.getSnapshot() === undefined]
     },
+    fill() {
+      return app.flows.meter.getSnapshot().actions.add({ amount: 9997 })
+    },
     close: () => app.close(),
   }
 }
@@ -126,6 +129,29 @@ export async function checkCounter({ run, click }) {
   await check('reattach again', 5, '5')
   await click('#clear')
   await check('clear', 0, '0')
+  // Detach in the same browser turn, before the Worker can reply. The
+  // standalone button must pick up the new offer even with no subscribers.
+  await run(async () => {
+    const submitted = document.querySelector('#dom button').onclick()
+    document.getElementById('toggle').click()
+    await submitted
+  })
+  await check('detach while adding', 1, null)
+  assert.equal(await run(() => document.getElementById('once').disabled), false)
+  await click('#once')
+  await check('detached after settlement', 2, null)
+  await click('#toggle')
+  await check('reattach after settlement', 2, '2')
+  await run(() => window.counterTest.fill())
+  await check('one left', 9999, '9999')
+  await click('#dom button')
+  await check('capacity', 10000, '10000', ['meter.clear'])
+  await click('#toggle')
+  assert.equal(await run(() => document.getElementById('once').disabled), true)
+  await click('#toggle')
+  await check('capacity after reattachment', 10000, '10000', ['meter.clear'])
+  await click('#clear')
+  await check('clear restores Add', 0, '0')
   await run(() => window.counterTest.close())
   await check('close', null, '—', null)
 }

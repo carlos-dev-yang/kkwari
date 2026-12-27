@@ -137,9 +137,8 @@ export function publish(project, catalog, bytes, ensureCurrent, host, reads) {
     put('controller.d.mts', readFileSync(root + 'adapters/controller.d.mts'))
     put('index.d.mts', types)
     put('engine.wasm', bytes)
-    // Host and GET paths can change independently of the Wasm. Pair the
-    // page and Worker with the complete staged tree and binding.
-    if (host || reads) binding.buildId = digest(identity(stage) + JSON.stringify(binding))
+    // SDK code and routes can change even when the Wasm stays identical.
+    binding.buildId = digest(identity(stage) + JSON.stringify(binding))
     put('binding.mjs', 'export default ' + JSON.stringify(binding) + '\n')
     const next = identity(stage)
     put(marker, next)

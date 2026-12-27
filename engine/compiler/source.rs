@@ -77,9 +77,9 @@ fn inspect(tokens: TokenStream, file: &Path) -> Result<(), String> {
     Ok(())
 }
 
-pub fn check_file(engine: &Path, path: &Path, track: fn(&Path)) -> Result<(), String> {
+pub fn check_file(engine: &Path, path: &Path) -> Result<(), String> {
     let file = engine.join(path);
-    track(&file);
+    super::watch(&file);
     let code =
         fs::read_to_string(file).map_err(|_| format!("INVALID_SOURCE {}", path.display()))?;
     // Let rustc report syntax errors with its precise source spans.
@@ -89,18 +89,18 @@ pub fn check_file(engine: &Path, path: &Path, track: fn(&Path)) -> Result<(), St
     Ok(())
 }
 
-pub fn check(engine: &Path, dir: &Path, track: fn(&Path)) -> Result<(), String> {
+pub fn check(engine: &Path, dir: &Path) -> Result<(), String> {
     for entry in fs::read_dir(engine.join(dir)).map_err(|_| "MISSING_MODULE")? {
         let entry = entry.map_err(|_| "INVALID_SOURCE")?;
         let path = dir.join(entry.file_name());
         if entry.file_type().map_err(|_| "INVALID_SOURCE")?.is_dir() {
-            check(engine, &path, track)?;
+            check(engine, &path)?;
             continue;
         }
         if path.extension().and_then(|x| x.to_str()) != Some("rs") {
             continue;
         }
-        check_file(engine, &path, track)?;
+        check_file(engine, &path)?;
     }
     Ok(())
 }

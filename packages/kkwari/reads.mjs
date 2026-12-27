@@ -63,7 +63,7 @@ export function readRoutes(bytes, catalog, host, focus) {
   if (bytes === undefined) return
   let map
   try {
-    map = validate('json', bytes, 'native')
+    map = validate('json', bytes)
   } catch (error) {
     if (error.diagnostic) error.diagnostic.file = file
     throw error

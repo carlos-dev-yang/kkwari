@@ -1,6 +1,6 @@
 // No bindgen, polyfills or browser globals. A mailbox is private to each
 // WebAssembly instance. Always reacquire its buffer after a call can grow it.
-import { assertWire, KkwariError } from './host.mjs'
+import { KkwariError } from './host.mjs'
 
 export function wasmCore(module) {
   const encoder = new TextEncoder()
@@ -20,14 +20,7 @@ export function wasmCore(module) {
   }
   return {
     exchange: (event) => transfer('exchange', encoder.encode(JSON.stringify(event))),
-    planRead: (action) => transfer('plan_read', encoder.encode(JSON.stringify(action))),
     planEffect: (action) => transfer('plan_effect', encoder.encode(JSON.stringify(action))),
-    query(action, input, response) {
-      assertWire(input)
-      const { value, error } = transfer('query', encoder.encode(JSON.stringify({ action, input, response })))
-      if (error) throw new KkwariError(error)
-      return value
-    },
     decode(mode, raw) {
       const bytes = typeof raw === 'string' ? encoder.encode(raw) : raw
       const { error, value } = transfer('decode', bytes, encoder.encode(mode + '\n'))

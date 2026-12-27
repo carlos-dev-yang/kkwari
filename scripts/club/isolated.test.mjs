@@ -10,9 +10,9 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
+import { archiveName as filename, version } from '../framework/release.mjs'
 
 const tool = join(import.meta.dirname, 'isolated.mjs')
-const filename = 'kkwari-0.4.0.tgz'
 const sha = file => createHash('sha256').update(readFileSync(file)).digest('hex')
 const manifest = {
   name: 'club-test', private: true, license: 'MIT', type: 'module',
@@ -37,7 +37,7 @@ const fake = [
   "if (cmd === 'init') { mkdirSync('engine/features', { recursive:true }); process.exit(0) }",
   "const host = JSON.parse(readFileSync('engine/host.json'))",
   "const modules = ['meter']",
-  "const out = {ok:true, cases:1, runs:3, commands:1, modules, viewChecks:1}",
+  "const out = {ok:true, cases:1, runs:1, commands:1, modules, viewChecks:1}",
   "if (cmd === 'build') {",
   "  const wasm = Buffer.from([0,97,115,109,1,0,0,0])",
   "  const wasmSha256 = createHash('sha256').update(wasm).digest('hex')",
@@ -51,7 +51,7 @@ const fake = [
   "  writeFileSync(root+'session.mjs', 'export {}')",
   "  writeFileSync(root+'LICENSE', readFileSync('node_modules/kkwari/LICENSE'))",
   "  writeFileSync(root+'engine.wasm', wasm)",
-  "  Object.assign(out, { runs:6, viewChecks:2, wireId, wasmSha256, wasmBytes:wasm.length,",
+  "  Object.assign(out, { runs:2, viewChecks:2, wireId, wasmSha256, wasmBytes:wasm.length,",
   "    entry:root+'index.mjs', types:root+'index.d.mts' })",
   "}",
   "console.log(JSON.stringify(out))",
@@ -95,7 +95,7 @@ function fixture(t) {
     writeFileSync(join(sdk, 'worker.mjs'), worker)
     writeFileSync(join(sdk, 'session.mjs'), 'export {}')
     writeFileSync(join(cwd, 'package.json'), JSON.stringify({
-      name: 'kkwari', version: '0.4.0', private: true, license: 'MIT',
+      name: 'kkwari', version, private: true, license: 'MIT',
       type: 'module', bin: { kkwari: entry }, ...extra,
     }))
     writeFileSync(join(cwd, entry), bin, { mode: 0o755 })
@@ -130,8 +130,8 @@ test('copy only source, install offline, compare native and web results, keep th
   const report = run()
   assert.equal(report.location, output)
   assert.equal(report.archive.sha256, sha(archive))
-  assert.equal(report.check.runs, 3)
-  assert.equal(report.build.runs, 6)
+  assert.equal(report.check.runs, 1)
+  assert.equal(report.build.runs, 2)
   assert.equal(report.build.wasmSha256, sha(join(output, 'dist/kkwari/engine.wasm')))
   assert.equal(sha(join(output, 'vendor', filename)), sha(archive))
   assert.equal(sha(join(output, 'engine/host.json')), sha(join(app, 'host.json')))
@@ -238,19 +238,19 @@ test('links, checked-in artifacts and workspace references never reach npm', t =
   symlinkSync(work, join(app, 'server/outside'))
   run('SOURCE_PATH')
   rmSync(join(app, 'server/outside'))
-  put('package.json', { ...manifest, dependencies: { lab: 'file:../old' } })
+  put('package.json', { ...manifest, dependencies: { external: 'file:../external' } })
   run('APP_MANIFEST')
   put('package.json', { ...manifest, devDependencies: { kkwari: 'file:../other.tgz' } })
   run('APP_MANIFEST')
-  put('package.json', { ...manifest, scripts: { build: 'node ../../scripts/checkout.mjs' } })
+  put('package.json', { ...manifest, scripts: { build: 'node ../../scripts/framework/pack.mjs' } })
   run('APP_MANIFEST')
   put('package.json', { ...manifest, license: 'UNLICENSED' })
   run('APP_MANIFEST')
   put('package.json', manifest)
-  put('workflows/meter/fixture.mjs', "import '../../../backend/common.mjs'")
+  put('workflows/meter/fixture.mjs', "import '../../../node/fixtures/common.mjs'")
   run('EXTERNAL_REFERENCE')
   put('workflows/meter/fixture.mjs', 'export {}')
-  put('server/go.mod', 'module demo\nreplace local => ../../backend\n')
+  put('server/go.mod', 'module demo\nreplace local => ../../examples/club/server\n')
   run('EXTERNAL_REFERENCE')
   assert.equal(existsSync(output), false)
 })
@@ -282,7 +282,7 @@ test('app imports must resolve in the copy, including unused web modules', t => 
     run('EXTERNAL_REFERENCE')
   }
   put('web/extra.mjs', "import './app.mjs'")
-  put('web/index.html', '<script type="module" src="../../client/browser.mjs"></script>')
+  put('web/index.html', '<script type="module" src="../../scripts/browser.mjs"></script>')
   run('EXTERNAL_REFERENCE')
   put('web/index.html', '<link rel="stylesheet" href="/missing.css">')
   run('EXTERNAL_REFERENCE')
@@ -298,16 +298,16 @@ test('app imports must resolve in the copy, including unused web modules', t => 
   assert.equal(existsSync(output), false)
 })
 
-test('malformed, old and hooked archives fail before they can run', t => {
+test('malformed, wrong-version and hooked archives fail before they can run', t => {
   const { pack, output, run, work } = fixture(t)
   run('INVALID_ARCHIVE')
-  pack({ version: '0.3.0' })
+  pack({ version: version + '-mismatch' })
   run('INVALID_ARCHIVE')
   pack({ scripts: { preinstall: 'exit 42' } })
   run('INVALID_ARCHIVE')
   pack({ peerDependencies: { react: '*' }, peerDependenciesMeta: { react: { optional: true } } })
   run('INVALID_ARCHIVE')
-  pack({}, fake + "\nimport '../../../client/browser.mjs'")
+  pack({}, fake + "\nimport '../../../scripts/browser.mjs'")
   run('EXTERNAL_REFERENCE')
   mkdirSync(join(work, 'kit/examples'))
   writeFileSync(join(work, 'kit/examples/old.mjs'), 'export {}')
@@ -322,8 +322,10 @@ test('reject stale inputs, forged comparisons and failed builds without publishi
   put('setup.mjs', setup + "\nimport { writeFileSync } from 'node:fs'\nwriteFileSync('engine/host.json', '{}')")
   run('SOURCE_MISMATCH')
   put('setup.mjs', setup)
-  pack({}, fake.replace('runs:6', 'runs:3'))
-  assert.match(run('RESULT_MISMATCH').error.detail, /build.runs/)
+  pack({}, fake.replace('runs:1', 'runs:2'))
+  assert.equal(run('RESULT_MISMATCH').error.detail, 'check.runs')
+  pack({}, fake.replace('runs:2', 'runs:1'))
+  assert.equal(run('RESULT_MISMATCH').error.detail, 'build.runs')
   pack({}, fake.replace("writeFileSync(root+'engine.wasm', wasm)", "writeFileSync(root+'engine.wasm', 'old')"))
   run('RESULT_MISMATCH')
   pack({}, fake.replace('const host =', 'const host = {} //'))

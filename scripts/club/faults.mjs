@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { openProbe, until } from './probe.mjs'
+import { openProbe, pauseChart, until } from './probe.mjs'
 
 const add = (buyer, sku = 'blue') => buyer.ok('market.adjust', { sku, direction: 'add' })
 const changed = (client, module, key, value) =>
@@ -39,8 +39,7 @@ export async function faults({ browser, ...service }) {
         return ['pulse', 'market', 'social', 'gallery'].every((module) => snapshot?.[module] === state)
       }, state)
     await until(() => connection('online'), 'connected channels')
-    const still = await a.ok('pulse.pause')
-    assert.equal(still.paused, true)
+    await pauseChart(a)
     assert.equal((await add(a)).totalKrw, 31000)
     const other = await member('mina')
     assert.equal((await other.view('market')).totalKrw, 31000)

@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import { build } from 'esbuild'
 import { launch } from '../browser.mjs'
 import { deployment } from './launch.mjs'
-import { openProbe, until } from './probe.mjs'
+import { openProbe, pauseChart, until } from './probe.mjs'
 
 assert.equal(process.argv.length, 3, 'Usage: node scripts/club/renderers.mjs <installed app>')
 const app = realpathSync(process.argv[2])
@@ -44,7 +44,7 @@ async function exercise(browser, service) {
     const wasmResources = await worker.evaluate(() =>
       performance.getEntriesByName(new URL('./engine.wasm', self.location.href).href, 'resource').length)
     assert.equal(wasmResources, 1)
-    await client.ok('pulse.pause') // isolate unrelated chart traffic from the local action checks
+    await pauseChart(client)
     const sibling = await client.context.newPage()
     sibling.setDefaultTimeout(9000)
     sibling.on('pageerror', () => client.errors.push('sibling'))

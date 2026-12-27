@@ -1,687 +1,462 @@
-import { test } from 'node:test'
+import test from 'node:test'
 import assert from 'node:assert/strict'
-import { DatabaseSync } from 'node:sqlite'
-import { active, engines, manifest } from '../node/cores.mjs'
-import { createHost, serviceEffects } from '../runtime/host.mjs'
-import { openController } from '../runtime/bind.mjs'
-import { offerFor } from '../runtime/controller.mjs'
-import { fixtures } from '../backend/router.mjs'
-import { backend, noLeak } from './publication/harness.mjs'
-import { startCatalogue } from '../server/catalogue.mjs'
-import expected from './controller/expected.json' with { type: 'json' }
-const input = { copies: 101, inks: 2 }
-const act = (c, action) => offerFor(c, { action, revision: c.getSnapshot().revision })
-const call = (c, action, input) => c.send(act(c, action), input)
-const menu = (v) => v.actions.map((a) => a.action)
-const select = (module, grants = [], scope = 'review') => ({ module, grants, scope })
-function setup(t, target = 'native') {
-  const pool = engines()
-  const handles = []
-  t.after(async () => {
-    await Promise.all(handles.map((c) => c.close()))
-    pool.close()
+import { channel, viewProtocol, remoteChannel, compose } from '../runtime/controller.mjs'
+import { openApp } from '../runtime/app.mjs'
+
+const frame = (n) => ({
+  protocol: viewProtocol,
+  lang: 'ko',
+  revision: 'a.' + n,
+  rows: [{ n }],
+  columns: [],
+  actions: [{ action: 'x.run', access: 'write' }],
+  busy: false,
+})
+test('zero readers, immediate watch, duplicate callbacks, React notify and reentrant update', () => {
+  const { controller: c, update, end } = channel(frame(0))
+  update(frame(1))
+  const seen = [],
+    observer = (v) => seen.push(v.revision),
+    cancel = new AbortController()
+  const off = c.watch(observer)
+  c.watch(observer, { signal: cancel.signal })
+  const react = []
+  const unreact = c.subscribe(() => react.push(c.getSnapshot().revision))
+  assert.deepEqual(react, [])
+  update(frame(2))
+  off()
+  off()
+  update(frame(3))
+  cancel.abort()
+  update(frame(4))
+  assert.deepEqual(seen, ['a.1', 'a.1', 'a.2', 'a.2', 'a.3'])
+  assert.deepEqual(react, ['a.2', 'a.3', 'a.4'])
+  unreact()
+  const b = []
+  c.watch((v) => {
+    if (v.revision === 'a.5') update(frame(6))
   })
-  return async ({ scope, grants, module = 'press', readOnly, lang = 'ko', signal }, perform, observe) => {
-    const f = fixtures(scope)
-    const effects = []
-    const transport = createHost({
-      core: pool.create(target),
-      observe,
-      wait: async () => {},
-      perform: (e, s) => {
-        const request = { action: e.action, input: e.input }
-        effects.push(request)
-        return perform ? perform(e, s) : f.handle(request)
-      },
+  c.watch((v) => b.push(v.revision))
+  update(frame(5))
+  assert.deepEqual(b, ['a.4', 'a.5', 'a.6'])
+  end('FORBIDDEN')
+  assert.equal(c.getSnapshot(), c.getServerSnapshot())
+  assert.deepEqual(c.getSnapshot().rows, [])
+  const late = []
+  c.watch((v) => late.push(v.code))
+  assert.deepEqual(late, ['FORBIDDEN'])
+  update(frame(7))
+  assert.equal(c.getSnapshot().code, 'FORBIDDEN')
+})
+test('a failing observer cannot affect publication. Revocation during delivery suppresses pending data', () => {
+  const { controller: c, update, end } = channel(frame(0))
+  const seen = []
+  const old = console.error,
+    warnings = []
+  console.error = (...msg) => warnings.push(msg)
+  try {
+    c.watch((v) => {
+      if (v.revision === 'a.1') throw Error('payload must not leak')
     })
-    const profile = { ...active, writes: !readOnly }
-    const handle = await openController(transport, manifest, { scope, grants, module, profile, signal, lang })
-    handles.push(handle)
-    return { ...handle, effects }
+    c.watch((v) => {
+      if (v.revision === 'a.2') {
+        update(frame(3))
+        end('FORBIDDEN')
+      }
+    })
+    c.watch((v) => seen.push(v.revision))
+    update(frame(1))
+    update(frame(2))
+    assert.deepEqual(seen, ['a.0', 'a.1', ''])
+    assert.equal(warnings.length, 1)
+    assert.doesNotMatch(String(warnings), /payload/)
+  } finally {
+    console.error = old
   }
-}
-
-for (const target of ['native', 'wasm']) {
-  for (const row of expected.rights) {
-    test(target + ' disclosure and action are independent ' + JSON.stringify(row), async (t) => {
-      const init = setup(t, target)
-      const { controller: c, effects } = await init(row)
-      const start = c.getSnapshot()
-      assert.equal(start, c.getServerSnapshot())
-      assert.deepEqual(menu(start), ['press.estimate'])
-      assert.deepEqual(start.rows, [])
-      const frames = []
-      const off = c.subscribe(() => frames.push(c.getSnapshot()))
-      const ready = await call(c, 'press.estimate', input)
-      assert.equal(ready, c.getSnapshot())
-      assert.deepEqual(ready.rows, [{ ...expected.first, ...(row.vendor ? { vendorId: 'a' } : {}) }])
-      assert.deepEqual(
-        ready.columns.map((c) => c.name),
-        [...Object.keys(expected.first), ...(row.vendor ? ['vendorId'] : [])],
-      )
-      assert.deepEqual(
-        ready.columns.map((c) => c.unit),
-        [...expected.units, ...(row.vendor ? ['id'] : [])],
-      )
-      assert.ok(Object.isFrozen(ready.rows[0]))
-      assert.throws(() => (ready.rows[0].totalKrw = 1))
-      assert.deepEqual(menu(ready), row.save ? ['press.estimate', 'press.save'] : ['press.estimate'])
-      assert.deepEqual(
-        frames.map((v) => [v.busy, v.actions.length, v.rows.length]),
-        [
-          [true, 0, 0],
-          [false, row.save ? 2 : 1, 1],
-        ],
-      )
-      assert.deepEqual(effects, [{ action: 'press.estimate', input }])
-      assert.doesNotMatch(
-        JSON.stringify(frames),
-        /reference|inventory|unitKrw|deliveryKrw|offers|scope|grant|generation|phase|stamp|ticket|pressReady/,
-      )
-      if (!row.vendor) assert.doesNotMatch(JSON.stringify(frames), /vendorId|공급사/)
-      if (!row.save) assert.doesNotMatch(JSON.stringify(frames), /press.save|press.status|receiptId/)
-      await assert.rejects(c.send(start.actions[0], input), { code: 'STALE_VIEW' })
-      await assert.rejects(c.send({ ...ready.actions[0] }, input), { code: 'STALE_VIEW' })
-      await assert.rejects(c.send(ready.actions[0], { ...input, scope: 'review' }), { code: 'INVALID_INPUT' })
-      await assert.rejects(c.send(ready.actions[0], { ...input, grants: ['sourcing'] }), {
-        code: 'INVALID_INPUT',
-      })
-      assert.equal(effects.length, 1)
-      assert.equal(ready, c.getSnapshot())
-      if (row.save) {
-        const saved = await call(c, 'press.save')
-        assert.deepEqual(saved.rows, [{ ...ready.rows[0], receiptId: 'job-1' }])
-        assert.deepEqual(menu(saved), ['press.estimate', 'press.status'])
-        await assert.rejects(c.send(ready.actions[1]), { code: 'STALE_VIEW' })
-        assert.equal(effects.length, 2)
-      } else assert.throws(() => act(c, 'press.save'), { code: 'NOT_ALLOWED' })
-      off()
-    })
-  }
-  test(target + ' module and grant binding guard the engine itself', async (t) => {
-    const init = setup(t, target)
-    for (const [scope, grants, code] of [
-      ['public', ['sourcing'], 'NOT_ALLOWED'],
-      ['review', ['x'], 'INVALID_INPUT'],
-      ['review', ['owner', 'owner'], 'INVALID_INPUT'],
-      ['review', [true], 'INVALID_INPUT'],
-      ['review', null, 'INVALID_INPUT'],
-    ]) {
-      await assert.rejects(init({ scope, grants }), { code })
-    }
-    await assert.rejects(init(select('rates')), { code: 'NOT_ALLOWED' })
-    const pool = engines(),
-      core = pool.create(target)
-    t.after(async () => {
-      await core.close()
-      pool.close()
-    })
-    const bind = {
-      type: 'bind',
-      wireId: manifest.wireId,
-      generation: 'isolated',
-      scope: 'review',
-      profile: active,
-      module: 'press',
-      lang: 'ko',
-      grants: [],
-    }
-    for (const bad of [
-      { ...bind, lang: 'xx' },
-      { ...bind, role: 'admin' },
-      { ...bind, grants: 'owner' },
-      { ...bind, wireId: null },
-    ])
-      assert.deepEqual(await core.exchange(bad), { error: 'INVALID_INPUT' })
-    assert.deepEqual(await core.exchange({ ...bind, wireId: 'old' }), { error: 'INCOMPATIBLE' })
-    const view = (await core.exchange(bind)).frame.view
-    assert.deepEqual(view.actions, ['press.estimate'])
-    const event = { type: 'dispatch', stamp: view.stamp }
-    assert.deepEqual(await core.exchange({ ...event, action: 'rates.read', input: { vendorId: 'b' } }), {
-      error: 'NOT_ALLOWED',
-    })
-    assert.deepEqual(await core.exchange({ ...bind, grants: ['owner'] }), { error: 'BUSY' })
-    const { effect, view: pending } = (await core.exchange({ ...event, action: 'press.estimate', input }))
-      .frame
-    const response = fixtures('review').handle({ action: effect.action, input })
-    const result = await core.exchange({
-      type: 'settle',
-      stamp: pending.stamp,
-      ticket: effect.ticket,
-      response,
-    })
-    assert.deepEqual(result.frame.view.rows, [expected.first])
-    assert.deepEqual(
-      await core.exchange({ ...event, stamp: result.frame.view.stamp, action: 'press.save', input: {} }),
-      { error: 'NOT_ALLOWED' },
-    )
+})
+test('latest-only async reader, one outstanding next, cancellation and terminal purge', async () => {
+  const { controller: c, update, end } = channel(frame(0))
+  const a = c.changes()
+  assert.equal((await a.next()).value.revision, 'a.0')
+  const next = a.next()
+  await assert.rejects(a.next(), { code: 'BUSY' })
+  update(frame(1))
+  assert.equal((await next).value.revision, 'a.1')
+  for (let i = 2; i <= 3000; i++) update(frame(i))
+  assert.equal((await a.next()).value.revision, 'a.3000')
+  const abort = new AbortController(),
+    b = c.changes({ signal: abort.signal })
+  await b.next()
+  const done = b.next()
+  abort.abort()
+  assert.equal((await done).done, true)
+  update(frame(3001))
+  end('FORBIDDEN')
+  assert.equal((await a.next()).value.code, 'FORBIDDEN')
+  assert.equal((await a.next()).done, true)
+  const after = c.changes()
+  assert.equal((await after.next()).value.code, 'FORBIDDEN')
+  assert.equal((await after.next()).done, true)
+})
+test('no silent substitution of the latest snapshot for a missing command result', async () => {
+  const bad = channel(frame(1), async () => {
+    bad.update(frame(3))
   })
-  test(target + ' permission change clears UI even when a service ignores cancellation', async (t) => {
-    const init = setup(t, target),
-      life = new AbortController()
-    const barrier = Promise.withResolvers(),
-      started = Promise.withResolvers()
-    let i = 0
-    const f = fixtures('review')
-    const { controller: c } = await init(
-      { ...select('press', ['sourcing']), signal: life.signal },
-      async ({ action, input }) => {
-        if (++i === 2) {
-          started.resolve()
-          await barrier.promise
-        }
-        return f.handle({ action, input })
-      },
-    )
-    const ready = await call(c, 'press.estimate', input)
-    const updates = []
-    c.subscribe(() => updates.push(c.getSnapshot()))
-    const wait = call(c, 'press.estimate', input)
-    await started.promise
-    life.abort()
-    assert.equal(c.getSnapshot().code, 'FORBIDDEN')
-    assert.deepEqual(c.getSnapshot().rows, [])
-    assert.equal(c.getSnapshot(), c.getServerSnapshot())
-    barrier.resolve()
-    await assert.rejects(wait, { code: 'FORBIDDEN' })
-    assert.equal(updates.length, 2)
-    assert.doesNotMatch(JSON.stringify(updates), /vendorId/)
-    await assert.rejects(c.send(ready.actions[0], input), { code: 'FORBIDDEN' })
-    const later = await init(select('press', ['owner']))
-    await assert.rejects(later.controller.send(ready.actions[0], input), { code: 'STALE_VIEW' })
+  await assert.rejects(bad.controller.send(bad.controller.getSnapshot().actions[0]), {
+    code: 'INVALID_RESPONSE',
   })
-  test(target + ' list items, local undo, booking and vote require no renderer decisions', async (t) => {
-    const init = setup(t, target)
-    const pub = (await init(select('supply', [], 'public'))).controller
-    const compare = await call(pub, 'supply.compare', { itemId: 'blue', quantity: 2 })
-    assert.deepEqual(compare.rows, [
-      { itemId: 'blue', quantity: 2, totalKrw: 3300 },
-      { itemId: 'blue', quantity: 2, totalKrw: 3300 },
-    ])
-    assert.doesNotMatch(JSON.stringify(compare), /vendorId/)
-    const resize = await call(pub, 'supply.resize', { quantity: 3 })
-    assert.deepEqual(
-      resize.rows.map((r) => r.totalKrw),
-      [4300, 4700],
-    )
-    const book = (await init(select('booking', ['owner']))).controller
-    const id = { workshopId: 'ws-7' }
-    const prepared = await call(book, 'reservation.prepare', { ...id, quantity: 1 })
-    assert.ok(menu(prepared).includes('reservation.confirm'))
-    assert.equal(prepared.rows[0].quantity, 1)
-    assert.equal(prepared.rows[0].outcome, 'proposed')
-    assert.doesNotMatch(
-      JSON.stringify(prepared),
-      /operationId|proposalId|checkedAt|remainingSeats|resourceVersion/,
-    )
-    const confirmed = await call(book, 'reservation.confirm')
-    assert.deepEqual(menu(confirmed), ['reservation.status'])
-    assert.equal(confirmed.rows[0].outcome, 'booked')
-    assert.equal(confirmed.rows[0].quantity, 1)
-    assert.doesNotMatch(
-      JSON.stringify(confirmed),
-      /operationId|proposalId|checkedAt|remainingSeats|resourceVersion/,
-    )
-    const inspect = (await init(select('booking', ['seats']))).controller
-    const inspected = await call(inspect, 'workshop.read', id)
-    assert.equal(inspected.rows[0].remainingSeats, 1)
-    assert.doesNotMatch(JSON.stringify(inspected.rows), /outcome|quantity/)
-    assert.deepEqual(menu(inspected), ['workshop.read'])
-    const vote = (await init(select('vote', ['owner']))).controller
-    const choice = await call(vote, 'vote.select', { pollId: 'open', candidateId: 'blue' })
-    assert.deepEqual(menu(choice), ['vote.select', 'vote.submit'])
-    assert.equal((await call(vote, 'vote.submit')).rows[0].remaining, 0)
-    const edition = (await init(select('edition', [], 'public'))).controller
-    const quote = await call(edition, 'edition.quote', input)
-    assert.deepEqual(menu(quote), ['edition.quote'])
-    await call(edition, 'edition.quote', { copies: 2, inks: 1 })
-    const restored = await call(edition, 'edition.undo')
-    assert.deepEqual(restored.rows, quote.rows)
-    assert.deepEqual(menu(restored), ['edition.quote'])
+  const c = channel(frame(1), async () => {
+    const receipt = frame(2)
+    c.update(receipt)
+    c.update(frame(3))
+    return receipt
   })
-}
-
-import { listen } from '../publication/http.mjs'
-import { site } from '../publication/site.mjs'
-import { openPublished } from '../adapters/published.mjs'
-const effectsFor = ({ url, key }) => serviceEffects(url, { authorization: 'Bearer ' + key })
-
-for (const target of ['native', 'wasm']) {
-  test(
-    target + ' real transactions refresh only the approved public read, even with a lost write response',
-    async (t) => {
-      const b = await backend(t)
-      const owner = await startCatalogue({ file: b.file, scope: 'review' })
-      t.after(owner.close)
-      const request = await listen((origin) => site(b.plan, b.source, { mode: 'request', origin }))
-      const frozen = await listen((origin) => site(b.plan, b.source, { mode: 'static', origin }))
-      t.after(request.close)
-      t.after(frozen.close)
-      const page = await openPublished(request.url + '/print/')
-      t.after(page.close)
-      const before = page.controller.getSnapshot()
-      assert.deepEqual(before.rows, [expected.first, expected.next])
-      assert.deepEqual(menu(before), [])
-      const frozenDoc = await (await fetch(frozen.url + '/print/document.json')).json()
-      const events = [],
-        invalidations = []
-      page.controller.subscribe(() => events.push(page.controller.getSnapshot()))
-      const pricing = await startCatalogue({
-        file: b.file,
-        scope: 'review',
-        purpose: 'pricing',
-        onChange() {
-          invalidations.push(page.invalidate())
-        },
-        afterCommit(res) {
-          res.destroy()
-        },
-      })
-      t.after(pricing.close)
-      const init = setup(t, target)
-      const own = (await init(select('press', ['owner']), effectsFor(owner.connection))).controller
-      const offer = await call(own, 'press.estimate', { copies: 201, inks: 2 })
-      assert.deepEqual(offer.rows, [expected.next])
-      assert.deepEqual(offer.columns, before.columns)
-      const saved = await call(own, 'press.save')
-      assert.match(saved.rows[0].receiptId, /^[a-f0-9-]{36}$/)
-      assert.equal(await page.refresh(), before)
-      assert.equal(invalidations.length, 0)
-      assert.equal(events.length, 0)
-      await assert.rejects(page.controller.send(offer.actions[1]), { code: 'STALE_VIEW' })
-      const editor = await init(select('rates', ['pricing']), effectsFor(pricing.connection))
-      const rival = await init(select('rates', ['pricing']), effectsFor(pricing.connection))
-      const pending = await call(own, 'press.estimate', { copies: 201, inks: 2 })
-      const key = { vendorId: 'b' }
-      const beforePrice = await call(editor.controller, 'rates.read', key)
-      assert.deepEqual(beforePrice.rows, [{ vendorId: 'b', unitKrw: 1000 }])
-      await call(rival.controller, 'rates.read', key)
-      for (const unauthorized of [owner, b.service]) {
-        await assert.rejects(
-          effectsFor(unauthorized.connection)(
-            { action: 'rates.read', input: key },
-            new AbortController().signal,
-          ),
-          { code: 'FORBIDDEN' },
-        )
-      }
-      await assert.rejects(
-        effectsFor(pricing.connection)({ action: 'press.estimate', input }, new AbortController().signal),
-        { code: 'FORBIDDEN' },
-      )
-      const changed = await call(editor.controller, 'rates.change', { unitKrw: 1100 })
-      assert.deepEqual(changed.rows, [{ vendorId: 'b', unitKrw: 1100 }])
-      assert.deepEqual(
-        editor.effects.map((e) => e.action),
-        ['rates.read', 'rates.change', 'rates.status'],
-      )
-      const conflict = await call(rival.controller, 'rates.change', { unitKrw: 1300 })
-      assert.equal(conflict.code, 'STALE_RESOURCE')
-      const outdated = await own.send(pending.actions.find((a) => a.action === 'press.save'))
-      assert.equal(outdated.code, 'STALE_RESOURCE')
-      assert.deepEqual(outdated.rows, [])
-      assert.equal(invalidations.length, 1)
-      const fresh = await invalidations[0]
-      assert.equal(events.length, 1)
-      assert.equal(events[0], fresh)
-      assert.notEqual(fresh.revision, before.revision)
-      assert.deepEqual(fresh.rows, [expected.first, expected.after])
-      assert.deepEqual((await call(own, 'press.estimate', { copies: 201, inks: 2 })).rows, [expected.after])
-      assert.equal(await page.refresh(), fresh)
-      for (const lang of ['', '/en']) {
-        const path = request.url + lang + '/print/'
-        const html = await (await fetch(path)).text()
-        const json = await (
-          await fetch(path + 'document.json', { headers: { 'User-Agent': 'Googlebot' } })
-        ).json()
-        noLeak(html, [saved.rows[0].receiptId, pricing.connection.key, 'rates.', 'press.save'])
-        noLeak(JSON.stringify(json), [saved.rows[0].receiptId])
-        assert.match(html, /28,360/)
-        assert.deepEqual(json.rows, fresh.rows)
-      }
-      assert.deepEqual(await (await fetch(frozen.url + '/print/document.json')).json(), frozenDoc)
-      const db = new DatabaseSync(b.file, { readOnly: true })
-      try {
-        assert.equal(db.prepare('SELECT count(*) AS n FROM saved').get().n, 1)
-        assert.equal(db.prepare('SELECT count(*) AS n FROM changed').get().n, 1)
-        assert.equal(db.prepare('SELECT revision FROM pricebook').get().revision, 2)
-      } finally {
-        db.close()
-      }
-      await b.stop()
-      await assert.rejects(page.invalidate(), { code: 'READ_UNAVAILABLE' })
-      assert.equal(page.controller.getSnapshot(), fresh)
-      assert.equal(events.length, 1)
-    },
-  )
-}
-
-import { submit, controllerRpc } from '../adapters/intents.mjs'
-import { MCP_PROTOCOL } from '../adapters/mcp.mjs'
-import { checkViews } from '../node/views.mjs'
-import { spawn } from 'node:child_process'
-import { once } from 'node:events'
-import { createInterface } from 'node:readline'
-
-test('compare independently opened adapters, every presented frame, transition, service request and outcome', async () => {
-  const result = await checkViews(undefined, ['native', 'wasm'])
-  assert.equal(result.ok, true, JSON.stringify(result))
-  assert.ok(result.cases >= 42)
-  assert.equal(result.runs, result.cases * 6)
+  const called = c.controller.getSnapshot().actions[0]
+  const receipt = await c.controller.send(called)
+  assert.equal(receipt.rows[0].n, 2)
+  assert.ok(Object.isFrozen(receipt.rows[0]))
+  assert.equal(c.controller.getSnapshot().rows[0].n, 3)
+  await assert.rejects(c.controller.send(called), { code: 'STALE_VIEW' })
+})
+test('an open consumer can survive a reset without exposing an obsolete snapshot', async () => {
+  const { controller: c, update, reset } = channel(frame(1))
+  const seen = []
+  c.watch((v) => seen.push(v.code ?? v.revision))
+  const old = c.getSnapshot().actions[0],
+    pending = c.changes()
+  reset('RECONNECTING')
+  assert.deepEqual(c.getServerSnapshot().rows, [])
+  assert.deepEqual((await pending.next()).value.actions, [])
+  update(frame(2))
+  assert.deepEqual(seen, ['a.1', 'RECONNECTING', 'a.2'])
+  await assert.rejects(c.send(old), { code: 'STALE_VIEW' })
+  await pending.return()
 })
 
-test('the JSONL and stdio entry points bind write intents to one task and one revision', async (t) => {
-  function start(mcp) {
-    const child = spawn('./kkwari', [
-      'view',
-      'press',
-      '--scope',
-      'review',
-      '--grant',
-      'owner',
-      ...(mcp ? ['--mcp'] : []),
-    ])
-    const exit = once(child, 'exit')
-    t.after(() => {
-      if (child.exitCode === null) child.kill()
-    })
-    child.stderr.on('data', (data) => {
-      assert.fail(data.toString())
-    })
-    const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]()
-    let id = 0
-    const read = async () => JSON.parse((await lines.next()).value)
-    const put = (payload) => child.stdin.write(JSON.stringify(payload) + '\n')
-    async function rpc(method, params) {
-      put({ jsonrpc: '2.0', id: ++id, method, params })
-      return (await read()).result
-    }
-    async function next(msg) {
-      if (!mcp) {
-        if (msg) put(msg)
-        return read()
-      }
-      const result = await rpc('tools/call', { name: msg ? 'view_send' : 'view_get', arguments: msg ?? {} })
-      assert.equal(result.content[0].text, JSON.stringify(result.structuredContent))
-      return result.structuredContent
-    }
-    return {
-      put,
-      rpc,
-      next,
-      async end() {
-        child.stdin.end()
-        return (await exit)[0]
-      },
-    }
-  }
-  const cli = start(false),
-    mcp = start(true)
-  const first = await cli.next()
-  const init = await mcp.rpc('initialize', {
-    protocolVersion: MCP_PROTOCOL,
-    clientInfo: { name: 'test', version: '1' },
-    capabilities: {},
+test('a single app snapshot keeps two owners independent and purges the initial read on revocation', async () => {
+  const release = Promise.withResolvers()
+  const a = channel(frame(1), async () => {
+    await release.promise
+    const x = frame(2)
+    a.update(x)
+    return x
   })
-  assert.equal(init.protocolVersion, MCP_PROTOCOL)
-  mcp.put({ jsonrpc: '2.0', method: 'notifications/initialized' })
-  assert.deepEqual(
-    (await mcp.rpc('tools/list')).tools.map((c) => c.name),
-    ['view_get', 'view_send'],
-  )
-  const second = await mcp.next()
-  const estimate = (revision) => ({ action: 'press.estimate', input, revision })
-  const ready = await cli.next(estimate(first.revision)),
-    parallel = await mcp.next(estimate(second.revision))
-  assert.deepEqual(ready.rows, parallel.rows)
-  assert.notEqual(ready.revision, parallel.revision)
-  const save = { action: 'press.save', input: {}, revision: ready.revision }
-  assert.deepEqual(await mcp.next(save), { error: { code: 'STALE_VIEW' } })
-  const one = await cli.next(save)
-  const two = await mcp.next({ ...save, revision: parallel.revision })
-  assert.equal(one.rows[0].receiptId, 'job-1')
-  assert.deepEqual(one.rows, two.rows)
-  assert.doesNotMatch(JSON.stringify(two), /vendorId|sourcing|profile/)
-  assert.deepEqual(await cli.next(save), { error: { code: 'STALE_VIEW' } })
-  assert.equal(await cli.end(), 1)
-  assert.equal(await mcp.end(), 0)
-})
-
-test('strict byte validation, client metadata and obsolete offers cannot issue effects', async (t) => {
-  const { controller: c, effects } = await setup(t)(select('press', ['owner']))
-  const rpc = controllerRpc(c)
-  const init = await rpc({
-    id: 1,
-    jsonrpc: '2.0',
-    method: 'initialize',
-    params: {
-      protocolVersion: MCP_PROTOCOL,
-      clientInfo: { name: 'pricing', version: '1' },
-      grants: ['sourcing'],
-    },
+  const b = channel(frame(1), async () => {
+    const x = frame(3)
+    b.update(x)
+    return x
   })
-  assert.equal(init.result.capabilities.tools.listChanged, false)
-  await rpc({ jsonrpc: '2.0', method: 'notifications/initialized' })
-  const estimate = { revision: c.getSnapshot().revision, action: 'press.estimate', input }
-  const raw = JSON.stringify(estimate)
-  for (const [msg, code] of [
-    [raw.replace(':101', ':"101"'), 'INVALID_TYPE'],
-    [raw.replace(':101', ':101,"copies":50'), 'DUPLICATE_KEY'],
-    [JSON.stringify({ ...estimate, form: 'false' }), 'INVALID_TYPE'],
-    [JSON.stringify({ ...estimate, grants: ['sourcing'] }), 'UNKNOWN_FIELD'],
-    [
-      JSON.stringify({
-        ...estimate,
-        form: true,
-        input: [
-          ['copies', '01'],
-          ['inks', '2'],
-        ],
-      }),
-      'INVALID_FORMAT',
-    ],
-    [JSON.stringify({ ...estimate, action: 'press.save', input: {} }), 'NOT_ALLOWED'],
+  const app = compose({ one: a.controller, two: b.controller })
+  const c = app.controller
+  const seen = []
+  c.watch((v) => seen.push([v.one?.revision, v.two?.revision]))
+  const first = c.getSnapshot()
+  const waiting = c.send(first.one.actions[0])
+  assert.equal((await c.send(first.two.actions[0])).revision, 'a.3')
+  await assert.rejects(c.send(first.two.actions[0]), { code: 'STALE_VIEW' })
+  release.resolve()
+  await waiting
+  assert.deepEqual(seen, [
+    ['a.1', 'a.1'],
+    ['a.1', 'a.3'],
+    ['a.2', 'a.3'],
   ])
-    await assert.rejects(submit(c, msg), { code })
-  assert.equal(effects.length, 0)
-  const ready = await submit(c, raw)
-  assert.deepEqual(ready.rows, [expected.first])
-  const old = { revision: ready.revision, action: 'press.save', input: {} }
-  await submit(c, JSON.stringify({ ...estimate, revision: ready.revision, input: { copies: 201, inks: 2 } }))
-  const res = await rpc({
-    id: 2,
-    jsonrpc: '2.0',
-    method: 'tools/call',
-    params: { name: 'view_send', arguments: old },
-  })
-  assert.equal(res.result.structuredContent.error.code, 'STALE_VIEW')
-  assert.deepEqual(
-    effects.map((e) => e.action),
-    ['press.estimate', 'press.estimate'],
-  )
+  a.end('FORBIDDEN')
+  assert.deepEqual(c.getServerSnapshot().one.rows, [])
+  assert.equal(c.getSnapshot().two.revision, 'a.3')
+  app.close()
+  assert.deepEqual(c.getSnapshot(), {})
+  b.update(frame(4))
+  assert.deepEqual(c.getSnapshot(), {})
 })
 
-for (const target of ['native', 'wasm']) {
-  const change = (revision) => ({ source: 'pricebook', revision })
-  test(
-    target + ' host facts retract only obsolete offers, keep receipts and reject ill-typed changes',
-    async (t) => {
-      const init = setup(t, target)
-      const live = await init(select('press', ['owner']))
-      const c = live.controller
-      const ready = await call(c, 'press.estimate', input)
-      assert.ok(!('invalidate' in c))
-      for (const event of [
-        change(0),
-        change(-1),
-        change('2'),
-        change(true),
-        change(1.1),
-        change(null),
-        change(4294967296),
-        { ...change(2), vendorId: 'b' },
-      ]) {
-        await assert.rejects(live.invalidate(event), { code: 'INVALID_INPUT' })
-      }
-      await assert.rejects(live.invalidate({ source: 'unknown', revision: 2 }), { code: 'NOT_ALLOWED' })
-      assert.equal(c.getSnapshot(), ready)
-      await live.invalidate(change(1))
-      assert.equal(c.getSnapshot(), ready)
-      await live.invalidate(change(3))
-      const expired = c.getSnapshot()
-      assert.equal(expired.code, 'STALE_RESOURCE')
-      assert.deepEqual(expired.rows, [])
-      assert.deepEqual(menu(expired), ['press.estimate'])
-      await assert.rejects(c.send(ready.actions[1]), { code: 'STALE_VIEW' })
-      await live.invalidate(change(3))
-      await live.invalidate(change(2))
-      assert.equal(c.getSnapshot(), expired)
-      assert.equal(live.effects.length, 1)
-      const second = await init(select('press', ['owner']))
-      await call(second.controller, 'press.estimate', input)
-      const receipt = await call(second.controller, 'press.save')
-      await second.invalidate(change(2))
-      assert.equal(second.controller.getSnapshot(), receipt)
-      assert.deepEqual(menu(receipt), ['press.estimate', 'press.status'])
-      const ed = await init(select('rates', ['pricing']))
-      await call(ed.controller, 'rates.read', { vendorId: 'b' })
-      await ed.invalidate(change(2))
-      assert.deepEqual(menu(ed.controller.getSnapshot()), ['rates.read'])
-      assert.equal(ed.controller.getSnapshot().code, 'STALE_RESOURCE')
+test('selection publishes only that task, keeps a stable reference and releases every terminal observation', async () => {
+  const order = channel(frame(1)),
+    clock = channel(frame(1))
+  const app = compose({ order: order.controller, clock: clock.controller })
+  let projections = 0
+  const selected = app.controller.select((v) => {
+    projections++
+    return v.order ? { row: v.order.rows[0] } : null
+  })
+  const seen = []
+  const orderOnly = app.controller.select((v) => v.order)
+  const each = orderOnly.changes()
+  const first = selected.getSnapshot()
+  assert.equal(first, selected.getServerSnapshot())
+  assert.equal(first, selected.getSnapshot())
+  assert.ok(Object.isFrozen(first))
+  assert.equal(projections, 1)
+  assert.equal(orderOnly.send, undefined)
+  orderOnly.watch((s) => seen.push(s?.revision))
+  const notifications = []
+  orderOnly.subscribe(() => notifications.push(orderOnly.getSnapshot()?.revision))
+  for (let i = 2; i < 300; i++) clock.update(frame(i))
+  assert.deepEqual(seen, ['a.1'])
+  assert.deepEqual(notifications, [])
+  assert.equal((await each.next()).value.revision, 'a.1')
+  order.update(frame(2))
+  assert.equal((await each.next()).value.revision, 'a.2')
+  order.end('FORBIDDEN')
+  assert.deepEqual(orderOnly.getServerSnapshot().rows, [])
+  assert.equal((await each.next()).value.code, 'FORBIDDEN')
+  app.close()
+  assert.deepEqual(seen, ['a.1', 'a.2', '', undefined])
+  assert.deepEqual(notifications, ['a.2', '', undefined])
+  assert.deepEqual(await each.next(), { done: false, value: undefined })
+  assert.equal((await each.next()).done, true)
+  assert.equal(selected.getSnapshot(), null)
+})
+test('opening a group owns every child even when another opener fails or an abort races first render', async () => {
+  const closed = []
+  const task = (n) => async (signal) => {
+    assert.equal(typeof signal.aborted, 'boolean')
+    const owner = channel(frame(n))
+    return {
+      controller: owner.controller,
+      close() {
+        closed.push(n)
+        owner.end()
+      },
+    }
+  }
+  const failed = Promise.withResolvers()
+  const wait = Promise.withResolvers()
+  const opening = openApp({
+    first: task(1),
+    second: async (signal) => {
+      await wait.promise
+      return task(2)(signal)
     },
-  )
-  test(
-    target + ' out-of-order change during a read withholds a stale reply even from subscribers',
-    async (t) => {
-      const init = setup(t, target)
-      const started = Promise.withResolvers(),
-        release = Promise.withResolvers()
-      let n = 0
-      const f = fixtures('review')
-      const live = await init(select('press', ['owner']), async ({ action, input }) => {
-        const response = f.handle({ action, input })
-        if (++n === 1) {
-          started.resolve()
-          await release.promise
-        }
-        response.data.revision = n
-        return response
-      })
-      const c = live.controller,
-        frames = []
-      c.subscribe(() => frames.push(c.getSnapshot()))
-      const read = call(c, 'press.estimate', input)
-      await started.promise
-      // Every acknowledged update must already be reflected in the observable
-      // snapshot, even if another message arrived in the same batch.
-      const changes = [3, 2].map((revision) =>
-        live.invalidate(change(revision)).then(() => {
-          assert.equal(c.getSnapshot().code, 'STALE_RESOURCE')
-        }),
-      )
-      release.resolve()
-      const [ended] = await Promise.all([read, ...changes])
-      assert.equal(ended.code, 'STALE_RESOURCE')
-      assert.equal((await call(c, 'press.estimate', input)).code, 'STALE_RESOURCE')
-      assert.ok(frames.length >= 2)
-      assert.ok(frames.every((v) => !v.rows.length && !menu(v).includes('press.save')))
-      const fresh = await call(c, 'press.estimate', input)
-      assert.deepEqual(fresh.rows, [expected.first])
-      assert.deepEqual(menu(fresh), ['press.estimate', 'press.save'])
-      assert.deepEqual(
-        live.effects.map((e) => e.action),
-        Array(3).fill('press.estimate'),
-      )
-    },
-  )
+    third: () => failed.promise,
+  })
+  failed.reject(new Error('failed to open'))
+  await assert.rejects(opening, /failed to open/)
+  assert.deepEqual(closed, [1])
+  wait.resolve()
+  await new Promise((r) => setImmediate(r))
+  assert.deepEqual(closed, [1, 2])
+  const life = new AbortController()
+  const app = await openApp({ first: task(3), second: task(4) }, { signal: life.signal })
+  assert.equal(app.controller.getSnapshot().first.rows[0].n, 3)
+  life.abort()
+  await app.close()
+  assert.deepEqual(closed, [1, 2, 3, 4])
+  assert.deepEqual(app.controller.getSnapshot(), {})
+  await assert.rejects(openApp({ third: task(5) }, { signal: life.signal }), { code: 'CLOSED' })
+  assert.deepEqual(closed, [1, 2, 3, 4])
+})
+
+test('a disappearing row cannot survive a broken selector, even in an unread queue', async () => {
+  const { controller: c, update, reset, end } = channel(frame(1))
+  const row = c.select((v) => v.rows[0].n)
+  const stream = row.changes(),
+    seen = [],
+    errors = []
+  const old = console.error
+  console.error = (...args) => errors.push(String(args))
+  try {
+    row.watch((n) => seen.push(n))
+    reset()
+    assert.equal(row.getSnapshot(), undefined)
+    assert.equal(row.getServerSnapshot(), undefined)
+    assert.deepEqual(await stream.next(), { done: false, value: undefined })
+    update(frame(2))
+    end('FORBIDDEN')
+    assert.deepEqual(await stream.next(), { done: false, value: undefined })
+    assert.equal((await stream.next()).done, true)
+    assert.deepEqual(seen, [1, undefined, 2, undefined])
+    assert.equal(errors.length, 2)
+  } finally {
+    console.error = old
+  }
+})
+test('a promise rejected by an observer is isolated without leaking its message', async () => {
+  const { controller: c, update, end } = channel(frame(0))
+  const seen = [],
+    errors = [],
+    old = console.error
+  console.error = (...args) => errors.push(String(args))
+  try {
+    c.watch(async () => {
+      throw Error('sensitive observation')
+    })
+    c.watch((v) => seen.push(v.revision))
+    update(frame(1))
+    end()
+    await new Promise(setImmediate)
+    assert.deepEqual(seen, ['a.0', 'a.1', ''])
+    assert.equal(errors.length, 3)
+    assert.doesNotMatch(String(errors), /sensitive/)
+  } finally {
+    console.error = old
+  }
+})
+
+test('a success notice belongs only to the submitted frame, even when controls and revision stay stable', async () => {
+  let overtake = false
+  function open() {
+    const task = remoteChannel(frame(1), async () => {
+      const submitted = frame(2)
+      task.update(submitted)
+      if (overtake) task.update({ ...submitted, rows: [{ n: 3 }] })
+      return submitted
+    })
+    return task
+  }
+  const a = open(),
+    b = open(),
+    c = a.controller
+  const app = compose({ a: c, b: b.controller })
+  const result = await app.controller.send(c.getSnapshot().actions[0])
+  assert.notEqual(result, c.getSnapshot())
+  assert.equal(c.isCurrent(result), true)
+  assert.equal(c.isCurrent({ ...result }), false)
+  assert.equal(c.isCurrent(c.getSnapshot()), false)
+  assert.equal(b.controller.isCurrent(result), false)
+  await assert.rejects(c.send(result.actions[0]), { code: 'STALE_VIEW' })
+  b.update(frame(3))
+  assert.equal(app.controller.isCurrent(result), true)
+  a.update({ ...c.getSnapshot(), rows: [{ n: 3 }] })
+  assert.equal(c.isCurrent(result), false)
+  assert.equal(app.controller.isCurrent(result), false)
+  overtake = true
+  const stale = await c.send(c.getSnapshot().actions[0])
+  assert.equal(stale.revision, c.getSnapshot().revision)
+  assert.equal(c.isCurrent(stale), false)
+  overtake = false
+  const before = await c.send(c.getSnapshot().actions[0])
+  assert.equal(c.isCurrent(before), true)
+  a.reset()
+  a.update(frame(2))
+  assert.equal(c.isCurrent(before), false)
+  const end = await c.send(c.getSnapshot().actions[0])
+  app.close()
+  assert.equal(app.controller.isCurrent(end), false)
+  assert.equal(c.isCurrent(end), true)
+  a.end('FORBIDDEN')
+  assert.equal(c.isCurrent(end), false)
+  b.end()
+})
+
+// Local observers can act on a terminal frame immediately. No event-loop
+// delay, reading a second snapshot or guessing when BUSY expires.
+test('a synchronous follow-up on a newly committed offer is valid and cannot steal the previous receipt', async () => {
+  const inputs = []
+  const store = channel(frame(1), async (message) => {
+    inputs.push(message.revision)
+    const terminal = frame(inputs.length + 1)
+    store.commit(terminal)
+    return terminal
+  })
+  const c = store.controller
+  let following
+  const values = []
+  c.watch((view) => {
+    if (view.revision === 'a.2') following = c.send(view.actions[0])
+  })
+  c.watch((view) => values.push(view.revision))
+  const first = await c.send(c.getSnapshot().actions[0])
+  assert.equal(first.revision, 'a.2')
+  const second = await following
+  assert.equal(second.revision, 'a.3')
+  assert.deepEqual(inputs, ['a.1', 'a.2'])
+  assert.deepEqual(values, ['a.1', 'a.2', 'a.3'])
+  assert.equal(c.isCurrent(first), false)
+  assert.equal(c.isCurrent(second), true)
+})
+
+for (const outcome of ['unchanged', 'advanced', 'closed', 'failed']) {
+  test('during local commit one follow-up is bound to its original input and offer: ' + outcome, async () => {
+    const hold = Promise.withResolvers()
+    const received = []
+    const channelOwner = channel(frame(1), async ({ input }) => {
+      received.push(input)
+      const confirmed = frame(received.length + 1)
+      channelOwner.commit(confirmed)
+      if (received.length === 1) await hold.promise
+      return confirmed
+    })
+    const c = channelOwner.controller
+    const first = c.getSnapshot().actions[0]
+    const call = c.send(first, { item: 1 }).then(
+      (v) => v.revision,
+      (e) => e.code,
+    )
+    const offer = c.getSnapshot().actions[0]
+    const payload = { item: 2 }
+    await assert.rejects(c.send(first), { code: 'STALE_VIEW' })
+    const follow = c.send(offer, payload).then(
+      (v) => v.revision,
+      (e) => e.code,
+    )
+    payload.item = 99
+    await assert.rejects(c.send(offer), { code: 'BUSY' })
+    assert.deepEqual(received, [{ item: 1 }])
+    if (outcome === 'advanced') channelOwner.update(frame(9))
+    if (outcome === 'closed') channelOwner.end('FORBIDDEN')
+    if (outcome === 'failed') hold.reject({ code: 'TRANSPORT' })
+    else hold.resolve()
+    assert.equal(
+      await call,
+      { unchanged: 'a.2', advanced: 'a.2', closed: 'FORBIDDEN', failed: 'TRANSPORT' }[outcome],
+    )
+    assert.equal(
+      await follow,
+      { unchanged: 'a.3', advanced: 'STALE_VIEW', closed: 'FORBIDDEN', failed: 'STALE_VIEW' }[outcome],
+    )
+    assert.deepEqual(received, outcome === 'unchanged' ? [{ item: 1 }, { item: 2 }] : [{ item: 1 }])
+  })
 }
 
-for (const target of ['native', 'wasm']) {
-  test(
-    target + ' confirmed rate edits rotate the reference, revoke stale controls and expire old receipts',
-    async (t) => {
-      const init = setup(t, target)
-      const normal = await init(select('rates', ['pricing']))
-      const { controller: c, effects } = normal
-      const original = await call(c, 'rates.read', { vendorId: 'b' })
-      const frames = []
-      c.subscribe(() => frames.push(c.getSnapshot()))
-      const current = await call(c, 'rates.change', { unitKrw: 1100 })
-      await assert.rejects(c.send(original.actions[1], { unitKrw: 1300 }), { code: 'STALE_VIEW' })
-      await call(c, 'rates.change', { unitKrw: 1200 })
-      assert.deepEqual(
-        effects.map((e) => [e.action, e.input.reference]),
-        [
-          ['rates.read', undefined],
-          ['rates.change', 'change-1'],
-          ['rates.change', 'change-2'],
-        ],
-      )
-      assert.deepEqual(
-        frames.map((v) => [v.busy, v.actions.length, v.rows[0]?.unitKrw]),
-        [
-          [true, 0, 1000],
-          [false, 2, 1100],
-          [true, 0, 1100],
-          [false, 2, 1200],
-        ],
-      )
-      assert.doesNotMatch(JSON.stringify(current), /nextReference|change-[0-9]/)
-      await normal.invalidate({ source: 'pricebook', revision: 2 })
-      assert.equal(c.getSnapshot().rows[0].unitKrw, 1200)
-      await normal.invalidate({ source: 'pricebook', revision: 4 })
-      assert.equal(c.getSnapshot().code, 'STALE_RESOURCE')
-      assert.deepEqual(c.getSnapshot().rows, [])
-      const server = fixtures('review')
-      const historical = await init(select('rates', ['pricing']), (e) => {
-        const reply = server.handle({ action: e.action, input: e.input })
-        return e.action === 'rates.change' ? { kind: 'failure', code: 'TRANSPORT' } : reply
-      })
-      await call(historical.controller, 'rates.read', { vendorId: 'b' })
-      const recovered = await call(historical.controller, 'rates.change', { unitKrw: 1100 })
-      assert.deepEqual(menu(recovered), ['rates.read'])
-      await historical.invalidate({ source: 'pricebook', revision: 3 })
-      assert.equal(historical.controller.getSnapshot().code, 'STALE_RESOURCE')
-      assert.deepEqual(historical.controller.getSnapshot().rows, [])
-    },
+test('renderer attachment diagnostics settle without a timer or an additional reader', async () => {
+  const changes = []
+  const state = remoteChannel(
+    { revision: 'first' },
+    () => {},
+    (v) => changes.push(v),
   )
-}
+  const off = state.controller.watch(() => {})
+  const other = state.controller.subscribe(() => {})
+  assert.equal(state.observers(), 2)
+  await Promise.resolve()
+  assert.deepEqual(changes, [2])
+  off()
+  off()
+  await Promise.resolve()
+  assert.deepEqual(changes, [2, 1])
+  other()
+  await Promise.resolve()
+  assert.deepEqual(changes, [2, 1, 0])
+  state.end()
+  assert.equal(state.observers(), 0)
+})
 
-for (const target of ['native', 'wasm']) {
-  test(
-    target +
-      ' observer can immediately use the newly advertised press quote while duplicate submissions stay blocked',
-    async (t) => {
-      const init = setup(t, target)
-      const { controller: c, effects } = await init(select('press', ['owner']))
-      let second
-      const seen = []
-      c.watch((v) => {
-        if (v.rows[0]?.totalKrw === expected.first.totalKrw && !v.busy && !second) {
-          second = c.send(
-            v.actions.find((a) => a.action === 'press.estimate'),
-            { copies: 201, inks: 2 },
-          )
-        }
-      })
-      c.watch((v) => {
-        if (!v.busy && v.rows[0]) seen.push(v.rows[0].totalKrw)
-      })
-      const offered = act(c, 'press.estimate')
-      const cmd = c.send(offered, input)
-      await assert.rejects(c.send(offered, input), { code: 'BUSY' })
-      const result = await cmd
-      assert.equal(result.rows[0].totalKrw, expected.first.totalKrw)
-      const next = await second
-      assert.deepEqual(seen, [19060, 28060])
-      assert.equal(next.rows[0].totalKrw, 28060)
-      assert.equal(c.getSnapshot(), next)
-      assert.equal(c.isCurrent(result), false)
-      assert.equal(c.isCurrent(next), true)
-      assert.deepEqual(
-        effects.map((e) => e.input.copies),
-        [101, 201],
-      )
-    },
-  )
-}
+test('a composite reader has independent lifetimes and zero listeners do not stop synchronization', async () => {
+  const sizes = []
+  const state = (n) => ({ revision: String(n), rows: [{ n }], actions: [], busy: false })
+  const a = remoteChannel(state(1), () => {}),
+    b = remoteChannel(state(1), () => {})
+  const { controller: c, close } = compose({ a: a.controller, b: b.controller }, (n) => sizes.push(n))
+  const s = c.select((v) => v.a)
+  const values = []
+  const cancel = s.watch((v) => values.push(v?.rows[0].n))
+  await Promise.resolve()
+  b.update(state(2))
+  assert.deepEqual(values, [1])
+  cancel()
+  await Promise.resolve()
+  a.update(state(3))
+  b.update(state(4))
+  const stop = c.watch((v) => {
+    if (v.a) values.push(v.a.rows[0].n, v.b.rows[0].n)
+  })
+  await Promise.resolve()
+  assert.deepEqual(values, [1, 3, 4])
+  close()
+  stop()
+  await Promise.resolve()
+  assert.deepEqual(sizes, [1, 0, 1, 0])
+  assert.equal(a.observers() + b.observers(), 0)
+  assert.deepEqual(c.getSnapshot(), {})
+})

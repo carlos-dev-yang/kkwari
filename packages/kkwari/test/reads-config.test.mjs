@@ -12,7 +12,7 @@ import test from 'node:test'
 import { pathToFileURL } from 'node:url'
 import { block } from '../../../scripts/framework/guides.mjs'
 
-const archive = resolve(import.meta.dirname, '../../../dist/framework/kkwari-0.4.0.tgz')
+const archive = resolve(import.meta.dirname, '../../../dist/framework/kkwari-0.1.0.tgz')
 const config = 'engine/reads.json'
 const output = 'dist/kkwari/'
 const source = 'engine/features/stock/'
@@ -68,7 +68,9 @@ test('the installed CLI compiles only unprivileged GET routes before running fix
   assert.equal(original.requiresEndpoint, true)
   assert.equal(existsSync(file(output + 'reads.mjs')), false)
   assert.doesNotMatch(read(output + 'worker.mjs'), /['"]\.\/(?:session|reads)\.mjs['"]/)
-  const legacy = digest()
+  const postTree = digest()
+  const post = await binding('post')
+  assert.match(post.buildId, /^[a-f0-9]{64}$/)
   write(config, map(stock))
   const mapped = cli('build --brief')
   assert.equal(mapped.requiresEndpoint, false)
@@ -81,6 +83,7 @@ test('the installed CLI compiles only unprivileged GET routes before running fix
   assert.doesNotMatch(read(output + 'worker.mjs'), /['"]\.\/session\.mjs['"]/)
   const active = await binding('active')
   assert.match(active.buildId, /^[a-f0-9]{64}$/)
+  assert.notEqual(active.buildId, post.buildId)
   assert.equal(active.host, undefined)
   assert.equal(cli('build --brief').changed, false)
   const saved = digest()
@@ -193,6 +196,6 @@ test('the installed CLI compiles only unprivileged GET routes before running fix
     assert.equal(digest(), saved)
     rmSync(file(config))
     assert.equal(cli('build --brief').requiresEndpoint, true)
-    assert.equal(digest(), legacy)
+    assert.equal(digest(), postTree)
   })
 })

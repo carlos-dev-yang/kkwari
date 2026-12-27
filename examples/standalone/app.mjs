@@ -103,6 +103,9 @@ function end(message = 'Session ended. Reload to start a new demo.') {
   document.querySelector('main').replaceChildren(alert)
 }
 
+const featureHint = 'Print bench needs meter.add and stock.read at startup. ' +
+  'Check the feature names and the --api flag. Rebuild and restart the server.'
+
 async function start() {
   // A missing SDK dependency must reach the same error handler as a failed Worker.
   const { startKkwari } = await import('./dist/kkwari/index.mjs')
@@ -114,8 +117,7 @@ async function start() {
     counter?.detach()
     stock?.detach()
     app.close()
-    return end('Print bench needs meter.add and stock.read at startup. ' +
-      'Check the feature names and the --api flag. Rebuild and restart the server.')
+    return end(featureHint)
   }
   byId('counter').onclick = () => show('counter')
   byId('slip').onclick = () => show('slip')
@@ -129,7 +131,9 @@ async function start() {
 }
 
 // The SDK owns page navigation. Explicit close permanently ends this app.
-start().catch(() => {
+start().catch(error => {
+  // A local-only build rejects this demo's stock endpoint before opening a Worker.
+  if (!app && error?.code === 'INVALID_INPUT' && error.path === '$.endpoint') return end(featureHint)
   app?.close()
   end('Could not start Print bench. Check that dist/kkwari/ contains the full build and restart the server.')
 })

@@ -1,0 +1,10 @@
+name: Question / 질문
+description: Ask about kkwari or its examples in English or Korean.
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know? / 궁금한 점을 적어 주세요.
+      description: Please leave out private information and security details.
+    validations:
+      required: true

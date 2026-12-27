@@ -17,9 +17,9 @@ import {
 } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
-const tarball = resolve(process.argv[2] ?? 'dist/framework/kkwari-0.4.0.tgz')
+const tarball = resolve(process.argv[2] ?? 'dist/framework/kkwari-0.1.0.tgz')
 const work = mkdtempSync(join(tmpdir(), 'kkwari outside repo '))
 const project = join(work, 'my app')
 const dir = (path) => join(project, path)
@@ -47,10 +47,8 @@ function digest(folder) {
   return h.digest('hex')
 }
 function run(cmd, args, status = 0) {
-  const env = { ...process.env, RELAY_ONLY: 'lab', KKWARI_ONLY: 'unrelated', KKWARI_DEV_DIR: 'not-here' }
   const t = spawnSync(cmd, args, {
     cwd: project,
-    env,
     encoding: 'utf8',
     timeout: 210000,
     maxBuffer: 8 * 1024 * 1024,
@@ -70,7 +68,7 @@ function cli(...args) {
 }
 const refuses = (failure) => ({ failure })
 function install() {
-  const file = 'vendor/kkwari-0.4.0.tgz'
+  const file = 'vendor/kkwari-0.1.0.tgz'
   mkdirSync(dir('vendor'))
   cpSync(tarball, dir(file))
   run('npm', [
@@ -90,17 +88,12 @@ function install() {
   assert.equal(p.license, 'MIT')
   assert.equal(Object.keys(p.dependencies ?? {}).length, 0)
   for (const path of [
+    'engine/build.rs',
     'engine/features',
     'engine/published',
     'packages/kkwari/test',
-    'backend/folio',
     'tests',
-    'evidence',
     'examples',
-    'client',
-    'server',
-    'studio',
-    'publication',
     'node_modules',
   ])
     assert(!existsSync(dir(installed + path)), 'Includes ' + path)
@@ -114,20 +107,13 @@ try {
   install()
   const packageDigest = digest(installed)
   const before = ['package.json', 'package-lock.json', 'Cargo.toml', 'index.html'].map(read)
-  for (const folder of ['tests/fixtures', 'scenarios', 'tests/controller', 'tests/acceptance/meter', 'dist'])
-    mkdirSync(dir(folder), { recursive: true })
-  for (const path of [
-    'tests/fixtures/reviewed.json',
-    'scenarios/sale.json',
-    'tests/controller/meter.json',
-    'tests/acceptance/meter/other.json',
-    'dist/site.json',
-  ])
-    write(path, 'unrelated application file')
+  for (const folder of ['tests/fixtures', 'dist']) mkdirSync(dir(folder), { recursive: true })
+  for (const path of ['tests/fixtures/reviewed.json', 'dist/site.json']) write(path, 'unrelated application file')
   cli('init')
   assert.equal(read('AGENTS.md'), 'application rules')
   assert.equal(read('engine/AGENTS.md'), read(installed + 'AGENTS.md'))
   assert.match(read('engine/AGENTS.md'), /kkwari context/)
+  assert.match(read('engine/build.rs'), /kkwari_compiler::build_app\(/)
   assert.doesNotMatch(read('engine/Cargo.toml'), /^license\s*=/m)
   assert.deepEqual(readdirSync(dir(features)), [])
   cli('init', refuses('PROJECT_EXISTS'))
@@ -138,6 +124,8 @@ try {
   cli('new', 'async', refuses('INVALID_MODULE'))
   rmSync(dir(features), { recursive: true })
   cli('new', 'meter')
+  assert.equal(json(features + 'meter/contract.json').version, 1)
+  assert.equal(existsSync(dir('engine/published/meter.json')), false)
   cli('new', 'meter', refuses('MODULE_EXISTS'))
   write('.kkwari/run.lock', '1')
   cli('check', refuses('PROJECT_BUSY'))
@@ -173,7 +161,7 @@ try {
   assert.match(c.check, /kkwari check meter/)
   const cold = cli('check', 'meter', '--brief')
   assert.equal(cold.cases, 2)
-  assert.equal(cold.runs, 6)
+  assert.equal(cold.runs, 2)
   assert.equal(cold.viewChecks, 1)
   runs.coldMs = cold.elapsedMs
   runs.warmMs = cli('check', 'meter', '--brief').elapsedMs
@@ -187,7 +175,7 @@ try {
   restore()
   const normal = cli('check', '--brief')
   assert.equal(normal.cases, 4)
-  assert.equal(normal.runs, 12)
+  assert.equal(normal.runs, 4)
   assert.equal(normal.viewChecks, 2)
   const mod = features + 'meter/mod.rs'
   const source = read(mod)
@@ -213,7 +201,7 @@ try {
   })
   const built = cli('build')
   assert.deepEqual(built.modules, expected)
-  assert.equal(built.runs, 24)
+  assert.equal(built.runs, 8)
   assert.equal(built.viewChecks, 4)
   assert.equal(built.entry, 'dist/kkwari/index.mjs')
   const output = 'dist/kkwari'
@@ -233,6 +221,8 @@ try {
   assert.equal(again.changed, false)
   runs.rebuildMs = again.elapsedMs
   assert.equal(digest(output), saved)
+  // Reuse the same app for separate internal checks of the installed verifier.
+  run(process.execPath, ['--test', fileURLToPath(new URL('../../../tests/installed.mjs', import.meta.url))])
   const stockContract = features + 'stock/contract.json'
   const beforeWrite = read(stockContract)
   const invalidWrite = JSON.parse(beforeWrite)
@@ -286,7 +276,7 @@ await assert.rejects(check({brief:1}), TypeError)
 const missed = await check({feature:'missing'})
 assert.equal(missed.error.code,'UNKNOWN_MODULE')
 const first = await check({ feature:'meter', case:'add' })
-assert(first.ok && first.runs===3)
+assert(first.ok && first.runs===1)
 assert.equal((await build()).entry, 'dist/kkwari/index.mjs')
 await assert.rejects(import('kkwari/runtime/host.mjs'), { code:'ERR_PACKAGE_PATH_NOT_EXPORTED' })
 `,
@@ -330,9 +320,9 @@ function relocation() {
 }
 
 function extension(output, previous, runs) {
-  // This is a real feature the consumer brings. The archive cannot seed it.
+  // The consumer brings this feature independently of the installed templates.
   const folder = features + 'booklet/'
-  cpSync(new URL('../../../examples/quickstart/booklet/', import.meta.url), dir(folder), { recursive: true })
+  cpSync(new URL('../../../examples/booklet/', import.meta.url), dir(folder), { recursive: true })
   const put = (name, data) => write(folder + name, JSON.stringify(data) + '\n')
   const contract = json(folder + 'contract.json')
   const views = json(folder + 'views.json')
@@ -380,7 +370,7 @@ function extension(output, previous, runs) {
   write(meter + 'views.json', JSON.stringify(publicViews))
   const first = cli('build', '--brief')
   assert.deepEqual(first.modules, ['booklet', 'meter', 'stock'])
-  assert.equal(first.runs, 36)
+  assert.equal(first.runs, 12)
   assert.equal(first.viewChecks, 8)
   const declarations = read(output + '/index.d.mts')
   assert.match(declarations, /sheets/)
@@ -388,6 +378,13 @@ function extension(output, previous, runs) {
   assert.doesNotMatch(read(output + '/binding.mjs'), /blanks|operator|meter\.clear/)
   const prior = digest(output)
   write('engine/published/booklet.json', read(folder + 'contract.json'))
+  // Removing the whole workflow must not silently narrow a published app.
+  renameSync(dir(folder), dir('retired'))
+  const missing = cli('build', '--brief', refuses('MISSING_PUBLISHED_MODULE'))
+  assert.equal(missing.error.file, folder + 'contract.json')
+  assert.match(missing.error.detail, /engine\/published\/booklet\.json/)
+  assert.equal(digest(output), prior)
+  renameSync(dir('retired'), dir(folder))
   const changed = structuredClone(contract)
   changed.commands[0].input.pages = [1, 60]
   put('contract.json', changed)
@@ -426,10 +423,10 @@ function extension(output, previous, runs) {
   assert.equal(digest(output), prior)
   replace(folder + 'mod.rs', 'pages > 48', 'pages > 40')
   const updated = cli('check', 'booklet', '--brief')
-  assert.equal(updated.runs, 6)
+  assert.equal(updated.runs, 2)
   const next = cli('build', '--brief')
   assert.equal(next.wireId, first.wireId)
-  assert.equal(next.runs, 36)
+  assert.equal(next.runs, 12)
   assert.notEqual(next.wasmSha256, first.wasmSha256)
   assert.equal(read(output + '/index.d.mts'), declarations)
   runs.extension = {

@@ -3,7 +3,10 @@ export function examples(lang, ui, html) {
   // The sample may be pasted into an inline script or saved as a standalone module.
   const jsString = value => JSON.stringify(value).replaceAll('<', '\\u003c')
   return {
-    install: `npm install --save-dev ./kkwari-0.4.0.tgz
+    clone: `git clone https://github.com/carlos-dev-yang/kkwari.git
+cd kkwari
+npm run pack:framework`,
+    install: `npm install --save-dev ./kkwari-0.1.0.tgz
 ./node_modules/.bin/kkwari init`,
     create: `./node_modules/.bin/kkwari new meter
 ./node_modules/.bin/kkwari context meter --case add`,
@@ -116,11 +119,9 @@ const names = {
 const stop = app.connection.watch(status => {
   label.textContent = status ? names[status.market] : ''
 })`,
-    club: `npm ci --ignore-scripts --offline
-rustup target add wasm32-unknown-unknown
-npm run build
-npm run server
-npm start`,
+    club: `rustup target add wasm32-unknown-unknown
+npm run pack:framework
+node scripts/club/isolated.mjs`,
     manifest: `{
   "version": 1,
   "session": "/api/session",
@@ -164,6 +165,5 @@ npm start`,
     fault: `output.value = meter?.row ? meter.row.meterCount + 1 : '—'`,
     trace: `console.log(meter?.row?.meterCount, output.value)`,
     repair: `output.value = meter?.row?.meterCount ?? '—'`,
-    report: `node experiments/authoring/report.mjs --check`,
   }
 }

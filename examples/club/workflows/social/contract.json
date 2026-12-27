@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 1,
   "edges": {"blank":["socialLoading"],"socialLoading":["socialReady","socialStale"],"socialReady":["socialLoading","socialSaving","socialReady"],"socialSaving":["socialReady","socialUnknown","socialStale"],"socialUnknown":["socialReady","socialUnknown","socialStale"],"socialStale":["socialLoading"]},
   "types": {
     "Post": {"postId":"id","author":"text:32","avatar":"id","postedAt":[1,9999999999],"body":"text:240","sku":"id","photo":"id","mine":"bool","likes":[0,1000000],"liked":"bool","replyCount":[0,1000000]},

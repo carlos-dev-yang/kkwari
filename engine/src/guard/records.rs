@@ -48,7 +48,7 @@ pub(super) fn validate(id: &str, data: &Value) -> Checked<()> {
                 "command",
             ));
         }
-        transport::effect(row, &at)?;
+        effect(row, &at)?;
         check(&row["data"], &spec["replySchema"], &format!("{at}.data"))?;
         if rows[..i]
             .iter()

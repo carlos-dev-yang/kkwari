@@ -6,17 +6,17 @@ React, Vue, DOM 세 화면이 **컨트롤러 하나**를 공유합니다. 예제
 
 ## 실행 방법
 
-전체 개발 저장소 또는 개발 ZIP의 루트에서 시작합니다. macOS 또는 Linux에서 Node.js 24 이상, npm, 최신 안정판 Rust, Cargo, 네이티브 링커, rustup을 준비하세요. 정적 서버에는 Python 3을 씁니다. UI 라이브러리는 레지스트리 접속이 필요할 수 있습니다. 프레임워크는 로컬 검토본을 설치합니다. 아래 명령은 새 폴더에서 실행됩니다. 빌드는 생성된 `dist/kkwari/` 옆에 `dist/index.html`, `dist/style.css`, `dist/app.mjs`를 씁니다.
+저장소 루트에서 시작합니다. macOS 또는 Linux에서 Node.js 24 이상, npm, 최신 안정판 Rust, Cargo, 네이티브 링커, rustup을 준비하세요. 정적 서버에는 Python 3을 씁니다. UI 라이브러리는 레지스트리 접속이 필요할 수 있습니다. 아래 명령은 새 폴더에서 실행됩니다. 빌드는 생성된 `dist/kkwari/` 옆에 `dist/index.html`, `dist/style.css`, `dist/app.mjs`를 씁니다.
 
 ```sh
 npm run pack:framework
-TARBALL="$PWD/dist/framework/kkwari-0.4.0.tgz"
+TARBALL="$PWD/dist/framework/kkwari-0.1.0.tgz"
 APP="$(mktemp -d)"
 cp -R examples/renderers/. "$APP/"
 cd "$APP"
 mkdir vendor
 cp "$TARBALL" vendor/
-npm install --save-dev ./vendor/kkwari-0.4.0.tgz
+npm install --save-dev ./vendor/kkwari-0.1.0.tgz
 npm install react@19.3.1 react-dom@19.3.1 vue@3.5.48
 npm install --save-dev esbuild@0.28.2
 rustup target add wasm32-unknown-unknown
@@ -38,12 +38,12 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 ## 기존 앱에서 업무 하나 옮기기
 
-이미 `engine/`이 있으면 `init`은 건너뛰고 없는 업무만 추가하세요. `app.flows`가 없는 이전 0.3.1 검토본에서 옮길 때는 새 압축 파일을 다른 이름으로 보관하고 `npm install --save-dev ./vendor/kkwari-0.4.0.tgz`로 설치한 뒤 잠금 파일을 검토하고 다시 빌드합니다. 이 예제의 HTML, CSS, 빌드 스크립트와 Rust 업무는 유지할 수 있습니다.
+이미 `engine/`이 있으면 `init`은 건너뛰고 없는 업무만 추가하세요.
 
 1. 페이지와 라우터, 컴포넌트 구조를 유지한 채 수량과 **Add one**처럼 값 하나와 명령 하나를 고릅니다. 초기값, 결과, 거부와 허용 동작을 해당 업무의 사례와 `views.json`에 먼저 적습니다. Rust로 규칙을 옮기고 업무 단위 검사를 통과하면 이 업무의 기존 리듀서와 중복 검증을 제거합니다.
 2. [app.mjs](app.mjs)처럼 브라우저 진입점에서 앱을 한 번 열고 따로 붙이고 떼는 화면마다 `const reader = app.flows.meter.attach()`로 Reader를 만듭니다. 이 예제의 세 화면과 Clear는 언제나 함께 교체하므로 Reader를 하나만 씁니다. 단독 버튼에는 별도 Reader를 줍니다. 다른 경로의 상태 관리는 그대로 둬도 됩니다. [build.mjs](build.mjs)는 UI만 묶고 `./kkwari/index.mjs`는 외부 모듈로 남깁니다. 생성된 폴더 전체를 번들 옆에 제공하고 UI 빌드가 그 폴더를 지우지 않도록 설정하세요.
 3. 입력 초안, 포커스, 표시 형식은 컴포넌트에서 관리합니다. `view?.row?.meterCount`를 표시하고 **같은 시점에 받은** `view?.actions.add`를 버튼에 연결합니다. 함수가 없으면 버튼을 비활성화합니다. 클릭하면 `add({ amount: 1 })`를 호출하고 다음 수량은 구독에서 읽습니다. 이전 클릭이 `STALE_VIEW`로 거절되면 최신 화면을 보여 주고 사용자가 다시 선택하도록 합니다.
-4. 화면을 뗄 때 구독을 정리하고 `reader.detach()`를 호출합니다. 수량이 그대로여도 그 화면에서 보관한 동작은 `STALE_VIEW`로 거절됩니다. 엔진이 이미 받아들인 요청은 완료될 수 있습니다. 다른 화면이 쓰는 앱은 유지하고 돌아올 때 다시 `attach()`를 호출합니다. HTTP 조회와 재시도는 [인쇄 작업대](../standalone/README.ko.md)에서 확인하세요.
+4. 화면을 뗄 때 구독을 정리하고 `reader.detach()`를 호출합니다. 수량이 그대로여도 그 화면에서 보관한 동작은 `STALE_VIEW`로 거절됩니다. 엔진이 이미 받아들인 요청은 완료될 수 있습니다. 다른 화면이 쓰는 앱은 유지하고 돌아올 때 다시 `attach()`를 호출합니다. [회의 좌석](../booking/README.ko.md)에서 화면을 닫은 뒤 승인이 도착하는 상황을 시험해 보세요.
 
 | 기존 UI | [views.mjs](views.mjs)의 구독 방식 | 분리 방법 |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 node examples/renderers/test/browser.mjs http://127.0.0.1:4173/
 ```
 
-예제 복사본 안에서 `npm install --save-dev playwright`, `./node_modules/.bin/playwright install chromium`, `node test/browser.mjs`를 순서대로 실행해도 됩니다. 검사는 새 페이지를 열고 화면을 뗀 상태에서 직접 호출과 버튼 입력을 각각 한 번 시험하므로 초기화 전 수량은 **5**입니다. 만료된 DOM 클릭과 화면을 다시 붙였을 때 처음 표시되는 숫자도 확인합니다.
+예제 복사본 안에서 `npm install --save-dev playwright`, `./node_modules/.bin/playwright install chromium`, `node test/browser.mjs`를 순서대로 실행해도 됩니다. 검사는 새 페이지를 열고 화면을 뗀 상태에서 직접 호출과 버튼 입력을 각각 한 번 시험하므로 초기화 전 수량은 **5**입니다. 만료된 DOM 클릭과 화면을 다시 붙였을 때 처음 표시되는 숫자도 확인합니다. 이어서 더하기를 누르고 Worker 응답 전에 화면을 뗍니다. 제출이 끝나면 구독 없이 쓰는 단독 버튼도 새 동작을 받아야 합니다. 합계가 10,000에 도달하면 세 화면의 더하기와 단독 버튼이 모두 비활성화되고 초기화하면 다시 사용할 수 있어야 합니다.
 
 `expectView(step, read, expected)`를 다른 앱에 쓸 때는 `read`가 브라우저에서 한 번에 컨트롤러의 행·허용 동작과 각 화면의 문구·버튼 상태를 읽게 합니다. 기대값은 따로 작성합니다. 화면마다 다른 표기 형식도 지정할 수 있습니다. 렌더링을 최대 3초 기다린 뒤 처음 어긋난 부분을 보고합니다.
 

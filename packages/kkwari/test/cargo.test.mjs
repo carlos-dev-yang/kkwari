@@ -6,6 +6,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   renameSync,
   rmSync,
   utimesSync,
@@ -27,14 +28,13 @@ function put(path, content) {
 }
 
 // Only the installed inputs used by Cargo. The complete CLI package has its
-// own acceptance test. No checked-out lab features or target directory here.
+// own acceptance test. No example features or target directory here.
 function pack(work) {
   const stage = join(work, 'package')
-  put(join(stage, 'package.json'), JSON.stringify({ name: 'kkwari', version: '0.4.0', private: true }))
+  put(join(stage, 'package.json'), JSON.stringify({ name: 'kkwari', version: '0.1.0', private: true }))
   for (const source of [
     'Cargo.lock',
     'engine/Cargo.toml',
-    'engine/build.rs',
     'engine/src',
     'engine/compiler',
   ])
@@ -45,10 +45,11 @@ function pack(work) {
 }
 
 async function install(tarball, app) {
-  put(join(app, 'package.json'), '{"name":"outside-lab","private":true}')
+  put(join(app, 'package.json'), '{"name":"independent-app","private":true}')
   npm(app, 'install', '--save-dev', tarball)
   const pkg = join(app, 'node_modules/kkwari')
   assert.equal(existsSync(join(pkg, 'engine/features')), false)
+  assert.equal(existsSync(join(pkg, 'engine/build.rs')), false)
   const { cargoFiles, compile } = await import(pathToFileURL(join(pkg, 'cargo.mjs')))
   const sources = cargoFiles()
   for (const [name, data] of Object.entries(sources)) put(join(app, 'engine', name), data)
@@ -66,7 +67,8 @@ async function install(tarball, app) {
 function feature(engine, id, template = 'template') {
   for (const file of ['contract.json', 'mod.rs']) {
     const src = text(join(repo, 'scripts', template, file))
-    put(join(engine, 'features', id, file), src.replaceAll('__feature__', id))
+    put(join(engine, 'features', id, file), src.replaceAll('__feature__', id)
+      .replaceAll('__Feature__', id[0].toUpperCase() + id.slice(1)))
   }
 }
 
@@ -111,7 +113,12 @@ function exercise(bytes, wireId, expectedCount = 7) {
     wireId,
     profile: { protocol: 1, schema: 1, api: 1, state: 1, writes: true },
   })
+  const incompatible = bind('meter')
+  incompatible.profile.protocol = 2
+  assert.deepEqual(meter(incompatible), { error: 'INCOMPATIBLE' })
   const first = meter(bind('meter')).frame.view
+  assert.equal(first.protocol, 'kkwari.view/1')
+  assert.equal(first.stamp.contract, 'kkwari/1.1.1.1/rw')
   const other = stock(bind('stock')).frame.view
   assert.deepEqual(first.actions, ['meter.add'])
   assert.deepEqual(other.actions, ['stock.read'])
@@ -172,7 +179,7 @@ async function compareRoots(work, tarball, combined, wireId) {
   assert.ok(wasm().bytes.equals(combined), 'restoring the same sources must reproduce the same Wasm')
 }
 
-test('a user-owned Cargo package builds outside the lab and follows its own inputs', async (t) => {
+test('a user-owned Cargo package builds outside the repository and follows its own inputs', async (t) => {
   const work = mkdtempSync(join(tmpdir(), 'kkwari cargo '))
   t.after(() => rmSync(work, { recursive: true, force: true }))
   const app = join(work, 'my app 꽈리')
@@ -195,10 +202,8 @@ test('a user-owned Cargo package builds outside the lab and follows its own inpu
       env: {
         ...process.env,
         CARGO_TARGET_DIR: target,
-        KKWARI_ONLY: 'stock',
-        RELAY_ONLY: 'unrelated',
         KKWARI_APP_ONLY: 'stock',
-        KKWARI_RELEASE: 'lab-only',
+        KKWARI_RELEASE: 'ambient',
       },
     })
   mkdirSync(join(engine, 'features'), { recursive: true })
@@ -213,18 +218,14 @@ test('a user-owned Cargo package builds outside the lab and follows its own inpu
   assert.ok(Number.isInteger(initial.buildMs) && initial.buildMs >= 0)
   assert.match(text(join(target, 'CACHEDIR.TAG')), /^Signature: 8a477f597d28d172789f06886806bc55/)
   assert.equal(full().rebuilt, false)
-  await t.test('an untagged target stays untouched when the CLI needs a fresh Cargo cache', () => {
+  await t.test('an unmarked Cargo target blocks the build without modifying user files', () => {
     const saved = target + '-saved'
     renameSync(target, saved)
     put(join(target, 'keep'), 'user data')
     try {
-      assert.deepEqual(modules(full()), ['meter'])
-      assert.equal(full().rebuilt, false)
+      rejected(full, { code: 'CACHE_CONFLICT', path: '.kkwari/target' })
+      assert.deepEqual(readdirSync(target), ['keep'])
       assert.equal(text(join(target, 'keep')), 'user data')
-      assert.equal(existsSync(join(target, 'CACHEDIR.TAG')), false)
-      assert.ok(existsSync(join(target + '-v2', 'CACHEDIR.TAG')))
-      rmSync(join(target + '-v2', 'CACHEDIR.TAG'))
-      rejected(full, { code: 'CACHE_CONFLICT', path: '.kkwari/target-v2' })
     } finally {
       rmSync(target, { recursive: true, force: true })
       renameSync(saved, target)
@@ -236,7 +237,11 @@ test('a user-owned Cargo package builds outside the lab and follows its own inpu
   cargo(engine, 'build', '--locked')
   const direct = JSON.parse(cargo(engine, 'run', '--locked', '--', '--describe'))
   assert.deepEqual(Object.keys(direct.modules), ['meter', 'stock'])
-  assert.equal(direct.engineVersion, '0.2.0')
+  assert.equal(direct.engineVersion, '0.1.0')
+  assert.deepEqual(direct.profiles, [
+    { id: 'kkwari/1.1.1.1/rw', profile: { protocol: 1, schema: 1, api: 1, state: 1, writes: true } },
+    { id: 'kkwari/1.1.1.1/r', profile: { protocol: 1, schema: 1, api: 1, state: 1, writes: false } },
+  ])
   const host = join(app, 'rust host')
   put(
     join(host, 'Cargo.toml'),
@@ -298,18 +303,40 @@ fn main() {
   rejected(() => compile(app, { id: 'absent' }), { code: 'UNKNOWN_MODULE' })
 
   const stockFile = 'engine/features/stock/contract.json'
+  const stockContract = text(join(app, stockFile))
   assert.deepEqual(modules(focused()), ['meter'])
   put(join(app, stockFile), '{"version":1,"\\u0076ersion":2}')
   rejected(full, { code: 'DUPLICATE_KEY', file: stockFile, path: '$.version', actual: 'duplicate' })
   assert.equal(focused().rebuilt, false)
   rmSync(join(engine, 'features/stock'), { recursive: true })
   assert.deepEqual(modules(full()), ['meter'])
+  await t.test('a complete build accounts for baselines outside the remaining feature tree', async () => {
+    const { cargoInputs } = await import(pathToFileURL(join(app, 'node_modules/kkwari/cargo.mjs')))
+    const all = cargoInputs(app)
+    const single = cargoInputs(app, { id: 'meter' })
+    const published = join(engine, 'published')
+    const missing = join(published, 'stock.json')
+    const stamp = new Date('2020-01-01T00:00:00Z')
+    put(missing, stockContract)
+    // Adding a baseline during a check must invalidate its input snapshot
+    // even if a checkout preserved both the file and directory timestamps.
+    for (const path of [missing, published]) utimesSync(path, stamp, stamp)
+    rejected(all.ensureCurrent, { code: 'SOURCE_CHANGED' })
+    single.ensureCurrent()
+    assert.deepEqual(modules(focused()), ['meter'])
+    rejected(full, { code: 'MISSING_PUBLISHED_MODULE', file: stockFile })
+    rejected(() => compile(app, { wasm: true }), { code: 'MISSING_PUBLISHED_MODULE', file: stockFile })
+    rmSync(missing)
+    assert.deepEqual(modules(full()), ['meter'])
+  })
   const meterFile = 'engine/features/meter/contract.json'
   const contract = text(join(app, meterFile))
   const baseline = join(engine, 'published/meter.json')
   rmSync(join(engine, 'published'), { recursive: true })
   assert.deepEqual(modules(full()), ['meter'])
-  put(baseline, contract.replace('"version": 1', '"version": 2'))
+  const newer = JSON.parse(contract)
+  newer.version++
+  put(baseline, JSON.stringify(newer))
   rejected(focused, { code: 'VERSION_ROLLBACK', file: meterFile, path: '$.version' })
   rejected(full, { code: 'VERSION_ROLLBACK', file: meterFile })
   put(baseline, contract)

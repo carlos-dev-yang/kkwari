@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"regexp"
 	"strings"
 	"unicode/utf8"
@@ -184,6 +185,60 @@ func (d *domain) ticket(actor, module, nonce string) string {
 	return nonce + hex.EncodeToString(mac.Sum(nil)[:16])
 }
 
+func (d *domain) issued(actor, module, ref string) bool {
+	if module == "gallery" {
+		return d.db.Gallery.Turns[actor].Next == ref
+	}
+	return len(ref) == 64 && hmac.Equal([]byte(ref), []byte(d.ticket(actor, module, ref[:32])))
+}
+
+// The first miss is an observation, not a decision. The next lookup after
+// the grace period competes with the delayed write under the same lock.
+// 409 on a lookup means the original can no longer commit. Never infer that
+// from a timeout or report it before the fence has been saved.
+func (d *domain) absent(actor, module, ref, key string) string {
+	until, seen := d.probes[key]
+	if !seen {
+		// Bound process-local misses, including malformed or foreign tickets.
+		// An evicted probe starts a fresh grace period on the next lookup.
+		if len(d.probes) >= 1024 {
+			oldest := ""
+			for k, deadline := range d.probes {
+				if oldest == "" || deadline < d.probes[oldest] {
+					oldest = k
+				}
+			}
+			delete(d.probes, oldest)
+		}
+		d.probes[key] = d.asOf + 5
+		return missing
+	}
+	if d.asOf < until {
+		return missing
+	}
+	// A retired turn or ticket from a previous server cannot pass issued.
+	// Never create permanent entries for references supplied by strangers.
+	if !d.issued(actor, module, ref) {
+		return conflict
+	}
+	next := d.draft()
+	next.Closed = maps.Clone(d.db.Closed)
+	if next.Closed == nil {
+		next.Closed = make(map[string]bool)
+	}
+	next.Closed[key] = true
+	if module == "gallery" {
+		// Only the affected actor needs a new turn, not a new ballot.
+		next.Gallery.Revision++
+		next.Gallery.rotate(actor)
+	}
+	if d.commit(next) != nil {
+		return unavailable
+	}
+	delete(d.probes, key)
+	return conflict
+}
+
 // Store a canonical digest instead of a second copy of post/comment text.
 // Market and social lookups report current rows plus the specific receipt.
 // Ballot acknowledgements must instead identify the exact original round.
@@ -228,6 +283,9 @@ func (d *domain) perform(actor, action string, in clubInput) (any, string) {
 	}
 	lookup := kind == "status" || kind == "audit"
 	key := actor + "/" + module + "/" + in.Reference
+	if d.db.Closed[key] {
+		return nil, conflict
+	}
 	raw, _ := json.Marshal(in)
 	signature := fmt.Sprintf("%x", sha256.Sum256(raw))
 	if old, ok := d.db.Operations[key]; ok {
@@ -240,16 +298,10 @@ func (d *domain) perform(actor, action string, in clubInput) (any, string) {
 		return d.summary(actor, module, in.Reference, outcome(old.Action), old.Subject), ""
 	}
 	if lookup {
-		return nil, missing
+		return nil, d.absent(actor, module, in.Reference, key)
 	}
-	if module != "gallery" {
-		if len(in.Reference) != 64 {
-			return nil, conflict
-		}
-		expected := d.ticket(actor, module, in.Reference[:32])
-		if !hmac.Equal([]byte(in.Reference), []byte(expected)) {
-			return nil, conflict
-		}
+	if !d.issued(actor, module, in.Reference) {
+		return nil, conflict
 	}
 	next := d.draft()
 	receipt := operation{Action: action, Signature: signature, Subject: "none"}
@@ -272,6 +324,7 @@ func (d *domain) perform(actor, action string, in clubInput) (any, string) {
 	if d.commit(next) != nil {
 		return nil, unavailable
 	}
+	delete(d.probes, key)
 	if receipt.Snapshot != nil {
 		return *receipt.Snapshot, ""
 	}

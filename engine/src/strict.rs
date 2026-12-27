@@ -1,6 +1,6 @@
 //! Parse at the byte boundary. JSON objects are initially a sequence, not
 //! a map: a duplicate (including an escaped spelling) must be observable.
-//! Numeric fields in protocol 1 are integers in the interoperable JSON range.
+//! Numeric fields on the wire are integers in the interoperable JSON range.
 use serde::de::{Deserializer, MapAccess, SeqAccess, Visitor};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};

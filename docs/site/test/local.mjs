@@ -7,7 +7,6 @@ import { once } from 'node:events'
 const types = {
   '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript',
   '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.webp': 'image/webp',
-  '.zip': 'application/zip', '.tgz': 'application/gzip',
 }
 
 export async function serve(folder, files, { prefix = '/', effect, lookup } = {}) {

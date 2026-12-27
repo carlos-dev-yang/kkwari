@@ -1,6 +1,6 @@
 {
   "name": "print-club",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -13,6 +13,6 @@
     "start": "./club -addr 127.0.0.1:0 -data club.json"
   },
   "devDependencies": {
-    "kkwari": "file:vendor/kkwari-0.4.0.tgz"
+    "kkwari": "file:vendor/kkwari-0.1.0.tgz"
   }
 }

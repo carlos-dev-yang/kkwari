@@ -18,6 +18,29 @@
     {
       "action": "gallery.audit",
       "input": {}
+    },
+    {
+      "action": "gallery.read",
+      "input": {},
+      "reject": "NOT_ALLOWED"
+    },
+    {
+      "action": "gallery.audit",
+      "input": {},
+      "faults": {
+        "malformed": true
+      }
+    },
+    {
+      "action": "gallery.timer",
+      "input": {
+        "seconds": 5
+      },
+      "reject": "NOT_ALLOWED"
+    },
+    {
+      "action": "gallery.audit",
+      "input": {}
     }
   ],
   "expect": {
@@ -29,11 +52,19 @@
       "galleryUnknown",
       "galleryUnknown",
       "galleryUnknown",
-      "galleryStale"
+      "galleryUnknown",
+      "galleryUnknown",
+      "galleryUnknown",
+      "galleryUnknown",
+      "galleryUnknown",
+      "galleryUnknown",
+      "galleryUnknown"
     ],
     "effects": [
       "gallery.read",
       "gallery.timer",
+      "gallery.audit",
+      "gallery.audit",
       "gallery.audit",
       "gallery.audit"
     ],
@@ -66,9 +97,26 @@
           "reference": "g1"
         },
         "afterMs": 0
+      },
+      {
+        "action": "gallery.audit",
+        "input": {
+          "reference": "g1"
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "gallery.audit",
+        "input": {
+          "reference": "g1"
+        },
+        "afterMs": 0
       }
     ],
     "code": "NOT_FOUND",
-    "galleryWrites": 0
+    "galleryWrites": 0,
+    "actions": [
+      "gallery.audit"
+    ]
   }
 }

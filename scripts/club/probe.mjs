@@ -14,6 +14,18 @@ export async function until(condition, name, ms = 9000) {
   throw Error('Timed out waiting for ' + name)
 }
 
+// Keep the tick from advancing the revision between reading the pause
+// offer and submitting it. No retries: a stale or rejected pause still fails.
+export async function pauseChart(probe) {
+  const tick = probe.link.hold('pulse.tick')
+  try {
+    assert.equal(await tick.reached(), 200)
+    assert.equal((await probe.ok('pulse.pause')).paused, true)
+  } finally {
+    tick.pass()
+  }
+}
+
 export async function openProbe(browser, { url, codes }, actor) {
   const context = await browser.newContext()
   const link = await controlledLink(url)

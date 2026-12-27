@@ -1,8 +1,0 @@
-# Reviewing the kkwari framework
-
-This private review is closed to external code submissions. Follow the [participation guidelines](CODE_OF_CONDUCT.md). Use your invitation channel for non-sensitive feedback in English or Korean. Follow the [security guidance](SECURITY.md) for confidential reports.
-
-1. Start with the [installation steps](README.md). Record the source commit, package checksum, tool versions and operating system. Use a disposable app with synthetic data.
-2. Before changing a rule, specify its expected result, allowed actions and requests for success, refusal and service failure. Keep expected values independent of the implementation. Use the installed CLI's `context` and `check` commands for one module, then run the full check and build.
-3. Report the first differing step with the input, starting state, permissions and reproduction command. Describe whether a request reached the service and what the user could see. Remove credentials, personal data and private paths.
-4. For packaging changes, review every added path in the [file list](scripts/framework/files.txt), run `npm run verify` again and compare the tarball with the one built from the selected commit. Record browser and service tests separately. A passing test grants no release rights.

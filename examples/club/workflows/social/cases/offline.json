@@ -19,6 +19,30 @@
     {
       "action": "social.status",
       "input": {}
+    },
+    {
+      "action": "social.read",
+      "input": {},
+      "reject": "NOT_ALLOWED"
+    },
+    {
+      "action": "social.status",
+      "input": {},
+      "faults": {
+        "malformed": true
+      }
+    },
+    {
+      "action": "social.publish",
+      "input": {
+        "body": "  짙은 파랑  ",
+        "sku": "blue"
+      },
+      "reject": "NOT_ALLOWED"
+    },
+    {
+      "action": "social.status",
+      "input": {}
     }
   ],
   "expect": {
@@ -30,11 +54,19 @@
       "socialUnknown",
       "socialUnknown",
       "socialUnknown",
-      "socialStale"
+      "socialUnknown",
+      "socialUnknown",
+      "socialUnknown",
+      "socialUnknown",
+      "socialUnknown",
+      "socialUnknown",
+      "socialUnknown"
     ],
     "effects": [
       "social.read",
       "social.publish",
+      "social.status",
+      "social.status",
       "social.status",
       "social.status"
     ],
@@ -66,9 +98,26 @@
           "reference": "s1"
         },
         "afterMs": 0
+      },
+      {
+        "action": "social.status",
+        "input": {
+          "reference": "s1"
+        },
+        "afterMs": 0
+      },
+      {
+        "action": "social.status",
+        "input": {
+          "reference": "s1"
+        },
+        "afterMs": 0
       }
     ],
     "code": "NOT_FOUND",
-    "socialWrites": 0
+    "socialWrites": 0,
+    "actions": [
+      "social.status"
+    ]
   }
 }

@@ -51,7 +51,7 @@ fn expected(v: &Value) -> Checked<()> {
         for (i, r) in reqs.iter().enumerate() {
             let at = format!("$.expect.requests[{i}]");
             split(r, &["action", "input", "afterMs"], &[], &at)?;
-            transport::effect(r, &at)?;
+            effect(r, &at)?;
             check(&r["afterMs"], &uint(0, 60_000), &format!("{at}.afterMs"))?;
         }
     }

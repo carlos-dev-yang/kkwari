@@ -1,9 +1,0 @@
-{
- "name":"Reprice the reviewed vendor", "scope":"review",
- "steps":[{"action":"rates.read","input":{"vendorId":"b"}},{"action":"rates.change","input":{"unitKrw":1100}}],
- "expect":{"phases":["blank","rateLoading","rateReady","rateSaving","rateReady"],
- "effects":["rates.read","rates.change"],"requests":[
- {"action":"rates.read","input":{"vendorId":"b"},"afterMs":0},
- {"action":"rates.change","input":{"vendorId":"b","unitKrw":1100,"reference":"change-1","revision":1},"afterMs":0}],
- "rate":{"vendorId":"b","unitKrw":1100},"actions":["rates.read","rates.change"],"priceChanges":1}
-}

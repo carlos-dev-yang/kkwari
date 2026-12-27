@@ -9,13 +9,9 @@ import assert from 'node:assert/strict'
 
 const path = '/api/'
 const logout = '/api/logout'
-const assets = new Set([
-  '/',
-  ...readFileSync(new URL('./runtime-files.txt', import.meta.url), 'utf8')
-    .trim()
-    .split(/\s+/)
-    .map((file) => file.replace(/^(?:web|dist)/, '')),
-])
+export const publicFiles = readFileSync(new URL('./public-files.txt', import.meta.url), 'utf8').trim().split(/\s+/)
+const assets = new Set(['/', ...publicFiles.map(file => file.replace(/^(?:web|dist)/, ''))])
+
 export async function controlledLink(origin) {
   const upstream = new URL(origin)
   assert.equal(upstream.hostname, '127.0.0.1')
@@ -30,7 +26,7 @@ export async function controlledLink(origin) {
     blocked = false
   const wss = new WebSocketServer({ noServer: true, perMessageDeflate: false })
   const server = createServer((req, res) => {
-    relay(req, res).catch(() => res.destroy())
+    forward(req, res).catch(() => res.destroy())
   })
   function valid(req) {
     return req.headers.host === new URL(url).host && (!req.headers.origin || req.headers.origin === url)
@@ -76,7 +72,7 @@ export async function controlledLink(origin) {
       truncate: () => finish('truncate'),
     }
   }
-  async function relay(req, res) {
+  async function forward(req, res) {
     if (!valid(req)) return res.writeHead(403).end()
     // A minimal, non-rendering second client for zero-subscriber tests.
     if (req.url === '/probe')
@@ -186,11 +182,15 @@ export async function controlledLink(origin) {
           src.terminate()
         })
         src.once('close', () => down.terminate())
-        down.on('message', (b) => {
+        down.on('message', async (b) => {
           const packet = JSON.parse(b)
           log.push({ via: 'ws', action: packet.action ?? packet.type, reference: packet.input?.reference })
           if (blocked) return end()
-          if (packet.type === 'request') requests.set(packet.id, packet.action)
+          if (packet.type === 'request') {
+            const gate = gates.get('out:' + packet.action)
+            if (gate && (await gate.capture('ready'))) return end()
+            requests.set(packet.id, packet.action)
+          }
           if (src.readyState === WebSocket.OPEN) src.send(b, { binary: false })
         })
         src.on('message', async (b) => {

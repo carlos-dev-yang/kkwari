@@ -16,7 +16,7 @@ import {
 import { dirname, join, resolve } from 'node:path'
 import { root } from '../../node/locations.mjs'
 import { failure, moduleId } from '../../scripts/features.mjs'
-import { cargoFiles } from './cargo.mjs'
+import { cargoFiles, publishedFiles } from './cargo.mjs'
 
 export const project = join(realpathSync(process.cwd()), './')
 const engine = join(project, 'engine')
@@ -129,7 +129,8 @@ export function sourceState(id, against) {
   const all = readdirSync(features)
     .filter((n) => !n.startsWith('.'))
     .sort()
-  if (!all.length)
+  // Keep fresh init fast, but let Rust diagnose a removed last workflow.
+  if (!all.length && !publishedFiles(engine).length)
     failure('NO_MODULES', { path: 'engine/features', detail: 'Add a workflow with kkwari new <feature>.' })
   for (const name of manifests) consume(join(engine, name))
   // Keep the exact bytes for Rust's strict decoder. Absence is a separate

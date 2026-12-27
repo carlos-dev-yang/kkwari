@@ -13,10 +13,8 @@ export { KkwariError }
 // marker here, never a Worker, credential, route or mutable session object.
 const claimed = Symbol.for('kkwari.document.owner')
 const modules = [...binding.modules]
-// Routes can change without changing the Rust binary. Omitting
-// the legacy digest also keeps an older Worker from accepting that startup.
+const { buildId } = binding
 const hosted = !!binding.host
-const build = hosted || binding.reads ? { buildId: binding.buildId } : { wasmSha256: binding.wasmSha256 }
 const followed = modules.filter((name) => binding.host?.modules?.[name]?.follow)
 
 function validConnection(value) {
@@ -122,7 +120,7 @@ export async function startKkwari(input = {}) {
   try {
     const opening = openApp(Object.fromEntries(modules.map((name) => [name, (signal) => open(name, signal)])))
     try {
-      worker.postMessage({ options, ...build })
+      worker.postMessage({ options, buildId })
     } catch {
       stop('WORKER_FAILED')
     }

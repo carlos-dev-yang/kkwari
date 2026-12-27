@@ -136,9 +136,9 @@ for (const [phase, deadline] of [['startup', 15000], ['idle', 24000], ['command'
         if (!options || phase === 'startup') return
         for (const module of ['meter', 'stock']) {
           const packet = JSON.stringify({
-            protocol: 'relay.stream/2', id: module, seq: 1, kind: 'view',
+            protocol: 'kkwari.stream/1', id: module, seq: 1, kind: 'view',
             view: {
-              protocol: 'relay.view/1', revision: '1', busy: false, lang: 'en', rows: [], columns: [],
+              protocol: 'kkwari.view/1', revision: '1', busy: false, lang: 'en', rows: [], columns: [],
               actions: [{ action: module + '.read', access: 'read' }],
             },
           })

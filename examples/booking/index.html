@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Meeting seats · kkwari</title>
+<style>
+  body { margin: clamp(1rem,5vw,4rem) auto; padding: 0 1rem; max-width: 48rem; font: 1rem/1.55 system-ui; background: #f5f4eb; color: #163f35 }
+  h1 { font: 2.6rem Georgia, serif; margin: 0 }
+  h2 { font-size: 1.1rem; margin: 0 }
+  main { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap: 1rem; margin: 2rem 0 }
+  section { padding: 1.1rem; background: white; border-top: 3px solid }
+  header { display: flex; justify-content: space-between; align-items: center; gap: .5rem }
+  section div:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem }
+  output { flex: 100%; margin: .8rem 0; font-size: 1.3rem }
+  input, button { padding: .5rem .7rem; font: inherit; border: 1px solid; border-radius: .4rem }
+  input { width: 3rem }
+  button { background: #163f35; color: white; cursor: pointer }
+  button:disabled { background: #edece4; color: #676963; cursor: default }
+  header button { background: white; color: inherit }
+</style>
+<body>
+<h1>Meeting seats</h1>
+<p>Review two seats, hold the approval and close the request panel. Deliver the held approval.
+  Can the desk still confirm? This exercise runs only in this tab.</p>
+<main>
+  <section>
+    <header><h2>Request</h2><button disabled>Close</button></header>
+    <div>
+      <output></output>
+      <label>Seats <input type="number" value="2" disabled></label>
+      <button id="review" disabled>Review</button>
+      <button id="hold" disabled>Hold approval</button>
+    </div>
+  </section>
+  <section>
+    <header><h2>Desk</h2><button disabled>Close</button></header>
+    <div>
+      <output></output>
+      <button id="confirm" disabled>Confirm</button>
+    </div>
+  </section>
+</main>
+<button id="deliver" disabled>Deliver held approval</button>
+<p role="status"></p>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
+</html>

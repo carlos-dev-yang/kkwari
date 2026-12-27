@@ -6,16 +6,16 @@
 
 ## 저장소 밖에서 예제 실행하기
 
-[설치 준비](README.ko.md)를 마치고 전체 개발 저장소에서 `npm run pack:framework`로 패키지 파일을 만드세요. 이미 패키지 파일이 있다면 아래 `ARCHIVE`에 해당 절대 경로를 넣으면 됩니다. `examples/rest`가 있는 소스 루트에서 시작합니다. 예제 사본만 바뀝니다.
+[설치 준비](README.ko.md#한-번만-준비하기)를 마친 뒤 저장소 루트에서 아래 명령을 실행하세요. 임시 폴더에 예제를 복사해 로컬 Node 서버를 실행합니다.
 
 ```sh
-ARCHIVE="$PWD/dist/framework/kkwari-0.4.0.tgz"
+npm run pack:framework
 APP="$(mktemp -d)/paper-inventory"
 cp -R examples/rest "$APP"
 mkdir -p "$APP/vendor"
-cp "$ARCHIVE" "$APP/vendor/"
+cp dist/framework/kkwari-0.1.0.tgz "$APP/vendor/"
 cd "$APP"
-npm install --save-dev --offline --ignore-scripts --no-audit ./vendor/kkwari-0.4.0.tgz
+npm install --save-dev --offline --ignore-scripts --no-audit ./vendor/kkwari-0.1.0.tgz
 ./node_modules/.bin/kkwari init
 mv stock engine/features/
 mv reads.json engine/
@@ -28,7 +28,7 @@ npm start
 
 출력된 로컬 주소를 열고 첫 품목과 Vellum, Kraft를 차례로 조회하세요. **42장**, **0장**, 재고 오류 안내가 나옵니다. Kraft는 재고 5장 중 6장을 확보했다는 모순된 응답을 보내므로 이전 수량도 사라져야 합니다. 네트워크를 보면 품목명에 `+`, `&`, `#`이 있어도 `q` 값 하나로 인코딩됩니다.
 
-`npm run check`는 화면과 서버 없이 3개 사례를 네이티브에서 9회 대조합니다. 빌드에서는 네이티브와 Wasm으로 18회 대조합니다. 둘 다 [업무의 시험 응답](../../examples/rest/stock/fixture.json)을 사용합니다. [실제 카탈로그](../../examples/rest/catalog.mjs)와의 HTTP 연결은 브라우저에서 확인합니다.
+`npm run check`는 화면과 서버 없이 3개 사례를 네이티브에서 3회 대조합니다. 빌드에서는 네이티브와 Wasm으로 6회 대조합니다. 둘 다 [업무의 시험 응답](../../examples/rest/stock/fixture.json)을 사용합니다. [실제 카탈로그](../../examples/rest/catalog.mjs)와의 HTTP 연결은 브라우저에서 확인합니다.
 
 ## 요청과 응답의 필드 연결하기
 
@@ -72,4 +72,4 @@ Rust가 UTF-8 원본을 먼저 해석합니다. 사용하지 않는 필드라도
 
 Worker는 120 KiB 이내의 HTTP 200 JSON을 받고 최대 5초 동안 요청을 기다립니다. 리다이렉트는 따르지 않습니다. 401 또는 403을 받으면 모든 업무를 종료합니다. 그 밖의 HTTP 실패는 `TRANSPORT`, 성공 상태의 잘못된 응답은 `INVALID_RESPONSE`로 전달합니다. 다음 행동은 업무가 결정합니다. 경로를 바꾼 뒤에는 Wasm 지문이 같아도 생성 폴더 전체를 함께 배포하세요.
 
-전체 개발 저장소에서 `npm run test:framework`로 설정 오류와 이전 빌드 보존을 확인할 수 있습니다. 브라우저 준비 후 `npm run test:framework:web`을 실행하면 실제 예제 화면과 별도 HTTP 서버에서 한 앱의 공개 GET·공개 POST·로그인 업무까지 대조합니다. 세 브라우저의 REST 검사는 `KKWARI_BROWSERS=chromium,firefox,webkit npm run test:framework:web`으로 실행합니다.
+저장소 루트에서 `npm run test:framework`로 설정 오류와 이전 빌드 보존을 확인할 수 있습니다. 브라우저 준비 후 `npm run test:framework:web`을 실행하면 실제 예제 화면과 별도 HTTP 서버에서 한 앱의 공개 GET·공개 POST·로그인 업무까지 대조합니다. 세 브라우저의 REST 검사는 `KKWARI_BROWSERS=chromium,firefox,webkit npm run test:framework:web`으로 실행합니다.

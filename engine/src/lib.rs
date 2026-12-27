@@ -4,15 +4,14 @@
 mod boundary;
 mod codec;
 mod contract;
-#[cfg(any(not(target_arch = "wasm32"), feature = "lab"))]
+#[cfg(not(target_arch = "wasm32"))]
 pub mod guard;
-#[cfg(all(target_arch = "wasm32", not(feature = "lab")))]
-mod query;
 mod stream;
 pub mod strict;
 mod view;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
+mod wire;
 mod workflow;
 
 pub use contract::*;
@@ -75,8 +74,6 @@ pub struct Snapshot {
 
     #[serde(flatten)]
     pub data: Value,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub user_guidance: Option<&'static str>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub code: Option<Problem>,
 }
@@ -167,18 +164,7 @@ impl Session {
             && self.state.permits(action)
     }
     fn frame(&self) -> Result<Frame, Rejection> {
-        self.project(None)
-    }
-    fn project(&self, query: Option<&str>) -> Result<Frame, Rejection> {
-        let (data, user_guidance) = self.state.project(self.context())?;
-        if let Some(key) = query
-            && self.code.is_none()
-            && !data
-                .as_object()
-                .is_some_and(|v| v.len() == 1 && v.contains_key(key))
-        {
-            return Err(Rejection::InvalidOutput);
-        }
+        let data = self.state.project(self.context())?;
         let data = if let Some(binding) = &self.binding {
             binding.project(
                 &data,
@@ -193,7 +179,6 @@ impl Session {
                 stamp: self.stamp.clone(),
                 phase: self.phase,
                 code: self.code,
-                user_guidance,
                 data,
                 actions: self
                     .binding

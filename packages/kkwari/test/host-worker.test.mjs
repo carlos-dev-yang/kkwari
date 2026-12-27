@@ -36,7 +36,7 @@ function globals(t, fields) {
   }
 }
 
-test('only hosted startup uses the full build id, with no legacy Wasm digest', async (t) => {
+test('local and hosted pages start their Worker with the full build ID', async (t) => {
   const { default: binding } = await load('binding')
   const wasmSha256 = 'a'.repeat(64), buildId = 'b'.repeat(64)
   let sent
@@ -55,11 +55,11 @@ test('only hosted startup uses the full build id, with no legacy Wasm digest', a
     Object.assign(binding, { host, wasmSha256, buildId })
     const { startKkwari } = await import(pathToFileURL(join(dir, 'index.mjs')) + '?host=' + !!host)
     await assert.rejects(startKkwari(), failure('INCOMPATIBLE'))
-    assert.deepEqual(sent, { options: { lang: 'en' }, ...(host ? { buildId } : { wasmSha256 }) })
+    assert.deepEqual(sent, { options: { lang: 'en' }, buildId })
   }
 })
 
-test('a mixed build cannot start a session or perform a superseded opening read', async (t) => {
+test('a mixed build cannot fetch Wasm or start a session', async (t) => {
   const { default: binding } = await load('binding')
   const wasmSha256 = 'a'.repeat(64), buildId = 'b'.repeat(64)
   const fetched = []
@@ -70,25 +70,26 @@ test('a mixed build cannot start a session or perform a superseded opening read'
   const self = { close() {} }
   globals(t, { self })
   let serial = 0
-  for (const [id, packet, expected] of [
+  const attempts = [
     [buildId, { wasmSha256 }, 'INCOMPATIBLE'],
     [buildId, { buildId, wasmSha256 }, 'INCOMPATIBLE'],
     [buildId, { buildId: 'c'.repeat(64) }, 'INCOMPATIBLE'],
     [undefined, {}, 'INCOMPATIBLE'],
     ['not-a-hash', { buildId: 'not-a-hash' }, 'INCOMPATIBLE'],
     [buildId, { buildId }, 'WASM_UNAVAILABLE'],
-    [null, { buildId }, 'INCOMPATIBLE'],
-    [null, { wasmSha256 }, 'WASM_UNAVAILABLE'],
-  ]) {
-    Object.assign(binding, { host: id === null ? undefined : { version: 1 }, wasmSha256, buildId: id })
-    const result = Promise.withResolvers()
-    self.postMessage = result.resolve
-    const { installWorker } = await import(pathToFileURL(join(dir, 'worker.mjs')) + '?test=' + serial++)
-    installWorker(binding.host ? { session: () => load('session') } : {})
-    self.onmessage({ data: { ...packet, options: { lang: 'en' } } })
-    assert.equal((await result.promise).code, expected)
-    assert.deepEqual(fetched.splice(0).map(String), expected === 'WASM_UNAVAILABLE'
-      ? [pathToFileURL(join(dir, 'engine.wasm')).href] : [])
+  ]
+  for (const host of [undefined, { version: 1 }]) {
+    for (const [id, packet, expected] of attempts) {
+      Object.assign(binding, { host, wasmSha256, buildId: id })
+      const result = Promise.withResolvers()
+      self.postMessage = result.resolve
+      const { installWorker } = await import(pathToFileURL(join(dir, 'worker.mjs')) + '?test=' + serial++)
+      installWorker(host ? { session: () => load('session') } : {})
+      self.onmessage({ data: { ...packet, options: { lang: 'en' } } })
+      assert.equal((await result.promise).code, expected)
+      assert.deepEqual(fetched.splice(0).map(String), expected === 'WASM_UNAVAILABLE'
+        ? [pathToFileURL(join(dir, 'engine.wasm')).href] : [])
+    }
   }
 })
 
@@ -108,7 +109,7 @@ async function documentApp(t, hosted = true, follow = false) {
   const { startKkwari } = await import(pathToFileURL(join(dir, 'index.mjs')) + '?actor=' + hosted + follow)
   const emit = (data) => worker.onmessage?.({ data })
   const packet = (module, event) => ({ module, packet: JSON.stringify({
-    protocol: 'relay.stream/2', id: module, ...event,
+    protocol: 'kkwari.stream/1', id: module, ...event,
   }) })
   function open(...messages) {
     Object.defineProperty(globalThis, 'document', { value: { defaultView: new EventTarget() } })
@@ -243,10 +244,10 @@ test('the link report must exactly cover followed modules from the first message
   }
 })
 
-test('the caller can set an endpoint only for anonymous effects or a legacy public build', async (t) => {
+test('only an unmapped public read accepts and requires an endpoint', async (t) => {
   globals(t, { location: new URL('https://app.example/') })
   const { default: binding } = await load('binding')
-  for (const [host, external] of [[{ version: 1 }, false], [{ version: 1 }, true], [undefined, false]]) {
+  for (const [host, external] of [[{ version: 1 }, false], [{ version: 1 }, true], [undefined, true], [undefined, false]]) {
     Object.assign(binding, { host, external })
     const { readOptions } = await import(pathToFileURL(join(dir, 'options.mjs')) + '?' + !!host + external)
     for (const field of ['actor', 'grants', 'scope', 'host', 'session', 'buildId'])
@@ -258,9 +259,9 @@ test('the caller can set an endpoint only for anonymous effects or a legacy publ
       assert.throws(() => readOptions({ endpoint }), endpointFailure)
     assert.throws(() => readOptions({ get endpoint() { assert.fail('accessor') } }), endpointFailure)
     assert.throws(() => readOptions({ lang: 'other' }), (e) => failure('INVALID_INPUT')(e) && !e.path)
-    if (host && !external) {
-      assert.throws(() => readOptions({ endpoint: '/override' }), failure('INVALID_INPUT'))
-      assert.throws(() => readOptions({ endpoint: undefined }), failure('INVALID_INPUT'))
+    if (!external) {
+      assert.throws(() => readOptions({ endpoint: '/override' }), endpointFailure)
+      assert.throws(() => readOptions({ endpoint: undefined }), endpointFailure)
     } else assert.deepEqual(readOptions({ endpoint: '/public' }), { endpoint: '/public', lang: 'en' })
   }
 })
@@ -800,6 +801,26 @@ test('only a Rust-issued recovery can use WS fallback, and permission loss retir
   await assert.rejects(perform(save, s.signal), failure('FORBIDDEN'))
   assert.equal(s.signal.reason, 'FORBIDDEN')
   for (const owner of [desk, notes]) assert.deepEqual(owner.controller.getSnapshot().actions, [])
+})
+
+test('HTTP and socket fallback require a final status before closing a receipt', async (t) => {
+  const s = scenario(t, { desk: task, notes: { ...task, open: 'notes.pull', refresh: 'notes.pull', via: 'ws' } })
+  s.binding.recoveries.push('notes.audit')
+  s.ws = () => fact(1)
+  await s.open()
+  const stale = { kind: 'failure', code: 'STALE_RESOURCE' }
+  const missing = { kind: 'failure', code: 'NOT_FOUND' }
+  const invalid = { kind: 'failure', code: 'INVALID_RESPONSE' }
+  for (const [action, send] of [['desk.lookup', s.bound.desk.perform], ['notes.audit', s.connection.request]]) {
+    for (const [status, body, expected] of [
+      [404, stale, invalid], [200, stale, invalid], [202, fact(2), invalid],
+      [503, stale, { kind: 'failure', code: 'TRANSPORT' }],
+      [409, stale, stale], [404, missing, missing], [200, fact(2), fact(2)],
+    ]) {
+      s.request = () => Response.json(body, { status })
+      assert.deepEqual(await send({ action, input: { reference: 'r1' } }, s.signal), expected, action + ' ' + status)
+    }
+  }
 })
 
 test('conflict observations survive 409, 5xx stays uncertain, and 401/403 end the app', async (t) => {

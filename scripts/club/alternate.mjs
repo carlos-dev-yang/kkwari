@@ -6,10 +6,11 @@ import { copyFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, utimesSyn
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { isAbsolute, join } from 'node:path'
+import { archiveName, version } from '../framework/release.mjs'
 import { browserAssets, exercise } from './alternate/browser.mjs'
 
 const archive = process.argv[2]
-assert.ok(archive && isAbsolute(archive), 'Pass an absolute path to kkwari-0.4.0.tgz')
+assert.ok(archive && isAbsolute(archive), 'Pass an absolute path to ' + archiveName)
 const app = mkdtempSync(join(tmpdir(), 'kkwari warehouse '))
 const path = (name) => join(app, name)
 const dist = path('dist/kkwari')
@@ -37,7 +38,7 @@ function setup() {
     const prefix = 'engine/features/' + id + '/'
     const contract = read(prefix + 'contract.json')
     const bins = id === 'bins'
-    contract.version = 2
+    assert.equal(contract.version, 1)
     contract.view.grants = bins ? ['clerk', 'auditor'] : ['clerk']
     if (bins) {
       contract.view.columns[0].grant = 'auditor'
@@ -89,7 +90,7 @@ function verify(stage) {
   const result = JSON.parse(run(cli, [stage, '--brief']))
   assert.equal(result.ok, true)
   assert.deepEqual(result.modules, ['bins', 'tally'])
-  assert.deepEqual([result.cases, result.runs, result.viewChecks], stage === 'check' ? [4, 12, 2] : [4, 24, 4])
+  assert.deepEqual([result.cases, result.runs, result.viewChecks], stage === 'check' ? [4, 4, 2] : [4, 8, 4])
   return result
 }
 
@@ -98,7 +99,7 @@ async function test() {
   configure(startup)
   const native = verify('check')
   const first = verify('build')
-  assert.equal(read('node_modules/kkwari/package.json').version, '0.4.0')
+  assert.equal(read('node_modules/kkwari/package.json').version, version)
   const original = digest()
   const previous = browserAssets(dist)
   const automatic = await exercise(previous)

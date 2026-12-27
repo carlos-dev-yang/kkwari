@@ -333,26 +333,17 @@ impl Handler for State {
             Err(e) => e,
             _ => Problem::InvalidResponse,
         };
-        if matches!(
-            code,
-            Problem::Transport
-                | Problem::InvalidResponse
-                | Problem::Unavailable
-                | Problem::RateLimited
-        ) {
-            if ctx.phase == Phase::MarketSaving {
-                return Ok(self
-                    .status()?
-                    .send(Phase::MarketUnknown)
-                    .after(150)
-                    .error(code));
-            }
-            if ctx.phase == Phase::MarketUnknown {
-                // The cart remains visible, but approval has been consumed.
-                // Only an explicit status lookup can settle this receipt.
-                self.reviewing = false;
-                return Ok(Change::to(Phase::MarketUnknown).error(code));
-            }
+        if ctx.phase == Phase::MarketSaving && code.write_uncertain() {
+            return Ok(self
+                .status()?
+                .send(Phase::MarketUnknown)
+                .after(150)
+                .error(code));
+        }
+        if ctx.phase == Phase::MarketUnknown && code.receipt_pending() {
+            // Keep the cart and original reference, but consume the approval.
+            self.reviewing = false;
+            return Ok(Change::to(Phase::MarketUnknown).error(code));
         }
         self.pending = None;
         self.reviewing = false;

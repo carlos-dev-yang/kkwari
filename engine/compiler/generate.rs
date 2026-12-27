@@ -264,6 +264,34 @@ fn command_fields(fs: &Fields) -> TokenStream {
     quote!({#(#members),*})
 }
 
+// The paths have been checked against the catalogue. Compile requiredness
+// for each step, relative to an item for list columns and the frame otherwise.
+fn column(c: &super::view::Column, mut schema: &serde_json::Value) -> TokenStream {
+    let (grant, unit, ko, en) = (&c.grant, &c.unit, &c.ko, &c.en);
+    let (list, path) = if let Some((list, leaf)) = c.path.split_once("[].") {
+        for key in list.split('.') {
+            schema = &schema["properties"][key];
+        }
+        schema = &schema["items"];
+        (quote!(Some(#list)), leaf)
+    } else {
+        (quote!(None), c.path.as_str())
+    };
+    let name = path.rsplit('.').next().unwrap();
+    let fields = path.split('.').map(|key| {
+        let required = schema["required"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|k| k == key);
+        schema = &schema["properties"][key];
+        quote!((#key, #required))
+    });
+    quote!(crate::view::Column{
+        name:#name, list:#list, path:&[#(#fields),*], grant:#grant, unit:#unit, ko:#ko, en:#en
+    })
+}
+
 pub fn generate(root: &str, specs: &[(String, Spec)]) -> TokenStream {
     let mut variants = vec![];
     let mut rules = vec![];
@@ -302,9 +330,18 @@ pub fn generate(root: &str, specs: &[(String, Spec)]) -> TokenStream {
             quote!(crate::view::Group{path:#path,ko:#ko,en:#en})
         });
         view_groups.push(quote!(Module::#module=>&[#(#groups),*]));
+        let output = spec.object(&spec.output, true);
+        let review = spec.object(&spec.review, true);
         let columns = spec.view.columns.iter().map(|c| {
-            let (path, grant, unit, ko, en) = (&c.path, &c.grant, &c.unit, &c.ko, &c.en);
-            quote!(crate::view::Column{path:#path,grant:#grant,unit:#unit,ko:#ko,en:#en})
+            let root = c.path.split(['.', '[']).next().unwrap();
+            column(
+                c,
+                if spec.review.contains_key(root) {
+                    &review
+                } else {
+                    &output
+                },
+            )
         });
         module_names.push(quote!(#name=>Some(Module::#module)));
         grant_sets.push(quote!(Module::#module=>&[#(#grants),*]));
@@ -473,7 +510,6 @@ pub fn generate(root: &str, specs: &[(String, Spec)]) -> TokenStream {
                     fn allows(&self,_:Action)->bool {true}
                     fn dispatch(&mut self,ctx:Context,cmd:Command)->Decision;
                     fn view(&self,ctx:Context)->Output;
-                    fn guidance(&self,_:Context)->Option<&'static str>{None}
                     #expiration
                     #settle
                 }

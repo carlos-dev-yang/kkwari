@@ -4,26 +4,40 @@ target/
 dist/
 .kkwari/
 .kkwari-init-*/
+.relay/
 __pycache__/
+*.pyc
 .DS_Store
 *.log
+*.tgz
+*.tar.gz
+*.zip
+/docs/screens/
 
-# Local configuration and demo storage
+# Local credentials and browser test sessions
 .env
 .env.*
 .npmrc
-/.relay/
+.netrc
+*.key
+*.p12
+*.pfx
+**/playwright/.auth/
+playwright-report/
+test-results/
+*.har
+
 *.sqlite
 *.sqlite-*
-/store.json
-/store.json.gallery
-/club.json*
-/examples/client-kit/store.json
-/examples/client-kit/store.json.gallery
 
-# Print Club generates its own app, lockfile and executable in a copy
+# Print Club uses club.json through npm and club-data.json on direct launch.
+.club-*.tmp
+club-data.json
+club-data.json.lock
+/club.json*
 /examples/club/engine/
 /examples/club/club
 /examples/club/club.json*
+/examples/club/server/server
 /examples/club/vendor/
 /examples/club/package-lock.json

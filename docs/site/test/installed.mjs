@@ -9,19 +9,19 @@ import { document, examples, read } from './document.mjs'
 import { serve } from './local.mjs'
 import { localTools, rejectNonLocal } from './tools.mjs'
 
-const [, , tarball, club] = process.argv
-if (!tarball || process.argv.length > 4) throw Error('Usage: node docs/site/test/installed.mjs PACKAGE.tgz [CLUB_DIRECTORY]')
+const [, , tarball] = process.argv
+if (!tarball || process.argv.length > 3) throw Error('Usage: node docs/site/test/installed.mjs PACKAGE.tgz')
 // Validate the actual package before creating a consumer or invoking its CLI.
 const archive = readFileSync(tarball)
-const candidate = JSON.parse(execFileSync('tar', ['-xOzf', '-', 'package/package.json'], {
+const manifest = JSON.parse(execFileSync('tar', ['-xOzf', '-', 'package/package.json'], {
   input: archive, encoding: 'utf8',
 }))
-assert.deepEqual([candidate.name, candidate.version, candidate.private], ['kkwari', '0.4.0', true],
-  'Expected the private 0.4.0 candidate')
+assert.deepEqual([manifest.name, manifest.version, manifest.private], ['kkwari', '0.1.0', true],
+  'Expected a locally built kkwari 0.1.0 package')
 const guide = examples(document(read('guide.html')))
 const reference = examples(document(read('reference.html')))
 const design = examples(document(read('architecture.html')))
-const install = 'npm install --save-dev ./kkwari-0.4.0.tgz'
+const install = 'npm install --save-dev ./kkwari-0.1.0.tgz'
 const cli = './node_modules/.bin/kkwari '
 const bin = verb => cli + verb
 const lines = block => block.split('\n')
@@ -37,15 +37,6 @@ assert.equal(guide.serve, 'python3 -m http.server 4173 --bind 127.0.0.1 --direct
 assert.equal(reference.endpoint, "const app = await startKkwari({ endpoint: '/api/effect' })")
 assert.deepEqual(JSON.parse(reference.request), { action: 'stock.read', input: { itemId: 'ink' } })
 assert.deepEqual(JSON.parse(reference.response), { kind: 'fact', api: 1, data: { itemId: 'ink', available: 42 } })
-if (club) {
-  const example = examples(document(read('print-club.html')))
-  assert.deepEqual(JSON.parse(example.manifest), JSON.parse(readFileSync(join(club, 'host.json'), 'utf8')))
-  const manifest = JSON.parse(readFileSync(join(club, 'package.json'), 'utf8'))
-  assert.equal(manifest.devDependencies.kkwari, 'file:vendor/kkwari-0.4.0.tgz')
-  assert(archive.equals(readFileSync(join(club, 'vendor/kkwari-0.4.0.tgz'))), 'Print Club must use the same package')
-  for (const name of ['build', 'server', 'start']) assert.ok(manifest.scripts[name])
-  console.log('Print Club · matching package, local host configuration and scripts')
-}
 
 const scratch = mkdtempSync(join(tmpdir(), 'kkwari site check '))
 const cwd = join(scratch, 'first-counter')
@@ -88,7 +79,7 @@ async function exercise(browser, handlers, task) {
 // can change without affecting action discovery, even in the middle of a session.
 async function discover(browser) {
   const withProbe = guide.counter.replace('const add = meter?.actions.add',
-    'window.offered = Object.keys(meter?.actions ?? {}).sort(); const add = meter?.actions.add')
+    'window.actions = meter?.actions; window.offered = Object.keys(window.actions ?? {}).sort(); const add = meter?.actions.add')
   assert.notEqual(withProbe, guide.counter)
   writeFileSync(join(dist, 'index.html'), withProbe)
   await exercise(browser, {}, async (page, url) => {
@@ -105,6 +96,17 @@ async function discover(browser) {
     assert.deepEqual(await page.evaluate(() => window.offered), ['add', 'clear'])
     assert.deepEqual(lines(run('node bot.mjs').trim()), ['1', 'meter.add meter.clear'])
     assert.equal(await page.locator('output').textContent(), '0')
+    await page.evaluate(async () => { await window.actions.add({ amount: 9999 }) })
+    const add = page.getByRole('button', { name: '+1' })
+    await add.click()
+    await page.waitForFunction(() => document.querySelector('output').value === '10000')
+    assert.deepEqual(await page.evaluate(() => window.offered), ['clear'])
+    assert(await add.isDisabled())
+    assert.equal(await add.evaluate(button => button.onclick), null)
+    await page.locator('#reset').click()
+    await page.waitForFunction(() => document.querySelector('output').value === '0')
+    assert(await add.isEnabled())
+    assert.deepEqual(await page.evaluate(() => window.offered), ['add', 'clear'])
     console.log('Worker · Reset → Clear changes no action · separate bot reaches 1 while the page stays at 0')
   })
 }
@@ -238,19 +240,22 @@ async function stock(browser) {
       const { controller } = app
       const offered = action => controller.getSnapshot()[action.split('.')[0]].actions.find(a => a.action === action)
       const submit = (action, input) => controller.send(offered(action), input)
-      await submit('meter.add', { amount: 10000 })
-      const refused = await code(submit('meter.add', { amount: 1 }))
+      await submit('meter.add', { amount: 9999 })
+      const refused = await code(submit('meter.add', { amount: 2 }))
+      const preserved = controller.getSnapshot().meter.rows[0]?.meterCount
+      await submit('meter.add', { amount: 1 })
+      const actions = controller.getSnapshot().meter.actions.map(a => a.action)
       const total = controller.getSnapshot().meter.rows[0]?.meterCount
       await submit('stock.read', { itemId: 'ink' })
       const available = controller.getSnapshot().stock.rows[0]?.available
       const invalid = await submit('stock.read', { itemId: 'ink' })
       const cleared = controller.getSnapshot().stock.rows.length === 0
       await app.close()
-      return { missing, duplicate, refused, total, available, invalid: invalid.code, cleared }
+      return { missing, duplicate, refused, preserved, total, actions, available, invalid: invalid.code, cleared }
     })
     assert.deepEqual(state, {
       missing: 'INVALID_INPUT', duplicate: 'DUPLICATE_OWNER', refused: 'INVALID_INPUT',
-      total: 10000, available: 42, invalid: 'INVALID_RESPONSE', cleared: true,
+      preserved: 9999, total: 10000, actions: ['meter.clear'], available: 42, invalid: 'INVALID_RESPONSE', cleared: true,
     })
     assert.deepEqual(bodies.map(body => JSON.parse(body)), [JSON.parse(reference.request), JSON.parse(reference.request)])
     console.log('API · missing endpoint, duplicate owner, unchanged total, stock 42 and invalid reply cleared')
@@ -263,16 +268,16 @@ try {
   // A prepared target keeps this test local even when rustup has network access.
   assert(lines(run('rustup target list --installed')).includes(target), 'Install the Wasm target before this test')
   run('npm init -y')
-  writeFileSync(join(cwd, 'kkwari-0.4.0.tgz'), archive)
+  writeFileSync(join(cwd, 'kkwari-0.1.0.tgz'), archive)
   run(commands[0])
-  assert.equal(run(bin('--version')).trim(), '0.4.0')
+  assert.equal(run(bin('--version')).trim(), '0.1.0')
   step(1)
   assert.deepEqual(readdirSync(join(cwd, 'engine/features')), [])
   for (const file of ['Cargo.toml', 'Cargo.lock', 'build.rs']) assert(existsSync(join(cwd, 'engine', file)))
   step(2)
   assert.equal(step(3).module, 'meter')
   const check = step(4)
-  assert.deepEqual([check.cases, check.viewChecks], [2, 1])
+  assert.deepEqual([check.cases, check.runs, check.viewChecks], [2, 2, 1])
   // The documented bot must run verbatim, with a real native session and no web server.
   assert.equal(reference.bot, examples(document(read('ko/reference.html'))).bot)
   writeFileSync(join(cwd, 'bot.mjs'), reference.bot)
@@ -285,7 +290,7 @@ try {
   writeFileSync(join(dist, 'index.html'), fault)
   const built = step(6)
   assert.equal(readFileSync(join(dist, 'index.html'), 'utf8'), fault)
-  assert.equal(built.cases, 2)
+  assert.deepEqual([built.cases, built.runs, built.viewChecks], [2, 4, 2])
   assert.equal(built.reports.find(r => r.name === 'add').final.meterCount, 9)
   assert.equal(built.reports.find(r => r.name === 'reject').final.meterCount, 10000)
   console.log('npm app · empty features, Rust files, 2 cases, native and Wasm build')

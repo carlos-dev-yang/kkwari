@@ -93,7 +93,7 @@ async function start(t) {
   function emit(module, event) {
     const seq = (sequence.get(module) ?? 0) + 1
     sequence.set(module, seq)
-    const packet = JSON.stringify({ protocol: 'relay.stream/2', id: module, seq, ...event })
+    const packet = JSON.stringify({ protocol: 'kkwari.stream/1', id: module, seq, ...event })
     worker.onmessage?.({ data: { module, packet } })
     return seq
   }
@@ -101,7 +101,7 @@ async function start(t) {
     const n = (sequence.get(module) ?? 0) + 1
     return emit(module, {
       kind: 'view', settles,
-      view: { protocol: 'relay.view/1', lang: 'en', revision: revision ?? String(n), busy: false,
+      view: { protocol: 'kkwari.view/1', lang: 'en', revision: revision ?? String(n), busy: false,
         columns: [], rows: [{ count: count ?? n }], actions, code },
     })
   }

@@ -6,6 +6,22 @@ use serde_json::{Map, Value};
 
 pub use crate::strict::kind;
 
+// Once a form value has been decoded, both transports use the same field
+// contract. Invalid syntax never gets this far or reaches a workflow.
+pub(crate) fn check_input(scalar: Scalar, value: &Value, path: &str) -> Checked<()> {
+    if scalar.accepts(value) {
+        return Ok(());
+    }
+    let (code, expected) = match (scalar, value) {
+        (Scalar::UInt(..), Value::Number(_)) => ("OUT_OF_RANGE", "integer in range"),
+        (Scalar::Text(_), Value::String(_)) => ("OUT_OF_RANGE", "text length in range"),
+        (Scalar::Choice(_), Value::String(_)) => ("INVALID_ENUM", "declared value"),
+        (Scalar::Id, Value::String(_)) => ("INVALID_FORMAT", "identifier"),
+        _ => ("INVALID_TYPE", "declared action type"),
+    };
+    Err(Diagnostic::new(code, path, expected, kind(value)))
+}
+
 pub fn form(action: &Value, pairs: &Value, path: &str) -> Checked<Value> {
     let action = Action::read(action.clone()).ok_or_else(|| {
         Diagnostic::new(
@@ -59,9 +75,7 @@ pub fn form(action: &Value, pairs: &Value, path: &str) -> Checked<Value> {
             }
             _ => value.clone(),
         };
-        if !spec.kind.accepts(&decoded) {
-            return Err(diagnostic("INVALID_INPUT", "declared type and range"));
-        }
+        check_input(spec.kind, &decoded, &at)?;
         result.insert(key.to_owned(), decoded);
     }
     if let Some(f) = fields.iter().find(|f| !result.contains_key(f.name)) {

@@ -97,7 +97,7 @@ CLI는 선택한 업무, 공유 규칙, Cargo가 해석한 로컬 의존성의 �
  "actions":["gallery.read","gallery.cast"]}
 ```
 
-[Print Club 투표 사례](../../examples/club/workflows/gallery/views.json)에서 관람자는 `choice`와 `works[].canCast`를 볼 수 없습니다. `groups`를 지정하면 빈 목록에서도 그룹과 열 순서를 대조하며 각 원소의 키도 검사합니다. `groups: []`는 그룹이 없어야 한다는 뜻입니다. `groups`를 생략하면 최상위 열과 동작만 비교합니다. 일부 행에 값이 없어도 되는 열은 같은 수준의 `fields`에 포함하고 `"optional":["tag"]`처럼 명시하세요. 허용한 열 설명은 남고 값이 없는 행에서는 해당 속성만 생략됩니다.
+[Print Club 투표 사례](../../examples/club/tests/gallery/views.json)에서 관람자는 `choice`와 `works[].canCast`를 볼 수 없습니다. `groups`를 지정하면 빈 목록에서도 그룹과 열 순서를 대조하며 각 원소의 키도 검사합니다. `groups: []`는 그룹이 없어야 한다는 뜻입니다. `groups`를 생략하면 최상위 열과 동작만 비교합니다. 일부 행에 값이 없어도 되는 열은 같은 수준의 `fields`에 포함하고 `"optional":["tag"]`처럼 명시하세요. 허용한 열 설명은 남고 값이 없는 행에서는 해당 속성만 생략됩니다.
 
 ## 컨트롤러 연결하기
 

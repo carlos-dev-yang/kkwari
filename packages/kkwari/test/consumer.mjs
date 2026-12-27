@@ -159,12 +159,25 @@ try {
   assert.ok(c.sources['cases/add.json'])
   assert.ok(!c.sources['cases/reject.json'])
   assert.match(c.check, /kkwari check meter/)
+  assert.equal(c.one, './node_modules/.bin/kkwari check meter --case add --json')
+  assert.equal(cli('context', 'meter').one, c.one)
+  const view = cli('context', 'meter', '--view', '--case', 'reject')
+  assert.equal(view.one, './node_modules/.bin/kkwari check meter --case reject --json')
   const cold = cli('check', 'meter', '--brief')
   assert.equal(cold.cases, 2)
   assert.equal(cold.runs, 2)
   assert.equal(cold.viewChecks, 1)
   runs.coldMs = cold.elapsedMs
   runs.warmMs = cli('check', 'meter', '--brief').elapsedMs
+  const unusual = "--draft 'A' & B"
+  const copy = features + 'meter/cases/' + unusual + '.json'
+  write(copy, read(features + 'meter/cases/reject.json'))
+  const selected = cli('context', 'meter', '--case=' + unusual)
+  assert.equal(selected.one, undefined)
+  assert.deepEqual(selected.oneArgs, ['./node_modules/.bin/kkwari', 'check', 'meter', '--case=' + unusual, '--json'])
+  const [exe, ...args] = selected.oneArgs
+  assert.deepEqual(JSON.parse(run(exe, args)).reports.map(report => report.file), ['meter/' + unusual])
+  unlinkSync(dir(copy))
   cli('new', 'stock', '--api')
   const stock = features + 'stock/cases/reject.json'
   let restore = replace(stock, '"malformed":true', '"malformed":"false"')

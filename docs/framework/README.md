@@ -97,7 +97,7 @@ Write separate role expectations in `views.json`. A focused case can pass with `
  "actions":["gallery.read","gallery.cast"]}
 ```
 
-In the [Print Club voting examples](../../examples/club/workflows/gallery/views.json), an audience member without the voter grant cannot see `choice` or `works[].canCast`. Specifying `groups` checks ordered group and column metadata even for an empty list, plus each item's keys. An empty `groups: []` forbids groups. Omitting the property retains the top-level check. For a column that can be missing in some rows, include it in `fields` and add e.g. `"optional":["tag"]` at that level. The descriptor stays visible and the absent property is omitted in those rows.
+In the [Print Club voting examples](../../examples/club/tests/gallery/views.json), an audience member without the voter grant cannot see `choice` or `works[].canCast`. Specifying `groups` checks ordered group and column metadata even for an empty list, plus each item's keys. An empty `groups: []` forbids groups. Omitting the property retains the top-level check. For a column that can be missing in some rows, include it in `fields` and add e.g. `"optional":["tag"]` at that level. The descriptor stays visible and the absent property is omitted in those rows.
 
 ## Use a controller
 

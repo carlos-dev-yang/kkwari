@@ -25,6 +25,6 @@ These examples run on your computer. Choose one when you need to test a service 
 | [Print bench](standalone/README.md) | Node, POST | Switch views during a stock request. Try a failed read, a retry and a 401. |
 | [Print Club](club/README.md) | Go, sessions and live updates | Use separate browser profiles. Order two prints for ₩56,000 in one and check live sales in the other. The service saves changes locally. |
 
-Pick one of [Print Club's four workflows](club/workflows/README.md) to start. Follow [feed sorting](club/workflows/social/cases/sort.json) to see the order change without another service call. For a write, follow the [lost order reply](club/workflows/market/cases/lost.json) to see how the client looks up the result with the original reference.
+Pick one of [Print Club's four workflows](club/workflows/README.md) to start. Follow [feed sorting](club/tests/social/cases/sort.json) to see the order change without another service call. For a write, follow the [lost order reply](club/tests/market/cases/lost.json) to see how the client looks up the result with the original reference.
 
 To connect your own service, see the [host protocol](../packages/kkwari/HOST.md).

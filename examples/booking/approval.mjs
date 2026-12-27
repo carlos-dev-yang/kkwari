@@ -4,6 +4,7 @@ export function matchesReview(quantity, receipt, current) {
   if (!receipt?.revision || receipt.revision !== current?.revision) return false
   return [receipt, current].every(view => {
     const row = view.rows?.[0]
-    return !view.busy && !view.code && !view.error && row?.seatCount === quantity && row?.confirmed === false
+    return !view.busy && !view.code && !view.error && row?.confirmed === false &&
+      row.seatCount !== undefined && String(row.seatCount) === String(quantity)
   })
 }

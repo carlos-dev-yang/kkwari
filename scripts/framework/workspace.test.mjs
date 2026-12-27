@@ -40,7 +40,7 @@ test('English and Korean framework guides execute the same installation, rendere
     ['sh', 'sh', 'json', 'js', 'js'],
   )
   assert.deepEqual(guide('README.ko.md'), commands)
-  const roles = JSON.parse(readFileSync(join(repo, 'examples/club/workflows/gallery/views.json'), 'utf8'))
+  const roles = JSON.parse(readFileSync(join(repo, 'examples/club/tests/gallery/views.json'), 'utf8'))
   const voter = roles.find((role) => role.case === 'read' && role.grants.join(',') === 'audience,voter')
   assert.deepEqual(JSON.parse(commands[2].source), voter)
 })

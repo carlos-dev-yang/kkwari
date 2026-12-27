@@ -9,6 +9,7 @@ import { extname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { launch } from '../browser.mjs'
 import { archiveName } from './release.mjs'
+import { checkHeadless } from './booking-headless.mjs'
 
 const repo = resolve(import.meta.dirname, '../..')
 const tar = resolve(process.argv[2] ?? join(repo, 'dist/framework', archiveName))
@@ -35,11 +36,16 @@ function agent(...args) {
 
 function agentRefuses(limit) {
   const stopped = {
-    step: 'stopped', requested: limit + 1, error: 'INVALID_INPUT', row: review(limit).row, actions: ['seats.review'],
+    step: 'stopped', requested: limit + 1, error: 'UNAVAILABLE', actions: ['seats.review'],
+    row: {
+      seatCount: limit, confirmed: false, capacity: limit, requested: limit + 1,
+      reason: 'CAPACITY_EXCEEDED', retryable: false,
+    },
   }
-  assert.deepEqual(agent('--confirm', String(limit), String(limit + 1)), {
-    steps: [start, review(limit), stopped], status: 1,
-  })
+  const expected = { steps: [start, review(limit), stopped], status: 1 }
+  assert.deepEqual(agent('--confirm', String(limit), String(limit + 1)), expected)
+  // The first denial must stop even a sequence that supplies another quantity.
+  assert.deepEqual(agent('--confirm', String(limit), String(limit + 1), '1'), expected)
 }
 
 async function checkAgent() {
@@ -47,6 +53,20 @@ async function checkAgent() {
   assert.deepEqual(agent('2'), { steps: [start, review(2)], status: 0 })
   assert.deepEqual(agent('--confirm', '2'), { steps: [start, review(2), done], status: 0 })
   agentRefuses(4)
+  for (const requested of [0, 9]) {
+    const stopped = {
+      step: 'stopped', requested, row: review(2).row, actions: ['seats.review'], error: 'OUT_OF_RANGE',
+    }
+    assert.deepEqual(agent('--confirm', '2', String(requested)), {
+      steps: [start, review(2), stopped], status: 1,
+    })
+  }
+  for (const value of ['1.0000000000000001', '1e0', '01']) {
+    const child = spawnSync(process.execPath, ['agent.mjs', '--confirm', value], { cwd: app, encoding: 'utf8' })
+    assert.equal(child.status, 1)
+    assert.equal(child.stdout, '')
+    assert.match(child.stderr, /Usage:/)
+  }
 
   // Exercise the underlying offer as well as the example client's additional intent check.
   const { withSeats } = await import(pathToFileURL(join(app, 'mcp.mjs')))
@@ -70,13 +90,25 @@ function lowerCapacity() {
   scenario.steps[0].input.quantity = 3
   scenario.steps[1].input.quantity = 4
   scenario.expect.seatCount = 3
+  scenario.expect.capacity = 3
+  scenario.expect.requested = 4
   writeFileSync(path, JSON.stringify(scenario))
-  const focused = ['check', 'seats', '--case', 'capacity', '--brief']
+  const { sources, one } = JSON.parse(run('./node_modules/.bin/kkwari', 'context', 'seats', '--case', 'capacity'))
+  assert.equal(one, './node_modules/.bin/kkwari check seats --case capacity --json')
+  assert.deepEqual(JSON.parse(sources['cases/capacity.json']), scenario)
+  const focused = one.split(' ').slice(1)
   const before = spawnSync('./node_modules/.bin/kkwari', focused, { cwd: app, timeout: 60000 })
   assert.equal(before.status, 1)
-  assert.equal(JSON.parse(before.stdout).error.path, '$.steps[1].reject')
+  // The original policy still offers approval of four seats.
+  const { error, repro } = JSON.parse(before.stdout)
+  assert.equal(error.code, 'CASE_MISMATCH')
+  assert.equal(error.path, '$.expect.actions[1]')
+  assert.equal(error.actual, 'seats.confirm')
+  assert.equal(repro, one)
   const rule = join(dir, 'mod.rs')
-  writeFileSync(rule, readFileSync(rule, 'utf8').replace('quantity > 4', 'quantity > 3'))
+  const changed = sources['mod.rs'].replace('const CAPACITY: u32 = 4;', 'const CAPACITY: u32 = 3;')
+  assert.notEqual(changed, sources['mod.rs'])
+  writeFileSync(rule, changed)
   cli(...focused)
   cli('check', '--brief')
   cli('build', '--brief')
@@ -94,6 +126,7 @@ try {
   cli('build', '--brief')
   for (const file of ['agent.mjs', 'mcp.mjs', 'approval.mjs']) cpSync(join(source, file), join(app, file))
   await checkAgent()
+  await checkHeadless(app, 4)
   for (const file of ['index.html', 'app.mjs', 'approval.mjs']) cpSync(join(source, file), join(dist, file))
 
   const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.wasm': 'application/wasm' }
@@ -145,14 +178,34 @@ try {
     await both(n + ' under review')
     await page.waitForFunction(() => !document.getElementById('confirm').disabled)
   }
+  const rejected = async (value, reason) => {
+    await page.getByLabel('Seats').fill(String(value))
+    assert.equal(await page.locator('#confirm').isDisabled(), true, 'an edit invalidates approval')
+    await click('Review')
+    await page.getByRole('status').filter({ hasText: reason }).first().waitFor()
+    for (const id of ['hold', 'confirm']) assert.equal(await page.locator('#' + id).isDisabled(), true)
+  }
+  await rejected(5, 'CAPACITY_EXCEEDED · 5 / 4')
+  await both('No request')
+  await enter(1)
+  for (const value of ['1.0000000000000001', '1e0', '01']) {
+    await rejected(value, 'INVALID_FORMAT')
+    await both('1 under review')
+  }
+  for (const n of [0, 9]) {
+    await enter(2)
+    await click('Hold approval')
+    await rejected(n, 'OUT_OF_RANGE')
+    await late()
+    await both('2 under review')
+    await page.getByLabel('Seats').fill('2')
+    assert.equal(await page.locator('#confirm').isDisabled(), true)
+  }
   await enter(4)
   await click('Hold approval')
-  await page.getByLabel('Seats').fill('5')
-  assert.equal(await page.locator('#confirm').isDisabled(), true, 'an edit invalidates approval')
-  await click('Review')
-  await page.getByText(/seats.review rejected · INVALID_INPUT/).waitFor()
+  await rejected(5, 'CAPACITY_EXCEEDED · 5 / 4')
   await both('4 under review')
-  await late() // Rust still offers Confirm on the unchanged four seats.
+  await late()
   await click('Close Desk')
   await click('Reopen Desk')
   await both('4 under review')
@@ -188,15 +241,17 @@ try {
 
   // Change the policy once. Neither the web page nor the agent client changes.
   lowerCapacity()
+  await checkHeadless(app, 3)
   agentRefuses(3)
   await page.reload()
   await both('No request')
   await enter(3)
-  await page.getByLabel('Seats').fill('4')
-  await click('Review')
-  await page.getByText(/seats.review rejected · INVALID_INPUT/).waitFor()
+  await rejected(4, 'CAPACITY_EXCEEDED · 4 / 3')
   await both('3 under review')
   assert.equal(await page.locator('#confirm').isDisabled(), true)
+  await enter(3)
+  await click('Confirm')
+  await both('3 confirmed')
   assert.deepEqual(errors, [])
   console.log('PASS  meeting seats · browser and MCP · stale approval · rejected edit · shared limit lowered to 3')
 } finally {

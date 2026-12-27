@@ -79,17 +79,7 @@ pub(crate) fn command(mut data: Value) -> Checked<Value> {
                 .iter()
                 .find(|f| f.name == k)
                 .ok_or_else(|| Diagnostic::new("UNKNOWN_FIELD", &path, "action field", kind(v)))?;
-            if !f.kind.accepts(v) {
-                // strict::parse has already excluded non-integer numbers.
-                let (code, expected) = match (f.kind, v) {
-                    (Scalar::UInt(..), Value::Number(_)) => ("OUT_OF_RANGE", "integer in range"),
-                    (Scalar::Text(_), Value::String(_)) => ("OUT_OF_RANGE", "text length in range"),
-                    (Scalar::Choice(_), Value::String(_)) => ("INVALID_ENUM", "declared value"),
-                    (Scalar::Id, Value::String(_)) => ("INVALID_FORMAT", "identifier"),
-                    _ => ("INVALID_TYPE", "declared action type"),
-                };
-                return Err(Diagnostic::new(code, &path, expected, kind(v)));
-            }
+            crate::boundary::check_input(f.kind, v, &path)?;
         }
         if let Some(f) = fields
             .iter()

@@ -19,7 +19,7 @@ function refresh() {
     const review = view?.actions.review
     const confirm = view?.actions.confirm
     const current = intent
-    const ready = confirm && current?.quantity === quantity.valueAsNumber &&
+    const ready = confirm && current?.quantity === quantity.value &&
       matchesReview(current.quantity, current.receipt, view)
     bind({ review, confirm: ready && (() => approve(current, confirm)) })
   }
@@ -32,12 +32,22 @@ quantity.oninput = () => {
 }
 
 async function reviewSeats(review) {
-  const request = { quantity: quantity.valueAsNumber }
+  const request = { quantity: quantity.value }
   intent = request
   refresh()
+  // Submit the original decimal text. A JS number could already be rounded.
+  const input = new FormData()
+  input.set('quantity', request.quantity)
   try {
-    request.receipt = await review({ quantity: request.quantity })
-    if (intent === request) status.textContent = 'seats.review accepted'
+    request.receipt = await review(input)
+    if (intent !== request) return
+    if (request.receipt.code) {
+      intent = undefined
+      const row = request.receipt.rows[0]
+      status.textContent = 'seats.review rejected · ' + (row?.reason
+        ? row.reason + ' · ' + row.requested + ' / ' + row.capacity
+        : request.receipt.code)
+    } else status.textContent = 'seats.review accepted'
   } catch (error) {
     if (intent === request) {
       intent = undefined
@@ -48,8 +58,8 @@ async function reviewSeats(review) {
 }
 
 async function approve(request, confirm) {
-  // A rejected edit can leave both the old row and its revision unchanged.
-  if (request !== intent || request.quantity !== quantity.valueAsNumber ||
+  // A malformed input can leave both the old row and its revision unchanged.
+  if (request !== intent || request.quantity !== quantity.value ||
       !matchesReview(request.quantity, request.receipt, app.flows.seats.getSnapshot())) {
     status.textContent = 'seats.confirm rejected · STALE_VIEW'
     return
@@ -89,7 +99,7 @@ function panel(section, bind) {
     panels.set(screen, bind)
     screen.watch(view => {
       const row = view?.row
-      output.value = row
+      output.value = row?.seatCount !== undefined
         ? row.seatCount + (row.confirmed ? ' confirmed' : ' under review')
         : 'No request'
       refresh()

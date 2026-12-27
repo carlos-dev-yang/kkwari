@@ -95,14 +95,16 @@ function tree(root, validate) {
 }
 
 const allowed = ['LICENSE', 'package.json', 'package-lock.json', 'setup.mjs', 'host.json', 'README.md', 'README.ko.md', '.gitignore']
+const directories = ['server', 'web', 'workflows', 'tests']
 function sourcePath(name, folder) {
   if (!folder && allowed.includes(name)) return true
   const [root, ...parts] = name.split('/')
-  if (!['server', 'web', 'workflows'].includes(root)) return false
+  if (!directories.includes(root)) return false
   if (parts.some(p => p.startsWith('.') || /^(node_modules|target|dist|vendor|engine)$/i.test(p))) return false
   if (folder || name.endsWith('.md')) return true
   if (root === 'server') return /^server\/go\.(mod|sum)$/.test(name) || name.endsWith('.go')
-  if (root === 'workflows') return /\.(json|rs|mjs)$/.test(name)
+  if (root === 'workflows') return name.endsWith('.rs') || basename(name) === 'contract.json'
+  if (root === 'tests') return /\.(json|mjs)$/.test(name) && basename(name) !== 'contract.json'
   return /\.(html|css|m?js|svg|png|jpe?g|webp|avif|ico|woff2?)$/.test(name)
 }
 
@@ -296,7 +298,7 @@ function verifySource(app, files, scratch) {
     const info = stat(join(app, name))
     requireThat(roots.has(name) && !info.isSymbolicLink(), 'SOURCE_MISMATCH', name)
   }
-  for (const root of ['workflows', 'server', 'web']) {
+  for (const root of directories) {
     const original = new Map([...files].filter(([file]) => file.startsWith(root + '/'))
       .map(([file, bytes]) => [file.slice(root.length + 1), bytes]))
     requireThat(same(tree(join(app, root)), original), 'SOURCE_MISMATCH', root)
@@ -304,9 +306,9 @@ function verifySource(app, files, scratch) {
   for (const name of allowed)
     if (files.has(name)) requireThat(files.get(name).equals(ordinary(join(app, name))), 'SOURCE_MISMATCH', name)
   const features = tree(join(app, 'engine/features'))
-  const expected = new Map([...files].filter(([file]) => /^workflows\/[^/]+\//.test(file))
-    .map(([file, bytes]) => [file.slice('workflows/'.length), bytes]))
-  requireThat(expected.size && same(expected, features) &&
+  const inputs = [...files].filter(([file]) => /^(workflows|tests)\/[^/]+\//.test(file))
+  const expected = new Map(inputs.map(([file, bytes]) => [file.slice(file.indexOf('/') + 1), bytes]))
+  requireThat(expected.size && expected.size === inputs.length && same(expected, features) &&
     ordinary(join(app, 'engine/host.json')).equals(files.get('host.json')), 'SOURCE_MISMATCH', 'engine')
   return [...new Set([...features.keys()].map(file => file.split('/')[0]))].sort()
 }
@@ -314,8 +316,8 @@ function verifySource(app, files, scratch) {
 const expect = (label, actual, expected) => requireThat(same(actual, expected), 'RESULT_MISMATCH', label)
 
 function compareReport(files, modules, name, report) {
-  const cases = [...files.keys()].filter(f => /^workflows\/[^/]+\/cases\/[^/]+\.json$/.test(f)).length
-  const views = modules.reduce((n, id) => n + JSON.parse(files.get('workflows/' + id + '/views.json')).length, 0)
+  const cases = [...files.keys()].filter(f => /^tests\/[^/]+\/cases\/[^/]+\.json$/.test(f)).length
+  const views = modules.reduce((n, id) => n + JSON.parse(files.get('tests/' + id + '/views.json')).length, 0)
   const targets = name === 'check' ? 1 : 2
   requireThat(cases > 0 && views >= modules.length, 'RESULT_MISMATCH', 'workflow examples')
   expect(name + '.modules', report.modules, modules)

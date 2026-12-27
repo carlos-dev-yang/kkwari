@@ -3,11 +3,13 @@
   "scope": "public",
   "steps": [
     { "action": "seats.review", "input": { "quantity": 4 } },
-    { "action": "seats.review", "input": { "quantity": 5 }, "reject": "INVALID_INPUT" }
+    { "action": "seats.review", "input": { "quantity": 5 } }
   ],
   "expect": {
-    "phases": ["blank", "seatReview", "seatReview"],
+    "phases": ["blank", "seatReview", "seatDeclined"],
+    "code": "UNAVAILABLE", "reason": "CAPACITY_EXCEEDED", "retryable": false,
+    "requested": 5, "capacity": 4,
     "seatCount": 4, "confirmed": false,
-    "actions": ["seats.review", "seats.confirm"], "effects": []
+    "actions": ["seats.review"], "effects": []
   }
 }

@@ -82,6 +82,64 @@ fn only_the_current_reviewed_quantity_can_be_confirmed() {
 }
 
 #[test]
+fn decimal_form_and_json_report_the_same_quantity_range() {
+    for quantity in [0, 9] {
+        let form = json!({"action":"seats.review", "input":[["quantity", quantity.to_string()]]});
+        let command =
+            json!({"revision":"1", "action":"seats.review", "input":{"quantity":quantity}});
+        for (mode, value) in [("form", form), ("view.send", command)] {
+            let error =
+                kkwari_engine::guard::validate(mode, value.to_string().as_bytes()).unwrap_err();
+            assert_eq!(error.code, "OUT_OF_RANGE");
+            assert_eq!(error.path, "$.input.quantity");
+        }
+    }
+}
+
+#[test]
+fn a_declined_request_retains_the_count_but_retires_approval() {
+    let mut engine = Engine::default();
+    let initial = apply(&mut engine, open("one")).unwrap();
+    let reviewed = apply(
+        &mut engine,
+        act(&initial, "seats.review", json!({"quantity":4})),
+    )
+    .unwrap();
+    // Values outside the input contract cannot change the workflow.
+    assert_eq!(
+        apply(
+            &mut engine,
+            act(&reviewed, "seats.review", json!({"quantity":9}))
+        )
+        .unwrap_err(),
+        Rejection::InvalidInput
+    );
+    assert_eq!(engine.view().unwrap().stamp, reviewed.view.stamp);
+    let declined = apply(
+        &mut engine,
+        act(&reviewed, "seats.review", json!({"quantity":5})),
+    )
+    .unwrap();
+    assert_eq!(
+        declined.view.data,
+        json!({
+            "requested": 5, "capacity": 4, "reason": "CAPACITY_EXCEEDED",
+            "seatCount": 4, "confirmed": false, "retryable": false
+        })
+    );
+    for (frame, expected) in [
+        (&reviewed, Rejection::StaleView),
+        (&declined, Rejection::NotAllowed),
+    ] {
+        assert_eq!(
+            apply(&mut engine, act(frame, "seats.confirm", json!({}))).unwrap_err(),
+            expected
+        );
+    }
+    assert_eq!(engine.view().unwrap().stamp, declined.view.stamp);
+}
+
+#[test]
 fn close_drops_state_and_invalidates_an_equal_revision() {
     let mut engine = Engine::default();
     let initial = apply(&mut engine, open("one")).unwrap();

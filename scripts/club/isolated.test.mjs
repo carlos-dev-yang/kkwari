@@ -25,6 +25,7 @@ const setup = [
   "execFileSync('./node_modules/.bin/kkwari', ['init'])",
   "cpSync('host.json', 'engine/host.json')",
   "cpSync('workflows/meter', 'engine/features/meter', { recursive: true })",
+  "cpSync('tests/meter', 'engine/features/meter', { recursive: true })",
   "console.log('setup ran')",
 ].join('\n')
 const worker = 'export function installWorker() {}'
@@ -77,8 +78,8 @@ function fixture(t) {
     modules: { meter: { scope: 'review', grants: ['member'] } } })
   put('setup.mjs', setup)
   put('workflows/meter/contract.json', {})
-  put('workflows/meter/cases/add.json', {})
-  put('workflows/meter/views.json', [{ case: 'add' }])
+  put('tests/meter/cases/add.json', {})
+  put('tests/meter/views.json', [{ case: 'add' }])
   put('workflows/meter/mod.rs', '// Sample')
   put('web/index.html', '<link rel="icon" href="data:,"><script type="module" src="./app.mjs"></script>')
   put('web/app.mjs', "const { startKkwari } = await import('/kkwari/index.mjs')")
@@ -138,6 +139,8 @@ test('copy only source, install offline, compare native and web results, keep th
   assert.equal(sha(join(output, 'README.ko.md')), sha(join(app, 'README.ko.md')))
   assert.deepEqual(readdirSync(join(output, 'engine/features')), ['meter'])
   assert.equal(sha(join(output, 'engine/features/meter/mod.rs')), sha(join(app, 'workflows/meter/mod.rs')))
+  for (const material of ['views.json', 'cases/add.json'])
+    assert.equal(sha(join(output, 'engine/features/meter', material)), sha(join(app, 'tests/meter', material)))
   assert.equal(existsSync(join(app, 'package-lock.json')), false)
   const lock = JSON.parse(readFileSync(join(output, 'package-lock.json')))
   assert.deepEqual(Object.keys(lock.packages).sort(), ['', 'node_modules/kkwari'])
@@ -201,8 +204,8 @@ test('the app and archive paths cannot redirect the copy through a link', t => {
 test('defaults work with a standalone copy, local workflow imports and an existing matching lock', t => {
   const { app, work, archive, pack, put, output, run } = fixture(t)
   pack()
-  put('workflows/meter/fixture.mjs', "import './reply.mjs'")
-  put('workflows/meter/reply.mjs', 'export {}')
+  put('tests/meter/fixture.mjs', "import './reply.mjs'")
+  put('tests/meter/reply.mjs', 'export {}')
   run()
   const lock = readFileSync(join(output, 'package-lock.json'), 'utf8') + '\n'
   put('package-lock.json', lock)
@@ -229,6 +232,11 @@ test('links, checked-in artifacts and workspace references never reach npm', t =
     run('SOURCE_PATH')
     rmSync(path, { recursive: true })
   }
+  for (const name of ['tests/meter/mod.rs', 'tests/meter/contract.json', 'workflows/meter/views.json']) {
+    put(name, 'misplaced')
+    run('SOURCE_PATH')
+    rmSync(join(app, name))
+  }
   for (const create of [symlinkSync, linkSync]) {
     const path = join(app, 'web/alias.mjs')
     create(join(work, '설치 파일.tgz'), path)
@@ -247,9 +255,9 @@ test('links, checked-in artifacts and workspace references never reach npm', t =
   put('package.json', { ...manifest, license: 'UNLICENSED' })
   run('APP_MANIFEST')
   put('package.json', manifest)
-  put('workflows/meter/fixture.mjs', "import '../../../node/fixtures/common.mjs'")
+  put('tests/meter/fixture.mjs', "import '../../../node/fixtures/common.mjs'")
   run('EXTERNAL_REFERENCE')
-  put('workflows/meter/fixture.mjs', 'export {}')
+  put('tests/meter/fixture.mjs', 'export {}')
   put('server/go.mod', 'module demo\nreplace local => ../../examples/club/server\n')
   run('EXTERNAL_REFERENCE')
   assert.equal(existsSync(output), false)
@@ -321,6 +329,10 @@ test('reject stale inputs, forged comparisons and failed builds without publishi
   pack()
   put('setup.mjs', setup + "\nimport { writeFileSync } from 'node:fs'\nwriteFileSync('engine/host.json', '{}')")
   run('SOURCE_MISMATCH')
+  for (const path of ['tests/meter/cases/add.json', 'engine/features/meter/cases/add.json']) {
+    put('setup.mjs', setup + "\nimport { writeFileSync } from 'node:fs'\nwriteFileSync('" + path + "', 'changed')")
+    run('SOURCE_MISMATCH')
+  }
   put('setup.mjs', setup)
   pack({}, fake.replace('runs:1', 'runs:2'))
   assert.equal(run('RESULT_MISMATCH').error.detail, 'check.runs')

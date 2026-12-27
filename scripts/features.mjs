@@ -49,6 +49,15 @@ export function create(id, api, root) {
   return { ok: true, module: id, created: paths.map((p) => dir + p), next: command + ' check ' + id }
 }
 
+function caseCheck(id, file) {
+  const name = file?.slice(0, -'.json'.length)
+  if (!name) return {}
+  // Case names come from disk. Keep shell syntax and leading dashes in a single argument.
+  if (!/^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(name))
+    return { oneArgs: [command, 'check', id, '--case=' + name, '--json'] }
+  return { one: command + ' check ' + id + ' --case ' + name + ' --json' }
+}
+
 export function context(id, example, view, root) {
   const dir = moduleId(id)
   // Context is explicitly available while sources are broken. Check the
@@ -99,6 +108,7 @@ export function context(id, example, view, root) {
       validated: false,
       sources,
       check: command + ' check ' + id + ' --brief',
+      ...caseCheck(id, selected[0]),
     }
   }
   const materials = [
@@ -122,7 +132,7 @@ export function context(id, example, view, root) {
     examples:
       'At least two. Cover every command, each output value and each service request with input and afterMs. Include refusal or failure, plus a lost reply and automatic lookup per write.',
     check: command + ' check ' + id + ' --json',
-    one: command + ' check ' + id + ' --case <name> --json',
+    ...caseCheck(id, selected[0]),
     release: command + ' build',
     sourceBytes: Object.values(sources).reduce((n, s) => n + Buffer.byteLength(s), 0),
     sources,

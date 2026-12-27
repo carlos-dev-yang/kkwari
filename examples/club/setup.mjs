@@ -12,22 +12,34 @@ if (exists) {
 } else {
   // Read the entire source set before initializing. Never follow a template link.
   const files = new Map()
-  function collect(path, name) {
+  function collect(path, name, group) {
     const src = lstatSync(path)
     if (src.isDirectory()) {
-      for (const entry of readdirSync(path)) collect(join(path, entry), join(name, entry))
+      for (const entry of readdirSync(path)) collect(join(path, entry), join(name, entry), group)
     } else if (src.isFile() && src.nlink === 1) {
+      const rule = name.endsWith('.rs') || name.endsWith('/contract.json')
+      if (files.has(name) || (group && rule !== (group === 'workflows')))
+        throw Error('Conflicting workflow input: ' + path)
       files.set(name, readFileSync(path))
     } else throw Error('Expected a regular file without links: ' + name)
   }
-  if (!lstatSync(join(root, 'workflows')).isDirectory() || !lstatSync(join(root, 'host.json')).isFile())
-    throw Error('Missing club workflows or host.json')
-  collect(join(root, 'host.json'), 'host.json')
+  // Split sources in the sample, standard editable features in the installed app.
+  const groups = ['workflows', 'tests']
+  for (const group of groups)
+    if (!lstatSync(join(root, group)).isDirectory()) throw Error('Expected a directory: ' + group)
   for (const id of ['market', 'social', 'pulse', 'gallery']) {
-    collect(join(root, 'workflows', id), join('features', id))
+    const dest = join('features', id)
+    for (const group of groups) collect(join(root, group, id), dest, group)
     for (const file of ['contract.json', 'mod.rs', 'views.json'])
-      if (!files.has(join('features', id, file))) throw Error('Missing ' + id + '/' + file)
+      if (!files.has(join(dest, file))) throw Error('Missing ' + id + '/' + file)
+    if (![...files.keys()].some(name => name.startsWith(dest + '/cases/') && name.endsWith('.json')))
+      throw Error('Missing cases for ' + id)
+    if (files.has(join(dest, 'fixture.json')) === files.has(join(dest, 'fixture.mjs')))
+      throw Error('Expected one fixture for ' + id)
   }
+  // Write host.json last so an interrupted copy cannot look ready on the next setup.
+  if (!lstatSync(join(root, 'host.json')).isFile()) throw Error('Missing club host.json')
+  collect(join(root, 'host.json'), 'host.json')
   execFileSync(join(root, 'node_modules/.bin/kkwari'), ['init'], { cwd: root, stdio: 'inherit' })
   for (const [name, bytes] of files) {
     const path = join(engine, name)

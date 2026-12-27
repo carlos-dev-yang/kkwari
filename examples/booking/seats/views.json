@@ -1,5 +1,10 @@
 [
   {
+    "case": "capacity", "step": 2, "scope": "public", "grants": [],
+    "fields": ["seatCount", "confirmed", "requested", "capacity", "reason", "retryable"],
+    "actions": ["seats.review"]
+  },
+  {
     "case": "confirm", "step": 2, "scope": "public", "grants": [],
     "fields": ["seatCount", "confirmed"], "actions": ["seats.review", "seats.confirm"]
   },

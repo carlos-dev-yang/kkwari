@@ -45,7 +45,7 @@ function assemble() {
     })
   const cli = (...args) => JSON.parse(run('./node_modules/.bin/kkwari', args))
   const manifest = ['package.json', 'package-lock.json', 'setup.mjs', 'host.json']
-  for (const file of [...manifest, 'vendor', 'web', 'workflows', 'server'])
+  for (const file of [...manifest, 'vendor', 'web', 'workflows', 'tests', 'server'])
     cpSync(join(source, file), path(file), { recursive: true })
   const { packages } = JSON.parse(readFileSync(path('package-lock.json')))
   assert.deepEqual(Object.keys(packages).sort(), ['', 'node_modules/kkwari'])

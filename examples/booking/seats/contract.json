@@ -1,27 +1,36 @@
 {
   "version": 1,
   "edges": {
-    "blank": ["seatReview"],
-    "seatReview": ["seatReview", "seatConfirmed"],
+    "blank": ["seatReview", "seatDeclined"],
+    "seatReview": ["seatReview", "seatDeclined", "seatConfirmed"],
+    "seatDeclined": ["seatReview", "seatDeclined"],
     "seatConfirmed": []
   },
-  "output": { "seatCount": [1, 8], "confirmed": "bool" },
+  "output": {
+    "seatCount": [1, 8], "confirmed": "bool",
+    "requested": [1, 8], "capacity": [1, 8], "reason": "id", "retryable": "bool"
+  },
   "required": {
     "seatReview": ["seatCount", "confirmed"],
+    "seatDeclined": ["confirmed", "requested", "capacity", "reason", "retryable"],
     "seatConfirmed": ["seatCount", "confirmed"]
   },
   "view": {
     "grants": [],
     "columns": [
       { "path": "seatCount", "grant": "public", "unit": "count", "ko": "좌석 수", "en": "Seats" },
-      { "path": "confirmed", "grant": "public", "unit": "boolean", "ko": "확정 여부", "en": "Confirmed" }
+      { "path": "confirmed", "grant": "public", "unit": "boolean", "ko": "확정 여부", "en": "Confirmed" },
+      { "path": "requested", "grant": "public", "unit": "count", "ko": "requested", "en": "requested" },
+      { "path": "capacity", "grant": "public", "unit": "count", "ko": "capacity", "en": "capacity" },
+      { "path": "reason", "grant": "public", "unit": "id", "ko": "reason", "en": "reason" },
+      { "path": "retryable", "grant": "public", "unit": "boolean", "ko": "retryable", "en": "retryable" }
     ],
     "omit": []
   },
   "commands": [
     {
       "id": "Review", "action": "seats.review", "access": "local",
-      "scopes": ["public"], "from": ["blank", "seatReview"],
+      "scopes": ["public"], "from": ["blank", "seatReview", "seatDeclined"],
       "input": { "quantity": [1, 8] },
       "description": "Review a seat request for this meeting."
     },

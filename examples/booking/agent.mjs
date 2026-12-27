@@ -5,7 +5,7 @@ import { matchesReview } from './approval.mjs'
 const args = process.argv.slice(2)
 const confirm = args[0] === '--confirm'
 if (confirm) args.shift()
-if (!args.length || args.some(arg => !/^[0-9]+$/.test(arg) || !Number.isSafeInteger(Number(arg)))) {
+if (!args.length || args.some(arg => !/^(0|[1-9][0-9]*)$/.test(arg) || !Number.isSafeInteger(Number(arg)))) {
   console.error('Usage: node agent.mjs [--confirm] quantity [new-quantity ...]')
   process.exit(1)
 }
@@ -27,7 +27,7 @@ await withSeats(async ({ get, send }) => {
     // Reading again can recover the previous quantity, never a new approval.
     view = await get()
     if (!matchesReview(quantity, receipt, view)) {
-      return show('stopped', view, quantity, receipt.error?.code ?? 'Review changed')
+      return show('stopped', view, quantity, receipt.error?.code ?? receipt.code ?? 'Review changed')
     }
     show('review', view, quantity)
   }

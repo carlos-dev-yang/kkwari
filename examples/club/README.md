@@ -39,7 +39,7 @@ Change notices arrive over SSE for the feed and chart, and WebSocket for the car
 
 Stop with Ctrl+C. Run `npm start` again and use the new URL and codes. Keep `club.json` private. It retains carts, orders, posts and poll state. Sessions and request counters reset. The UI shows the latest 30 orders per account, 24 posts and four comments per post.
 
-The installer copies `workflows/` to `engine/features/` and `host.json` to `engine/host.json`. Edit those copies. Try this [cart review](workflows/market/cases/review.json) from the installed app, even with the Go server stopped.
+The installer copies `workflows/` to `engine/features/` and `host.json` to `engine/host.json`. Edit those copies. Try this [cart review](tests/market/cases/review.json) from the installed app, even with the Go server stopped.
 
 ```sh
 ./node_modules/.bin/kkwari context market --case review

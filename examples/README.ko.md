@@ -25,6 +25,6 @@
 | [인쇄 작업대](standalone/README.ko.md) | Node, POST | 재고를 조회하는 중에 화면을 바꿉니다. 조회 실패와 재시도, 401 응답 후 화면 정리를 확인합니다. |
 | [Print Club](club/README.ko.md) | Go, 세션과 실시간 갱신 | 서로 다른 브라우저 프로필로 로그인합니다. 한쪽에서 인쇄물 두 장을 56,000원에 주문하고 다른 쪽에서 실시간 매출을 확인합니다. 변경 사항은 로컬에 저장됩니다. |
 
-Print Club의 [업무 네 가지](club/workflows/README.md) 중 하나만 살펴봐도 됩니다. 먼저 [커뮤니티 정렬](club/workflows/social/cases/sort.json)에서 서버에 다시 요청하지 않고 순서가 바뀌는 과정을 보세요. 저장이 필요한 경우에는 [주문 응답 유실](club/workflows/market/cases/lost.json)에서 원래 요청 번호로 처리 결과를 확인하는 과정을 따라가세요.
+Print Club의 [업무 네 가지](club/workflows/README.md) 중 하나만 살펴봐도 됩니다. 먼저 [커뮤니티 정렬](club/tests/social/cases/sort.json)에서 서버에 다시 요청하지 않고 순서가 바뀌는 과정을 보세요. 저장이 필요한 경우에는 [주문 응답 유실](club/tests/market/cases/lost.json)에서 원래 요청 번호로 처리 결과를 확인하는 과정을 따라가세요.
 
 직접 운영하는 서비스에 연결하려면 [호스트 규격](../packages/kkwari/HOST.ko.md)을 참고하세요.

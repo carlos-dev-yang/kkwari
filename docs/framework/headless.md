@@ -8,7 +8,9 @@ Try the [seat booking exercise](../../examples/booking/README.md) to compare a w
 
 1. Read the available actions and their input schemas with `view_get`. The schema may allow 1–8 while the room holds four.
 2. Discard any previous approval on a new request. If the user explicitly requested confirmation and this review succeeded, compare both the reviewed and current quantities with the request. Confirm only if the current `revision` matches the review in this session and `seats.confirm` is available.
-3. On `INVALID_INPUT` or `STALE_VIEW`, read again and stop. If five seats were refused, the previous four and their confirmation action can remain. Never substitute four or repeat the same request. A read cannot grant approval.
+3. Requesting five after reviewing four returns `UNAVAILABLE` with reason `CAPACITY_EXCEEDED`. Four remain unconfirmed, the revision changes and only `seats.review` is available. Confirmation returns `STALE_VIEW` with the previous revision and `NOT_ALLOWED` with the revision from a fresh read.
+4. For an exact request, read again after a refusal and stop. Only if the user accepts the room’s capacity may you review that quantity once, after checking that the refusal and current view agree on `capacity`. Stop if the limit is missing or inconsistent. Never repeat the same request.
+5. Quantities 0 and 9 fail input validation with `OUT_OF_RANGE`. Never reuse approval even if the revision and confirmation action stay unchanged. On an input error or `STALE_VIEW`, read again and stop.
 
 The [example client](../../examples/booking/agent.mjs) implements these checks. A client connected directly to MCP must implement its own checks.
 

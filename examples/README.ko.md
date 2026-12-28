@@ -6,6 +6,24 @@
 
 각 안내는 복제한 저장소에서 시작합니다. CLI는 별도 앱에 설치해 실행합니다. 예제는 npm 패키지에 포함되지 않습니다.
 
+## 한 번에 비교하기
+
+저장소 루트에서 [실행 환경](../docs/framework/README.ko.md#한-번만-준비하기)을 준비한 뒤 실행합니다.
+
+```sh
+npm run demo
+```
+
+[비교 스크립트](compare.mjs)가 임시 앱에 패키지를 설치하고 실제 CLI와 MCP를 호출합니다. 7석만 요청한 경우와 정원까지 허용한 경우, 52쪽 제본 거절, 배송비를 포함한 [인쇄 견적](print/README.ko.md)을 대조합니다. 대안 선택은 미리 정한 조건으로 실행하며 모델과 API 키를 사용하지 않습니다.
+
+| 단독 설치 | CLI · MCP | Chromium 포함 |
+| --- | --- | --- |
+| [좌석](booking/README.ko.md) | `npm run demo -- seats` | `npm run demo -- seats --web --keep` |
+| [제본](../docs/framework/booklet.ko.md) | `npm run demo -- booklet` | 전용 화면이 없어 `--web`을 지원하지 않습니다. |
+| [인쇄 견적](print/README.ko.md) | `npm run demo -- quote` | `npm run demo -- quote --web --keep` |
+
+`--keep`을 붙이면 임시 앱과 `comparison.json`의 위치를 출력하고 종료 후에도 보존합니다. [브라우저 준비](print/README.ko.md) 후 `--web --keep`으로 실행하면 출력된 `cd`와 Python 명령으로 [화면](http://127.0.0.1:8080/)을 열 수 있습니다. `npm run demo -- --web --keep`은 세 업무를 한 앱에 설치하고 좌석과 견적 화면을 검사한 뒤 견적 화면을 남깁니다.
+
 ## 백엔드 없이 실행하기
 
 | 예제 | 확인할 결과 |
@@ -13,6 +31,7 @@
 | [카운터](../README.ko.md#소스에서-카운터-실행하기) | 터미널에서 1을 더하면 초기화 동작이 생깁니다. [스크립트나 MCP 클라이언트](../docs/framework/headless.ko.md)에서도 같은 규칙을 사용합니다. |
 | [제본](../docs/framework/booklet.ko.md) | 제본 한도를 48쪽에서 40쪽으로 낮춥니다. 41쪽을 거절해도 직전 계획이 유지되는지 브라우저 없이 확인합니다. |
 | [좌석 예약](booking/README.ko.md) | Rust에서 정원을 한 번 바꾼 뒤 MCP와 브라우저가 같은 수량을 거절하는지 확인합니다. 패널을 닫으면 그 패널이 보관한 승인만 만료됩니다. |
+| [인쇄 견적](print/README.ko.md) | 수량과 예산을 검토하고, 허용된 경우에만 배송비를 포함한 대안을 새로 검토한 뒤 확정합니다. |
 | [React·Vue·DOM](renderers/README.ko.md) | 세 화면에서 1씩 더합니다. 모두 떼고 1을 더한 뒤 다시 붙이면 세 화면 모두 **4**를 표시합니다. |
 
 ## 로컬 서비스 연결하기

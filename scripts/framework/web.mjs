@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { archiveName } from './release.mjs'
 import { block } from './guides.mjs'
+import { compare } from '../../examples/compare.mjs'
 
 const repo = resolve(import.meta.dirname, '../..')
 const work = mkdtempSync(join(tmpdir(), 'kkwari browser install '))
@@ -88,7 +89,7 @@ try {
   test('packages/kkwari/test/renderers.mjs', project, meter)
   test('packages/kkwari/test/sdk-browser.mjs', sdk, meter)
   test('packages/kkwari/test/headless-browser.mjs')
-  test('scripts/framework/booking.mjs', tar)
+  await compare(tar, { web: true })
   test('packages/kkwari/test/reads-browser.mjs', tar, process.env.KKWARI_BROWSERS ?? 'chromium')
   test('examples/standalone/test/browser.mjs', project)
   test('examples/standalone/test/startup.mjs', meter, sdk)

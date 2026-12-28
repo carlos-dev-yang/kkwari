@@ -1,6 +1,6 @@
 # Confirm two seats on the web and through MCP
 
-[한국어](README.ko.md) · [Examples](../README.md)
+[한국어](README.ko.md) · [Examples](../README.md) · [Print quote](../print/README.md)
 
 A person reviews the quantity on a web page. An agent reads current values, available actions and input schemas through MCP. Both run the [same Rust rules](seats/mod.rs) in separate sessions. This example keeps state in memory and never reserves seats on a server.
 
@@ -8,7 +8,7 @@ A person reviews the quantity on a web page. An agent reads current values, avai
 | --- | --- | --- |
 | Review two seats | Click **Review**. Both panels show `2 under review`. | Discover the action with `view_get`, then use `view_send` to call `seats.review` with quantity 2. |
 | Confirm two seats | Click **Confirm**. Both panels show `2 confirmed` and the button becomes disabled. | If the review still matches, send `seats.confirm` with the reviewed `revision`. The result includes `confirmed: true` and no further actions. |
-| Review four seats, then request five | The input shows 5. Both panels still show four seats under review. Confirmation is disabled. | On `INVALID_INPUT`, read again. Report the requested five and the retained four, then stop. |
+| Review four seats, then request five | The input shows 5. Both panels still show four seats under review. Confirmation is disabled. | On `UNAVAILABLE` with reason `CAPACITY_EXCEEDED`, read again. Report the requested five and the retained four, then stop. |
 
 ## Prepare a separate app
 
@@ -24,12 +24,12 @@ npm install --ignore-scripts --save-dev "$repo/dist/framework/kkwari-0.1.0.tgz"
 cp -R "$repo/examples/booking/seats" engine/features/
 ./node_modules/.bin/kkwari context seats --case confirm
 ./node_modules/.bin/kkwari check seats --brief
-cp "$repo/examples/booking/agent.mjs" "$repo/examples/booking/mcp.mjs" "$repo/examples/booking/approval.mjs" .
+cp "$repo/examples/booking/agent.mjs" "$repo/examples/tools.mjs" "$repo/examples/booking/approval.mjs" .
 ```
 
 ## Try MCP first
 
-The [example client](agent.mjs) calls the [two MCP tools](mcp.mjs) an agent would use. It needs no model or API key. Each command starts a new process. Multiple quantities in one command request successive reviews in the same session. Only `--confirm` authorizes confirmation of the last quantity.
+The [example client](agent.mjs) calls the [two MCP tools](../tools.mjs) an agent would use. It needs no model or API key. Each command starts a new process. Multiple quantities in one command request successive reviews in the same session. Only `--confirm` authorizes confirmation of the last quantity.
 
 ```sh
 node agent.mjs 2
@@ -40,12 +40,23 @@ node agent.mjs --confirm 4 5
 The first command stops after review. The second confirms two seats. The last command demonstrates a refusal and exits with status 1. Its final line is shown below.
 
 ```json
-{"step":"stopped","requested":5,"row":{"confirmed":false,"seatCount":4},"actions":["seats.review"],"error":"INVALID_INPUT"}
+{"step":"stopped","requested":5,"row":{"capacity":4,"confirmed":false,"reason":"CAPACITY_EXCEEDED","requested":5,"retryable":false,"seatCount":4},"actions":["seats.review"],"error":"UNAVAILABLE"}
 ```
 
-**An available action can still apply to an earlier request.** As the [capacity case](seats/cases/capacity.json) shows, the underlying MCP view still offers confirmation of four seats. The client summarizes only the choices that apply to the new request. The [check shared with the page](approval.mjs) requires a successful review of the requested quantity and a matching current quantity and revision.
+In the [capacity case](seats/cases/capacity.json), refusing five leaves four unconfirmed and changes the `revision`. Only `seats.review` remains available. Sending `seats.confirm` with the old revision returns `STALE_VIEW`. Using the new revision from a fresh read returns `NOT_ALLOWED`.
 
-To try an AI agent, use the app directory in the [MCP configuration](../../docs/framework/headless.md) and set the arguments to `["mcp","seats"]`. An agent connected directly to MCP bypasses the example client. Try this prompt.
+Quantities 0 and 9 fail input validation with `OUT_OF_RANGE`. The revision and previous actions stay unchanged. The [check shared with the page](approval.mjs) requires a successful review of the requested quantity and a matching current quantity and revision.
+
+**Compare an exact request for seven seats with permission to accept the room’s capacity.**
+
+```sh
+node agent.mjs --confirm 7
+node agent.mjs --confirm --allow-capacity 7
+```
+
+The first command stops when seven is refused. Use the second only if the user allows that alternative. When the refusal and a fresh read agree on `capacity`, the client reviews that quantity once and confirms only if the new review is still valid. A missing or conflicting limit stops the client.
+
+To try an AI agent, use the app directory in the [MCP configuration](../../docs/framework/headless.md) and set the arguments to `["mcp","seats"]`. An agent connected directly to MCP bypasses the example client. A new review of four can enable confirmation again. The caller must check that the user authorized the substitution and confirmation. See the [consent check](../../scripts/framework/booking-headless.mjs). Try this prompt.
 
 > Review and confirm exactly two seats for this meeting. Confirm only if review succeeded, the current count is two and the revision still matches that review. If refused or stale, read the current state again, explain what happened and stop. Do not substitute a quantity or retry the same request.
 
@@ -77,13 +88,33 @@ The [contract](seats/contract.json) accepts quantities 1–8 for review. The roo
 ./node_modules/.bin/kkwari context seats --case capacity
 ```
 
-In `engine/features/seats/cases/capacity.json` set the first quantity to 3, the second to 4 and the final `seatCount` to 3. Update the case name too. Refusing four should leave three seats under review. Check the old rule.
+Replace `engine/features/seats/cases/capacity.json` in the temporary app with the following case. Refusing four should leave three seats under review.
+
+```json
+{
+  "name": "Four seats refused, three still under review",
+  "scope": "public",
+  "steps": [
+    { "action": "seats.review", "input": { "quantity": 3 } },
+    { "action": "seats.review", "input": { "quantity": 4 } }
+  ],
+  "expect": {
+    "phases": ["blank", "seatReview", "seatDeclined"],
+    "code": "UNAVAILABLE", "reason": "CAPACITY_EXCEEDED", "retryable": false,
+    "requested": 4, "capacity": 3,
+    "seatCount": 3, "confirmed": false,
+    "actions": ["seats.review"], "effects": []
+  }
+}
+```
+
+Check the old rule.
 
 ```sh
 ./node_modules/.bin/kkwari check seats --case capacity --brief
 ```
 
-The old rule first differs at `$.steps[1].reject`. Change `quantity > 4` to `quantity > 3` in `engine/features/seats/mod.rs`, then rerun the checks and rebuild.
+The old rule still offers confirmation of four seats, so the first difference is at `$.expect.actions[1]`. Change `const CAPACITY: u32 = 4;` to `const CAPACITY: u32 = 3;` in `engine/features/seats/mod.rs`, then rerun the checks and rebuild.
 
 ```sh
 ./node_modules/.bin/kkwari check seats --case capacity --brief
@@ -92,4 +123,4 @@ The old rule first differs at `$.steps[1].reject`. Change `quantity > 4` to `qua
 node agent.mjs --confirm 3 4
 ```
 
-The last command should leave three seats under review and exit with status 1. Restart the Python server above and reload the page to try the same sequence.
+The last command should leave three seats under review and exit with status 1. Running `node agent.mjs --confirm --allow-capacity 7` now reviews and confirms three seats. Restart the Python server above and reload the page to try the same sequence.

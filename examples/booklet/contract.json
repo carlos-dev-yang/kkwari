@@ -1,21 +1,33 @@
 {
   "version": 1,
-  "edges": { "blank": ["planned"], "planned": ["planned"] },
-  "types": { "Layout": { "sheets": [1, 16], "blanks": [0, 3] } },
-  "required": { "planned": ["layout"] },
-  "output": { "layout": "Layout" },
+  "edges": {
+    "blank": ["planned", "declined"],
+    "planned": ["planned", "declined"],
+    "declined": ["planned", "declined"]
+  },
+  "types": {
+    "Layout": { "plannedPages": [1, 64], "sheets": [1, 16], "blanks": [0, 3] },
+    "BinderLimit": { "requested": [1, 64], "capacity": [1, 64], "reason": "id", "retryable": "bool" }
+  },
+  "required": { "planned": ["layout"], "declined": ["binderLimit"] },
+  "output": { "layout": "Layout", "binderLimit": "BinderLimit" },
   "view": {
     "grants": [],
     "columns": [
+      { "path": "layout.plannedPages", "grant": "public", "unit": "count", "ko": "계획 쪽수", "en": "Planned pages" },
       { "path": "layout.sheets", "grant": "public", "unit": "sheet", "ko": "용지", "en": "Sheets" },
-      { "path": "layout.blanks", "grant": "public", "unit": "count", "ko": "빈 쪽", "en": "Blank pages" }
+      { "path": "layout.blanks", "grant": "public", "unit": "count", "ko": "빈 쪽", "en": "Blank pages" },
+      { "path": "binderLimit.requested", "grant": "public", "unit": "count", "ko": "요청 쪽수", "en": "Requested pages" },
+      { "path": "binderLimit.capacity", "grant": "public", "unit": "count", "ko": "최대 쪽수", "en": "Page limit" },
+      { "path": "binderLimit.reason", "grant": "public", "unit": "id", "ko": "거절 사유", "en": "Reason" },
+      { "path": "binderLimit.retryable", "grant": "public", "unit": "boolean", "ko": "재시도 가능", "en": "Retryable" }
     ],
     "omit": []
   },
   "commands": [
     {
       "id": "Plan", "action": "booklet.plan", "access": "local",
-      "scopes": ["public", "propose", "review"], "from": ["blank", "planned"],
+      "scopes": ["public", "propose", "review"], "from": ["blank", "planned", "declined"],
       "input": { "pages": [1, 64] },
       "description": "Plan a folded booklet if the binder can handle the page count."
     }

@@ -80,7 +80,8 @@ After `init`, point the agent to the app's `engine/AGENTS.md`. The [package guid
 | Scenario | Expected behavior |
 | --- | --- |
 | Input outside the schema | Validation stops before execution. Test the invalid input separately through the public CLI for local actions or the browser for hosted ones. |
-| Refusal | Use step `reject` with `NOT_ALLOWED` for an unavailable action or `INVALID_INPUT` for an input that breaks a rule. Check what remains unchanged. |
+| Refusal without a state change | Use step `reject` with `NOT_ALLOWED` for an unavailable action or `INVALID_INPUT` for an input that breaks a rule. Check what remains unchanged. |
+| Business refusal changes phase | The [seat rule](../../examples/booking/seats/mod.rs) returns `Ok(Change::to(Phase::SeatDeclined).error(Problem::Unavailable))`. Omit step `reject`. Check `expect.code` (`UNAVAILABLE`), `expect.phases`, the reason and `expect.actions` in the [case](../../examples/booking/seats/cases/capacity.json). Check visible `fields` and `actions` in [`views.json`](../../examples/booking/seats/views.json). |
 | Service failure | Set `faults.malformed` or `faults.offline` to `true` on the step. Omit `reject`. Check the error in `expect.code`. A step's `expect` compares the entire result. The final `expect` compares the keys you specify. |
 | Lost write reply | Use `faults.drop` on the write. In `expect.requests`, assert a single write followed by an automatic lookup with the same reference. |
 
@@ -153,6 +154,8 @@ A package version can cover several application builds. Keep a complete `dist/kk
 ## Use a process or agent
 
 Use `./node_modules/.bin/kkwari run meter` for JSON lines or `./node_modules/.bin/kkwari mcp meter` for MCP over stdio. Both require a public workflow with local actions only. Each process has its own state and does not inherit the browser session. The [headless examples](headless.md) show how to obtain the current actions and revision. After a refusal, read again and check the user's intent before acting. An available action may still apply to a previous value.
+
+Each client, including a direct MCP client, must check user consent before substituting a value or confirming it. The public local examples do not authenticate users or place orders.
 
 ## Automate verification
 

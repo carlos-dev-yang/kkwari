@@ -45,7 +45,7 @@ async function reviewSeats(review) {
       intent = undefined
       const row = request.receipt.rows[0]
       status.textContent = 'seats.review rejected · ' + (row?.reason
-        ? row.reason + ' · ' + row.requested + ' / ' + row.capacity
+        ? row.reason + ' · requested=' + row.requested + ' · capacity=' + row.capacity
         : request.receipt.code)
     } else status.textContent = 'seats.review accepted'
   } catch (error) {

@@ -1,0 +1,18 @@
+{
+  "name": "Shipping puts even one print over budget and clears the earlier suggestion",
+  "scope": "public",
+  "steps": [
+    { "action": "quote.review", "input": { "quantity": 3, "budgetKrw": 50000 } },
+    { "action": "quote.review", "input": { "quantity": 2, "budgetKrw": 26000 } }
+  ],
+  "expect": {
+    "phases": ["blank", "quoteDeclined", "quoteDeclined"],
+    "code": "UNAVAILABLE",
+    "refusal": { "reason": "BUDGET_EXCEEDED", "retryable": false, "maxAffordableQuantity": 0, "minimumTotalKrw": 27000 },
+    "estimate": {
+      "quantity": 2, "budgetKrw": 26000, "confirmed": false,
+      "subtotalKrw": 48000, "shippingKrw": 3000, "totalKrw": 51000
+    },
+    "actions": ["quote.review"], "effects": []
+  }
+}

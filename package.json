@@ -11,6 +11,7 @@
   },
   "scripts": {
     "test": "npm run check",
+    "demo": "npm run pack:framework && node examples/compare.mjs",
     "check": "npm run test:source && npm run test:rust && npm run test:framework",
     "verify": "npm run check && npm run test:framework:web && npm run test:site && npm run test:club",
     "test:source": "node --test scripts/hygiene.test.mjs tests/*.test.mjs",
@@ -18,7 +19,7 @@
     "prepack": "node scripts/framework/repository-only.mjs",
     "pack:framework": "node scripts/framework/pack.mjs --brief",
     "test:framework": "cargo fetch --locked && npm run pack:framework && node --test --test-concurrency=1 scripts/framework/*.test.mjs packages/kkwari/test/*.test.mjs && node packages/kkwari/test/consumer.mjs && node examples/standalone/test/server.mjs",
-    "test:framework:web": "npm run pack:framework && node scripts/framework/web.mjs",
+    "test:framework:web": "npm run pack:framework && node scripts/framework/web.mjs && node scripts/framework/demo.test.mjs --web",
     "test:framework:existing": "npm run pack:framework && node scripts/framework/existing-ui.mjs",
     "test:club": "npm run pack:framework && node --test --test-concurrency=1 scripts/club/*.test.mjs && node scripts/club/verify.mjs",
     "test:site": "node --test docs/site/test/*.test.mjs && node docs/site/test/browser.mjs && node docs/site/test/feedback.mjs && npm run pack:framework && node docs/site/test/installed.mjs dist/framework/kkwari-0.1.0.tgz"

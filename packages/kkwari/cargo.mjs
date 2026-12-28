@@ -75,10 +75,11 @@ strip = "symbols"
 fn main() {
     let engine = Path::new(env!("CARGO_MANIFEST_DIR"));
     println!("cargo:rerun-if-env-changed=KKWARI_APP_INPUTS");
-    if let Ok(stamp) = std::env::var("KKWARI_APP_INPUTS") {
-        if stamp.len() == 64 && stamp.bytes().all(|b| b.is_ascii_hexdigit()) {
-            println!("cargo:rustc-env=KKWARI_APP_INPUTS={stamp}");
-        }
+    if let Ok(stamp) = std::env::var("KKWARI_APP_INPUTS")
+        && stamp.len() == 64
+        && stamp.bytes().all(|b| b.is_ascii_hexdigit())
+    {
+        println!("cargo:rustc-env=KKWARI_APP_INPUTS={stamp}");
     }
     let only = if cfg!(feature = "kkwari-focus") {
         println!("cargo:rerun-if-env-changed=KKWARI_APP_ONLY");

@@ -80,7 +80,8 @@ CLI는 선택한 업무, 공유 규칙, Cargo가 해석한 로컬 의존성의 �
 | 상황 | 확인 방법 |
 | --- | --- |
 | 계약 범위를 벗어난 입력 | 사례 실행 전에 검증이 중단됩니다. 공개 로컬 업무는 CLI에서, 호스트를 쓰는 업무는 브라우저에서 해당 입력을 별도로 시험하세요. |
-| 명령 거절 | 허용되지 않은 동작은 단계의 `reject`에 `NOT_ALLOWED`를, 업무 규칙을 위반한 입력은 `INVALID_INPUT`을 적습니다. 거절 후 유지되는 값과 동작을 확인합니다. |
+| 상태를 유지하는 명령 거절 | 허용되지 않은 동작은 단계의 `reject`에 `NOT_ALLOWED`를, 업무 규칙을 위반한 입력은 `INVALID_INPUT`을 적습니다. 거절 후 유지되는 값과 동작을 확인합니다. |
+| 새 단계로 전이하는 업무 거절 | [좌석 규칙](../../examples/booking/seats/mod.rs)은 `Ok(Change::to(Phase::SeatDeclined).error(Problem::Unavailable))`을 반환합니다. 단계의 `reject`는 생략합니다. [사례](../../examples/booking/seats/cases/capacity.json)에서 `expect.code`(`UNAVAILABLE`), `expect.phases`, 거절 사유와 `expect.actions`를 확인하고 [`views.json`](../../examples/booking/seats/views.json)에서 공개할 `fields`와 `actions`를 검증합니다. |
 | 외부 서비스 실패 | 단계의 `faults.malformed` 또는 `faults.offline`을 `true`로 설정하고 `reject`는 생략합니다. `expect.code`로 오류를 확인합니다. 단계별 `expect`는 해당 시점의 전체 결과를, 최상위 `expect`는 명시한 키를 대조합니다. |
 | 쓰기 응답 유실 | 쓰기 단계에 `faults.drop`을 설정합니다. `expect.requests`에서 한 번만 쓰고 같은 참조로 결과를 자동 조회하는지 확인합니다. |
 
@@ -153,6 +154,8 @@ HTTPS 또는 localhost에서 생성 폴더 전체를 같은 버전으로 제공�
 ## 화면 없는 실행과 에이전트
 
 `./node_modules/.bin/kkwari run meter`는 JSON 줄 입력을 받고 `./node_modules/.bin/kkwari mcp meter`는 MCP 표준 입출력을 사용합니다. 두 명령 모두 로컬 동작만 있는 공개 업무에 한정합니다. 프로세스마다 독립된 상태를 유지하며 브라우저 세션을 이어받지 않습니다. [실행 예제](headless.ko.md)에서 현재 동작과 리비전을 읽는 방법을 확인하세요. 거절 뒤에는 이전 값에 대한 동작이 남을 수 있으므로 다시 조회해 사용자 요청과 대조한 뒤 실행하세요.
+
+MCP에 직접 연결한 클라이언트를 포함해 각 클라이언트가 대안을 선택하거나 확정하기 전에 사용자 동의를 확인해야 합니다. 공개 로컬 예제는 사용자를 인증하거나 실제 주문을 전송하지 않습니다.
 
 ## 빌드 자동화
 

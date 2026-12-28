@@ -31,7 +31,8 @@ Preserve independent acceptance tests. Never regenerate expectations from a run.
 | Situation | What to check |
 | --- | --- |
 | Input outside the schema | The case itself fails validation. Test the invalid input separately at the CLI or browser boundary. |
-| Command refused | Use step `reject` with `NOT_ALLOWED` for an unavailable action or `INVALID_INPUT` for a rule violation. Check the previous value and actions. Omit `faults`. |
+| Command refused without a state change | Use step `reject` with `NOT_ALLOWED` for an unavailable action or `INVALID_INPUT` for a rule violation. Check the previous value and actions. Omit `faults`. |
+| Business refusal changes phase | Declare the transition and public reason in `contract.json`. For example, return `Ok(Change::to(Phase::SeatDeclined).error(Problem::Unavailable))` in Rust. Omit step `reject`. Check `expect.code` (`UNAVAILABLE`), `expect.phases`, the reason and `expect.actions` in the case. Check visible `fields` and `actions` in `views.json`. |
 | Accepted read fails | On a stock read, `"faults":{"malformed":true}` produces `INVALID_RESPONSE` and `"faults":{"offline":true}` produces `TRANSPORT`. Assert the error in `expect.code`. A step's `expect` compares the entire result at that step. |
 | Write reply lost | Set `"faults":{"drop":true}`. Expect one write and its automatic recovery read with the original reference in `expect.requests`. |
 
@@ -71,6 +72,10 @@ function with the user's input. A receipt identifies one submission. A
 subscription supplies current state and may skip intermediate values.
 Call `screen.detach()` on removal. Retained actions reject with `STALE_VIEW`.
 A shared Reader’s unsubscribe alone leaves actions usable.
+
+Each client, including a direct MCP client, must check user consent before
+substituting a value or confirming it. The public local examples do not
+authenticate users or place orders.
 
 An offered action can still refer to an earlier request after a refusal.
 Invalidate prior approval on a new request or refusal. Confirm only after

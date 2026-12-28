@@ -1,0 +1,35 @@
+{
+  "name": "Review and confirm two prints at the exact budget including shipping",
+  "scope": "public",
+  "steps": [
+    { "action": "quote.review", "input": { "quantity": 4, "budgetKrw": 51000 },
+      "expect": {
+        "phase": "quoteDeclined", "code": "UNAVAILABLE",
+        "refusal": { "reason": "BUDGET_EXCEEDED", "retryable": false, "maxAffordableQuantity": 2, "minimumTotalKrw": 27000 },
+        "estimate": {
+          "quantity": 4, "budgetKrw": 51000, "confirmed": false,
+          "subtotalKrw": 96000, "shippingKrw": 0, "totalKrw": 96000
+        },
+        "alternative": { "alternativeShippingKrw": 3000, "alternativeTotalKrw": 51000 },
+        "actions": ["quote.review"]
+      } },
+    { "action": "quote.review", "input": { "quantity": 2, "budgetKrw": 51000 },
+      "expect": {
+        "phase": "quoteReview",
+        "estimate": {
+          "quantity": 2, "budgetKrw": 51000, "confirmed": false,
+          "subtotalKrw": 48000, "shippingKrw": 3000, "totalKrw": 51000
+        },
+        "actions": ["quote.review", "quote.confirm"]
+      } },
+    { "action": "quote.confirm" }
+  ],
+  "expect": {
+    "phases": ["blank", "quoteDeclined", "quoteReview", "quoteConfirmed"],
+    "estimate": {
+      "quantity": 2, "budgetKrw": 51000, "confirmed": true,
+      "subtotalKrw": 48000, "shippingKrw": 3000, "totalKrw": 51000
+    },
+    "actions": [], "effects": []
+  }
+}

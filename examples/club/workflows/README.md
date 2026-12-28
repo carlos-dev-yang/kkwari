@@ -1,6 +1,6 @@
 # Print Club workflows
 
-The [local installation](../README.md) copies these four workflows to `engine/features/` and installs the app’s host settings. **Edit the copies in `engine/features/` in the new app.** Setup keeps existing engine files.
+The [local installation](../README.md) combines these four workflows and their [checks](../tests/) in `engine/features/` and installs the app’s host settings. **Edit the copies in `engine/features/` in the new app.** Setup keeps existing engine files.
 
 Each workflow owns its Rust rules, contract, scenarios, offline service and expected views. These contracts require a signed-in session with the `review` scope for browser use.
 

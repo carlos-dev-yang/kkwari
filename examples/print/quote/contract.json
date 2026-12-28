@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "edges": {
+    "blank": ["quoteReview", "quoteDeclined"],
+    "quoteReview": ["quoteReview", "quoteDeclined", "quoteConfirmed"],
+    "quoteDeclined": ["quoteReview", "quoteDeclined"],
+    "quoteConfirmed": []
+  },
+  "types": {
+    "Estimate": {
+      "quantity": [1, 10], "budgetKrw": [0, 1000000], "confirmed": "bool",
+      "subtotalKrw": [0, 1000000], "shippingKrw": [0, 1000000], "totalKrw": [0, 1000000]
+    },
+    "Refusal": {
+      "reason": "id", "retryable": "bool",
+      "maxAffordableQuantity": [0, 10], "minimumTotalKrw": [1, 1000000]
+    },
+    "Alternative": { "alternativeShippingKrw": [0, 1000000], "alternativeTotalKrw": [1, 1000000] }
+  },
+  "output": { "estimate": "Estimate", "refusal": "Refusal", "alternative": "Alternative" },
+  "required": {
+    "quoteReview": ["estimate"],
+    "quoteDeclined": ["estimate", "refusal"],
+    "quoteConfirmed": ["estimate"]
+  },
+  "view": {
+    "grants": [],
+    "columns": [
+      { "path": "estimate.quantity", "grant": "public", "unit": "count", "ko": "수량", "en": "Quantity" },
+      { "path": "estimate.budgetKrw", "grant": "public", "unit": "KRW", "ko": "예산", "en": "Budget" },
+      { "path": "estimate.subtotalKrw", "grant": "public", "unit": "KRW", "ko": "인쇄물 금액", "en": "Subtotal" },
+      { "path": "estimate.shippingKrw", "grant": "public", "unit": "KRW", "ko": "배송비", "en": "Shipping" },
+      { "path": "estimate.totalKrw", "grant": "public", "unit": "KRW", "ko": "합계", "en": "Total" },
+      { "path": "estimate.confirmed", "grant": "public", "unit": "boolean", "ko": "확정 여부", "en": "Confirmed" },
+      { "path": "refusal.reason", "grant": "public", "unit": "id", "ko": "거절 사유", "en": "Reason" },
+      { "path": "refusal.retryable", "grant": "public", "unit": "boolean", "ko": "재시도 가능", "en": "Retryable" },
+      { "path": "refusal.maxAffordableQuantity", "grant": "public", "unit": "count", "ko": "예산 내 최대 수량", "en": "Maximum affordable quantity" },
+      { "path": "refusal.minimumTotalKrw", "grant": "public", "unit": "KRW", "ko": "배송비 포함 최소 금액", "en": "Minimum total including shipping" },
+      { "path": "alternative.alternativeShippingKrw", "grant": "public", "unit": "KRW", "ko": "대안 배송비", "en": "Alternative shipping" },
+      { "path": "alternative.alternativeTotalKrw", "grant": "public", "unit": "KRW", "ko": "대안 합계", "en": "Alternative total" }
+    ],
+    "omit": []
+  },
+  "commands": [
+    {
+      "id": "Review", "action": "quote.review", "access": "local", "scopes": ["public"],
+      "from": ["blank", "quoteReview", "quoteDeclined"],
+      "input": { "quantity": [1, 10], "budgetKrw": [0, 1000000] },
+      "description": "Review a Coast print quote including shipping. Review a suggested quantity separately if authorized."
+    },
+    {
+      "id": "Confirm", "action": "quote.confirm", "access": "local", "scopes": ["public"],
+      "from": ["quoteReview"], "input": {},
+      "description": "Confirm the reviewed quote locally with explicit approval. No purchase or payment."
+    }
+  ]
+}

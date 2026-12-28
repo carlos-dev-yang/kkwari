@@ -1,7 +1,12 @@
 [
   {
     "case": "plan", "step": 1, "scope": "public", "grants": [],
-    "fields": ["sheets", "blanks"],
+    "fields": ["plannedPages", "sheets", "blanks"],
+    "actions": ["booklet.plan"]
+  },
+  {
+    "case": "reject", "step": 2, "scope": "public", "grants": [],
+    "fields": ["plannedPages", "sheets", "blanks", "requested", "capacity", "reason", "retryable"],
     "actions": ["booklet.plan"]
   }
 ]

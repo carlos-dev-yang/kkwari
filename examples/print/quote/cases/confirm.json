@@ -1,0 +1,26 @@
+{
+  "name": "A suggested quantity requires a separate review and explicit confirmation",
+  "scope": "public",
+  "steps": [
+    { "action": "quote.review", "input": { "quantity": 3, "budgetKrw": 50000 } },
+    { "action": "quote.review", "input": { "quantity": 1, "budgetKrw": 50000 },
+      "expect": {
+        "phase": "quoteReview",
+        "estimate": {
+          "quantity": 1, "budgetKrw": 50000, "confirmed": false,
+          "subtotalKrw": 24000, "shippingKrw": 3000, "totalKrw": 27000
+        },
+        "actions": ["quote.review", "quote.confirm"]
+      } },
+    { "action": "quote.confirm" },
+    { "action": "quote.confirm", "reject": "NOT_ALLOWED" }
+  ],
+  "expect": {
+    "phases": ["blank", "quoteDeclined", "quoteReview", "quoteConfirmed", "quoteConfirmed"],
+    "estimate": {
+      "quantity": 1, "budgetKrw": 50000, "confirmed": true,
+      "subtotalKrw": 24000, "shippingKrw": 3000, "totalKrw": 27000
+    },
+    "actions": [], "effects": []
+  }
+}

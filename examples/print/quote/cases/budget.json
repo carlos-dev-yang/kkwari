@@ -1,0 +1,28 @@
+{
+  "name": "A rejected edit cancels approval and offers the largest affordable quantity",
+  "scope": "public",
+  "steps": [
+    { "action": "quote.review", "input": { "quantity": 2, "budgetKrw": 51000 },
+      "expect": {
+        "phase": "quoteReview",
+        "estimate": {
+          "quantity": 2, "budgetKrw": 51000, "confirmed": false,
+          "subtotalKrw": 48000, "shippingKrw": 3000, "totalKrw": 51000
+        },
+        "actions": ["quote.review", "quote.confirm"]
+      } },
+    { "action": "quote.review", "input": { "quantity": 3, "budgetKrw": 50000 } },
+    { "action": "quote.confirm", "reject": "NOT_ALLOWED" }
+  ],
+  "expect": {
+    "phases": ["blank", "quoteReview", "quoteDeclined", "quoteDeclined"],
+    "code": "UNAVAILABLE",
+    "refusal": { "reason": "BUDGET_EXCEEDED", "retryable": false, "maxAffordableQuantity": 1, "minimumTotalKrw": 27000 },
+    "estimate": {
+      "quantity": 3, "budgetKrw": 50000, "confirmed": false,
+      "subtotalKrw": 72000, "shippingKrw": 0, "totalKrw": 72000
+    },
+    "alternative": { "alternativeShippingKrw": 3000, "alternativeTotalKrw": 27000 },
+    "actions": ["quote.review"], "effects": []
+  }
+}

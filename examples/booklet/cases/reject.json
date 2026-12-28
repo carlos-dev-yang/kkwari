@@ -3,12 +3,14 @@
   "scope": "public",
   "steps": [
     { "action": "booklet.plan", "input": { "pages": 48 } },
-    { "action": "booklet.plan", "input": { "pages": 49 }, "reject": "INVALID_INPUT" }
+    { "action": "booklet.plan", "input": { "pages": 49 } }
   ],
   "expect": {
-    "phases": ["blank", "planned", "planned"],
+    "phases": ["blank", "planned", "declined"],
+    "code": "UNAVAILABLE",
+    "binderLimit": { "requested": 49, "capacity": 48, "reason": "CAPACITY_EXCEEDED", "retryable": false },
     "effects": [],
-    "layout": { "sheets": 12, "blanks": 0 },
+    "layout": { "plannedPages": 48, "sheets": 12, "blanks": 0 },
     "actions": ["booklet.plan"]
   }
 }

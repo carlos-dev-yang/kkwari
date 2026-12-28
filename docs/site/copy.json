@@ -787,7 +787,7 @@
           "각 탭의 네 업무는 Worker 하나를 공유합니다. 이 설정은 Print Club의 Rust 모듈을 사용하며 Go 서버가 앱과 같은 출처에서 실행돼야 합니다.",
           {"snippet": "manifest", "label": "engine/host.json", "copy": "Print Club 호스트 설정 복사", "copied": "호스트 설정을 복사했습니다."},
           "로그인한 뒤 `startKkwari({ lang: 'ko' })`로 앱을 여세요. 서버는 요청마다 권한을 확인합니다. `app.actor`는 현재 사용자 이름입니다. Worker가 세션 취소를 확인하면 네 업무의 화면 값이 사라집니다. 앱이 종료되면 `app.actor`는 `undefined`가 됩니다.",
-          "첫 빌드 때 `workflows/`와 `host.json`이 각각 `engine/features/`와 `engine/host.json`에 복사됩니다. 이후에는 `engine/`에서 복사본을 수정하고 `npm run build`를 실행하세요.",
+          "첫 빌드 때 `workflows/`와 `tests/`의 업무별 파일이 `engine/features/`에 합쳐지고 `host.json`이 `engine/host.json`에 복사됩니다. 이후에는 `engine/`에서 복사본을 수정하고 `npm run build`를 실행하세요.",
           "서버는 시작할 때 웹 파일을 읽습니다. 화면을 수정했다면 `Ctrl+C`로 서버를 멈추고 `npm start`를 다시 실행한 뒤 새 주소와 코드로 접속하세요. 장바구니, 글, 주문, 투표가 담긴 `club.json`은 비공개로 보관하세요."
         ]
       }
@@ -857,7 +857,7 @@
           "All four workflows in a tab share one Web Worker. This configuration uses the Print Club Rust modules and requires the Go server to share the app’s origin.",
           {"snippet": "manifest", "label": "engine/host.json", "copy": "Copy the Print Club host settings", "copied": "Host settings copied."},
           "After sign-in, the app calls `startKkwari({ lang: 'ko' })`. The server checks access on every request. `app.actor` identifies the current user. If the Worker detects that the server has revoked the session, all four views clear. When the app closes, `app.actor` becomes `undefined`.",
-          "The first build copies `workflows/` into `engine/features/` and `host.json` into `engine/`. Edit the copies in `engine/`, then run `npm run build`.",
+          "The first build combines the files for each workflow from `workflows/` and `tests/` in `engine/features/` and copies `host.json` to `engine/host.json`. Edit the copies in `engine/`, then run `npm run build`.",
           "The server loads web files at startup. After editing a page, stop the server with `Ctrl+C`, run `npm start` and use the new URL and codes. Keep `club.json` private. It stores carts, orders, posts and votes across restarts."
         ]
       }
@@ -882,9 +882,13 @@
             ]
           },
           {"heading": "다섯 자리를 요청하면 어떻게 될까요?"},
-          "화면을 새로고침하고 네 자리를 검토한 뒤 다섯 자리로 바꿔 다시 검토하세요. MCP에서는 `node agent.mjs --confirm 4 5`로 같은 순서를 실행합니다. 입력 형식은 1~8석이지만 회의실 정원은 4석입니다. Rust 규칙은 5석을 `INVALID_INPUT`으로 거절하고 기존 4석을 검토 상태로 유지합니다.",
-          "이때 예제 클라이언트의 마지막 출력에 `\"step\":\"stopped\"`가 보이고, `INVALID_INPUT`과 함께 종료 코드 1로 끝나는 것이 정상입니다. 엔진에는 여전히 네 자리를 확정하는 동작이 남아 있습니다. 두 클라이언트는 새 검토를 시작할 때 이전 승인을 무효화하므로 거절 후 상태를 다시 읽어도 그 동작을 실행하지 않습니다. 네 자리를 확정하려면 다시 네 자리를 검토하세요.",
-          "정원을 세 자리로 바꿔 보세요. 앱 루트에서 `./node_modules/.bin/kkwari context seats --case capacity`로 시작합니다. `cases/capacity.json`에 3석 수락과 4석 거절을 적고 기존 규칙에서 검사가 실패하는지 확인합니다. `mod.rs`에서 정원을 바꾼 뒤 다시 검사하고 빌드하세요. 브라우저를 새로고침하고 MCP 프로세스를 다시 시작하면 두 인터페이스 모두 네 자리를 거절합니다."
+          "화면을 새로고침하고 네 자리를 검토한 뒤 다섯 자리로 바꿔 다시 검토하세요. MCP에서는 `node agent.mjs --confirm 4 5`로 같은 순서를 실행합니다. 입력 형식은 1~8석이지만 회의실 정원은 4석입니다. 예제 클라이언트는 마지막 줄에 다음 결과를 출력하고 종료 코드 1로 멈춥니다.",
+          {"example": "seatsRefused"},
+          "4석은 미확정으로 남습니다. 리비전이 바뀌고 `seats.review`만 허용됩니다. 이전 리비전으로 확정하면 `STALE_VIEW`, 재조회한 리비전으로 확정하면 `NOT_ALLOWED`가 반환됩니다. 네 자리를 확정하려면 다시 네 자리를 검토하세요.",
+          "0석이나 9석은 입력 검사에서 `OUT_OF_RANGE`로 거절됩니다. 리비전과 동작이 그대로 남아도 두 클라이언트는 이전 승인을 사용하지 않습니다.",
+          "정확히 7석을 요청하는 `node agent.mjs --confirm 7`은 거절 후 멈춥니다. 사용자가 정원만큼 받아도 된다고 한 경우에만 `node agent.mjs --confirm --allow-capacity 7`을 실행하세요. 응답에 담긴 정원만큼 한 번 새로 검토하고 그 검토가 유효할 때만 확정합니다.",
+          "정원을 세 자리로 바꿔 보세요. 앱 루트에서 `./node_modules/.bin/kkwari context seats --case capacity`로 시작합니다. `engine/features/seats/cases/capacity.json`에서 검토 수량을 차례로 3과 4로 바꾸고 기대값은 `seatCount` 3, `requested` 4, `capacity` 3으로 설정하세요. 기존 규칙은 `$.expect.actions[1]`에서 처음 달라집니다. `engine/features/seats/mod.rs`의 `CAPACITY`를 3으로 바꾼 뒤 다시 검사하고 빌드하세요. 브라우저를 새로고침하고 MCP 프로세스를 다시 시작하면 두 인터페이스 모두 네 자리를 거절합니다.",
+          "**인쇄 견적** · `examples/print/README.ko.md` · 저장소 루트에서 `npm run demo -- quote --keep` 실행 (모델 호출 없이 CLI와 MCP 비교)"
         ],
         "origin": [
           "현재 값과 허용된 동작",
@@ -981,9 +985,13 @@
             ]
           },
           {"heading": "What if you ask for five?"},
-          "Reload the page. Review four seats, then change the quantity to five and review again. Run `node agent.mjs --confirm 4 5` to try the same sequence over MCP. The schema accepts integers from 1 to 8, but the room holds four. The Rust rule rejects five with `INVALID_INPUT` and keeps four seats under review.",
-          "Expect `\"step\":\"stopped\"` in the last output row, an `INVALID_INPUT` error and exit code 1. The engine still offers to confirm four. Both clients discard the previous approval when a new review starts. Reading the state again after a rejection doesn’t authorize four seats when the user asked for five. To confirm four, review four again.",
-          "Try reducing capacity to three. Start with `./node_modules/.bin/kkwari context seats --case capacity` at the app root. In `cases/capacity.json`, expect three to succeed and four to be refused. Check against the old rule. After it fails, change the limit in `mod.rs`, check again and rebuild. Reload the page and start a new MCP process. Both interfaces now reject four."
+          "Reload the page. Review four seats, then change the quantity to five and review again. Run `node agent.mjs --confirm 4 5` to try the same sequence over MCP. The schema accepts integers from 1 to 8, but the room holds four. The client stops with exit code 1 and prints this final line.",
+          {"example": "seatsRefused"},
+          "Four seats remain unconfirmed. The revision changes and only `seats.review` is available. Confirmation returns `STALE_VIEW` with the old revision and `NOT_ALLOWED` with the revision from a fresh read. Review four again before confirming.",
+          "Quantities 0 and 9 fail input validation with `OUT_OF_RANGE`. The revision and actions stay unchanged. Both clients discard the previous approval.",
+          "For exactly seven seats, `node agent.mjs --confirm 7` stops after the refusal. Only if the user accepts the room’s capacity, run `node agent.mjs --confirm --allow-capacity 7`. The client reviews the reported capacity once and confirms only if that review is still valid.",
+          "Try reducing capacity to three. Start with `./node_modules/.bin/kkwari context seats --case capacity` at the app root. In `engine/features/seats/cases/capacity.json`, review 3 then 4. Expect `seatCount` 3, `requested` 4 and `capacity` 3. The old rule first differs at `$.expect.actions[1]`. Set `CAPACITY` to 3 in `engine/features/seats/mod.rs`, check again and rebuild. Reload the page and start a new MCP process. Both interfaces now reject four.",
+          "**Print quote** · `examples/print/README.md` · Run `npm run demo -- quote --keep` from the repository root (CLI/MCP comparison without a model)."
         ],
         "origin": [
           "Actions a bot can discover",

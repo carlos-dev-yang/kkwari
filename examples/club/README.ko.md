@@ -39,7 +39,7 @@ npm start
 
 Ctrl+C로 종료한 뒤 같은 폴더에서 `npm start`를 실행하고 새 주소와 코드를 사용합니다. `club.json`에 장바구니, 주문, 게시글과 투표 상태가 남으므로 이 파일은 비공개로 보관하세요. 로그인 세션과 요청 수는 초기화됩니다. 화면은 계정별 최근 주문 30건, 최신 글 24개와 글별 최근 댓글 4개까지 보여 줍니다.
 
-설치 시 `workflows/`를 `engine/features/`로, `host.json`을 `engine/host.json`으로 복사합니다. 설치한 앱에서 이 복사본을 수정합니다. Go 서버를 꺼도 다음 명령으로 [장바구니 검토 사례](tests/market/cases/review.json)를 확인할 수 있습니다.
+설치 시 `workflows/`와 `tests/`를 `engine/features/`로, `host.json`을 `engine/host.json`으로 복사합니다. 설치한 앱에서 이 복사본을 수정합니다. Go 서버를 꺼도 다음 명령으로 [장바구니 검토 사례](tests/market/cases/review.json)를 확인할 수 있습니다.
 
 ```sh
 ./node_modules/.bin/kkwari context market --case review

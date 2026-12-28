@@ -3,6 +3,7 @@ export function examples(lang, ui, html) {
   // The sample may be pasted into an inline script or saved as a standalone module.
   const jsString = value => JSON.stringify(value).replaceAll('<', '\\u003c')
   return {
+    seatsRefused: '{"step":"stopped","requested":5,"row":{"capacity":4,"confirmed":false,"reason":"CAPACITY_EXCEEDED","requested":5,"retryable":false,"seatCount":4},"actions":["seats.review"],"error":"UNAVAILABLE"}',
     clone: `git clone https://github.com/carlos-dev-yang/kkwari.git
 cd kkwari
 npm run pack:framework`,

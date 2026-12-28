@@ -310,11 +310,29 @@ function motivation(nodes) {
 function architecture(nodes) {
   const ko = attr(tags(nodes, 'html')[0], 'lang') === 'ko'
   const text = contents(tags(nodes, 'article')[0])
-  const booking = contents(nodes.find(n => attr(n, 'id') === 'booking').parentNode)
+  const section = nodes.find(n => attr(n, 'id') === 'booking').parentNode
+  const booking = contents(section)
   for (const word of ['examples/booking/README' + (ko ? '.ko' : '') + '.md', 'node agent.mjs --confirm 2',
-    'node agent.mjs --confirm 4 5', 'seats.review', 'revision', 'seats.confirm', 'INVALID_INPUT', '"step":"stopped"',
-    ko ? '종료 코드 1' : 'exit code 1', 'cases/capacity.json'])
+    'node agent.mjs --confirm 4 5', 'node agent.mjs --confirm 7', 'node agent.mjs --confirm --allow-capacity 7',
+    'seats.review', 'revision', 'seats.confirm', 'OUT_OF_RANGE', 'STALE_VIEW', 'NOT_ALLOWED',
+    ko ? '종료 코드 1' : 'exit code 1', 'cases/capacity.json', '$.expect.actions[1]', 'CAPACITY'])
     assert(booking.includes(word), word)
+  assert.doesNotMatch(booking, /INVALID_INPUT/)
+  const guide = ko ? 'README.ko.md' : 'README.md'
+  const path = 'examples/print/' + guide
+  const command = 'npm run demo -- quote --keep'
+  const quote = tags(flatten(section), 'p').find(p => contents(p).includes(path))
+  assert(quote, path)
+  assert.deepEqual(tags(flatten(quote), 'code').map(contents), [path, command])
+  assert.match(contents(quote), ko ? /저장소 루트/ : /repository root/)
+  assert.match(contents(quote), ko ? /모델 호출 없이/ : /without a model/)
+  assert(read('../../' + path).includes('\n' + command + '\n'))
+  assert(read('../../examples/booking/' + guide).includes('](../print/' + guide + ')'))
+  const { steps, expect } = JSON.parse(read('../../examples/booking/seats/cases/capacity.json'))
+  const { phases, effects, code, actions, ...row } = expect
+  assert.deepEqual(JSON.parse(examples(flatten(section)).seatsRefused), {
+    step: 'stopped', requested: steps[1].input.quantity, row, actions, error: code,
+  })
   const origin = contents(nodes.find(n => attr(n, 'id') === 'origin').parentNode)
   for (const term of ['AI', 'CLI', 'MCP', 'view_get', 'view_send', 'meter.clear', 'STALE_VIEW', 'revision'])
     assert(origin.includes(term), term)
@@ -482,6 +500,8 @@ for (const [reason, file, before, after, check] of [
   ['wrong MCP command name', 'index.html', 'view_send', 'meter_send', motivation],
   ['broken link to MCP instructions', 'index.html', 'reference.html#mcp', 'architecture.html', motivation],
   ['missing stale-action protection', 'architecture.html', 'STALE_VIEW', 'OK', architecture],
+  ['offering confirmation after refusal', 'architecture.html', '["seats.review"]', '["seats.review","seats.confirm"]', architecture],
+  ['misreporting the seat limit', 'ko/architecture.html', '"capacity":4', '"capacity":5', architecture],
   ['display error in the proposed fix', 'ko/architecture.html', "meter?.row?.meterCount ?? '—'", 'meter.row.meterCount + 1', architecture],
   ['wrong browser result', 'architecture.html', 'data-column="Observed">2', 'data-column="Observed">1', architecture],
   ['lost action after increment', 'index.html', 'meter.clear', 'meter.delete', outcomes],

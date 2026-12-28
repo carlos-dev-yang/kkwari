@@ -310,7 +310,7 @@ await assert.rejects(import('kkwari/runtime/host.mjs'), { code:'ERR_PACKAGE_PATH
   rmSync(dir('node_modules'), { recursive: true })
   run('npm', ['ci', '--offline', '--ignore-scripts', '--no-audit', '--no-fund'])
   assert.equal(cli('check', 'stock', '--brief').cases, 2)
-  extension(output, saved, runs)
+  await extension(output, saved, runs)
   relocation()
   console.log(JSON.stringify({ ok: true, node: process.version, ...runs }))
 } finally {
@@ -339,14 +339,22 @@ function relocation() {
     encoding: 'utf8',
   })
   assert.equal(ctx.status, 0, ctx.stderr)
-  assert.match(JSON.parse(ctx.stdout).sources['mod.rs'], /pages > 40/)
+  assert.match(JSON.parse(ctx.stdout).sources['mod.rs'], /const CAPACITY: u32 = 40;/)
   runs.reinstalled = true
 }
 
-function extension(output, previous, runs) {
+async function extension(output, previous, runs) {
   // The consumer brings this feature independently of the installed templates.
   const folder = features + 'booklet/'
   cpSync(new URL('../../../examples/booklet/', import.meta.url), dir(folder), { recursive: true })
+  cpSync(new URL('../../../examples/tools.mjs', import.meta.url), dir('tools.mjs'))
+  cpSync(new URL('../../../scripts/framework/booklet.mjs', import.meta.url), dir('booklet.mjs'))
+  const { compareBooklet } = await import(pathToFileURL(dir('booklet.mjs')))
+  const context = cli('context', 'booklet', '--case', 'reject')
+  assert.equal(context.one, './node_modules/.bin/kkwari check booklet --case reject --json')
+  assert.equal(cli('check', 'booklet', '--brief').viewChecks, 2)
+  await compareBooklet(project, 48,
+    { plannedPages: 14, sheets: 4, blanks: 2 }, { plannedPages: 48, sheets: 12, blanks: 0 })
   const put = (name, data) => write(folder + name, JSON.stringify(data) + '\n')
   const contract = json(folder + 'contract.json')
   const views = json(folder + 'views.json')
@@ -372,9 +380,11 @@ function extension(output, previous, runs) {
   assert.equal(privateBuild.error.path, '$.commands')
   assert.equal(digest(output), previous)
   scenarios.forEach((name, i) => put(name, originals[i]))
-  // A private grant must filter fields even if native checks exercise both views.
+  // With the sheet count visible, planned pages would reveal the private blank count.
   contract.view.grants = ['operator']
-  contract.view.columns[1].grant = 'operator'
+  for (const column of contract.view.columns) {
+    if (['layout.blanks', 'layout.plannedPages'].includes(column.path)) column.grant = 'operator'
+  }
   put('contract.json', contract)
   put('views.json', [
     { ...views[0], fields: ['sheets'] },
@@ -398,8 +408,9 @@ function extension(output, previous, runs) {
   assert.equal(first.viewChecks, 8)
   const declarations = read(output + '/index.d.mts')
   assert.match(declarations, /sheets/)
-  assert.doesNotMatch(declarations, /blanks|operator|meter\.clear/)
-  assert.doesNotMatch(read(output + '/binding.mjs'), /blanks|operator|meter\.clear/)
+  const privateFields = /plannedPages|blanks|operator|meter\.clear/
+  assert.doesNotMatch(declarations, privateFields)
+  assert.doesNotMatch(read(output + '/binding.mjs'), privateFields)
   const prior = digest(output)
   write('engine/published/booklet.json', read(folder + 'contract.json'))
   // Removing the whole workflow must not silently narrow a published app.
@@ -421,31 +432,40 @@ function extension(output, previous, runs) {
     scope: 'public',
     steps: [
       { action: 'booklet.plan', input: { pages: 40 } },
-      { action: 'booklet.plan', input: { pages: 41 }, reject: 'INVALID_INPUT' },
+      { action: 'booklet.plan', input: { pages: 41 } },
     ],
     expect: {
-      phases: ['blank', 'planned', 'planned'],
+      phases: ['blank', 'planned', 'declined'],
+      code: 'UNAVAILABLE',
+      binderLimit: { requested: 41, capacity: 40, reason: 'CAPACITY_EXCEEDED', retryable: false },
       effects: [],
-      layout: { sheets: 10, blanks: 0 },
+      layout: { plannedPages: 40, sheets: 10, blanks: 0 },
       actions: ['booklet.plan'],
     },
   }
   // Never execute commands from the guides. Compare the documented input
   // with this test's independent expectation, then run it through the CLI.
+  const oldRule = 'const CAPACITY: u32 = 48;'
+  const newRule = 'const CAPACITY: u32 = 40;'
+  const mismatch = '$.expect.binderLimit'
   for (const name of ['booklet.md', 'booklet.ko.md']) {
     const guide = readFileSync(new URL('../../../docs/framework/' + name, import.meta.url), 'utf8')
     const cases = [...guide.matchAll(/```json\r?\n([\s\S]*?)```/g)]
     assert.equal(cases.length, 1, name)
     assert.deepEqual(JSON.parse(cases[0][1]), limitCase, name)
+    for (const value of [oldRule, newRule, mismatch]) assert.ok(guide.includes('`' + value + '`'), name + ': ' + value)
   }
   put('cases/reject.json', limitCase)
   const lesson = cli('check', 'booklet', '--case', 'reject', '--brief', refuses('CASE_MISMATCH'))
-  assert.equal(lesson.error.path, '$.steps[1].reject')
+  assert.equal(lesson.error.path, mismatch)
+  assert.deepEqual(lesson.error.expected, limitCase.expect.binderLimit)
+  assert.equal(lesson.repro, context.one)
   const red = cli('build', '--brief', refuses(true))
   assert.equal(red.error.file, 'booklet/reject')
   assert.equal(red.error.path, lesson.error.path)
   assert.equal(digest(output), prior)
-  replace(folder + 'mod.rs', 'pages > 48', 'pages > 40')
+  replace(folder + 'mod.rs', oldRule, newRule)
+  assert.equal(cli('check', 'booklet', '--case', 'reject', '--brief').runs, 1)
   const updated = cli('check', 'booklet', '--brief')
   assert.equal(updated.runs, 2)
   const next = cli('build', '--brief')
@@ -453,6 +473,8 @@ function extension(output, previous, runs) {
   assert.equal(next.runs, 12)
   assert.notEqual(next.wasmSha256, first.wasmSha256)
   assert.equal(read(output + '/index.d.mts'), declarations)
+  // The private grant still hides both page counts on both public transports.
+  await compareBooklet(project, 40, { sheets: 4 }, { sheets: 10 })
   runs.extension = {
     modules: next.modules,
     cases: next.cases,

@@ -1,0 +1,24 @@
+[
+  {
+    "case": "budget", "step": 2, "scope": "public", "grants": [],
+    "fields": ["quantity", "budgetKrw", "subtotalKrw", "shippingKrw", "totalKrw", "confirmed",
+      "reason", "retryable", "maxAffordableQuantity", "minimumTotalKrw", "alternativeShippingKrw", "alternativeTotalKrw"],
+    "actions": ["quote.review"]
+  },
+  {
+    "case": "shipping", "step": 2, "scope": "public", "grants": [],
+    "fields": ["quantity", "budgetKrw", "subtotalKrw", "shippingKrw", "totalKrw", "confirmed",
+      "reason", "retryable", "maxAffordableQuantity", "minimumTotalKrw"],
+    "actions": ["quote.review"]
+  },
+  {
+    "case": "confirm", "step": 2, "scope": "public", "grants": [],
+    "fields": ["quantity", "budgetKrw", "subtotalKrw", "shippingKrw", "totalKrw", "confirmed"],
+    "actions": ["quote.review", "quote.confirm"]
+  },
+  {
+    "case": "confirm", "step": 3, "scope": "public", "grants": [],
+    "fields": ["quantity", "budgetKrw", "subtotalKrw", "shippingKrw", "totalKrw", "confirmed"],
+    "actions": []
+  }
+]

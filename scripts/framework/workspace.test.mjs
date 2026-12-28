@@ -69,3 +69,31 @@ for (const example of ['renderers', 'standalone']) {
     else assert.match(script, /\.\/node_modules\/\.bin\/kkwari new stock --api\n/)
   })
 }
+
+test('the comparison and print guides use the same public entry point and quote inputs', () => {
+  for (const path of ['examples', 'examples/print']) {
+    const en = blocks(join(repo, path, 'README.md'))
+    assert.deepEqual(blocks(join(repo, path, 'README.ko.md')), en)
+    if (path === 'examples') {
+      assert.equal(en[0].source.trim(), 'npm run demo')
+      for (const file of ['README.md', 'README.ko.md']) {
+        const page = readFileSync(join(repo, path, file), 'utf8')
+        for (const name of ['seats', 'booklet', 'quote']) {
+          assert.ok(page.includes('`npm run demo -- ' + name + '`'))
+          if (name !== 'booklet') assert.ok(page.includes('`npm run demo -- ' + name + ' --web --keep`'))
+        }
+      }
+      continue
+    }
+    const [install, client, setup, tools, request] = en
+    assert.equal(install.source.trim(), 'npm run demo -- quote --keep')
+    assert.deepEqual(client.source.trim().split('\n'), [
+      'node quote.mjs 5 96000 --minimum 3 --confirm',
+      'node quote.mjs 5 95999 --minimum 4 --confirm',
+    ])
+    assert.equal(setup.source.trim().split('\n').at(-1), 'npm run demo -- quote --web --keep')
+    for (const mode of ['run', 'mcp']) assert.ok(tools.source.includes('./node_modules/.bin/kkwari ' + mode + ' quote'))
+    const scenario = JSON.parse(readFileSync(join(repo, path, 'quote/cases/confirm.json'), 'utf8'))
+    assert.deepEqual(JSON.parse(request.source), scenario.steps[0].input)
+  }
+})

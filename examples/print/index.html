@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Coast print quote · kkwari</title>
+<style>
+  body { margin: clamp(1rem,5vw,4rem) auto; padding: 0 1rem; max-width: 48rem; font: 1rem/1.5 system-ui; color: #163f35; background: #f5f4eb }
+  h1 { font: 2.6rem Georgia, serif; margin: 0 }
+  h2 { font-size: 1.1rem; margin: 0 0 .8rem }
+  main { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap: 1rem; margin: 1.5rem 0 }
+  form, section { background: white; border-top: 3px solid; padding: 1.1rem }
+  input, button { box-sizing: border-box; padding: .5rem .7rem; font: inherit; color: inherit; border: 1px solid; border-radius: .4rem }
+  input { display: block; width: 100%; margin: .2rem 0 .8rem }
+  button { background: #163f35; color: white; cursor: pointer }
+  button:disabled { background: #edece4; color: #676963; cursor: default }
+  #status { display: block; margin-top: .8rem; font-weight: bold }
+  label:has(output) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .4rem }
+  output { font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+  output:empty::before { content: '—' }
+  #alternative { margin-top: 1rem; padding: .8rem; background: #edf5ee }
+  input[aria-invalid="true"] { border-color: #982b15 }
+  #reason, #path { color: #982b15 }
+</style>
+<body>
+<h1>Coast print quote</h1>
+<p>Local estimate in KRW. Confirmation places no order and takes no payment.</p>
+<main>
+  <form>
+    <h2>Request</h2>
+    <label>Quantity <input name="quantity" inputmode="numeric" aria-errormessage="path" value="3" disabled></label>
+    <label>Budget (KRW) <input name="budgetKrw" inputmode="numeric" aria-errormessage="path" value="50000" disabled></label>
+    <button id="review" disabled>Review</button>
+    <div role="status"><span id="status"></span><span id="path"></span></div>
+    <div id="refusal" hidden>
+      <label>Reason <output id="reason"></output></label>
+      <label>Retryable <output id="retryable"></output></label>
+      <label>Minimum with shipping (KRW) <output id="minimumTotalKrw"></output></label>
+      <label>Maximum affordable quantity <output id="maxAffordableQuantity"></output></label>
+      <div id="alternative" hidden>
+        <h2>Within budget</h2>
+        <label>Shipping <output id="alternativeShippingKrw"></output></label>
+        <label>Total (KRW) <output id="alternativeTotalKrw"></output></label>
+        To use this quantity, enter it and review again.
+      </div>
+    </div>
+  </form>
+  <section>
+    <h2>Last review</h2>
+    <label>Quantity <output id="quantity"></output></label>
+    <label>Budget <output id="budgetKrw"></output></label>
+    <label>Subtotal <output id="subtotalKrw"></output></label>
+    <label>Shipping <output id="shippingKrw"></output></label>
+    <label><strong>Total (KRW)</strong> <output id="totalKrw"></output></label>
+    <label>Confirmed <output id="confirmed"></output></label>
+    <button id="confirm" disabled>Confirm</button>
+  </section>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

@@ -23,7 +23,7 @@ cp -R "$REPO/examples/booklet" engine/features/
 ./node_modules/.bin/kkwari check booklet --brief
 ```
 
-사례 2개, 대조 2회, 화면 검사 1회를 확인합니다. 종이 한 장에 네 쪽을 인쇄하므로 14쪽은 용지 네 장에 빈 두 쪽이 남습니다. 다른 사례는 기존 48쪽 한도를 검사합니다. `views.json`은 `sheets`, `blanks`와 `booklet.plan`을 허용합니다.
+사례 2개, 대조 2회, 화면 검사 2회를 확인합니다. 종이 한 장에 네 쪽을 인쇄하므로 14쪽은 용지 네 장에 빈 두 쪽이 남습니다. 다른 사례는 기존 48쪽 한도를 검사합니다. 거절되면 직전 계획의 `plannedPages`, `sheets`, `blanks`가 유지됩니다. 첫 요청부터 거절되면 계획은 없습니다. CLI와 MCP는 `UNAVAILABLE`과 함께 `requested`, `capacity`, `reason`, `retryable`을 반환합니다. 쪽수를 수정하면 `booklet.plan`으로 다시 계획할 수 있습니다.
 
 ## 새 요구사항부터 명시하기
 
@@ -35,12 +35,14 @@ cp -R "$REPO/examples/booklet" engine/features/
   "scope": "public",
   "steps": [
     { "action": "booklet.plan", "input": { "pages": 40 } },
-    { "action": "booklet.plan", "input": { "pages": 41 }, "reject": "INVALID_INPUT" }
+    { "action": "booklet.plan", "input": { "pages": 41 } }
   ],
   "expect": {
-    "phases": ["blank", "planned", "planned"],
+    "phases": ["blank", "planned", "declined"],
+    "code": "UNAVAILABLE",
+    "binderLimit": { "requested": 41, "capacity": 40, "reason": "CAPACITY_EXCEEDED", "retryable": false },
     "effects": [],
-    "layout": { "sheets": 10, "blanks": 0 },
+    "layout": { "plannedPages": 40, "sheets": 10, "blanks": 0 },
     "actions": ["booklet.plan"]
   }
 }
@@ -50,11 +52,11 @@ cp -R "$REPO/examples/booklet" engine/features/
 ./node_modules/.bin/kkwari check booklet --case reject --brief
 ```
 
-종료 코드 1, `CASE_MISMATCH`, `$.steps[1].reject`가 나와야 합니다. 이전 규칙이 두 번째 작업을 허용하기 때문입니다. 방금 작성한 기대값을 유지합니다. 성공이 나온다면 어느 폴더에서 어떤 규칙을 검사했는지 확인하세요.
+종료 코드 1, `CASE_MISMATCH`, `$.expect.binderLimit`이 나와야 합니다. 이전 규칙이 두 번째 작업을 허용하기 때문입니다. 방금 작성한 기대값을 유지합니다. 성공이 나온다면 어느 폴더에서 어떤 규칙을 검사했는지 확인하세요.
 
 ## 한 줄 수정하고 검증하기
 
-`engine/features/booklet/mod.rs`의 `if pages > 48 {`을 `if pages > 40 {`으로 바꿉니다. 입력 계약은 1~64쪽을 받아서 평가할 수 있습니다. 기계의 처리 한도는 Rust에서 판단합니다. 요청 형식, 표시할 열과 동작은 그대로 유지합니다.
+`engine/features/booklet/mod.rs`의 `const CAPACITY: u32 = 48;`을 `const CAPACITY: u32 = 40;`으로 바꿉니다. 입력 계약은 1~64쪽을 받아서 평가할 수 있습니다. 0쪽이나 65쪽을 입력하면 `OUT_OF_RANGE`를 반환하고 리비전은 유지됩니다. 기계의 처리 한도는 Rust에서 판단합니다. 요청 형식, 표시할 열과 동작은 그대로 유지합니다.
 
 ```sh
 ./node_modules/.bin/kkwari check booklet --brief
@@ -62,6 +64,6 @@ rustup target add wasm32-unknown-unknown
 ./node_modules/.bin/kkwari build --brief
 ```
 
-업무 하나만 있는 이 앱은 네이티브 대조 2회, 빌드 시 네이티브와 Wasm 대조 합계 4회, 화면 검사 2회가 나옵니다. 화면에서 사용하려면 `state.booklet.actions`에서 받은 `booklet.plan` 동작에 `{ pages: 14 }`를 담아 제출합니다. 표시는 상태를 구독해 갱신합니다. 거절되더라도 직전 계획을 지우지 않습니다.
+업무 하나만 있는 이 앱은 네이티브 대조 2회, 빌드 시 네이티브와 Wasm 대조 합계 4회, 화면 검사 4회가 나옵니다. 화면에서 사용하려면 `state.booklet.actions`에서 받은 `booklet.plan` 동작에 `{ pages: 14 }`를 담아 제출합니다. 표시는 상태를 구독해 갱신합니다. 거절되더라도 직전 계획을 지우지 않습니다.
 
 [설치본 소비자 시험](../../packages/kkwari/test/consumer.mjs)은 다른 두 업무와 함께 같은 정책을 변경합니다. 실패한 빌드가 이전 산출물을 보존하는지, 수정 후 공개 타입과 통신 규격 식별자는 그대로이고 Wasm만 바뀌는지 확인합니다.

@@ -1,0 +1,28 @@
+{
+  "name": "One won below the delivered price of two prints and then of one",
+  "scope": "public",
+  "steps": [
+    { "action": "quote.review", "input": { "quantity": 3, "budgetKrw": 50999 },
+      "expect": {
+        "phase": "quoteDeclined", "code": "UNAVAILABLE",
+        "refusal": { "reason": "BUDGET_EXCEEDED", "retryable": false, "maxAffordableQuantity": 1, "minimumTotalKrw": 27000 },
+        "estimate": {
+          "quantity": 3, "budgetKrw": 50999, "confirmed": false,
+          "subtotalKrw": 72000, "shippingKrw": 0, "totalKrw": 72000
+        },
+        "alternative": { "alternativeShippingKrw": 3000, "alternativeTotalKrw": 27000 },
+        "actions": ["quote.review"]
+      } },
+    { "action": "quote.review", "input": { "quantity": 2, "budgetKrw": 26999 } }
+  ],
+  "expect": {
+    "phases": ["blank", "quoteDeclined", "quoteDeclined"],
+    "code": "UNAVAILABLE",
+    "refusal": { "reason": "BUDGET_EXCEEDED", "retryable": false, "maxAffordableQuantity": 0, "minimumTotalKrw": 27000 },
+    "estimate": {
+      "quantity": 2, "budgetKrw": 26999, "confirmed": false,
+      "subtotalKrw": 48000, "shippingKrw": 3000, "totalKrw": 51000
+    },
+    "actions": ["quote.review"], "effects": []
+  }
+}

@@ -7,7 +7,7 @@
   "expect": {
     "phases": ["blank", "planned"],
     "effects": [],
-    "layout": { "sheets": 4, "blanks": 2 },
+    "layout": { "plannedPages": 14, "sheets": 4, "blanks": 2 },
     "actions": ["booklet.plan"]
   }
 }
